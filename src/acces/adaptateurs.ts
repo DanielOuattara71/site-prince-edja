@@ -270,6 +270,8 @@ export function versProjet(
     slug: slugDe(p),
     titre: titreDe(p),
     accroche: texte(p.traduction, 'accroche'),
+    titreEn: null,
+    accrocheEn: null,
     format: p.format,
     annee: p.annee ?? '',
     pays: [],

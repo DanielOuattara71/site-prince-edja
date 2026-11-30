@@ -29,7 +29,7 @@ import {
   type VillePublic,
 } from './adaptateurs'
 import type { Partenaire } from '@/data/collaborations'
-import { lireGenere, SOURCE_API } from './source'
+import { lireGenere, lireGenereEn, SOURCE_API } from './source'
 
 export { FILTRES_PROJETS } from '@/data/projets'
 export type { Projet, StatutProjet } from '@/data/projets'
@@ -75,7 +75,7 @@ export function episodesDuProjet(projetId: string | null | undefined): Episode[]
     .sort((a, b) => a.numero.localeCompare(b.numero, 'fr'))
 }
 
-export const PROJETS: Projet[] = SOURCE_API
+const PROJETS_FR: Projet[] = SOURCE_API
   ? (() => {
       const liens = chemins()
       return lireGenere<ProjetPublic[]>('projets').map((p) =>
@@ -83,6 +83,21 @@ export const PROJETS: Projet[] = SOURCE_API
       )
     })()
   : PROJETS_DEPART
+
+/** Version anglaise des projets, si chargée ; alignée par slug ; repli FR au runtime. */
+const PROJETS_EN: Projet[] = SOURCE_API
+  ? (() => {
+      const liens = chemins()
+      return (lireGenereEn<ProjetPublic[]>('projets') ?? []).map((p) =>
+        versProjet(p, liens, { routeParDefaut: `/projets/${p.slug}` }),
+      )
+    })()
+  : []
+
+export const PROJETS: Projet[] = PROJETS_FR.map((p) => {
+  const en = PROJETS_EN.find((x) => x.slug === p.slug)
+  return { ...p, titreEn: en?.titre ?? null, accrocheEn: en?.accroche ?? null }
+})
 
 export const DESTINATIONS: Destination[] = SOURCE_API
   ? versDestinations(lireGenere<DestinationPublique[]>('destinations'), SLUGS_EPISODES)

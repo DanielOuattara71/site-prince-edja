@@ -28,6 +28,9 @@ export interface Projet {
   /** 1.15.0 § 32.5 : textes du héros, lus sur la fiche projet en mode API. */
   citation?: string
   bandeau?: string
+  /** Traduction anglaise (si chargée), repli FR si `null`. */
+  titreEn?: string | null
+  accrocheEn?: string | null
   /** Projet sans contenu : les cases vides s'affichent comme telles. */
   aFournir: boolean
   /**

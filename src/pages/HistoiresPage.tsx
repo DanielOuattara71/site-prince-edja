@@ -35,7 +35,7 @@ const CATEGORIES_PROJETS = categoriesAffichees(
 )
 
 function CarteProjet({ projet }: { projet: Projet }) {
-  const { l } = useLangue()
+  const { l, langue } = useLangue()
 
   /** Un projet sans contenu n'a pas de fiche : la carte reste une annonce informative,
    *  sans lien mort qui rechargerait cette même page. */
@@ -69,9 +69,9 @@ function CarteProjet({ projet }: { projet: Projet }) {
 
       <div className="mt-4 flex flex-1 flex-col px-2 pb-2">
         <h3 className="font-display uppercase text-heading-sm text-ink-900 transition-colors duration-(--d-base) group-hover:text-clay-600">
-          {projet.titre}
+          {langue === 'en' && projet.titreEn ? projet.titreEn : projet.titre}
         </h3>
-        <p className="mt-2 text-body text-ink-500">{projet.accroche}</p>
+        <p className="mt-2 text-body text-ink-500">{langue === 'en' && projet.accrocheEn ? projet.accrocheEn : projet.accroche}</p>
         <p className="label-caps mt-auto pt-4 text-ink-500">
           {[projet.format, projet.annee, projet.pays[0], projet.statut].filter(Boolean).join(' · ')}
         </p>
@@ -101,7 +101,7 @@ function CarteProjet({ projet }: { projet: Projet }) {
 }
 
 export default function HistoiresPage() {
-  const { t, l } = useLangue()
+  const { t, l, langue } = useLangue()
   const [filtre, setFiltre] = useState<string | null>(null)
 
   useSeo({
@@ -149,9 +149,9 @@ export default function HistoiresPage() {
 
         <Container className="relative z-10 space-y-6">
           <h1 className="font-display uppercase text-display-lg text-cream-100">
-            Des histoires
+            {langue === 'en' ? 'Stories' : 'Des histoires'}
             <br />
-            qui voyagent
+            {langue === 'en' ? 'that travel' : 'qui voyagent'}
             <span aria-hidden className="text-clay-500">
               .
             </span>
