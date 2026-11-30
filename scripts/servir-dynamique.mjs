@@ -87,8 +87,35 @@ async function charger() {
       items.push(...lot.items)
       if (items.length >= lot.total || lot.items.length === 0) break
     }
+    // § 18.1 : la liste d'articles ne porte pas le corps ; la fiche seule le contient.
+    if (famille === 'articles') {
+      for (let i = 0; i < items.length; i += 1) {
+        if (!items[i]?.slug) continue
+        items[i] = {
+          ...items[i],
+          ...(await lire(`/contenus/articles/${encodeURIComponent(items[i].slug)}?langue=fr`)),
+        }
+      }
+    }
     donnees[famille] = items
   }
+
+  // Contrat 1.15.0 § 32.4 : une page par projet, avec ses contenus déjà filtrés.
+  const pagesProjets = {}
+  for (const projet of donnees.projets) {
+    if (!projet.slug) continue
+    pagesProjets[projet.slug] = await lire(
+      `/projets/${encodeURIComponent(projet.slug)}/page?langue=fr`,
+    )
+  }
+  donnees['pages-projets'] = pagesProjets
+
+  // Contrat 1.16.0 § 33.4 : une entrée par emplacement de galerie (accueil, boutique).
+  const galeries = {}
+  for (const emplacement of ['accueil', 'boutique']) {
+    galeries[emplacement] = await lire(`/galeries?emplacement=${emplacement}&langue=fr`)
+  }
+  donnees.galeries = galeries
   for (const famille of ['article', 'projet', 'produit']) {
     donnees[`categories-${famille}`] = await lire(`/categories?famille=${famille}&langue=fr&pageSize=100`)
   }
@@ -117,6 +144,8 @@ async function charger() {
   }))
   donnees['photos-fixes'] = (await lire('/photos-fixes')).items
   donnees.reglages = await lire('/reglages')
+  donnees.site = await lire('/site?langue=fr')
+  donnees.etiquettes = (await lire('/etiquettes?langue=fr')).items
   return donnees
 }
 
