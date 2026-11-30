@@ -66,9 +66,13 @@ export const UNIVERS: Univers[] = SOURCE_API
   ? lireGenere<UniversPublic[]>('univers').map((u) => versUnivers(u))
   : UNIVERS_DEPART
 
-export const GALLERY: GalleryItem[] = SOURCE_API
-  ? lireGenere<GaleriePublique[]>('galerie')
-      .filter((g) => g.emplacement === 'accueil')
-      .sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0))
-      .map((g) => versGalerie(g, CHEMINS))
-  : GALLERY_DEPART
+export const GALLERY: GalleryItem[] = (() => {
+  if (!SOURCE_API) return GALLERY_DEPART
+  const api = lireGenere<GaleriePublique[]>('galerie')
+    .filter((g) => g.emplacement === 'accueil')
+    .sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0))
+    .map((g) => versGalerie(g, CHEMINS))
+  // Toujours une galerie : tant que l'admin n'a rien publié, les visuels de départ s'affichent,
+  // et l'admin ne fait que les remplacer (rien n'est inventé, ce sont les images historiques).
+  return api.length > 0 ? api : GALLERY_DEPART
+})()
