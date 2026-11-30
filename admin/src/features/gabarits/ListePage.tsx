@@ -262,7 +262,20 @@ export function ListePage<T extends { id: string; version?: number; titre?: stri
         {exporter ? (
           <Bouton
             variante="secondaire"
-            onClick={() => void exporter(parametres)}
+            onClick={() => {
+              void exporter(parametres).then((csv) => {
+                // L'API renvoie le CSV ; on le transforme en téléchargement côté navigateur.
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
+                const url = URL.createObjectURL(blob)
+                const lien = document.createElement('a')
+                lien.href = url
+                lien.download = 'export.csv'
+                document.body.appendChild(lien)
+                lien.click()
+                lien.remove()
+                URL.revokeObjectURL(url)
+              })
+            }}
             className="inline-flex min-h-11 items-center gap-2 rounded-md border border-sand-200 px-4 text-button font-semibold text-ink-900 hover:bg-sand-100"
           >
             <Download aria-hidden className="size-4" />
