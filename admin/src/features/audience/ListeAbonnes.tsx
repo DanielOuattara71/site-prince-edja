@@ -51,7 +51,8 @@ export default function ListeAbonnes() {
   const exporter = async (parametres: ParametresListe): Promise<string> => {
     const reponse = await abonnes.exporterAbonnes({
       q: parametres.q,
-      statut: parametres.statut as StatutAbonne | undefined,
+      // Export CSV : uniquement les abonnés actifs (confirmés), quel que soit le filtre à l'écran.
+      statut: 'actif',
     })
     return reponse
   }
