@@ -219,6 +219,8 @@ export function versArticle(a: ArticlePublic): Article {
     titre: a.titre,
     extrait: a.extrait ?? '',
     statut: 'publié',
+    titreEn: null,
+    extraitEn: null,
     image: url(a.image),
     date: a.publieLe ? a.publieLe.slice(0, 10) : undefined,
     lecture: a.dureeLecture ?? undefined,

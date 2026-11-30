@@ -10,8 +10,11 @@ import { Stagger } from '@/components/motion/Stagger'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { ArticleCard } from '@/components/cards/ArticleCard'
 import { AfricanPattern } from '@/components/motifs/AfricanPattern'
+import { useLangue } from '@/i18n/contexteLangue'
 
 export default function JournalPage() {
+  const { langue } = useLangue()
+  const en = langue === 'en'
   useSeo({
     title: 'Journal · Idées & récits',
     description:
@@ -48,16 +51,17 @@ export default function JournalPage() {
 
         <Container>
           <div className="max-w-3xl space-y-6">
-            <Eyebrow>Le journal</Eyebrow>
+            <Eyebrow>{en ? 'Journal' : 'Le journal'}</Eyebrow>
             <h1 className="font-display uppercase text-display-lg">
-              Idées & récits
+              {en ? 'Ideas & stories' : 'Idées & récits'}
               <span aria-hidden className="text-clay-500">
                 .
               </span>
             </h1>
             <p className="max-w-2xl text-body-lg text-ink-500">
-              Plus de trente pays. Une seule Afrique. Chaque voyage devient une rencontre, une image
-              et une histoire à transmettre.
+              {en
+                ? 'More than thirty countries. One Africa. Every journey becomes an encounter, an image, and a story to share.'
+                : 'Plus de trente pays. Une seule Afrique. Chaque voyage devient une rencontre, une image et une histoire à transmettre.'}
             </p>
           </div>
 
@@ -65,7 +69,7 @@ export default function JournalPage() {
               la grille filtrée. */}
           {!filtre && (
             <Reveal className="mt-20 border-t border-sand-200 pt-14">
-              <p className="label-caps mb-8 text-clay-600">À la une</p>
+              <p className="label-caps mb-8 text-clay-600">{en ? 'Featured' : 'À la une'}</p>
               <ArticleCard article={featured} featured priority />
             </Reveal>
           )}
@@ -83,7 +87,7 @@ export default function JournalPage() {
                     : 'border-sand-300 text-ink-700 hover:bg-sand-200',
                 )}
               >
-                Tous les articles
+                {en ? 'All articles' : 'Tous les articles'}
               </button>
               {/* Les catégories de l'admin, visibles et non vides (src/lib/categories.ts). */}
               {categoriesAffichees(

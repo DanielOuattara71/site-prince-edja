@@ -14,6 +14,10 @@ export const SOURCE_API = import.meta.env.PUBLIC_DATA_SOURCE === 'api'
 const GENERES: Record<string, unknown> = SOURCE_API
   ? import.meta.glob('../data/generated/*.json', { eager: true, import: 'default' })
   : {}
+// Version anglaise (src/data/generated/en/*.json), si chargée ; repli FR au runtime sinon.
+const GENERES_EN: Record<string, unknown> = SOURCE_API
+  ? import.meta.glob('../data/generated/en/*.json', { eager: true, import: 'default' })
+  : {}
 
 /**
  * Données injectées au moment de l'exécution par le serveur à la demande (contrat 1.13.0 § 30).
@@ -34,4 +38,12 @@ export function lireGenere<T>(nom: string): T {
     )
   }
   return valeur as T
+}
+
+/** Version anglaise d'une famille, ou `null` si non chargée (repli FR). */
+export function lireGenereEn<T>(nom: string): T | null {
+  const injection = RUNTIME.__PRINCE_DONNEES__?.[`en:${nom}`]
+  if (injection !== undefined) return injection as T
+  const valeur = GENERES_EN[`../data/generated/en/${nom}.json`]
+  return (valeur as T) ?? null
 }

@@ -152,6 +152,9 @@ export interface Article {
   pdf?: string
   /** Corps riche (Tiptap) tel que renvoyé par l'API publique ; absent en mode démonstration. */
   corps?: unknown
+  /** Traduction anglaise (si chargée), repli FR si `null`. */
+  titreEn?: string | null
+  extraitEn?: string | null
   tags: Tags
 }
 

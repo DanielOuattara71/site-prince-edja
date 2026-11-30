@@ -5,6 +5,7 @@ import { Tag } from '@/components/ui/Tag'
 import { formatDate } from '@/lib/format'
 import { srcsetContenu, SIZES_CARTE, SIZES_LARGE } from '@/lib/visuels'
 import type { Article } from '@/types'
+import { useLangue } from '@/i18n/contexteLangue'
 
 interface ArticleCardProps {
   article: Article
@@ -16,6 +17,9 @@ interface ArticleCardProps {
 }
 
 export function ArticleCard({ article, featured = false, priority = false }: ArticleCardProps) {
+  const { langue } = useLangue()
+  const titre = langue === 'en' && article.titreEn ? article.titreEn : article.titre
+  const extrait = langue === 'en' && article.extraitEn ? article.extraitEn : article.extrait
   return (
     <Link
       to={`/journal/${article.slug}`}
@@ -61,9 +65,9 @@ export function ArticleCard({ article, featured = false, priority = false }: Art
             (article.slug === 'afrique-multitude-de-mondes' ? ' text-leaf-600' : ' text-ink-900')
           }
         >
-          {article.titre}
+          {titre}
         </h3>
-        <p className="text-body text-ink-500">{article.extrait}</p>
+        <p className="text-body text-ink-500">{extrait}</p>
       </div>
     </Link>
   )

@@ -8,8 +8,18 @@
 import { ARTICLES as ARTICLES_DEPART } from '@/data/content'
 import type { Article } from '@/types'
 import { versArticle, type ArticlePublic } from './adaptateurs'
-import { lireGenere, SOURCE_API } from './source'
+import { lireGenere, lireGenereEn, SOURCE_API } from './source'
 
-export const ARTICLES: Article[] = SOURCE_API
+const ARTICLES_FR: Article[] = SOURCE_API
   ? lireGenere<ArticlePublic[]>('articles').map(versArticle)
   : ARTICLES_DEPART
+
+/** Version anglaise des articles, si chargée ; alignée par slug ; repli FR au runtime. */
+const ARTICLES_EN: Article[] = SOURCE_API
+  ? (lireGenereEn<ArticlePublic[]>('articles') ?? []).map(versArticle)
+  : []
+
+export const ARTICLES: Article[] = ARTICLES_FR.map((a) => {
+  const en = ARTICLES_EN.find((x) => x.slug === a.slug)
+  return { ...a, titreEn: en?.titre ?? null, extraitEn: en?.extrait ?? null }
+})

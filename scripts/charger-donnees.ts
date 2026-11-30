@@ -26,6 +26,15 @@ const DOSSIER = resolve('src/data/generated')
 try {
   const rapport = await chargerDepuisApi({ api: API, langue: LANGUE, dossier: DOSSIER })
   console.log(`Données chargées depuis ${rapport.source} (${rapport.langue}) :`, rapport.comptes)
+  // Bilingue : si l'anglais est actif, charger aussi la version EN des articles (repli FR au runtime).
+  if (LANGUE !== 'en') {
+    try {
+      await chargerDepuisApi({ api: API, langue: 'en', dossier: resolve('src/data/generated/en') })
+      console.log('Version anglaise chargée (src/data/generated/en/).')
+    } catch (e) {
+      console.warn('Version anglaise indisponible, repli français :', e instanceof Error ? e.message : e)
+    }
+  }
 } catch (erreur) {
   console.error(erreur instanceof Error ? erreur.message : erreur)
   process.exit(1)
