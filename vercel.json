@@ -6,16 +6,12 @@
       "destination": "https://backend-prince-edja.onrender.com/admin/api/v1/:path*"
     },
     {
-      "source": "/site-prince-edja/admin/assets/:path*",
-      "destination": "/admin/assets/:path*"
-    },
-    {
-      "source": "/site-prince-edja/admin/:path*",
-      "destination": "/admin/index.html"
-    },
-    {
       "source": "/site-prince-edja/:path*",
       "destination": "/:path*"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/admin/index.html"
     },
     {
       "source": "/((?!assets/|images/|favicon\\.svg|robots\\.txt).*)",
