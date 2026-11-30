@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && node scripts/contraste.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:vercel": "npm run charger && PUBLIC_DATA_SOURCE=api npm run build && npm --prefix admin ci && (cd admin && ADMIN_BASE=/site-prince-edja/admin/ npm run build) && rm -rf dist/admin && cp -r admin/dist dist/admin",
     "lint": "oxlint",
     "typecheck": "tsc -b",
     "contraste": "node scripts/contraste.mjs",

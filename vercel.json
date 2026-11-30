@@ -1,7 +1,25 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/site-prince-edja/:path*", "destination": "/:path*" },
-    { "source": "/((?!assets/|images/|favicon\\.svg|robots\\.txt).*)", "destination": "/index.html" }
+    {
+      "source": "/admin/api/v1/:path*",
+      "destination": "https://backend-prince-edja.onrender.com/admin/api/v1/:path*"
+    },
+    {
+      "source": "/site-prince-edja/admin/assets/:path*",
+      "destination": "/admin/assets/:path*"
+    },
+    {
+      "source": "/site-prince-edja/admin/:path*",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/site-prince-edja/:path*",
+      "destination": "/:path*"
+    },
+    {
+      "source": "/((?!assets/|images/|favicon\\.svg|robots\\.txt).*)",
+      "destination": "/index.html"
+    }
   ]
 }
