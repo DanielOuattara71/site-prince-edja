@@ -13,7 +13,7 @@ import { AfricanPattern } from '@/components/motifs/AfricanPattern'
 import { useLangue } from '@/i18n/contexteLangue'
 
 export default function JournalPage() {
-  const { langue } = useLangue()
+  const { langue, t } = useLangue()
   const en = langue === 'en'
   useSeo({
     title: 'Journal · Idées & récits',
@@ -126,7 +126,7 @@ export default function JournalPage() {
 
             {visibles.length === 0 && (
               <p className="text-body text-ink-500">
-                Aucun article dans cette catégorie pour l’instant.
+                {t('journal.aucunArticle')}
               </p>
             )}
           </div>

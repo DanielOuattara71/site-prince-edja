@@ -7,8 +7,10 @@ import { FloatingPreview } from '@/components/motion/FloatingPreview'
 import { FilmRow } from '@/components/cards/FilmRow'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Button } from '@/components/ui/Button'
+import { useLangue } from '@/i18n/contexteLangue'
 
 export function FilmsList() {
+  const { l, langue } = useLangue()
   const [activeImage, setActiveImage] = useState<string | null>(null)
 
   return (
@@ -20,15 +22,18 @@ export function FilmsList() {
             tone="dark"
             title={
               <>
-                Des films qui changent
+                {l({ fr: 'Des films qui changent', en: 'Films that change' })}
                 <br />
-                le regard
+                {l({ fr: 'le regard', en: 'the way we look' })}
                 <span aria-hidden className="text-clay-500">
                   .
                 </span>
               </>
             }
-            lead="Six épisodes X’PLORE, une caméra à hauteur d’homme : la Côte d’Ivoire révélée aux Ivoiriens et au monde."
+            lead={l({
+              fr: 'Six épisodes X’PLORE, une caméra à hauteur d’homme : la Côte d’Ivoire révélée aux Ivoiriens et au monde.',
+              en: 'Six X’PLORE episodes, a camera at eye level: Côte d’Ivoire revealed to Ivoirians and to the world.',
+            })}
           />
         </div>
 
@@ -38,9 +43,9 @@ export function FilmsList() {
               <FilmRow
                 key={episode.slug}
                 numero={episode.numero}
-                titre={episode.titre}
+                titre={langue === 'en' && episode.titreEn ? episode.titreEn : episode.titre}
                 lieu={episode.lieu}
-                pitch={episode.pitch}
+                pitch={langue === 'en' && episode.pitchEn ? episode.pitchEn : episode.pitch}
                 image={episode.image}
                 to={`/xplore/${episode.slug}`}
                 onEnter={() => setActiveImage(episode.image)}
@@ -52,7 +57,7 @@ export function FilmsList() {
 
         <div className="flex justify-center pt-14">
           <Button to="/taste-and-travel" variant="ghost-light">
-            Taste & Travel, le film
+            {l({ fr: 'Taste & Travel, le film', en: 'Taste & Travel, the film' })}
           </Button>
         </div>
 

@@ -58,7 +58,17 @@ function chemins(): CheminsContenus {
   }
 }
 
-export const EPISODES: Episode[] = SOURCE_API ? EPISODES_API.map(versEpisode) : EPISODES_DEPART
+const EPISODES_FR: Episode[] = SOURCE_API ? EPISODES_API.map(versEpisode) : EPISODES_DEPART
+
+/** Version anglaise des épisodes, si chargée ; alignée par slug ; repli FR au runtime. */
+const EPISODES_EN: Episode[] = SOURCE_API
+  ? (lireGenereEn<EpisodePublic[]>('episodes') ?? []).map(versEpisode)
+  : []
+
+export const EPISODES: Episode[] = EPISODES_FR.map((e) => {
+  const en = EPISODES_EN.find((x) => x.slug === e.slug)
+  return { ...e, titreEn: en?.titre ?? null, pitchEn: en?.pitch ?? null }
+})
 
 /** Id du projet X'PLORE Côte d'Ivoire (chez le client) : /xplore n'indexe que ses épisodes. */
 export const EPISODES_XPLORE: Episode[] = (() => {
@@ -95,7 +105,7 @@ const PROJETS_EN: Projet[] = SOURCE_API
   : []
 
 export const PROJETS: Projet[] = PROJETS_FR.map((p) => {
-  const en = PROJETS_EN.find((x) => x.slug === p.slug)
+  const en = PROJETS_EN.find((x) => x.slug === p.slug) ?? PROJETS_EN.find((x) => x.titre === p.titre)
   return { ...p, titreEn: en?.titre ?? null, accrocheEn: en?.accroche ?? null }
 })
 
@@ -141,8 +151,15 @@ export function pageProjet(slug: string): PageProjet | null {
     const page = pages[slug]
     if (!page) return null
     const liens = chemins()
+    // La page assemblée est chargée en français : on lui adjoint les traductions EN
+    // déjà chargées pour la liste, sans jamais inventer de contenu manquant.
+    const en = PROJETS.find((p) => p.slug === slug)
     return {
-      projet: versProjet(page.projet, liens, { routeParDefaut: `/projets/${slug}` }),
+      projet: {
+        ...versProjet(page.projet, liens, { routeParDefaut: `/projets/${slug}` }),
+        titreEn: en?.titreEn ?? null,
+        accrocheEn: en?.accrocheEn ?? null,
+      },
       // L'API trie par modification ; l'album d'une série se lit par numéro (E01, E02…).
       episodes: page.episodes
         .map(versEpisode)

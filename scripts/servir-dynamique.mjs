@@ -146,6 +146,23 @@ async function charger() {
   donnees.reglages = await lire('/reglages')
   donnees.site = await lire('/site?langue=fr')
   donnees.etiquettes = (await lire('/etiquettes?langue=fr')).items
+
+  // Anglais optionnel : mêmes familles que `npm run charger` écrit dans
+  // `src/data/generated/en/`. `src/acces/source.ts` lit ces clés `en:*` avant les
+  // fichiers ; si l'API ne les fournit pas, le site retombe sur le français.
+  try {
+    for (const famille of ['articles', 'projets']) {
+      const items = []
+      for (let page = 1; ; page += 1) {
+        const lot = await lire(`/contenus/${famille}?langue=en&pageSize=100&page=${page}`)
+        items.push(...lot.items)
+        if (items.length >= lot.total || lot.items.length === 0) break
+      }
+      donnees[`en:${famille}`] = items
+    }
+  } catch (erreur) {
+    console.warn('Anglais indisponible, repli français :', erreur instanceof Error ? erreur.message : erreur)
+  }
   return donnees
 }
 

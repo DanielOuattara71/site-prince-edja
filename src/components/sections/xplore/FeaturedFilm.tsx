@@ -5,9 +5,13 @@ import { Reveal } from '@/components/motion/Reveal'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
+import { useLangue } from '@/i18n/contexteLangue'
 
 export function FeaturedFilm() {
+  const { l, langue } = useLangue()
   const featured = EPISODES_XPLORE[0]
+  const titre = langue === 'en' && featured.titreEn ? featured.titreEn : featured.titre
+  const pitch = langue === 'en' && featured.pitchEn ? featured.pitchEn : featured.pitch
 
   return (
     <Section tone="dark">
@@ -17,7 +21,10 @@ export function FeaturedFilm() {
             <div className="relative overflow-hidden rounded-md">
               <ParallaxImage
                 src={featured.image}
-                alt={`Affiche du film ${featured.titre}`}
+                alt={l({
+                  fr: `Affiche du film ${featured.titre}`,
+                  en: `Film poster: ${titre}`,
+                })}
                 ratio="16/9"
                 range={3}
               />
@@ -29,18 +36,24 @@ export function FeaturedFilm() {
           <Reveal delay={0.12} className="lg:col-span-5">
             <div className="space-y-5">
               <Eyebrow num={featured.numero} tone="dark">
-                Film · {featured.lieu}
+                {l({ fr: 'Film', en: 'Film' })} · {featured.lieu}
               </Eyebrow>
-              <h2 className="font-display uppercase text-display-lg">{featured.titre}</h2>
-              <p className="text-body-lg text-cream-100/70">{featured.pitch}</p>
+              <h2 className="font-display uppercase text-display-lg">{titre}</h2>
+              <p className="text-body-lg text-cream-100/70">{pitch}</p>
               <p className="text-body text-cream-100/60">
-                Un film nature et mémoire, pensé avec une ambition visuelle internationale.
+                {l({
+                  fr: 'Un film nature et mémoire, pensé avec une ambition visuelle internationale.',
+                  en: 'A film about nature and memory, conceived with international visual ambition.',
+                })}
               </p>
               <Button
-                href={`mailto:contact@ohenetour.com?subject=${encodeURIComponent(`Projection · ${featured.titre}`)}`}
+                href={`mailto:contact@ohenetour.com?subject=${encodeURIComponent(`Projection · ${titre}`)}`}
                 variant="primary"
               >
-                Être informé de la projection
+                {l({
+                  fr: 'Être informé de la projection',
+                  en: 'Be informed about screenings',
+                })}
               </Button>
             </div>
           </Reveal>

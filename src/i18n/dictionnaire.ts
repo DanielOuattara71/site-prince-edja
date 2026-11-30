@@ -103,6 +103,11 @@ export const DICTIONNAIRE = {
     'b2b.succes': 'Demande envoyée. La maison répond sous 48 heures ouvrées.',
     'b2b.choisirType': 'Choisissez le type de collaboration',
     'histoires.aLaUne': 'Projet à la une',
+    'histoires.chapo':
+      'Films, séries, archives et mémoires : la plateforme documentaire de Prince Edja.',
+    'histoires.festivals': 'Festivals, prix et diffusions',
+    'journal.aucunArticle': 'Aucun article dans cette catégorie pour l’instant.',
+    'journal.minLecture': 'min de lecture',
 
     'achat.bientot': 'Achat bientôt disponible',
     'achat.panierBientot': 'Panier bientôt disponible',
@@ -270,6 +275,11 @@ export const DICTIONNAIRE = {
     'b2b.succes': 'Request sent. The house replies within 48 working hours.',
     'b2b.choisirType': 'Choose the type of partnership',
     'histoires.aLaUne': 'Featured project',
+    'histoires.chapo':
+      'Films, series, archives and memories: the documentary platform of Prince Edja.',
+    'histoires.festivals': 'Festivals, awards and screenings',
+    'journal.aucunArticle': 'No article in this category yet.',
+    'journal.minLecture': 'min read',
 
     'achat.bientot': 'Online purchase coming soon',
     'achat.panierBientot': 'Basket coming soon',

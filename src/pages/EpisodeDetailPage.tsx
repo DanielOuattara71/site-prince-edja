@@ -1,6 +1,5 @@
 import { Link, useParams } from 'react-router'
 import { useSeo, useJsonLd } from '@/hooks/useSeo'
-import { descriptionEpisode } from '@/lib/descriptions'
 import { EPISODES } from '@/acces/projets'
 import { libelleTag } from '@/acces/tags'
 import { useLangue } from '@/i18n/contexteLangue'
@@ -22,13 +21,23 @@ import { Reveal } from '@/components/motion/Reveal'
 export default function EpisodeDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const episode = EPISODES.find((item) => item.slug === slug)
-  const { t } = useLangue()
+  const { t, l, langue } = useLangue()
+  const titre = episode
+    ? langue === 'en' && episode.titreEn
+      ? episode.titreEn
+      : episode.titre
+    : null
+  const pitch = episode
+    ? langue === 'en' && episode.pitchEn
+      ? episode.pitchEn
+      : episode.pitch
+    : null
 
   useSeo({
     title: episode
-      ? `${episode.titre} · ${episode.lieu} · X'PLORE`
+      ? `${titre} · ${episode.lieu} · X'PLORE`
       : "Épisode · X'PLORE Côte d’Ivoire",
-    description: episode ? descriptionEpisode(episode) : undefined,
+    description: pitch ?? undefined,
   })
 
   useJsonLd(
@@ -36,10 +45,10 @@ export default function EpisodeDetailPage() {
       ? {
           '@context': 'https://schema.org',
           '@type': 'Movie',
-          name: episode.titre,
-          description: episode.pitch,
-          inLanguage: 'fr',
-          genre: 'Documentaire',
+          name: titre ?? '',
+          description: pitch ?? '',
+          inLanguage: langue,
+          genre: l({ fr: 'Documentaire', en: 'Documentary' }),
           contentLocation: { '@type': 'Place', name: episode.lieu },
         }
       : null,
@@ -50,10 +59,10 @@ export default function EpisodeDetailPage() {
       <Section tone="dark" padded={false} className="pt-32 pb-20 lg:pt-44 lg:pb-28">
         <Container className="space-y-4">
           <h1 className="font-display uppercase text-display-lg text-cream-100">
-            Épisode introuvable.
+            {l({ fr: 'Épisode introuvable.', en: 'Episode not found.' })}
           </h1>
           <Button to="/xplore" variant="ghost-light">
-            Retour à la série
+            {l({ fr: 'Retour à la série', en: 'Back to the series' })}
           </Button>
         </Container>
       </Section>
@@ -85,10 +94,10 @@ export default function EpisodeDetailPage() {
           <Eyebrow num={episode.numero} tone="dark">
             Film · {episode.lieu}
           </Eyebrow>
-          <h1 className="font-display uppercase text-display-lg text-cream-100">{episode.titre}</h1>
-          <p className="max-w-2xl text-body-lg text-cream-100/80">{episode.pitch}</p>
+          <h1 className="font-display uppercase text-display-lg text-cream-100">{titre}</h1>
+          <p className="max-w-2xl text-body-lg text-cream-100/80">{pitch}</p>
           <p className="label-caps text-cream-100/60">
-            {['Documentaire', episode.tags.annee, libelleTag(episode.tags.pays?.[0])]
+            {[l({ fr: 'Documentaire', en: 'Documentary' }), episode.tags.annee, libelleTag(episode.tags.pays?.[0])]
               .filter(Boolean)
               .join(' · ')}
           </p>
@@ -100,9 +109,10 @@ export default function EpisodeDetailPage() {
         <Section tone="light">
           <Container className="space-y-6">
             <div className="space-y-2">
-              <Eyebrow>Regards</Eyebrow>
+              <Eyebrow>{l({ fr: 'Regards', en: 'Glimpses' })}</Eyebrow>
               <h2 className="font-display uppercase text-heading-md">
-                Images du tournage<span aria-hidden className="text-clay-500">.</span>
+                {l({ fr: 'Images du tournage', en: 'Behind the scenes' })}
+                <span aria-hidden className="text-clay-500">.</span>
               </h2>
             </div>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -132,7 +142,7 @@ export default function EpisodeDetailPage() {
       <Section tone="light">
         <Container className="space-y-8">
           <div className="space-y-2">
-            <Eyebrow>Territoire</Eyebrow>
+            <Eyebrow>{l({ fr: 'Territoire', en: 'Territory' })}</Eyebrow>
             <h2 className="font-display uppercase text-display-lg">
               {episode.lieu}
               <span aria-hidden className="text-clay-500">
@@ -151,11 +161,13 @@ export default function EpisodeDetailPage() {
             <Reveal>
               <div className="flex flex-col items-start justify-between gap-6 rounded-xl border border-sand-200 bg-sand-50 p-8 sm:flex-row sm:items-center">
                 <div className="space-y-2">
-                  <Eyebrow>Carnet</Eyebrow>
-                  <h2 className="font-display uppercase text-heading-md">Le guide de l’étape</h2>
+                  <Eyebrow>{l({ fr: 'Carnet', en: 'Notebook' })}</Eyebrow>
+                  <h2 className="font-display uppercase text-heading-md">
+                    {l({ fr: 'Le guide de l’étape', en: 'The stop guide' })}
+                  </h2>
                 </div>
                 <Button href={episode.guide} external variant="dark">
-                  Télécharger le guide
+                  {l({ fr: 'Télécharger le guide', en: 'Download the guide' })}
                 </Button>
               </div>
             </Reveal>
@@ -166,9 +178,9 @@ export default function EpisodeDetailPage() {
       <Section tone="light">
         <Container className="space-y-8">
           <div className="space-y-2">
-            <Eyebrow>Ce projet</Eyebrow>
+            <Eyebrow>{l({ fr: 'Ce projet', en: 'This project' })}</Eyebrow>
             <h2 className="font-display uppercase text-display-lg">
-              Le voir, le programmer, le soutenir
+              {l({ fr: 'Le voir, le programmer, le soutenir', en: 'Watch it, schedule it, support it' })}
               <span aria-hidden className="text-clay-500">
                 .
               </span>
@@ -177,20 +189,20 @@ export default function EpisodeDetailPage() {
 
           <div className="flex flex-wrap gap-3">
             <Button to="/contact" variant="primary">
-              Programmer le film
+              {l({ fr: 'Programmer le film', en: 'Schedule the film' })}
             </Button>
             <Button
               href="mailto:contact@ohenetour.com?subject=Demande%20de%20dossier%20-%20X'PLORE"
               external
               variant="dark"
             >
-              Demander le dossier
+              {l({ fr: 'Demander le dossier', en: 'Request the press kit' })}
             </Button>
             <Button to="/contact" variant="ghost-dark">
-              Sponsoriser
+              {l({ fr: 'Sponsoriser', en: 'Sponsor' })}
             </Button>
             <Button to="/contact" variant="ghost-dark">
-              Être informé
+              {l({ fr: 'Être informé', en: 'Stay informed' })}
             </Button>
           </div>
         </Container>

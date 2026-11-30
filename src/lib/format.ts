@@ -1,5 +1,5 @@
-export function formatDate(date: string): string {
-  return new Intl.DateTimeFormat('fr-FR', {
+export function formatDate(date: string, langue: 'fr' | 'en' = 'fr'): string {
+  return new Intl.DateTimeFormat(langue === 'en' ? 'en-GB' : 'fr-FR', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

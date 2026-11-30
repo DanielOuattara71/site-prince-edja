@@ -1,20 +1,36 @@
 import { EPISODES_XPLORE } from '@/acces/projets'
+import type { Episode } from '@/types'
 import { Container } from '@/components/layout/Container'
 import { Reveal } from '@/components/motion/Reveal'
 import { PdfCard } from '@/components/ui/PdfCard'
+import { useLangue } from '@/i18n/contexteLangue'
 
 export function GuidesGrid() {
   const guides = EPISODES_XPLORE.filter((episode) => episode.guide)
   // Les guides viennent de l'admin : sans aucun PDF livré, pas de titre au-dessus du vide.
+  // Le hook de langue reste dans l'enfant : ce cas vide ne monte aucun composant traduit.
   if (guides.length === 0) return null
+  return <GuidesGridContenu guides={guides} />
+}
+
+function GuidesGridContenu({ guides }: { guides: Episode[] }) {
+  const { l } = useLangue()
 
   return (
-    <section aria-label="Guides de voyage téléchargeables" className="section-y bg-sand-100">
+    <section
+      aria-label={l({
+        fr: 'Guides de voyage téléchargeables',
+        en: 'Downloadable travel guides',
+      })}
+      className="section-y bg-sand-100"
+    >
       <Container>
         <Reveal className="mb-12 max-w-2xl space-y-5">
-          <p className="label-caps text-clay-600">Préparer le voyage</p>
+          <p className="label-caps text-clay-600">
+            {l({ fr: 'Préparer le voyage', en: 'Prepare your trip' })}
+          </p>
           <h2 className="font-display uppercase text-display-lg text-ink-900">
-            Télécharger nos guides
+            {l({ fr: 'Télécharger nos guides', en: 'Download our guides' })}
             <span aria-hidden className="text-clay-500">
               .
             </span>

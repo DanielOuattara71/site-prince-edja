@@ -36,6 +36,7 @@ const CATEGORIES_PROJETS = categoriesAffichees(
 
 function CarteProjet({ projet }: { projet: Projet }) {
   const { l, langue } = useLangue()
+  const titre = langue === 'en' && projet.titreEn ? projet.titreEn : projet.titre
 
   /** Un projet sans contenu n'a pas de fiche : la carte reste une annonce informative,
    *  sans lien mort qui rechargerait cette même page. */
@@ -47,7 +48,7 @@ function CarteProjet({ projet }: { projet: Projet }) {
         {projet.image ? (
           <LazyImage
             src={projet.image}
-            alt={projet.titre}
+            alt={titre}
             ratio="16/10"
             imgClassName="transition-transform duration-(--d-reveal) ease-expo group-hover:scale-[1.03]"
           />
@@ -69,7 +70,7 @@ function CarteProjet({ projet }: { projet: Projet }) {
 
       <div className="mt-4 flex flex-1 flex-col px-2 pb-2">
         <h3 className="font-display uppercase text-heading-sm text-ink-900 transition-colors duration-(--d-base) group-hover:text-clay-600">
-          {langue === 'en' && projet.titreEn ? projet.titreEn : projet.titre}
+          {titre}
         </h3>
         <p className="mt-2 text-body text-ink-500">{langue === 'en' && projet.accrocheEn ? projet.accrocheEn : projet.accroche}</p>
         <p className="label-caps mt-auto pt-4 text-ink-500">
@@ -157,7 +158,7 @@ export default function HistoiresPage() {
             </span>
           </h1>
           <p className="max-w-2xl text-body-lg text-cream-100/75">
-            Films, séries, archives et mémoires : la plateforme documentaire de Prince Edja.
+            {t('histoires.chapo')}
           </p>
         </Container>
       </Section>
@@ -180,7 +181,7 @@ export default function HistoiresPage() {
                   {aLaUne.image ? (
                     <LazyImage
                       src={aLaUne.image}
-                      alt={aLaUne.titre}
+                      alt={langue === 'en' && aLaUne.titreEn ? aLaUne.titreEn : aLaUne.titre}
                       ratio="16/10"
                       className="overflow-hidden rounded-lg bg-sand-100"
                       imgClassName="transition-transform duration-(--d-reveal) ease-expo group-hover:scale-[1.03]"
@@ -195,12 +196,14 @@ export default function HistoiresPage() {
                 </div>
                 <div className="space-y-5 px-2 pb-3 lg:col-span-5 lg:px-4 lg:py-6">
                   <h2 className="font-display uppercase text-display-lg leading-[0.95]">
-                    {aLaUne.titre}
+                    {langue === 'en' && aLaUne.titreEn ? aLaUne.titreEn : aLaUne.titre}
                     <span aria-hidden className="text-clay-500">
                       .
                     </span>
                   </h2>
-                  <p className="max-w-xl text-body-lg text-ink-700">{aLaUne.accroche}</p>
+                  <p className="max-w-xl text-body-lg text-ink-700">
+            {langue === 'en' && aLaUne.accrocheEn ? aLaUne.accrocheEn : aLaUne.accroche}
+          </p>
                   <p className="label-caps text-ink-500">
                     {[aLaUne.categorie, aLaUne.format, aLaUne.annee]
                       .filter(Boolean)
@@ -279,7 +282,7 @@ export default function HistoiresPage() {
 
           <div className="rounded-xl border border-dashed border-sand-300 p-8 text-center">
             <p className="font-display uppercase text-heading-sm text-ink-900">
-              Festivals, prix et diffusions
+              {t('histoires.festivals')}
             </p>
             <p className="mx-auto mt-2 max-w-xl text-body text-ink-500">
               {l({

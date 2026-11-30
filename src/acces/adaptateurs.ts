@@ -238,6 +238,8 @@ export function versEpisode(e: EpisodePublic): Episode {
     titre: titreDe(e),
     lieu: texte(e.traduction, 'lieu'),
     pitch: texte(e.traduction, 'pitch'),
+    titreEn: null,
+    pitchEn: null,
     image: url(e.image),
     guide: e.guide?.url,
     projetId: e.projetId ?? null,
@@ -268,7 +270,7 @@ export function versProjet(
   const template = p.template ?? 'film'
   return {
     slug: slugDe(p),
-    titre: titreDe(p),
+    titre: titreDe(p) || texte(p.traduction, 'titre'),
     accroche: texte(p.traduction, 'accroche'),
     titreEn: null,
     accrocheEn: null,

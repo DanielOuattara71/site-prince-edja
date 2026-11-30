@@ -9,9 +9,13 @@ import type { Episode } from '@/types'
 import { cn } from '@/lib/cn'
 import { Button } from '@/components/ui/Button'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useLangue } from '@/i18n/contexteLangue'
 
 function Panel({ episode, index }: { episode: Episode; index: number }) {
   const alignRight = index % 2 === 1
+  const { l, langue } = useLangue()
+  const titre = langue === 'en' && episode.titreEn ? episode.titreEn : episode.titre
+  const pitch = langue === 'en' && episode.pitchEn ? episode.pitchEn : episode.pitch
 
   return (
     <article className="relative h-full w-screen shrink-0 overflow-hidden">
@@ -49,12 +53,12 @@ function Panel({ episode, index }: { episode: Episode; index: number }) {
           Film {episode.numero} · {episode.lieu}
         </p>
         <h3 className="font-display uppercase text-cream-100 text-display-lg lg:text-display-xl">
-          {episode.titre}
+          {titre}
         </h3>
-        <p className="text-body-lg text-cream-100/80">{episode.pitch}</p>
+        <p className="text-body-lg text-cream-100/80">{pitch}</p>
         <div className={cn('pt-2', alignRight && 'lg:flex lg:justify-end')}>
           <Button to={`/xplore/${episode.slug}`} variant="ghost-light">
-            Voir l’épisode
+            {l({ fr: 'Voir l’épisode', en: 'View the episode' })}
           </Button>
         </div>
       </div>
@@ -68,6 +72,7 @@ function Panel({ episode, index }: { episode: Episode; index: number }) {
  * côtés : c'est la même grammaire visuelle, pas une copie.
  */
 export function AlbumScroll({ episodes = EPISODES_XPLORE }: { episodes?: Episode[] }) {
+  const { l } = useLangue()
   const COUNT = episodes.length
   const sectionRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
@@ -100,7 +105,10 @@ export function AlbumScroll({ episodes = EPISODES_XPLORE }: { episodes?: Episode
   return (
     <section
       ref={sectionRef}
-      aria-label="Album des épisodes, feuilletez en scrollant"
+      aria-label={l({
+        fr: 'Album des épisodes, feuilletez en scrollant',
+        en: 'Episode album, scroll to browse',
+      })}
       data-curseur="galerie"
       className="relative bg-night-900"
       style={{ height: `${COUNT * 100}vh` }}
@@ -131,7 +139,7 @@ export function AlbumScroll({ episodes = EPISODES_XPLORE }: { episodes?: Episode
           style={{ opacity: hintOpacity }}
           className="label-caps absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 text-cream-100/70 md:flex"
         >
-          Scroll pour feuilleteer
+          {l({ fr: 'Scroll pour feuilleteer', en: 'Scroll to browse' })}
           <MoveRight aria-hidden className="size-4 text-gold-400" />
         </motion.p>
       </div>

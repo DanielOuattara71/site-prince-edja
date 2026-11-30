@@ -2,24 +2,31 @@ import { Link, useParams } from 'react-router'
 import { DESTINATIONS, EPISODES } from '@/acces/projets'
 import { BIJOUX } from '@/acces/boutique'
 import { useSeo } from '@/hooks/useSeo'
-import { descriptionDestination } from '@/lib/descriptions'
+
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
+import { useLangue } from '@/i18n/contexteLangue'
 import { LazyImage } from '@/components/media/LazyImage'
 
 /** Ce que la page destination doit porter et que les données n'ont pas encore. */
 export default function DestinationPage() {
   const { slug } = useParams<{ slug: string }>()
+  const { l, langue } = useLangue()
 
   const destination = DESTINATIONS.find((item) => item.slug === slug)
   const episode = EPISODES.find((item) => item.slug === destination?.episodeSlug)
 
   useSeo({
     title: destination ? `${destination.nom} · X'PLORE Côte d'Ivoire` : "Destination · X'PLORE",
-    description: destination ? descriptionDestination(destination.nom, episode) : undefined,
+    description:
+      destination && episode
+        ? langue === 'en' && episode.pitchEn
+          ? episode.pitchEn
+          : episode.pitch
+        : undefined,
     indexable: Boolean(episode),
   })
 
@@ -27,9 +34,11 @@ export default function DestinationPage() {
     return (
       <Section tone="light" padded={false} className="pt-32 pb-20 lg:pt-44 lg:pb-28">
         <Container className="space-y-4">
-          <h1 className="font-display uppercase text-display-lg">Destination introuvable.</h1>
+          <h1 className="font-display uppercase text-display-lg">
+            {l({ fr: 'Destination introuvable.', en: 'Destination not found.' })}
+          </h1>
           <Button to="/xplore" variant="dark">
-            Retour à la série
+            {l({ fr: 'Retour à la série', en: 'Back to the series' })}
           </Button>
         </Container>
       </Section>
@@ -59,19 +68,21 @@ export default function DestinationPage() {
         <Container className="relative space-y-6">
           <Breadcrumb className="[&_a]:text-cream-100/60 [&_span]:text-cream-100/80" />
           <Eyebrow num={episode.numero} tone="dark">
-            Étape {destination.nom}
+            {l({ fr: 'Étape', en: 'Stop' })} {destination.nom}
           </Eyebrow>
           <h1 className="font-display uppercase text-display-lg text-cream-100">
             {destination.nom}
           </h1>
-          <p className="max-w-2xl text-body-lg text-cream-100/80">{episode.pitch}</p>
+          <p className="max-w-2xl text-body-lg text-cream-100/80">
+            {langue === 'en' && episode.pitchEn ? episode.pitchEn : episode.pitch}
+          </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Button to={`/xplore/${episode.slug}`} variant="primary">
-              Voir le film
+              {l({ fr: 'Voir le film', en: 'View the film' })}
             </Button>
             {destination.guide && (
               <Button href={destination.guide} external variant="ghost-light">
-                Télécharger le guide
+                {l({ fr: 'Télécharger le guide', en: 'Download the guide' })}
               </Button>
             )}
           </div>
@@ -86,9 +97,9 @@ export default function DestinationPage() {
         <Section tone="light" className="bg-sand-150">
           <Container className="space-y-10">
             <div className="space-y-2">
-              <Eyebrow>Passerelle</Eyebrow>
+              <Eyebrow>{l({ fr: 'Passerelle', en: 'Related objects' })}</Eyebrow>
               <h2 className="font-display uppercase text-display-lg">
-                Objets liés à l’étape
+                {l({ fr: 'Objets liés à l’étape', en: 'Objects linked to this stop' })}
                 <span aria-hidden className="text-clay-500">
                   .
                 </span>

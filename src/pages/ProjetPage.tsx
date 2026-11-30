@@ -26,12 +26,18 @@ const CarteParcours = lazy(() =>
  */
 export default function ProjetPage() {
   const { slug } = useParams()
-  const { l } = useLangue()
+  const { l, langue } = useLangue()
   const page = slug ? pageProjet(slug) : null
+  const titre =
+    page && langue === 'en' && page.projet.titreEn ? page.projet.titreEn : page?.projet.titre
+  const accroche =
+    page && langue === 'en' && page.projet.accrocheEn
+      ? page.projet.accrocheEn
+      : page?.projet.accroche
 
   useSeo({
-    title: page ? `${page.projet.titre} · Edja` : 'Projet introuvable · Edja',
-    description: page?.projet.accroche || undefined,
+    title: page ? `${titre} · Edja` : 'Projet introuvable · Edja',
+    description: accroche || undefined,
     indexable: Boolean(page),
   })
 
@@ -60,10 +66,19 @@ export default function ProjetPage() {
   // éditoriale inventée (X'PLORE affiche « Saison 1 · Six épisodes de 26 minutes »).
   const leBandeau =
     projet.template === 'film'
-      ? `${episodes.length} épisode${episodes.length > 1 ? 's' : ''}`
+      ? `${episodes.length} ${l({
+          fr: episodes.length > 1 ? 'épisodes' : 'épisode',
+          en: episodes.length > 1 ? 'episodes' : 'episode',
+        })}`
       : projet.template === 'programme'
-        ? `${villes.length} escale${villes.length > 1 ? 's' : ''}`
-        : `${entrees.length} entrée${entrees.length > 1 ? 's' : ''}`
+        ? `${villes.length} ${l({
+            fr: villes.length > 1 ? 'escales' : 'escale',
+            en: villes.length > 1 ? 'stops' : 'stop',
+          })}`
+        : `${entrees.length} ${l({
+            fr: entrees.length > 1 ? 'entrées' : 'entrée',
+            en: entrees.length > 1 ? 'entries' : 'entry',
+          })}`
 
   return (
     <>
@@ -72,7 +87,7 @@ export default function ProjetPage() {
       <Section tone="dark" container={false} padded={false} className="pt-32 pb-20 lg:pt-44 lg:pb-28">
         <Container className="max-w-3xl space-y-6">
           <Eyebrow tone="dark">{projet.categorie || projet.format}</Eyebrow>
-          <h1 className="font-display uppercase text-display-lg text-cream-100">{projet.titre}</h1>
+          <h1 className="font-display uppercase text-display-lg text-cream-100">{titre}</h1>
           {projet.citation ? (
             <Reveal delay={0.1}>
               <blockquote className="border-l-2 border-gold-400 pl-6 font-quote italic leading-snug text-heading-sm text-cream-100 sm:text-heading-md">
@@ -82,7 +97,7 @@ export default function ProjetPage() {
           ) : null}
           {projet.accroche ? (
             <Reveal delay={0.18}>
-              <p className="max-w-2xl text-body-lg text-cream-100/70">{projet.accroche}</p>
+              <p className="max-w-2xl text-body-lg text-cream-100/70">{accroche}</p>
             </Reveal>
           ) : null}
         </Container>
@@ -91,7 +106,7 @@ export default function ProjetPage() {
           <div className="relative mt-12">
             <ParallaxImage
               src={bandeau}
-              alt={projet.titre}
+              alt={titre ?? projet.titre}
               range={8}
               priority
               // Cadre haut : le bandeau occupe tout l'écran sur desktop, 70 % sur mobile.
@@ -167,7 +182,7 @@ export default function ProjetPage() {
                         rel="noreferrer"
                         className="inline-flex min-h-11 items-center rounded-full border border-sand-300 px-4 text-caption font-semibold text-ink-900 hover:bg-sand-200"
                       >
-                        {episode.titre}
+                        {langue === 'en' && episode.titreEn ? episode.titreEn : episode.titre}
                       </a>
                     </li>
                   ))}

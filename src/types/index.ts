@@ -75,6 +75,9 @@ export interface Episode {
   titre: string
   lieu: string
   pitch: string
+  /** Traductions anglaises chargées depuis l'API ; repli FR si `null`. */
+  titreEn?: string | null
+  pitchEn?: string | null
   image: string
   guide?: string
   /** Projet propriétaire de l'épisode (contrat 1.6.0 § 23.3) ; null tant que non lié. */

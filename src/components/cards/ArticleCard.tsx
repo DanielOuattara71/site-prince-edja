@@ -17,7 +17,7 @@ interface ArticleCardProps {
 }
 
 export function ArticleCard({ article, featured = false, priority = false }: ArticleCardProps) {
-  const { langue } = useLangue()
+  const { langue, t } = useLangue()
   const titre = langue === 'en' && article.titreEn ? article.titreEn : article.titre
   const extrait = langue === 'en' && article.extraitEn ? article.extraitEn : article.extrait
   return (
@@ -50,8 +50,8 @@ export function ArticleCard({ article, featured = false, priority = false }: Art
         {(article.date || article.lecture) && (
           <p className="text-caption text-ink-500">
             {[
-              article.date ? formatDate(article.date) : null,
-              article.lecture ? `${article.lecture} min de lecture` : null,
+              article.date ? formatDate(article.date, langue) : null,
+              article.lecture ? `${article.lecture} ${t('journal.minLecture')}` : null,
             ]
               .filter(Boolean)
               .join(' · ')}
