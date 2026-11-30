@@ -8,6 +8,8 @@ import { DUR, EASE_EXPO } from '@/lib/motion'
 import { formatChapitre } from '@/lib/format'
 import { visuelPiece } from '@/lib/visuels'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useLangue } from '@/i18n/contexteLangue'
+import { cultureBijou, nomBijou } from '@/acces/boutique'
 
 interface Props {
   pieces: Bijou[]
@@ -25,6 +27,7 @@ interface Props {
  * lightbox vole toujours le défilement de la page derrière.
  */
 export function BijouLightbox({ pieces, index, onChangeIndex }: Props) {
+  const { langue } = useLangue()
   const ouvert = index !== null
   const [zoome, setZoome] = useState(false)
   const surface = usePiegeFocus<HTMLDivElement>(ouvert)
@@ -78,7 +81,7 @@ export function BijouLightbox({ pieces, index, onChangeIndex }: Props) {
             ref={surface}
             role="dialog"
             aria-modal="true"
-            aria-label={piece.nom}
+            aria-label={nomBijou(piece, langue)}
             className="relative z-10 flex h-full flex-col text-cream-100"
           >
             {/* Pas de barre haute : le compteur et la sortie vivent en bas, groupés, sur
@@ -97,7 +100,7 @@ export function BijouLightbox({ pieces, index, onChangeIndex }: Props) {
               >
                 <motion.img
                   src={visuelPiece(piece.slug)}
-                  alt={`Bijou ${piece.nom}, inspiré de la culture ${piece.culture}`}
+                  alt={`Bijou ${nomBijou(piece, langue)}, inspiré de la culture ${cultureBijou(piece, langue)}`}
                   animate={{ scale: zoome ? 1.6 : 1 }}
                   transition={{ duration: DUR.base, ease: EASE_EXPO }}
                   className="h-full w-full object-contain"
@@ -108,9 +111,11 @@ export function BijouLightbox({ pieces, index, onChangeIndex }: Props) {
                   masquer la pièce. */}
               <div className="pointer-events-none absolute left-5 top-4 lg:left-8">
                 <p className="label-caps text-cream-100/60">
-                  N° {piece.numero} · {piece.culture}
+                  N° {piece.numero} · {cultureBijou(piece, langue)}
                 </p>
-                <p className="font-display text-heading-sm uppercase text-cream-100">{piece.nom}</p>
+                <p className="font-display text-heading-sm uppercase text-cream-100">
+                  {nomBijou(piece, langue)}
+                </p>
               </div>
 
               {/* Barre unique : navigation groupée d'un côté, retour de l'autre. C'est le

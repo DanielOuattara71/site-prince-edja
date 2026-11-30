@@ -7,6 +7,7 @@ import { LIVRES, PIECES } from '@/acces/boutique'
 import { useDemande } from '@/lib/demande'
 import { ACHAT_ACTIF, achetable, usePanier } from '@/lib/panier-contexte'
 import { useLangue } from '@/i18n/contexteLangue'
+import { cultureBijou, histoireBijou, nomBijou } from '@/acces/boutique'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
@@ -36,7 +37,7 @@ export default function ObjetPage() {
   // Les livres sont des produits d'Edja Shop comme les bijoux : leur carte mène ici aussi.
   const collection = PIECES.some((item) => item.slug === slug) ? PIECES : LIVRES
   const objet = collection.find((item) => item.slug === slug)
-  const { t, l } = useLangue()
+  const { t, l, langue } = useLangue()
   const { present, basculer } = useDemande()
   const { ajouter } = usePanier()
   const choisi = objet ? present(objet.slug) : false
@@ -47,7 +48,7 @@ export default function ObjetPage() {
   const augmenter = () => setQuantite((actuelle) => Math.min(9, actuelle + 1))
 
   useSeo({
-    title: objet ? `${objet.nom} · Edja Shop` : 'Objet introuvable · Edja Shop',
+    title: objet ? `${nomBijou(objet, langue)} · Edja Shop` : 'Objet introuvable · Edja Shop',
     description: objet ? descriptionObjet(objet) : undefined,
   })
 
@@ -56,7 +57,9 @@ export default function ObjetPage() {
       <Section tone="light" padded={false} className="pt-32 pb-20 lg:pt-44 lg:pb-28">
         <Container>
           <div className="space-y-4">
-            <h1 className="font-display uppercase text-display-lg">Objet introuvable.</h1>
+            <h1 className="font-display uppercase text-display-lg">
+              {l({ fr: 'Objet introuvable.', en: 'Piece not found.' })}
+            </h1>
             <Button to="/boutique" variant="dark">
               Retour à la collection
             </Button>
@@ -104,8 +107,8 @@ export default function ObjetPage() {
                     src={src}
                     alt={
                       index === 0
-                        ? `${objet.nom}, pièce d’Edja Shop`
-                        : `${objet.nom}, visuel supplémentaire`
+                        ? `${nomBijou(objet, langue)}, pièce d’Edja Shop`
+                        : `${nomBijou(objet, langue)}, visuel supplémentaire`
                     }
                     className="w-[85vw] shrink-0 aspect-square lg:w-full lg:aspect-[9/12]"
                   />
@@ -129,11 +132,11 @@ export default function ObjetPage() {
                 </Link>
 
                 <Eyebrow tone="light" num={objet.numero}>
-                  Edja Shop · {objet.culture}
+                  Edja Shop · {cultureBijou(objet, langue)}
                 </Eyebrow>
 
                 <h1 className="mb-5 font-display uppercase text-display-lg leading-[0.92] text-ink-900">
-                  {objet.nom}
+                  {nomBijou(objet, langue)}
                   <span aria-hidden className="text-clay-500">
                     .
                   </span>
@@ -155,7 +158,7 @@ export default function ObjetPage() {
                 </p>
 
                 <p className="mb-8 max-w-3xl font-quote text-3xl italic leading-snug text-ink-700 md:text-5xl">
-                  {objet.histoire}
+                  {histoireBijou(objet, langue)}
                 </p>
 
                 <div className="mb-8 flex items-center border-current py-4 md:border-b-2 text-2xl md:text-4xl text-ink-900">
@@ -326,7 +329,7 @@ export default function ObjetPage() {
                     <li key={piece.slug}>
                       <Link
                         to={`/boutique/${piece.slug}`}
-                        aria-label={`${l(libelle)} : pièce ${piece.numero}, ${piece.nom}`}
+                        aria-label={`${l(libelle)} : pièce ${piece.numero}, ${nomBijou(piece, langue)}`}
                         className="group relative isolate flex flex-col gap-5 overflow-hidden rounded-xl border border-sand-200 bg-sand-50 px-6 py-8 transition-colors duration-(--d-base) hover:bg-sand-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600"
                       >
                         <AfricanPattern
@@ -353,7 +356,7 @@ export default function ObjetPage() {
                           </span>
                         </div>
                         <p className="relative z-10 font-display uppercase text-display-lg leading-none text-ink-900">
-                          {piece.nom}
+                          {nomBijou(piece, langue)}
                         </p>
                       </Link>
                     </li>

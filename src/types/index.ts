@@ -59,6 +59,8 @@ export interface Univers {
   numero: string
   nom: string
   pitch: string
+  nomEn?: string | null
+  pitchEn?: string | null
   to: string
 }
 
@@ -90,6 +92,7 @@ export interface Episode {
 export interface TravelCity {
   nom: string
   intention: string
+  intentionEn?: string | null
   image: string
   tags: Tags
 }
@@ -100,6 +103,10 @@ export interface Bijou {
   culture: string
   nom: string
   histoire: string
+  /** Traductions anglaises chargées depuis l'API ; repli FR si `null`. */
+  nomEn?: string | null
+  cultureEn?: string | null
+  histoireEn?: string | null
   image: string
   tags: Tags
   /** Données commerciales. Toutes optionnelles : une pièce sans prix se demande. */
@@ -166,6 +173,8 @@ export interface PressItem {
   date: string
   titre: string
   resume: string
+  titreEn?: string | null
+  resumeEn?: string | null
   url: string
 }
 
@@ -173,14 +182,18 @@ export interface Milestone {
   periode: string
   titre: string
   description: string
+  titreEn?: string | null
+  descriptionEn?: string | null
 }
 
 export interface Distinction {
   id: string
   annee: string
   titre: string
+  titreEn?: string | null
   delivreePar?: string
   description: string
+  descriptionEn?: string | null
   image: string
   url?: string
 }
@@ -189,6 +202,8 @@ export interface ContactMotif {
   numero: string
   titre: string
   description: string
+  titreEn?: string | null
+  descriptionEn?: string | null
 }
 
 export interface GalleryItem {

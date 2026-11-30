@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { useLangue } from '@/i18n/contexteLangue'
+import { cultureBijou, nomBijou } from '@/acces/boutique'
 import { Link } from 'react-router'
 import type { Bijou } from '@/types'
 import { Eyebrow } from '@/components/ui/Eyebrow'
@@ -21,13 +23,14 @@ import { visuelPiece, visuelPorte } from '@/lib/visuels'
  * nom mènent à la fiche produit — un porté sans issue serait une impasse.
  */
 function Portee({ bijou }: { bijou: Bijou }) {
+  const { langue } = useLangue()
   const [replie, setReplie] = useState(false)
 
   return (
     <figure className="group">
       <Link
         to={`/boutique/${bijou.slug}`}
-        aria-label={`Voir la fiche produit de ${bijou.nom}`}
+        aria-label={`Voir la fiche produit de ${nomBijou(bijou, langue)}`}
         className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600"
       >
         <div className="overflow-hidden bg-sand-200">
@@ -35,8 +38,8 @@ function Portee({ bijou }: { bijou: Bijou }) {
             src={replie ? visuelPiece(bijou.slug) : visuelPorte(bijou.slug)}
             alt={
               replie
-                ? `Visuel de la pièce ${bijou.nom}, photographie de porté à venir`
-                : `${bijou.nom} portée, culture ${bijou.culture}`
+                ? `Visuel de la pièce ${nomBijou(bijou, langue)}, photographie de porté à venir`
+                : `${nomBijou(bijou, langue)} portée, culture ${cultureBijou(bijou, langue)}`
             }
             loading="lazy"
             decoding="async"
@@ -53,10 +56,10 @@ function Portee({ bijou }: { bijou: Bijou }) {
           to={`/boutique/${bijou.slug}`}
           className="block w-fit text-caption uppercase leading-none tracking-[0.18em] text-ink-900 transition-colors duration-(--d-base) group-hover:text-clay-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-600"
         >
-          {bijou.nom}
+          {nomBijou(bijou, langue)}
         </Link>
         <p className="mt-1.5 text-caption uppercase tracking-[0.18em] text-ink-500">
-          {bijou.culture}
+          {cultureBijou(bijou, langue)}
         </p>
       </figcaption>
     </figure>

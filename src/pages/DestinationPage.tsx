@@ -9,6 +9,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import { useLangue } from '@/i18n/contexteLangue'
+import { nomBijou } from '@/acces/boutique'
 import { LazyImage } from '@/components/media/LazyImage'
 
 /** Ce que la page destination doit porter et que les données n'ont pas encore. */
@@ -114,12 +115,12 @@ export default function DestinationPage() {
                   >
                     <LazyImage
                       src={bijou.image}
-                      alt={bijou.nom}
+                      alt={nomBijou(bijou, langue)}
                       ratio="4/5"
                       className="overflow-hidden rounded-md bg-sand-200"
                     />
                     <p className="mt-3 px-3 font-display text-caption uppercase leading-none tracking-[0.18em] text-ink-900">
-                      {bijou.nom}
+                      {nomBijou(bijou, langue)}
                     </p>
                   </Link>
                 </li>

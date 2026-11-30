@@ -1,3 +1,5 @@
+import { txt } from '@/lib/texteLangue'
+import { useLangue } from '@/i18n/contexteLangue'
 import { SITE } from '@/acces/site'
 import { DISTINCTIONS, MILESTONES } from '@/acces/preuves'
 import { useSeo } from '@/hooks/useSeo'
@@ -44,6 +46,7 @@ const SOMMAIRE = [
 ]
 
 export default function AboutPage() {
+  const { langue } = useLangue()
   useSeo({
     title: 'À propos · Prince Edja',
     description:
@@ -179,7 +182,7 @@ export default function AboutPage() {
                 const isRecent =
                   milestone.periode.startsWith('2025') || milestone.periode.startsWith('2026')
                 return (
-                  <li key={`${milestone.periode}-${milestone.titre}`} className="relative">
+                  <li key={`${milestone.periode}-${txt(milestone, 'titre', langue)}`} className="relative">
                     <span
                       aria-hidden
                       className={
@@ -194,7 +197,7 @@ export default function AboutPage() {
                         {milestone.titre}
                       </h3>
                       <p className="mt-2 max-w-xl text-body text-ink-500">
-                        {milestone.description}
+                        {txt(milestone, 'description', langue)}
                       </p>
                     </Reveal>
                   </li>

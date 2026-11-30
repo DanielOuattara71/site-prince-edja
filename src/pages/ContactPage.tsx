@@ -1,3 +1,4 @@
+import { txt } from '@/lib/texteLangue'
 import { useEffect, useRef, useState } from 'react'
 import { CONTACT_MOTIFS, UNIVERS } from '@/acces/preuves'
 import { SITE } from '@/acces/site'
@@ -12,12 +13,15 @@ import { useLangue } from '@/i18n/contexteLangue'
 import { Button } from '@/components/ui/Button'
 import { AvisFormulaireFerme } from '@/components/ui/AvisFormulaireFerme'
 
-const SUBJECT_OPTIONS = [...CONTACT_MOTIFS.map((motif) => motif.titre), 'Autre demande']
+const SUBJECT_OPTIONS = (langue: 'fr' | 'en') => [
+  ...CONTACT_MOTIFS.map((motif) => txt(motif, 'titre', langue)),
+  langue === 'en' ? 'Other request' : 'Autre demande',
+]
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error' | 'messagerie'
 
 function ContactForm() {
-  const { t } = useLangue()
+  const { t, langue } = useLangue()
   const formRef = useRef<HTMLFormElement>(null)
   const succesRef = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<FormStatus>('idle')
@@ -104,7 +108,7 @@ function ContactForm() {
       <Select
         label="Votre demande"
         id="demande"
-        options={SUBJECT_OPTIONS}
+        options={SUBJECT_OPTIONS(langue)}
         optionVide="Choisissez votre demande"
         required
       />
@@ -141,6 +145,7 @@ function ContactForm() {
 }
 
 export default function ContactPage() {
+  const { langue } = useLangue()
   useSeo({
     title: 'Contact · Prince Edja',
     description:
@@ -174,9 +179,11 @@ export default function ContactPage() {
                     {motif.numero}
                   </p>
                   <h2 className="mt-1 font-display uppercase text-heading-sm text-ink-900">
-                    {motif.titre}
+                    {txt(motif, 'titre', langue)}
                   </h2>
-                  <p className="mt-2 max-w-md text-body text-ink-500">{motif.description}</p>
+                  <p className="mt-2 max-w-md text-body text-ink-500">
+                    {txt(motif, 'description', langue)}
+                  </p>
                 </div>
               </Reveal>
             ))}
@@ -228,8 +235,10 @@ export default function ContactPage() {
             {UNIVERS.map((univers) => (
               <li key={univers.numero} className="space-y-3 border-t border-sand-200 pt-6">
                 <p className="label-caps text-clay-600">{univers.numero}</p>
-                <h3 className="font-display uppercase text-heading-sm">{univers.nom}</h3>
-                <p className="text-body text-ink-500">{univers.pitch}</p>
+                <h3 className="font-display uppercase text-heading-sm">
+                  {txt(univers, 'nom', langue)}
+                </h3>
+                <p className="text-body text-ink-500">{txt(univers, 'pitch', langue)}</p>
               </li>
             ))}
           </ul>

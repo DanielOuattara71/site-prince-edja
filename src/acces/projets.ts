@@ -113,9 +113,17 @@ export const DESTINATIONS: Destination[] = SOURCE_API
   ? versDestinations(lireGenere<DestinationPublique[]>('destinations'), SLUGS_EPISODES)
   : DESTINATIONS_DEPART
 
-export const TRAVEL_CITIES: TravelCity[] = SOURCE_API
+const VILLES_FR: TravelCity[] = SOURCE_API
   ? lireGenere<VillePublic[]>('villes').map(versVille)
   : TRAVEL_CITIES_DEPART
+const VILLES_EN: TravelCity[] = SOURCE_API
+  ? (lireGenereEn<VillePublic[]>('villes') ?? []).map(versVille)
+  : []
+
+export const TRAVEL_CITIES: TravelCity[] = VILLES_FR.map((v) => {
+  const en = VILLES_EN.find((x) => x.nom === v.nom)
+  return { ...v, intentionEn: en?.intention ?? null }
+})
 
 export const ARCHIVE: EntreeArchive[] = SOURCE_API
   ? lireGenere<ArchivePublique[]>('archive').map(versArchive)

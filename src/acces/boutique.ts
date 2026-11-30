@@ -13,7 +13,8 @@ import { LIVRES_MOCK } from '@/data/livres'
 import { PIECES as PIECES_DEPART } from '@/data/shop'
 import type { Bijou, GalerieImage } from '@/types'
 import { versGalerieBoutique, versProduit, type GaleriePublique, type ProduitPublic } from './adaptateurs'
-import { lireGenere, SOURCE_API } from './source'
+import { lireGenere, lireGenereEn, SOURCE_API } from './source'
+import type { Langue } from '@/i18n/dictionnaire'
 
 export { FILTRES_SHOP } from '@/data/shop'
 
@@ -34,7 +35,21 @@ const GALERIE_API: GalerieImage[] = SOURCE_API
 export const GALERIE_SHOP: GalerieImage[] = GALERIE_API.length > 0 ? GALERIE_API : GALERIE_SHOP_DEPART
 
 const PRODUITS = SOURCE_API ? lireGenere<ProduitPublic[]>('produits') : []
-const BIJOUX_API = PRODUITS.filter((p) => p.type === 'bijou').map(versProduit)
+const PRODUITS_EN = SOURCE_API ? (lireGenereEn<ProduitPublic[]>('produits') ?? []) : []
+
+function ajouterAnglais(piece: Bijou): Bijou {
+  const en = PRODUITS_EN.find((p) => p.slug === piece.slug && p.type === 'bijou')
+  if (!en) return piece
+  const trad = versProduit(en)
+  return {
+    ...piece,
+    nomEn: trad.nom,
+    cultureEn: trad.culture,
+    histoireEn: trad.histoire,
+  }
+}
+
+const BIJOUX_API = PRODUITS.filter((p) => p.type === 'bijou').map(versProduit).map(ajouterAnglais)
 
 /** Les bijoux. En mode API, ils portent déjà leurs données commerciales. */
 export const BIJOUX: Bijou[] = SOURCE_API ? BIJOUX_API : BIJOUX_DEPART
@@ -45,3 +60,11 @@ export const piecesDisponibles = PIECES.filter((piece) => piece.commerce?.dispon
 export const LIVRES: Bijou[] = SOURCE_API
   ? PRODUITS.filter((p) => p.type === 'livre').map(versProduit)
   : LIVRES_MOCK
+
+/** Textes d'une pièce dans la langue active, avec repli FR quand la traduction manque. */
+export const nomBijou = (bijou: Bijou, langue: Langue) =>
+  langue === 'en' && bijou.nomEn ? bijou.nomEn : bijou.nom
+export const cultureBijou = (bijou: Bijou, langue: Langue) =>
+  langue === 'en' && bijou.cultureEn ? bijou.cultureEn : bijou.culture
+export const histoireBijou = (bijou: Bijou, langue: Langue) =>
+  langue === 'en' && bijou.histoireEn ? bijou.histoireEn : bijou.histoire

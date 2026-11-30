@@ -1,3 +1,5 @@
+import { txt } from '@/lib/texteLangue'
+import { useLangue } from '@/i18n/contexteLangue'
 import type { TravelCity } from '@/types'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
 
@@ -15,6 +17,8 @@ interface CityCardProps {
  * qui réagit sans rien ouvrir est une fausse porte.
  */
 export function CityCard({ city, index }: CityCardProps) {
+  const { langue } = useLangue()
+
   return (
     <article className={`relative flex h-full flex-col ${index === 1 ? 'lg:mt-16' : ''}`}>
       <ParallaxImage src={city.image} alt="" ratio="4/5" range={4} className="rounded-md" />
@@ -26,7 +30,7 @@ export function CityCard({ city, index }: CityCardProps) {
         {String(index + 1).padStart(2, '0')}
       </p>
       <h3 className="mt-1 font-display uppercase text-heading-md text-cream-100">{city.nom}</h3>
-      <p className="mt-2 text-body text-cream-100/60">{city.intention}</p>
+      <p className="mt-2 text-body text-cream-100/60">{txt(city, 'intention', langue)}</p>
     </article>
   )
 }

@@ -1,3 +1,5 @@
+import { txt } from '@/lib/texteLangue'
+import { useLangue } from '@/i18n/contexteLangue'
 import type { PressItem } from '@/types'
 import { PRESS } from '@/acces/preuves'
 import { useSeo } from '@/hooks/useSeo'
@@ -36,6 +38,7 @@ interface PressCardProps {
 }
 
 function PressCard({ item, index }: PressCardProps) {
+  const { langue } = useLangue()
   return (
     <a
       href={item.url}
@@ -51,9 +54,9 @@ function PressCard({ item, index }: PressCardProps) {
           {item.source} · {item.date}
         </p>
         <h3 className="mt-2 font-display uppercase text-heading-sm text-ink-900 transition-colors duration-(--d-base) group-hover:text-clay-600 sm:text-heading-md">
-          {item.titre}
+          {txt(item, 'titre', langue)}
         </h3>
-        <p className="mt-2 max-w-xl text-body text-ink-500">{item.resume}</p>
+        <p className="mt-2 max-w-xl text-body text-ink-500">{txt(item, 'resume', langue)}</p>
       </div>
     </a>
   )

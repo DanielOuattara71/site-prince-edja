@@ -488,16 +488,22 @@ export const CONTACT_MOTIFS: ContactMotif[] = [
   {
     numero: '01',
     titre: 'Partenariats',
+    titreEn: 'Partnerships',
     description: 'Associer une marque à X’PLORE, Taste & Travel ou à une création originale.',
+    descriptionEn: 'Associate a brand with X’PLORE, Taste & Travel or an original creation.',
   },
   {
     numero: '02',
     titre: 'Médias',
+    titreEn: 'Media',
     description: 'Interview, portrait, plateau, accréditation et demande d’images.',
+    descriptionEn: 'Interview, portrait, TV appearance, accreditation and image requests.',
   },
   {
     numero: '03',
     titre: 'Événements',
+    titreEn: 'Events',
     description: 'Projection, conférence, masterclass ou prise de parole.',
+    descriptionEn: 'Screening, conference, masterclass or speaking engagement.',
   },
 ]

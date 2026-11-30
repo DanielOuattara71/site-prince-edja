@@ -1,3 +1,5 @@
+import { txt } from '@/lib/texteLangue'
+import { useLangue } from '@/i18n/contexteLangue'
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import {motion} from 'motion/react'
@@ -17,6 +19,7 @@ function isPlaceholder(src: string): boolean {
 }
 
 function Card({ d }: { d: Distinction }) {
+  const { langue } = useLangue()
   const placeholder = isPlaceholder(d.image)
   const [open, setOpen] = useState(false)
   return (
@@ -32,7 +35,7 @@ function Card({ d }: { d: Distinction }) {
           // mentions « template » étaient des textes d'atelier (audit V2-03, § 8.5).
           <div className="grain flex h-full w-full flex-col items-center justify-center bg-night-900 p-8 text-center">
             <p className="max-w-[18ch] font-display uppercase text-heading-sm leading-none text-cream-100/80">
-              {d.titre}
+              {txt(d, 'titre', langue)}
             </p>
           </div>
         ) : (
@@ -40,11 +43,11 @@ function Card({ d }: { d: Distinction }) {
             type="button"
             onClick={() => setOpen(true)}
             className="h-full w-full"
-            aria-label={`Agrandir ${d.titre} en plein écran`}
+            aria-label={`Agrandir ${txt(d, 'titre', langue)} en plein écran`}
           >
             <img
               src={d.image}
-              alt={d.titre}
+              alt={txt(d, 'titre', langue)}
               loading="lazy"
               decoding="async"
               sizes="(max-width: 640px) 88vw, 560px"
@@ -78,10 +81,10 @@ function Card({ d }: { d: Distinction }) {
               </p>
               {!placeholder && (
                 <h3 className="mt-2 font-display uppercase text-heading-sm leading-[0.95] text-cream-100">
-                  {d.titre}
+                  {txt(d, 'titre', langue)}
                 </h3>
               )}
-              <p className="mt-2 text-caption leading-relaxed text-cream-100/75">{d.description}</p>
+              <p className="mt-2 text-caption leading-relaxed text-cream-100/75">{txt(d, 'description', langue)}</p>
               {d.url && (
                 <a
                   href={d.url}
@@ -116,6 +119,7 @@ function Card({ d }: { d: Distinction }) {
  * précédente était un simple bouton plein écran — aucun de ces points n'était traité.
  */
 function Agrandissement({ d, onFermer }: { d: Distinction; onFermer: () => void }) {
+  const { langue } = useLangue()
   const surface = usePiegeFocus<HTMLDivElement>(true)
   useLockBodyScroll(true)
   const reduit = useReducedMotion()
@@ -146,12 +150,12 @@ function Agrandissement({ d, onFermer }: { d: Distinction; onFermer: () => void 
         ref={surface}
         role="dialog"
         aria-modal="true"
-        aria-label={d.titre}
+        aria-label={txt(d, 'titre', langue)}
         className="relative flex items-center justify-center"
       >
         <img
           src={d.image}
-          alt={d.titre}
+          alt={txt(d, 'titre', langue)}
           className="max-h-[90vh] max-w-[92vw] rounded-md object-contain"
         />
       </div>

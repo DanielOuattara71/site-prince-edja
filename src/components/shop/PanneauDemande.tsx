@@ -3,6 +3,7 @@ import { X } from 'lucide-react'
 import { useDemande, envoyerDemande, varianteIdsDe } from '@/lib/demande'
 import { SITE } from '@/acces/site'
 import { useLangue } from '@/i18n/contexteLangue'
+import { nomBijou } from '@/acces/boutique'
 import { formatFCFA } from '@/lib/format'
 import { LazyImage } from '@/components/media/LazyImage'
 import { Button } from '@/components/ui/Button'
@@ -28,7 +29,7 @@ type Statut = 'idle' | 'sending' | 'success' | 'messagerie' | 'error'
  */
 export function PanneauDemande({ ouvert, onFermer }: { ouvert: boolean; onFermer: () => void }) {
   const { pieces, retirer, vider } = useDemande()
-  const { t, l } = useLangue()
+  const { t, l, langue } = useLangue()
   // Même piège que la lightbox et la recherche : focus amené à l'ouverture, rendu au
   // déclencheur à la fermeture. Le panneau avait son propre hook, qui ne rendait pas
   // le focus — le clavier se retrouvait en haut de la page sans explication.
@@ -160,12 +161,12 @@ export function PanneauDemande({ ouvert, onFermer }: { ouvert: boolean; onFermer
                 <li key={piece.slug} className="flex gap-4 border-b border-sand-200 pb-4">
                   <LazyImage
                     src={piece.image}
-                    alt={piece.nom}
+                    alt={nomBijou(piece, langue)}
                     ratio="4/5"
                     className="w-20 shrink-0 overflow-hidden rounded-md bg-sand-200"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="label-caps text-ink-900">{piece.nom}</p>
+                    <p className="label-caps text-ink-900">{nomBijou(piece, langue)}</p>
                     <p className="mt-1 text-caption text-ink-500">
                       {piece.commerce?.prix != null && piece.commerce.prixConfirme
                         ? formatFCFA(piece.commerce.prix)

@@ -78,7 +78,7 @@ export default function ShopPage() {
     piste.scrollBy({ left: sens * largeur, behavior: 'smooth' })
   }
 
-  const { t } = useLangue()
+  const { t, l } = useLangue()
   const { page } = usePagination()
   useSeo({
     title: page > 1 ? `${t('boutique.page')} ${page}` : 'Edja Shop · Bijoux et livres',
@@ -98,19 +98,23 @@ export default function ShopPage() {
 
         <Container className="relative z-10 flex min-h-[70svh] flex-col justify-end pb-16 pt-32 lg:min-h-[78svh] lg:pb-20">
           <div className="space-y-6">
-            <p className="label-caps text-cream-100/70">Collection TRIBE — édition limitée</p>
+            <p className="label-caps text-cream-100/70">
+              {l({ fr: 'Collection TRIBE — édition limitée', en: 'TRIBE collection — limited edition' })}
+            </p>
             <h1 className="font-display uppercase text-display-xl text-cream-100">
-              Chaque bijou
+              {l({ fr: 'Chaque bijou', en: 'Every piece of jewellery' })}
               <br />
-              est une histoire
+              {l({ fr: 'est une histoire', en: 'tells a story' })}
               <span aria-hidden className="text-clay-500">
                 .
               </span>
             </h1>
             <Reveal delay={0.15}>
               <p className="max-w-xl text-body-lg text-cream-100/75">
-                Bronze, laiton, argent. Des objets rituels portés à la main — chacun raconte
-                une culture d'Afrique de l'Ouest.
+                {l({
+                  fr: 'Bronze, laiton, argent. Des objets rituels portés à la main — chacun raconte une culture d’Afrique de l’Ouest.',
+                  en: 'Bronze, brass, silver. Ritual objects worn by hand — each tells the story of a West African culture.',
+                })}
               </p>
             </Reveal>
           </div>
@@ -144,22 +148,28 @@ export default function ShopPage() {
         <div className="w-full">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4 px-4 sm:px-6 lg:px-10">
             <div>
-              <p className="label-caps text-clay-700">Notre sélection</p>
+              <p className="label-caps text-clay-700">
+                {l({ fr: 'Notre sélection', en: 'Our selection' })}
+              </p>
               <h2
                 id="boutique-selection"
                 className="mt-2 font-display uppercase text-heading-md text-ink-900"
               >
-                Sélection<span aria-hidden className="text-clay-600">.</span>
+                {l({ fr: 'Sélection', en: 'Selection' })}
+                <span aria-hidden className="text-clay-600">.</span>
               </h2>
               <p className="mt-2 max-w-sm text-body text-ink-700">
-                Les pièces que nous aimons porter en ce moment — bronze, laiton et argent.
+                {l({
+                  fr: 'Les pièces que nous aimons porter en ce moment — bronze, laiton et argent.',
+                  en: 'The pieces we love to wear right now — bronze, brass and silver.',
+                })}
               </p>
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => defiler(-1)}
-                aria-label="Faire défiler vers la gauche"
+                aria-label={l({ fr: 'Faire défiler vers la gauche', en: 'Scroll left' })}
                 className="flex size-11 items-center justify-center rounded-full border border-ink-500 text-ink-700 transition-colors duration-(--d-fast) hover:bg-sand-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-600"
               >
                 <ArrowLeft className="size-4" />
@@ -167,7 +177,7 @@ export default function ShopPage() {
               <button
                 type="button"
                 onClick={() => defiler(1)}
-                aria-label="Faire défiler vers la droite"
+                aria-label={l({ fr: 'Faire défiler vers la droite', en: 'Scroll right' })}
                 className="flex size-11 items-center justify-center rounded-full border border-ink-500 text-ink-700 transition-colors duration-(--d-fast) hover:bg-sand-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-600"
               >
                 <ArrowRight className="size-4" />
@@ -177,7 +187,7 @@ export default function ShopPage() {
           <div
             ref={rail}
             className="flex snap-x snap-mandatory gap-[3px] overflow-x-auto scroll-pl-4 px-4 [scrollbar-width:none] pb-1 sm:scroll-pl-6 sm:px-6 sm:pb-2 [&::-webkit-scrollbar]:hidden"
-            aria-label="Sélection de pièces Edja Shop"
+            aria-label={l({ fr: 'Sélection de pièces Edja Shop', en: 'Edja Shop selection' })}
           >
             {selection.map((bijou) => (
               <Reveal key={bijou.slug} className="w-[calc(50vw-1px)] shrink-0 snap-start md:w-[30vw] xl:w-[calc(25vw-2px)]">

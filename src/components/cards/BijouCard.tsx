@@ -3,6 +3,7 @@ import { Check } from 'lucide-react'
 import type { Bijou } from '@/types'
 import { formatFCFA } from '@/lib/format'
 import { useLangue } from '@/i18n/contexteLangue'
+import { cultureBijou, nomBijou } from '@/acces/boutique'
 import { useDemande } from '@/lib/demande'
 import { cn } from '@/lib/cn'
 
@@ -30,7 +31,7 @@ interface BijouCardProps {
  */
 export function BijouCard({ bijou, image, imageAlt }: BijouCardProps) {
   const { present, basculer } = useDemande()
-  const { t } = useLangue()
+  const { t, langue } = useLangue()
   const commerce = bijou.commerce
   const prix = commerce?.prix ?? null
   const ancienPrix = commerce?.ancienPrix ?? null
@@ -46,7 +47,10 @@ export function BijouCard({ bijou, image, imageAlt }: BijouCardProps) {
         <div className="relative aspect-4/5 overflow-hidden">
           <img
             src={image ?? bijou.image}
-            alt={imageAlt ?? `Bijou ${bijou.nom}, inspiré de la culture ${bijou.culture}`}
+            alt={
+              imageAlt ??
+              `Bijou ${nomBijou(bijou, langue)}, inspiré de la culture ${cultureBijou(bijou, langue)}`
+            }
             loading="lazy"
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-(--d-reveal) ease-expo group-hover:scale-[1.03]"
@@ -59,7 +63,7 @@ export function BijouCard({ bijou, image, imageAlt }: BijouCardProps) {
             toutes les cartes gardent la même hauteur, et pour que le visiteur sache
             où on en est au lieu de lire un silence. */}
         <div className="mt-3 flex items-baseline justify-between gap-3">
-          <p className="label-caps text-ink-900">{bijou.nom}</p>
+          <p className="label-caps text-ink-900">{nomBijou(bijou, langue)}</p>
           <p className="flex shrink-0 items-baseline gap-2 text-caption font-light">
             {promo && <span className="text-ink-500 line-through">{formatFCFA(ancienPrix)}</span>}
             <span className={promo ? 'text-promo-500' : 'text-ink-500'}>
