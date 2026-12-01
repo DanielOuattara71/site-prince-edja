@@ -37,29 +37,42 @@ export const GALERIE_SHOP: GalerieImage[] = GALERIE_API.length > 0 ? GALERIE_API
 const PRODUITS = SOURCE_API ? lireGenere<ProduitPublic[]>('produits') : []
 const PRODUITS_EN = SOURCE_API ? (lireGenereEn<ProduitPublic[]>('produits') ?? []) : []
 
-function ajouterAnglais(piece: Bijou): Bijou {
-  const en = PRODUITS_EN.find((p) => p.slug === piece.slug && p.type === 'bijou')
-  if (!en) return piece
-  const trad = versProduit(en)
-  return {
-    ...piece,
-    nomEn: trad.nom,
-    cultureEn: trad.culture,
-    histoireEn: trad.histoire,
-  }
+export interface CatalogueBoutique {
+  BIJOUX: Bijou[]
+  PIECES: Bijou[]
+  LIVRES: Bijou[]
 }
 
-const BIJOUX_API = PRODUITS.filter((p) => p.type === 'bijou').map(versProduit).map(ajouterAnglais)
+/** Assemblage commun au build et au chargement API runtime : bijoux FR + traductions EN,
+ *  livres, sans jamais inventer un champ absent. */
+export function assemblerCatalogue(fr: ProduitPublic[], en: ProduitPublic[]): CatalogueBoutique {
+  const ajouterAnglais = (piece: Bijou): Bijou => {
+    const traduit = en.find((p) => p.slug === piece.slug && p.type === 'bijou')
+    if (!traduit) return piece
+    const trad = versProduit(traduit)
+    return {
+      ...piece,
+      nomEn: trad.nom,
+      cultureEn: trad.culture,
+      histoireEn: trad.histoire,
+    }
+  }
+  const bijoux = fr.filter((p) => p.type === 'bijou').map(versProduit).map(ajouterAnglais)
+  const livres = fr.filter((p) => p.type === 'livre').map(versProduit)
+  return { BIJOUX: bijoux, PIECES: bijoux, LIVRES: livres }
+}
+
+export const CATALOGUE_BUILD: CatalogueBoutique = SOURCE_API
+  ? assemblerCatalogue(PRODUITS, PRODUITS_EN)
+  : { BIJOUX: BIJOUX_DEPART, PIECES: PIECES_DEPART, LIVRES: LIVRES_MOCK }
 
 /** Les bijoux. En mode API, ils portent déjà leurs données commerciales. */
-export const BIJOUX: Bijou[] = SOURCE_API ? BIJOUX_API : BIJOUX_DEPART
+export const BIJOUX: Bijou[] = CATALOGUE_BUILD.BIJOUX
 /** Les bijoux enrichis de leurs données commerciales. */
-export const PIECES: Bijou[] = SOURCE_API ? BIJOUX_API : PIECES_DEPART
+export const PIECES: Bijou[] = CATALOGUE_BUILD.PIECES
 /** Pièces disponibles à la demande. */
 export const piecesDisponibles = PIECES.filter((piece) => piece.commerce?.disponible)
-export const LIVRES: Bijou[] = SOURCE_API
-  ? PRODUITS.filter((p) => p.type === 'livre').map(versProduit)
-  : LIVRES_MOCK
+export const LIVRES: Bijou[] = CATALOGUE_BUILD.LIVRES
 
 /** Textes d'une pièce dans la langue active, avec repli FR quand la traduction manque. */
 export const nomBijou = (bijou: Bijou, langue: Langue) =>

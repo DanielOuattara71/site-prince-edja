@@ -1,8 +1,10 @@
 import { ARTICLES } from '@/acces/journal'
+import { cultureBijou, histoireBijou, nomBijou } from '@/acces/boutique'
+import type { Langue } from '@/i18n/dictionnaire'
 import { BIJOUX } from '@/acces/boutique'
 import { EPISODES, TRAVEL_CITIES } from '@/acces/projets'
 import { libelleTag } from '@/acces/tags'
-import type { FormatContenu } from '@/types'
+import type { Bijou, FormatContenu } from '@/types'
 
 /**
  * Index de recherche maison, sans dépendance.
@@ -52,10 +54,10 @@ const TERMES_VILLE = (v: (typeof TRAVEL_CITIES)[number]) => [
   'destination',
 ]
 
-const TERMES_OBJET = (b: (typeof BIJOUX)[number]) => [
-  b.nom,
-  b.culture,
-  b.histoire,
+const TERMES_OBJET = (b: (typeof BIJOUX)[number], langue: Langue) => [
+  nomBijou(b, langue),
+  cultureBijou(b, langue),
+  histoireBijou(b, langue),
   'tribe',
   'bijou',
   'objet',
@@ -69,7 +71,8 @@ const TERMES_ARTICLE = (a: (typeof ARTICLES)[number]) => [
   'article',
 ]
 
-export const INDEX: Resultat[] = [
+export function construireIndex(bijoux: Bijou[], langue: Langue): Resultat[] {
+  return [
   ...EPISODES.map<Resultat>((ep) => ({
     id: `film-${ep.slug}`,
     type: 'film',
@@ -87,15 +90,15 @@ export const INDEX: Resultat[] = [
     to: '/taste-and-travel',
     termes: TERMES_VILLE(v),
   })),
-  ...BIJOUX.map<Resultat>((b) => ({
-    id: `objet-${b.slug}`,
-    type: 'objet',
-    titre: b.nom,
-    resume: b.histoire,
-    to: `/boutique/${b.slug}`,
-    image: b.image,
-    termes: TERMES_OBJET(b),
-  })),
+    ...bijoux.map<Resultat>((b) => ({
+      id: `objet-${b.slug}`,
+      type: 'objet',
+      titre: nomBijou(b, langue),
+      resume: histoireBijou(b, langue),
+      to: `/boutique/${b.slug}`,
+      image: b.image,
+      termes: TERMES_OBJET(b, langue),
+    })),
   ...ARTICLES.map<Resultat>((a) => ({
     id: `article-${a.slug}`,
     type: 'article',
@@ -104,9 +107,12 @@ export const INDEX: Resultat[] = [
     to: `/journal/${a.slug}`,
     image: a.image,
     termes: TERMES_ARTICLE(a),
-    aVenir: a.statut !== 'publié',
-  })),
-]
+      aVenir: a.statut !== 'publié',
+    })),
+  ]
+}
+
+export const INDEX: Resultat[] = construireIndex(BIJOUX, 'fr')
 
 /** Minuscules sans accents : « bénin » doit se trouver en tapant « benin ». */
 function normaliser(texte: string): string {
@@ -119,21 +125,29 @@ function normaliser(texte: string): string {
     .trim()
 }
 
-const TITRES = new Map<string, string>()
-const RESUMES = new Map<string, string>()
-const TERMES = new Map<string, string[]>()
-
-for (const r of INDEX) {
-  TITRES.set(r.id, normaliser(r.titre))
-  RESUMES.set(r.id, normaliser(r.resume))
-  TERMES.set(r.id, r.termes.map(normaliser))
+/** Score d'une entrée pour une requête donnée. 0 = écarté. */
+interface IndexNormalise {
+  titres: Map<string, string>
+  resumes: Map<string, string>
+  termes: Map<string, string[]>
 }
 
-/** Score d'une entrée pour une requête donnée. 0 = écarté. */
-function scorer(resultat: Resultat, mots: string[]): number {
-  const titre = TITRES.get(resultat.id) ?? ''
-  const resume = RESUMES.get(resultat.id) ?? ''
-  const termes = TERMES.get(resultat.id) ?? []
+function normaliserIndex(index: Resultat[]): IndexNormalise {
+  const titres = new Map<string, string>()
+  const resumes = new Map<string, string>()
+  const termes = new Map<string, string[]>()
+  for (const r of index) {
+    titres.set(r.id, normaliser(r.titre))
+    resumes.set(r.id, normaliser(r.resume))
+    termes.set(r.id, r.termes.map(normaliser))
+  }
+  return { titres, resumes, termes }
+}
+
+function scorer(resultat: Resultat, mots: string[], cartes: IndexNormalise): number {
+  const titre = cartes.titres.get(resultat.id) ?? ''
+  const resume = cartes.resumes.get(resultat.id) ?? ''
+  const termes = cartes.termes.get(resultat.id) ?? []
   const blocTermes = termes.join(' ')
 
   let score = 0
@@ -157,9 +171,10 @@ export function rechercher(requete: string, index: Resultat[] = INDEX): GroupeRe
   const mots = normaliser(requete).split(' ').filter(Boolean)
   if (mots.length === 0) return []
 
+  const cartes = normaliserIndex(index)
   const scores = new Map<Resultat, number>()
   for (const resultat of index) {
-    const score = scorer(resultat, mots)
+    const score = scorer(resultat, mots, cartes)
     if (score > 0) scores.set(resultat, score)
   }
 

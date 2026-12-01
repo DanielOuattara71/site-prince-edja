@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { PIECES, GALERIE_SHOP } from '@/acces/boutique'
+import { GALERIE_SHOP } from '@/acces/boutique'
+import { useCatalogue } from '@/api/useCatalogue'
+import { CatalogueSquelette } from '@/components/shop/EtatsBoutique'
 import { useSeo } from '@/hooks/useSeo'
 import { usePagination } from '@/hooks/usePagination'
 import { useLangue } from '@/i18n/contexteLangue'
@@ -79,6 +81,7 @@ export default function ShopPage() {
   }
 
   const { t, l } = useLangue()
+  const catalogueLive = useCatalogue()
   const { page } = usePagination()
   useSeo({
     title: page > 1 ? `${t('boutique.page')} ${page}` : 'Edja Shop · Bijoux et livres',
@@ -88,7 +91,7 @@ export default function ShopPage() {
   })
 
   // Sélection mise en avant — les 4 premières pièces, étiquetées « Tribal ».
-  const selection = PIECES.slice(0, 4)
+  const selection = catalogueLive.PIECES.slice(0, 4)
 
   return (
     <>
@@ -189,7 +192,9 @@ export default function ShopPage() {
             className="flex snap-x snap-mandatory gap-[3px] overflow-x-auto scroll-pl-4 px-4 [scrollbar-width:none] pb-1 sm:scroll-pl-6 sm:px-6 sm:pb-2 [&::-webkit-scrollbar]:hidden"
             aria-label={l({ fr: 'Sélection de pièces Edja Shop', en: 'Edja Shop selection' })}
           >
-            {selection.map((bijou) => (
+            {catalogueLive.etat === 'chargement' && catalogueLive.source === 'build' ? (
+              <CatalogueSquelette />
+            ) : selection.map((bijou) => (
               <Reveal key={bijou.slug} className="w-[calc(50vw-1px)] shrink-0 snap-start md:w-[30vw] xl:w-[calc(25vw-2px)]">
                 <BijouCard bijou={bijou} />
               </Reveal>

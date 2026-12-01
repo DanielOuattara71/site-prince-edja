@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router'
 import {AnimatePresence, motion} from 'motion/react'
 import { Search, X } from 'lucide-react'
 import { useLangue } from '@/i18n/contexteLangue'
+import { useIndexRecherche } from '@/api/useIndexRecherche'
 import { avecPluriel } from '@/i18n/dictionnaire'
 import type { CleTraduction } from '@/i18n/dictionnaire'
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll'
@@ -43,8 +44,9 @@ export default function PanneauRecherche({ ouvert, onClose }: Props) {
   const navigate = useNavigate()
   const { t } = useLangue()
   const reduit = useReducedMotion()
+  const index = useIndexRecherche()
 
-  const groupes = useMemo(() => rechercher(requete), [requete])
+  const groupes = useMemo(() => rechercher(requete, index), [requete, index])
   const plats = useMemo(() => aplati(groupes), [groupes])
   const total = plats.length
 

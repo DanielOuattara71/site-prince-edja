@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { MemoryRouter, useLocation } from 'react-router'
 import { FiltresCatalogue } from './FiltresCatalogue'
 import { FournisseurLangue } from '@/i18n/FournisseurLangue'
+import { FournisseurDonneesApi } from '@/api/FournisseurDonneesApi'
 import { FournisseurDemande } from '@/lib/demande'
 import { CATALOGUE } from '@/lib/catalogue'
 
@@ -23,12 +24,14 @@ function Adresse() {
 function rendre(recherche = '') {
   return render(
     <FournisseurLangue>
+      <FournisseurDonneesApi>
       <FournisseurDemande>
         <MemoryRouter initialEntries={[`/boutique${recherche}`]}>
           <FiltresCatalogue />
           <Adresse />
         </MemoryRouter>
       </FournisseurDemande>
+      </FournisseurDonneesApi>
     </FournisseurLangue>,
   )
 }

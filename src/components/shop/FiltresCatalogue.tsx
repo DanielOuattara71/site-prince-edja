@@ -3,6 +3,8 @@ import { ChevronDown } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import { useDemande } from '@/lib/demande'
 import { useLangue } from '@/i18n/contexteLangue'
+import { useCatalogue } from '@/api/useCatalogue'
+import { CatalogueSquelette, ErreurBoutique } from '@/components/shop/EtatsBoutique'
 import type { CleTraduction } from '@/i18n/dictionnaire'
 import { Pagination } from '@/components/ui/Pagination'
 import { BijouCard } from '@/components/cards/BijouCard'
@@ -10,6 +12,7 @@ import { CarteLivre } from '@/components/shop/SectionLivres'
 import { useCorrigerPage, useEcranLarge, usePagination } from '@/hooks/usePagination'
 import {
   obtenirProduits,
+  construireCatalogue,
   TAILLE_PAGE,
   TAILLE_PAGE_LARGE,
   TRIS,
@@ -71,6 +74,7 @@ function SelectPilule({
 
 export function FiltresCatalogue() {
   const { t } = useLangue()
+  const catalogueLive = useCatalogue()
   const { present } = useDemande()
   const [params, setParams] = useSearchParams()
   const { page, recherchePage } = usePagination()
@@ -86,16 +90,20 @@ export function FiltresCatalogue() {
   const disponible = params.get('disponible') === '1'
   const q = params.get('q') ?? ''
 
-  const resultat = obtenirProduits({
-    type,
-    categorie,
-    createur,
-    disponible,
-    q,
-    tri,
-    page,
-    pageSize: ecranLarge ? TAILLE_PAGE_LARGE : TAILLE_PAGE,
-  })
+  const catalogue = construireCatalogue(catalogueLive.PIECES, catalogueLive.LIVRES)
+  const resultat = obtenirProduits(
+    {
+      type,
+      categorie,
+      createur,
+      disponible,
+      q,
+      tri,
+      page,
+      pageSize: ecranLarge ? TAILLE_PAGE_LARGE : TAILLE_PAGE,
+    },
+    catalogue,
+  )
   useCorrigerPage(resultat.page)
 
   /** Un filtre ou le tri change : retour à la page 1. La saisie de recherche remplace l'historique. */
@@ -249,6 +257,10 @@ export function FiltresCatalogue() {
         <p className="text-caption text-clay-600">{t('catalogue.selectionActive')}</p>
       )}
 
+      {catalogueLive.erreur ? (
+        <ErreurBoutique onReessayer={() => void catalogueLive.recharger()} />
+      ) : null}
+
       <div className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3
@@ -264,7 +276,9 @@ export function FiltresCatalogue() {
           {annonce}
         </p>
 
-        {resultat.total === 0 ? (
+        {catalogueLive.etat === 'chargement' && catalogueLive.source === 'build' ? (
+          <CatalogueSquelette />
+        ) : resultat.total === 0 ? (
           <div role="status" className="space-y-4 py-10">
             <p className="text-body text-ink-700">{t('catalogue.aucunProduit')}</p>
             {filtreActif ? (

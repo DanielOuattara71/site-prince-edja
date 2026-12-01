@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight, Minus, Plus } from 'lucide-react'
 import { useSeo } from '@/hooks/useSeo'
 import { descriptionObjet } from '@/lib/descriptions'
-import { LIVRES, PIECES } from '@/acces/boutique'
+import { useCatalogue } from '@/api/useCatalogue'
+import { ErreurBoutique, FicheSquelette } from '@/components/shop/EtatsBoutique'
 import { useDemande } from '@/lib/demande'
 import { ACHAT_ACTIF, achetable, usePanier } from '@/lib/panier-contexte'
 import { useLangue } from '@/i18n/contexteLangue'
@@ -34,8 +35,11 @@ import { formatFCFA } from '@/lib/format'
  */
 export default function ObjetPage() {
   const { objet: slug } = useParams<{ objet: string }>()
+  const catalogueLive = useCatalogue()
   // Les livres sont des produits d'Edja Shop comme les bijoux : leur carte mène ici aussi.
-  const collection = PIECES.some((item) => item.slug === slug) ? PIECES : LIVRES
+  const collection = catalogueLive.PIECES.some((item) => item.slug === slug)
+    ? catalogueLive.PIECES
+    : catalogueLive.LIVRES
   const objet = collection.find((item) => item.slug === slug)
   const { t, l, langue } = useLangue()
   const { present, basculer } = useDemande()
@@ -52,6 +56,16 @@ export default function ObjetPage() {
     description: objet ? descriptionObjet(objet) : undefined,
   })
 
+  if (catalogueLive.etat === 'chargement' && catalogueLive.source === 'build') {
+    return (
+      <Section tone="light" padded={false}>
+        <Container>
+          <FicheSquelette />
+        </Container>
+      </Section>
+    )
+  }
+
   if (!objet) {
     return (
       <Section tone="light" padded={false} className="pt-32 pb-20 lg:pt-44 lg:pb-28">
@@ -61,7 +75,7 @@ export default function ObjetPage() {
               {l({ fr: 'Objet introuvable.', en: 'Piece not found.' })}
             </h1>
             <Button to="/boutique" variant="dark">
-              Retour à la collection
+              {l({ fr: 'Retour à la collection', en: 'Back to the collection' })}
             </Button>
           </div>
         </Container>
@@ -92,6 +106,11 @@ export default function ObjetPage() {
 
   return (
     <>
+      {catalogueLive.erreur ? (
+        <Container>
+          <ErreurBoutique onReessayer={() => void catalogueLive.recharger()} />
+        </Container>
+      ) : null}
       {/* Le récit. L'ivoire accueille la lecture : la pièce raconte, la maison
           pose le décor. Plus de scène sombre — le texte devient l'image. */}
       <Section tone="light" padded={false} container={false} className="pt-28 pb-40">

@@ -9,16 +9,9 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { z } from 'zod'
+import { ficheProduit, imagePublique, pageProduits, produit } from '../src/schemas/api-publique.ts'
 
 // --- Formes attendues (contrat § 18.1) : souples sur les champs propres, strictes sur l'essentiel ---
-
-const imagePublique = z.object({
-  url: z.string().min(1),
-  alt: z.string(),
-  largeur: z.number().nullable().optional(),
-  hauteur: z.number().nullable().optional(),
-  declinaisons: z.array(z.object({ largeur: z.number(), url: z.string() })),
-})
 
 /** Un contenu public : son identifiant, sa traduction dans la langue, aucun champ interne. */
 const contenuPublic = z.looseObject({
@@ -49,56 +42,6 @@ const pageProjet = z.object({
 })
 
 const categorie = z.object({ slug: z.string(), nom: z.string(), compte: z.number() })
-
-const produit = z.looseObject({
-  type: z.enum(['bijou', 'livre']),
-  slug: z.string(),
-  nom: z.string(),
-  reference: z.string(),
-  image: imagePublique.nullable(),
-  categorie: z.object({ slug: z.string(), nom: z.string() }).nullable(),
-  // Contrat 1.10.0 § 27.1 : obligatoire côté lecture publique — un build contre une API plus
-  // ancienne s'arrête ici plutôt que de livrer un site incapable d'envoyer ses demandes.
-  varianteIds: z.array(z.string()),
-  prixAffiche: z.number().nullable(),
-  prixConfirme: z.boolean(),
-  ancienPrix: z.number().nullable(),
-  disponible: z.boolean(),
-})
-const pageProduits = z.object({
-  items: z.array(produit),
-  page: z.number(),
-  totalPages: z.number(),
-})
-const ficheProduit = produit.extend({
-  // La fiche du contrat (§ 27.2) porte `variantes[].id`, pas `varianteIds` : elle ne fait
-  // qu'habiller l'entrée de liste déjà collectée (`{...liste, ...fiche}`). Laisser passer
-  // l'absence ici, stricte sur la liste (exigée par le contrat).
-  varianteIds: z.array(z.string()).optional(),
-  histoire: z.string().nullable(),
-  culture: z.string().nullable(),
-  galerie: z.array(imagePublique),
-  variantes: z.array(
-    z.object({
-      id: z.string(),
-      libelle: z.string().nullable(),
-      matiere: z.string().nullable(),
-      taille: z.string().nullable(),
-      prix: z.number().nullable(),
-      ancienPrix: z.number().nullable(),
-      disponible: z.boolean(),
-    }),
-  ),
-  createur: z
-    .object({
-      slug: z.string(),
-      nom: z.string(),
-      pays: z.string().nullable(),
-      ville: z.string().nullable(),
-      bio: z.string().nullable(),
-    })
-    .nullable(),
-})
 
 /** Familles lues par la couche d'accès du site (src/acces/). */
 const CONTENUS = [

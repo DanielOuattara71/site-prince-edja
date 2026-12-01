@@ -11,6 +11,7 @@
  */
 import { prerender } from 'react-dom/static'
 import { FournisseurLangue } from '@/i18n/FournisseurLangue'
+import { FournisseurDonneesApi } from '@/api/FournisseurDonneesApi'
 import { ARTICLES } from '@/acces/journal'
 import { BIJOUX, LIVRES } from '@/acces/boutique'
 import { DESTINATIONS, EPISODES, PROJETS } from '@/acces/projets'
@@ -66,7 +67,9 @@ export async function rendreRoute(route: string, origine: string): Promise<PageP
   preparerBalisesPreRendues(location, origine)
   const { prelude } = await prerender(
     <FournisseurLangue>
-      <App routeurStatique={location} />
+      <FournisseurDonneesApi>
+        <App routeurStatique={location} />
+      </FournisseurDonneesApi>
     </FournisseurLangue>,
   )
   const html = await new Response(prelude).text()

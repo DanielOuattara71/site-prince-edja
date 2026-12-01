@@ -65,10 +65,14 @@ export function slugifier(texte: string): string {
 }
 
 /** Le catalogue complet, bijoux puis livres, dans l'ordre des données. */
-export const CATALOGUE: ProduitCatalogue[] = [
-  ...PIECES.map((produit) => ({ type: 'bijou' as const, produit })),
-  ...LIVRES.map((produit) => ({ type: 'livre' as const, produit })),
-].map((p, rang) => ({ ...p, id: p.produit.slug, rang }))
+export function construireCatalogue(pieces: Bijou[], livres: Bijou[]): ProduitCatalogue[] {
+  return [
+    ...pieces.map((produit) => ({ type: 'bijou' as const, produit })),
+    ...livres.map((produit) => ({ type: 'livre' as const, produit })),
+  ].map((p, rang) => ({ ...p, id: p.produit.slug, rang }))
+}
+
+export const CATALOGUE: ProduitCatalogue[] = construireCatalogue(PIECES, LIVRES)
 
 /** Prix affiché, ou `null` = « sur demande » (prix non confirmé ou absent). */
 export function prixAffiche(p: ProduitCatalogue): number | null {

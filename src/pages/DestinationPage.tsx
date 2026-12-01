@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { DESTINATIONS, EPISODES } from '@/acces/projets'
-import { BIJOUX } from '@/acces/boutique'
+import { useCatalogue } from '@/api/useCatalogue'
 import { useSeo } from '@/hooks/useSeo'
 
 import { Section } from '@/components/layout/Section'
@@ -16,6 +16,7 @@ import { LazyImage } from '@/components/media/LazyImage'
 export default function DestinationPage() {
   const { slug } = useParams<{ slug: string }>()
   const { l, langue } = useLangue()
+  const catalogueLive = useCatalogue()
 
   const destination = DESTINATIONS.find((item) => item.slug === slug)
   const episode = EPISODES.find((item) => item.slug === destination?.episodeSlug)
@@ -47,7 +48,7 @@ export default function DestinationPage() {
   }
 
   /** Passerelle vers le Shop : les pièces dont le thème rejoint celui de l'épisode. */
-  const produitsLies = BIJOUX.filter(
+  const produitsLies = catalogueLive.BIJOUX.filter(
     (bijou) =>
       episode.tags.theme?.some((theme) => bijou.culture.includes(theme)) ||
       bijou.tags.theme?.some((theme) => episode.tags.theme?.includes(theme)),

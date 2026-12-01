@@ -1,0 +1,69 @@
+/**
+ * Formes publiques partagées entre le chargeur de build (`scripts/charger-donnees.core.ts`)
+ * et le chargement API au moment de la visite (`src/api/donnees-runtime.ts`).
+ * Contrat 1.21.0 § 18.1 : souples sur les champs propres, strictes sur l'essentiel.
+ */
+import { z } from 'zod'
+
+export const imagePublique = z.object({
+  url: z.string().min(1),
+  alt: z.string(),
+  largeur: z.number().nullable(),
+  hauteur: z.number().nullable(),
+  declinaisons: z.array(z.object({ largeur: z.number(), url: z.string() })),
+})
+
+export const produit = z.looseObject({
+  type: z.enum(['bijou', 'livre']),
+  slug: z.string(),
+  nom: z.string(),
+  reference: z.string(),
+  image: imagePublique.nullable(),
+  categorie: z.object({ slug: z.string(), nom: z.string() }).nullable(),
+  // Contrat 1.10.0 § 27.1 : obligatoire côté lecture publique — un build contre une API plus
+  // ancienne s'arrête ici plutôt que de livrer un site incapable d'envoyer ses demandes.
+  varianteIds: z.array(z.string()),
+  prixAffiche: z.number().nullable(),
+  prixConfirme: z.boolean(),
+  ancienPrix: z.number().nullable(),
+  disponible: z.boolean(),
+})
+
+export const pageProduits = z.object({
+  items: z.array(produit),
+  page: z.number(),
+  totalPages: z.number(),
+})
+
+export const ficheProduit = produit.extend({
+  // La fiche du contrat (§ 27.2) porte `variantes[].id`, pas `varianteIds` : elle ne fait
+  // qu'habiller l'entrée de liste déjà collectée (`{...liste, ...fiche}`). Laisser passer
+  // l'absence ici, stricte sur la liste (exigée par le contrat).
+  varianteIds: z.array(z.string()).optional(),
+  histoire: z.string().nullable(),
+  culture: z.string().nullable(),
+  galerie: z.array(imagePublique),
+  variantes: z.array(
+    z.object({
+      id: z.string(),
+      libelle: z.string().nullable(),
+      matiere: z.string().nullable(),
+      taille: z.string().nullable(),
+      prix: z.number().nullable(),
+      ancienPrix: z.number().nullable(),
+      disponible: z.boolean(),
+    }),
+  ),
+  createur: z
+    .object({
+      slug: z.string(),
+      nom: z.string(),
+      pays: z.string().nullable(),
+      ville: z.string().nullable(),
+      bio: z.string().nullable(),
+    })
+    .nullable(),
+})
+
+export type ProduitPublic = z.infer<typeof produit>
+export type FicheProduitPublic = z.infer<typeof ficheProduit>

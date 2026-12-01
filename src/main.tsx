@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import '@/styles/globals.css'
 import App from '@/App'
 import { FournisseurLangue } from '@/i18n/FournisseurLangue'
+import { FournisseurDonneesApi } from '@/api/FournisseurDonneesApi'
 
 // `basename` attend le slash final ; une URL sans lui ferait rendre un routeur vide
 // (GitHub Pages redirige, ceinture de sécurité côté client pour les autres cas).
@@ -19,7 +20,9 @@ const racine = document.getElementById('root')!
 const app = (
   <StrictMode>
     <FournisseurLangue>
-      <App />
+      <FournisseurDonneesApi>
+        <App />
+      </FournisseurDonneesApi>
     </FournisseurLangue>
   </StrictMode>
 )
