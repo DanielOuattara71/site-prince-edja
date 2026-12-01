@@ -1,6 +1,7 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useSyncExternalStore } from 'react'
 import { useLangue } from '@/i18n/contexteLangue'
-import { cleDonnees, useDonneesApi, type EtatChargement } from '@/api/contexteDonneesApi'
+import { useMagasinDonnees } from '@/api/contexteDonneesApi'
+import { cleDonnees, type EtatChargement } from '@/api/magasinDonnees'
 import { donneesApiDisponibles, type FamilleRuntime } from '@/api/donnees-runtime'
 
 export interface FamilleApi<T> {
@@ -13,27 +14,41 @@ export interface FamilleApi<T> {
 }
 
 /**
- * Charge une famille depuis l'API au montage et au changement de langue. Une seule langue
- * est demandée à la fois : l'API publique renvoie les champs traduits dans `langue`, inutile
- * donc de charger FR et EN en parallèle. Le cache 60 s garde chaque langue séparément.
+ * Un abonnement par clé `famille:langue` : le chargement d'une autre famille ne re-rend
+ * aucun consommateur. Une seule langue demandée à la fois, l'API renvoyant les champs
+ * traduits dans `langue`.
  */
 export function useFamilleApi<T>(famille: FamilleRuntime): FamilleApi<T> {
   const { langue } = useLangue()
-  const { donnees, etat: etats, erreur, charger } = useDonneesApi()
+  const magasin = useMagasinDonnees()
+  const cle = cleDonnees(famille, langue)
+
+  const actif = useSyncExternalStore(
+    magasin.abonner,
+    () => magasin.instantane().donnees[cle] as T | undefined,
+    () => undefined,
+  )
+  const etatBrut = useSyncExternalStore(
+    magasin.abonner,
+    () => magasin.instantane().etat[cle] ?? 'initial',
+    () => 'initial' as EtatChargement,
+  )
+  const erreur = useSyncExternalStore(
+    magasin.abonner,
+    () => magasin.instantane().erreur[cle] ?? null,
+    () => null,
+  )
 
   useEffect(() => {
     if (!donneesApiDisponibles()) return
-    void charger(famille, langue)
-  }, [charger, famille, langue])
+    void magasin.charger(famille, langue)
+  }, [magasin, famille, langue])
 
   const recharger = useCallback(async () => {
     if (!donneesApiDisponibles()) return
-    await charger(famille, langue, true)
-  }, [charger, famille, langue])
+    await magasin.charger(famille, langue, true)
+  }, [magasin, famille, langue])
 
-  const cle = cleDonnees(famille, langue)
-  const actif = donnees[cle] as T | undefined
-  const etatBrut = etats[cle] ?? 'initial'
   const etat: EtatChargement =
     etatBrut === 'erreur' && actif
       ? 'pret'
@@ -44,7 +59,7 @@ export function useFamilleApi<T>(famille: FamilleRuntime): FamilleApi<T> {
   return {
     actif,
     etat: donneesApiDisponibles() ? etat : 'pret',
-    erreur: erreur[cle] ?? null,
+    erreur,
     recharger,
     source: actif ? 'api' : 'build',
   }
