@@ -12,7 +12,7 @@ export interface CatalogueLive extends CatalogueBoutique {
 /** Catalogue de la boutique : données du build d'abord, remplacées par l'API au montage. */
 export function useCatalogue(): CatalogueLive {
   const api = useFamilleApi<ProduitPublic[]>('produits')
-  const catalogue = api.fr ? assemblerCatalogue(api.fr, api.en ?? []) : CATALOGUE_BUILD
+  const catalogue = api.actif ? assemblerCatalogue(api.actif, []) : CATALOGUE_BUILD
   return {
     ...catalogue,
     etat: api.etat,

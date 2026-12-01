@@ -29,19 +29,19 @@ export function useProjets() {
   const destinations = useFamilleApi<DestinationPublique[]>('destinations')
   const archive = useFamilleApi<ArchivePublique[]>('archive')
 
-  const projetsVifs = projets.fr ? assemblerProjets(projets.fr, projets.en ?? []) : PROJETS
-  const episodesVifs = episodes.fr ? assemblerEpisodes(episodes.fr, episodes.en ?? []) : EPISODES
-  const xplore = projets.fr?.find((p) => p.slug === 'xplore-cote-divoire')
+  const projetsVifs = projets.actif ? assemblerProjets(projets.actif, []) : PROJETS
+  const episodesVifs = episodes.actif ? assemblerEpisodes(episodes.actif, []) : EPISODES
+  const xplore = projets.actif?.find((p) => p.slug === 'xplore-cote-divoire')
 
   return {
     PROJETS: projetsVifs,
     EPISODES: episodesVifs,
     EPISODES_XPLORE: xplore ? episodesVifs.filter((e) => e.projetId === xplore.id) : EPISODES_XPLORE,
-    TRAVEL_CITIES: villes.fr ? assemblerVilles(villes.fr, villes.en ?? []) : TRAVEL_CITIES,
-    DESTINATIONS: destinations.fr
-      ? versDestinations(destinations.fr, SLUGS_EPISODES)
+    TRAVEL_CITIES: villes.actif ? assemblerVilles(villes.actif, []) : TRAVEL_CITIES,
+    DESTINATIONS: destinations.actif
+      ? versDestinations(destinations.actif, SLUGS_EPISODES)
       : DESTINATIONS,
-    ARCHIVE: archive.fr ? archive.fr.map(versArchive) : ARCHIVE,
+    ARCHIVE: archive.actif ? archive.actif.map(versArchive) : ARCHIVE,
     recharger: () =>
       Promise.all([
         projets.recharger(),

@@ -4,8 +4,8 @@ import { cleDonnees, useDonneesApi, type EtatChargement } from '@/api/contexteDo
 import { donneesApiDisponibles, type FamilleRuntime } from '@/api/donnees-runtime'
 
 export interface FamilleApi<T> {
-  fr: T | undefined
-  en: T | undefined
+  /** Données dans la langue active : l'API renvoie déjà les champs traduits. */
+  actif: T | undefined
   etat: EtatChargement
   erreur: string | null
   recharger: () => Promise<void>
@@ -13,9 +13,9 @@ export interface FamilleApi<T> {
 }
 
 /**
- * Charge une famille depuis l'API au montage. Le français sert de base (SEO, repli),
- * l'anglais fournit les traductions ; les deux sont mis en cache séparément.
- * Aucun fetch si l'API n'est pas configurée ou pendant les tests de composants.
+ * Charge une famille depuis l'API au montage et au changement de langue. Une seule langue
+ * est demandée à la fois : l'API publique renvoie les champs traduits dans `langue`, inutile
+ * donc de charger FR et EN en parallèle. Le cache 60 s garde chaque langue séparément.
  */
 export function useFamilleApi<T>(famille: FamilleRuntime): FamilleApi<T> {
   const { langue } = useLangue()
@@ -23,28 +23,29 @@ export function useFamilleApi<T>(famille: FamilleRuntime): FamilleApi<T> {
 
   useEffect(() => {
     if (!donneesApiDisponibles()) return
-    void charger(famille, 'fr')
-    void charger(famille, 'en')
-  }, [charger, famille])
+    void charger(famille, langue)
+  }, [charger, famille, langue])
 
   const recharger = useCallback(async () => {
     if (!donneesApiDisponibles()) return
     await charger(famille, langue, true)
   }, [charger, famille, langue])
 
-  const cleActive = cleDonnees(famille, langue)
-  const fr = donnees[cleDonnees(famille, 'fr')] as T | undefined
-  const en = donnees[cleDonnees(famille, 'en')] as T | undefined
-  const etatBrut = etats[cleActive] ?? 'initial'
+  const cle = cleDonnees(famille, langue)
+  const actif = donnees[cle] as T | undefined
+  const etatBrut = etats[cle] ?? 'initial'
   const etat: EtatChargement =
-    etatBrut === 'erreur' && fr ? 'pret' : etatBrut === 'initial' || etatBrut === 'chargement' ? 'chargement' : etatBrut
+    etatBrut === 'erreur' && actif
+      ? 'pret'
+      : etatBrut === 'initial' || etatBrut === 'chargement'
+        ? 'chargement'
+        : etatBrut
 
   return {
-    fr,
-    en,
+    actif,
     etat: donneesApiDisponibles() ? etat : 'pret',
-    erreur: erreur[cleActive] ?? null,
+    erreur: erreur[cle] ?? null,
     recharger,
-    source: fr ? 'api' : 'build',
+    source: actif ? 'api' : 'build',
   }
 }
