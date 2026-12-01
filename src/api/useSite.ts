@@ -1,8 +1,10 @@
-import { SITE, construireSite, type IdentitePublique } from '@/acces/site'
+import { construireSite, type IdentitePublique } from '@/acces/site'
 import { useFamilleApi } from '@/api/useFamilleApi'
+import { usePhotoFixe } from '@/api/usePhotos'
 
-/** Identité du site, rafraîchie depuis `GET /site` si l'API répond. */
+/** Identité + photo d'accueil, rafraîchies depuis `/site` et `/photos-fixes`. */
 export function useSite() {
   const api = useFamilleApi<IdentitePublique>('site')
-  return api.actif ? construireSite(api.actif) : SITE
+  const heros = usePhotoFixe('accueil.heros')
+  return construireSite(api.actif ?? null, heros)
 }

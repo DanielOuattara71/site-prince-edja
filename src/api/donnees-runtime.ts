@@ -12,6 +12,7 @@ import {
   contenuPublic,
   ficheProduit,
   listeContenus,
+  listePhotosFixes,
   pageContenus,
   pageProduits,
   pageProjet,
@@ -150,7 +151,7 @@ const CHARGEURS = {
   ...Object.fromEntries(FAMILLES_CONTENUS.map((f) => [f, (l: Langue) => chargerContenus(f, l)])),
   'pages-projets': chargerPagesProjets,
   galeries: chargerGaleries,
-  'photos-fixes': async (langue: Langue) => listeContenus.parse(await lire(`/photos-fixes?langue=${langue}`)),
+  'photos-fixes': async (langue: Langue) => listePhotosFixes.parse(await lire(`/photos-fixes?langue=${langue}`)).items,
   site: async (langue: Langue) => lire(`/site?langue=${langue}`),
 } as unknown as Record<FamilleRuntime, (langue: Langue) => Promise<unknown>>
 

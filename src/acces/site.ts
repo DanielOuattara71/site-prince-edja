@@ -18,7 +18,7 @@ import {
 } from '@/data/navigation'
 import type { PageLegale } from '@/data/navigation'
 import { lireGenere, SOURCE_API } from './source'
-import { versPageLegale, type PageLegalePublique } from './adaptateurs'
+import { versPageLegale, type ImagePublique, type PageLegalePublique } from './adaptateurs'
 import type { CorpsPublie } from '@/lib/corpsRiche'
 
 /** Pages légales : le squelette parcours/résumé (`sections`) reste la référence hors mode API ;
@@ -113,8 +113,8 @@ export interface IdentitePublique {
 
 /** La maison remplit l'identité depuis l'admin. Un champ vide laisse l'actif du dépôt en place :
  *  aucun texte n'est inventé pour combler ce que l'API ne fournit pas. */
-export function construireSite(force?: IdentitePublique | null): SiteInfo {
-  const heros = photoFixe('accueil.heros')
+export function construireSite(force?: IdentitePublique | null, herosForce?: ImagePublique | null): SiteInfo {
+  const heros = herosForce !== undefined ? herosForce : photoFixe('accueil.heros')
   const identite = force ?? (SOURCE_API ? lireGenere<IdentitePublique>('site') : null)
   const deLIdentite = identite?.heroImage
   const imageHero = heros
@@ -138,17 +138,17 @@ export function construireSite(force?: IdentitePublique | null): SiteInfo {
     role: identite.role || base.role,
     signature: identite.signature || base.signature,
     manifeste: identite.manifeste || base.manifeste,
-    tagline: identite.tagline.length ? identite.tagline : base.tagline,
+    tagline: identite.tagline?.length ? identite.tagline : base.tagline,
     devise: identite.devise || base.devise,
     mission: identite.mission || base.mission,
-    bio: identite.bio.length ? identite.bio : base.bio,
+    bio: identite.bio?.length ? identite.bio : base.bio,
     email: identite.email || base.email,
     linkedin: identite.linkedin || base.linkedin,
     linkedinLabel: identite.linkedinLabel || base.linkedinLabel,
     localisation: identite.localisation || base.localisation,
-    stats: identite.stats.length
+    stats: identite.stats?.length ?? 0
       ? base.stats.map((s, index) => {
-          const d = identite.stats.find((x) => x.ordre === index + 1) ?? identite.stats[index]
+          const d = identite.stats?.find((x) => x.ordre === index + 1) ?? identite.stats?.[index]
           return {
             ...s,
             value: d?.valeur ?? s.value,

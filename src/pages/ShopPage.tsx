@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useGalerieBoutique } from '@/api/useGaleries'
+import { usePhotoFixe } from '@/api/usePhotos'
+import { srcsetFixe } from '@/acces/photos'
 import { useCatalogue } from '@/api/useCatalogue'
 import { CatalogueSquelette } from '@/components/shop/EtatsBoutique'
 import { useSeo } from '@/hooks/useSeo'
@@ -25,6 +27,9 @@ import { SectionLivres } from '@/components/shop/SectionLivres'
  * Photographie de couverture, en fond de hero.
  */
 function HeroCouverture() {
+  const bandeau = usePhotoFixe('boutique.bandeau')
+  const srcCouverture = bandeau?.url ?? visuelCouverture
+  const srcSetCouverture = bandeau ? srcsetFixe(bandeau) : visuelCouvertureSrcSet
   const [presente, setPresente] = useState(false)
   const imgRef = useRef<HTMLImageElement>(null)
 
@@ -38,8 +43,8 @@ function HeroCouverture() {
     <>
       <img
         ref={imgRef}
-        src={visuelCouverture}
-        srcSet={visuelCouvertureSrcSet}
+        src={srcCouverture}
+        srcSet={srcSetCouverture}
         sizes={visuelCouvertureSizes}
         alt=""
         onLoad={() => setPresente(true)}

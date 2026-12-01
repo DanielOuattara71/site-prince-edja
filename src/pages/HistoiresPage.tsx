@@ -14,16 +14,13 @@ import { LazyImage } from '@/components/media/LazyImage'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
 import { cn } from '@/lib/cn'
 import { img } from '@/lib/images'
-import { photoOuRepli } from '@/acces/photos'
+import { usePhotoOuRepli } from '@/api/usePhotos'
 
 /**
  * Photo du hero : l'emplacement « Histoires — bandeau », assigné dans Médiathèque › Sur le site.
  * Repli sur le panorama historique tant que la maison n'a pas choisi d'autre visuel.
  */
-const HERO_HISTOIRES = photoOuRepli(
-  'histoires.bandeau',
-  img(`images/hero/contemplation-sur-la-vallee-doree.jpg`),
-)
+
 
 /**
  * Filtres : les catégories de projets créées dans l'admin, visibles et non vides (règle du
@@ -100,6 +97,10 @@ function CarteProjet({ projet }: { projet: Projet }) {
 
 export default function HistoiresPage() {
   const { t, l, langue } = useLangue()
+  const HERO_HISTOIRES = usePhotoOuRepli(
+    'histoires.bandeau',
+    img(`images/hero/contemplation-sur-la-vallee-doree.jpg`),
+  )
   const { PROJETS } = useProjets()
   const categoriesProjets = useMemo(
     () => categoriesAffichees('projet', PROJETS.map((projet) => projet.categorie)),

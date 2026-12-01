@@ -8,7 +8,7 @@ import { Container } from '@/components/layout/Container'
 import { Reveal } from '@/components/motion/Reveal'
 import { Stagger } from '@/components/motion/Stagger'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
-import { photoOuRepli } from '@/acces/photos'
+import { usePhotoOuRepli } from '@/api/usePhotos'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import { Audience } from '@/components/sections/about/Audience'
@@ -53,7 +53,7 @@ export default function AboutPage() {
     description:
       'Parcours, mission, audience, offres et collaborations de Prince Edja : briser les clichés, préserver la mémoire et faire du tourisme un pont entre les peuples.',
   })
-  const portrait = photoOuRepli(
+  const portrait = usePhotoOuRepli(
     'apropos.portrait',
     img(`images/a-propos/portrait-edja.jpg`),
   )

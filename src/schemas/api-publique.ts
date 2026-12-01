@@ -32,6 +32,17 @@ export const pageContenus = z.object({
 
 export const listeContenus = z.object({ items: z.array(contenuPublic) })
 
+/** Emplacement photo fixe (§ 22.4). */
+export const photoFixe = z.object({
+  cle: z.string(),
+  libelle: z.string(),
+  formatConseille: z.string().nullable(),
+  image: imagePublique.nullable(),
+})
+
+export const listePhotosFixes = z.object({ items: z.array(photoFixe) })
+
+
 /** Page complète d'un projet (contrat 1.15.0 § 32.4), déjà assemblée par l'API. */
 export const pageProjet = z.object({
   projet: contenuPublic,

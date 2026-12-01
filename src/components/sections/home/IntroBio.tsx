@@ -1,5 +1,5 @@
 import { SITE } from '@/acces/site'
-import { photoOuRepli } from '@/acces/photos'
+import { usePhotoOuRepli } from '@/api/usePhotos'
 import { Container } from '@/components/layout/Container'
 import { Section } from '@/components/layout/Section'
 import { Reveal } from '@/components/motion/Reveal'
@@ -19,7 +19,7 @@ import { img } from '@/lib/images'
  * tant que rien n'a été assigné (aucune image inventée).
  */
 export function IntroBio() {
-  const portrait = photoOuRepli('accueil.portrait', img(`images/a-propos/portrait-edja.jpg`))
+  const portrait = usePhotoOuRepli('accueil.portrait', img(`images/a-propos/portrait-edja.jpg`))
 
   return (
     <Section tone="light">
