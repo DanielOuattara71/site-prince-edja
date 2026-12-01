@@ -61,6 +61,6 @@ export function useFamilleApi<T>(famille: FamilleRuntime): FamilleApi<T> {
     etat: donneesApiDisponibles() ? etat : 'pret',
     erreur,
     recharger,
-    source: actif ? 'api' : 'build',
+    source: actif !== undefined ? 'api' : 'build',
   }
 }

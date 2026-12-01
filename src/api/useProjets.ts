@@ -29,19 +29,19 @@ export function useProjets() {
   const destinations = useFamilleApi<DestinationPublique[]>('destinations')
   const archive = useFamilleApi<ArchivePublique[]>('archive')
 
-  const projetsVifs = projets.actif ? assemblerProjets(projets.actif, []) : PROJETS
-  const episodesVifs = episodes.actif ? assemblerEpisodes(episodes.actif, []) : EPISODES
+  const projetsVifs = projets.actif?.length ? assemblerProjets(projets.actif, []) : PROJETS
+  const episodesVifs = episodes.actif?.length ? assemblerEpisodes(episodes.actif, []) : EPISODES
   const xplore = projets.actif?.find((p) => p.slug === 'xplore-cote-divoire')
 
   return {
     PROJETS: projetsVifs,
     EPISODES: episodesVifs,
     EPISODES_XPLORE: xplore ? episodesVifs.filter((e) => e.projetId === xplore.id) : EPISODES_XPLORE,
-    TRAVEL_CITIES: villes.actif ? assemblerVilles(villes.actif, []) : TRAVEL_CITIES,
-    DESTINATIONS: destinations.actif
+    TRAVEL_CITIES: villes.actif?.length ? assemblerVilles(villes.actif, []) : TRAVEL_CITIES,
+    DESTINATIONS: destinations.actif?.length
       ? versDestinations(destinations.actif, SLUGS_EPISODES)
       : DESTINATIONS,
-    ARCHIVE: archive.actif ? archive.actif.map(versArchive) : ARCHIVE,
+    ARCHIVE: archive.actif?.length ? archive.actif.map(versArchive) : ARCHIVE,
     recharger: () =>
       Promise.all([
         projets.recharger(),
