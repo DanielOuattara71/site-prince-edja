@@ -3,7 +3,8 @@ import { Link, NavLink, useLocation } from 'react-router'
 import { Menu, X, ShoppingBag } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { ACHAT_ACTIF, usePanier } from '@/lib/panier-contexte'
-import { isDarkTop, SITE, NAV_PRINCIPALE } from '@/acces/site'
+import { isDarkTop, NAV_PRINCIPALE } from '@/acces/site'
+import { useSite } from '@/api/useSite'
 import type { EntreeNav } from '@/acces/site'
 import { replayIntro } from '@/lib/motion'
 import { useScrollDirection } from '@/hooks/useScrollDirection'
@@ -18,6 +19,7 @@ import { LangueSwitcher } from '@/components/layout/LangueSwitcher'
 import { CtaTravailler } from '@/components/layout/CtaTravailler'
 
 export function Header() {
+  const SITE = useSite()
   const { nombre } = usePanier()
   const [menuOpen, setMenuOpen] = useState(false)
   const [groupeOuvert, setGroupeOuvert] = useState<string | null>(null)

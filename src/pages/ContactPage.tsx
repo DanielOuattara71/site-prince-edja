@@ -2,7 +2,7 @@ import { txt } from '@/lib/texteLangue'
 import { useEffect, useRef, useState } from 'react'
 import { CONTACT_MOTIFS } from '@/acces/preuves'
 import { usePreuves } from '@/api/usePreuves'
-import { SITE } from '@/acces/site'
+import { useSite } from '@/api/useSite'
 import { useSeo } from '@/hooks/useSeo'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
@@ -23,6 +23,7 @@ type FormStatus = 'idle' | 'sending' | 'success' | 'error' | 'messagerie'
 
 function ContactForm() {
   const { t, langue } = useLangue()
+  const SITE = useSite()
   const formRef = useRef<HTMLFormElement>(null)
   const succesRef = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<FormStatus>('idle')
@@ -147,6 +148,7 @@ function ContactForm() {
 
 export default function ContactPage() {
   const { langue } = useLangue()
+  const SITE = useSite()
   const { UNIVERS } = usePreuves()
   useSeo({
     title: 'Contact · Prince Edja',
