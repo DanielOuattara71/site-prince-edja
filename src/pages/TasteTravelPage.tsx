@@ -1,4 +1,5 @@
-import { PROJETS, TRAVEL_CITIES, TRAVEL_PARTNERS, TRAVEL_PROGRAMME } from '@/acces/projets'
+import { TRAVEL_PARTNERS, TRAVEL_PROGRAMME } from '@/acces/projets'
+import { useProjets } from '@/api/useProjets'
 import { SITE } from '@/acces/site'
 import { useSeo } from '@/hooks/useSeo'
 import { Section } from '@/components/layout/Section'
@@ -14,9 +15,10 @@ import { CityCard } from '@/components/cards/CityCard'
 import { AfricanPattern } from '@/components/motifs/AfricanPattern'
 import { couvertureProjet } from '@/lib/visuels'
 
-const PROJET_TASTE = PROJETS.find((projet) => projet.slug === 'taste-and-travel')
 
 export default function TasteTravelPage() {
+  const { PROJETS, TRAVEL_CITIES } = useProjets()
+  const PROJET_TASTE = PROJETS.find((projet) => projet.slug === 'taste-and-travel')
   useSeo({
     title: 'Taste & Travel · Prince Edja',
     description:

@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router'
-import { DESTINATIONS, EPISODES } from '@/acces/projets'
+import { useProjets } from '@/api/useProjets'
 import { useCatalogue } from '@/api/useCatalogue'
 import { useSeo } from '@/hooks/useSeo'
 
@@ -16,6 +16,7 @@ import { LazyImage } from '@/components/media/LazyImage'
 export default function DestinationPage() {
   const { slug } = useParams<{ slug: string }>()
   const { l, langue } = useLangue()
+  const { DESTINATIONS, EPISODES } = useProjets()
   const catalogueLive = useCatalogue()
 
   const destination = DESTINATIONS.find((item) => item.slug === slug)

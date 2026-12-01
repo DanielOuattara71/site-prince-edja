@@ -41,7 +41,7 @@ export type { Fiabilite, EntreeArchive } from '@/data/archive'
 export { default as coteIvoire } from '@/data/geo/cote-ivoire.json'
 
 const EPISODES_API = SOURCE_API ? lireGenere<EpisodePublic[]>('episodes') : []
-const SLUGS_EPISODES = new Map(EPISODES_API.map((e) => [e.id, versEpisode(e).slug]))
+export const SLUGS_EPISODES = new Map(EPISODES_API.map((e) => [e.id, versEpisode(e).slug]))
 
 /**
  * Chemin du site de chaque contenu liable, pour les `CibleInterne` de type `contenu`. Les produits
@@ -58,17 +58,16 @@ function chemins(): CheminsContenus {
   }
 }
 
-const EPISODES_FR: Episode[] = SOURCE_API ? EPISODES_API.map(versEpisode) : EPISODES_DEPART
-
-/** Version anglaise des épisodes, si chargée ; alignée par slug ; repli FR au runtime. */
-const EPISODES_EN: Episode[] = SOURCE_API
-  ? (lireGenereEn<EpisodePublic[]>('episodes') ?? []).map(versEpisode)
-  : []
-
-export const EPISODES: Episode[] = EPISODES_FR.map((e) => {
-  const en = EPISODES_EN.find((x) => x.slug === e.slug)
-  return { ...e, titreEn: en?.titre ?? null, pitchEn: en?.pitch ?? null }
-})
+export function assemblerEpisodes(fr: EpisodePublic[], en: EpisodePublic[]): Episode[] {
+  const traduit = en.map(versEpisode)
+  return fr.map(versEpisode).map((e) => {
+    const trouve = traduit.find((x) => x.slug === e.slug)
+    return { ...e, titreEn: trouve?.titre ?? null, pitchEn: trouve?.pitch ?? null }
+  })
+}
+export const EPISODES: Episode[] = SOURCE_API
+  ? assemblerEpisodes(EPISODES_API, lireGenereEn<EpisodePublic[]>('episodes') ?? [])
+  : EPISODES_DEPART
 
 /** Id du projet X'PLORE Côte d'Ivoire (chez le client) : /xplore n'indexe que ses épisodes. */
 export const EPISODES_XPLORE: Episode[] = (() => {
@@ -85,45 +84,34 @@ export function episodesDuProjet(projetId: string | null | undefined): Episode[]
     .sort((a, b) => a.numero.localeCompare(b.numero, 'fr'))
 }
 
-const PROJETS_FR: Projet[] = SOURCE_API
-  ? (() => {
-      const liens = chemins()
-      return lireGenere<ProjetPublic[]>('projets').map((p) =>
-        versProjet(p, liens, { routeParDefaut: `/projets/${p.slug}` }),
-      )
-    })()
+export function assemblerProjets(fr: ProjetPublic[], en: ProjetPublic[]): Projet[] {
+  const liens = chemins()
+  const convertir = (p: ProjetPublic) =>
+    versProjet(p, liens, { routeParDefaut: `/projets/${p.slug}` })
+  const traduit = en.map(convertir)
+  return fr.map(convertir).map((p) => {
+    const trouve = traduit.find((x) => x.slug === p.slug) ?? traduit.find((x) => x.titre === p.titre)
+    return { ...p, titreEn: trouve?.titre ?? null, accrocheEn: trouve?.accroche ?? null }
+  })
+}
+export const PROJETS: Projet[] = SOURCE_API
+  ? assemblerProjets(lireGenere<ProjetPublic[]>('projets'), lireGenereEn<ProjetPublic[]>('projets') ?? [])
   : PROJETS_DEPART
-
-/** Version anglaise des projets, si chargée ; alignée par slug ; repli FR au runtime. */
-const PROJETS_EN: Projet[] = SOURCE_API
-  ? (() => {
-      const liens = chemins()
-      return (lireGenereEn<ProjetPublic[]>('projets') ?? []).map((p) =>
-        versProjet(p, liens, { routeParDefaut: `/projets/${p.slug}` }),
-      )
-    })()
-  : []
-
-export const PROJETS: Projet[] = PROJETS_FR.map((p) => {
-  const en = PROJETS_EN.find((x) => x.slug === p.slug) ?? PROJETS_EN.find((x) => x.titre === p.titre)
-  return { ...p, titreEn: en?.titre ?? null, accrocheEn: en?.accroche ?? null }
-})
 
 export const DESTINATIONS: Destination[] = SOURCE_API
   ? versDestinations(lireGenere<DestinationPublique[]>('destinations'), SLUGS_EPISODES)
   : DESTINATIONS_DEPART
 
-const VILLES_FR: TravelCity[] = SOURCE_API
-  ? lireGenere<VillePublic[]>('villes').map(versVille)
+export function assemblerVilles(fr: VillePublic[], en: VillePublic[]): TravelCity[] {
+  const traduit = en.map(versVille)
+  return fr.map(versVille).map((v) => {
+    const trouve = traduit.find((x) => x.nom === v.nom)
+    return { ...v, intentionEn: trouve?.intention ?? null }
+  })
+}
+export const TRAVEL_CITIES: TravelCity[] = SOURCE_API
+  ? assemblerVilles(lireGenere<VillePublic[]>('villes'), lireGenereEn<VillePublic[]>('villes') ?? [])
   : TRAVEL_CITIES_DEPART
-const VILLES_EN: TravelCity[] = SOURCE_API
-  ? (lireGenereEn<VillePublic[]>('villes') ?? []).map(versVille)
-  : []
-
-export const TRAVEL_CITIES: TravelCity[] = VILLES_FR.map((v) => {
-  const en = VILLES_EN.find((x) => x.nom === v.nom)
-  return { ...v, intentionEn: en?.intention ?? null }
-})
 
 export const ARCHIVE: EntreeArchive[] = SOURCE_API
   ? lireGenere<ArchivePublique[]>('archive').map(versArchive)
@@ -139,13 +127,38 @@ export interface PageProjet {
   partenaires: Partenaire[]
 }
 
-interface PageProjetPublique {
+export interface PageProjetPublique {
   projet: ProjetPublic
   episodes: EpisodePublic[]
   destinations: DestinationPublique[]
   villes: VillePublic[]
   entrees: ArchivePublique[]
   partenaires: PartenairePublic[]
+}
+
+/** Assemblage commun au build et au runtime API : la page FR reçoit les traductions EN déjà chargées. */
+export function assemblerPageProjet(
+  page: PageProjetPublique,
+  slug: string,
+  en?: Projet,
+): PageProjet {
+  const liens = chemins()
+  return {
+    projet: {
+      ...versProjet(page.projet, liens, { routeParDefaut: `/projets/${slug}` }),
+      titreEn: en?.titreEn ?? null,
+      accrocheEn: en?.accrocheEn ?? null,
+    },
+    // L'API trie par modification ; l'album d'une série se lit par numéro (E01, E02…).
+    episodes: page.episodes
+      .map(versEpisode)
+      .slice()
+      .sort((a, b) => a.numero.localeCompare(b.numero, 'fr')),
+    destinations: versDestinations(page.destinations, SLUGS_EPISODES),
+    villes: page.villes.map(versVille),
+    entrees: page.entrees.map(versArchive),
+    partenaires: page.partenaires.map(versPartenaire),
+  }
 }
 
 /**
@@ -158,26 +171,7 @@ export function pageProjet(slug: string): PageProjet | null {
     const pages = lireGenere<Record<string, PageProjetPublique>>('pages-projets')
     const page = pages[slug]
     if (!page) return null
-    const liens = chemins()
-    // La page assemblée est chargée en français : on lui adjoint les traductions EN
-    // déjà chargées pour la liste, sans jamais inventer de contenu manquant.
-    const en = PROJETS.find((p) => p.slug === slug)
-    return {
-      projet: {
-        ...versProjet(page.projet, liens, { routeParDefaut: `/projets/${slug}` }),
-        titreEn: en?.titreEn ?? null,
-        accrocheEn: en?.accrocheEn ?? null,
-      },
-      // L'API trie par modification ; l'album d'une série se lit par numéro (E01, E02…).
-      episodes: page.episodes
-        .map(versEpisode)
-        .slice()
-        .sort((a, b) => a.numero.localeCompare(b.numero, 'fr')),
-      destinations: versDestinations(page.destinations, SLUGS_EPISODES),
-      villes: page.villes.map(versVille),
-      entrees: page.entrees.map(versArchive),
-      partenaires: page.partenaires.map(versPartenaire),
-    }
+    return assemblerPageProjet(page, slug, PROJETS.find((p) => p.slug === slug))
   } catch {
     // Un build de démonstration peut précéder le chargement des pages : la route répond 404.
     return null

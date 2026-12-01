@@ -1,6 +1,7 @@
 import { txt } from '@/lib/texteLangue'
 import { useEffect, useRef, useState } from 'react'
-import { CONTACT_MOTIFS, UNIVERS } from '@/acces/preuves'
+import { CONTACT_MOTIFS } from '@/acces/preuves'
+import { usePreuves } from '@/api/usePreuves'
 import { SITE } from '@/acces/site'
 import { useSeo } from '@/hooks/useSeo'
 import { Section } from '@/components/layout/Section'
@@ -146,6 +147,7 @@ function ContactForm() {
 
 export default function ContactPage() {
   const { langue } = useLangue()
+  const { UNIVERS } = usePreuves()
   useSeo({
     title: 'Contact · Prince Edja',
     description:

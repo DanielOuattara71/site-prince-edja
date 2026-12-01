@@ -1,5 +1,7 @@
 import { useParams } from 'react-router'
-import { ARTICLES } from '@/acces/journal'
+import { useArticles } from '@/api/useArticles'
+import { useLangue } from '@/i18n/contexteLangue'
+import { txt } from '@/lib/texteLangue'
 import { useSeo } from '@/hooks/useSeo'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
@@ -14,13 +16,17 @@ import { CorpsRiche } from '@/lib/corpsRiche'
 
 export default function ArticlePage() {
   const { slug } = useParams<{ slug: string }>()
-  const article = ARTICLES.find((item) => item.slug === slug)
+  const { langue } = useLangue()
+  const { articles } = useArticles()
+  const article = articles.find((item) => item.slug === slug)
+  const titre = article ? txt(article, 'titre', langue) : ''
+  const extrait = article ? txt(article, 'extrait', langue) : ''
 
   useSeo({
     title: article
-      ? `${article.titre} · Journal · Prince Edja`
+      ? `${titre} · Journal · Prince Edja`
       : 'Article introuvable · Journal · Prince Edja',
-    description: article?.extrait,
+    description: extrait || undefined,
     // Les sept articles de ce déploiement sont « à venir » : les indexer promettrait
     // une lecture impossible. La page reste consultable et entrera dans l'index dès
     // que `statut` passera à « publié », sans changer une ligne ici.
@@ -32,18 +38,18 @@ export default function ArticlePage() {
       ? {
           '@context': 'https://schema.org',
           '@type': 'Article',
-          headline: article.titre,
-          description: article.extrait,
+          headline: titre,
+          description: extrait,
           articleSection: article.categorie,
           datePublished: article.date,
-          inLanguage: 'fr',
+          inLanguage: langue,
           author: { '@type': 'Person', name: 'Prince Edja' },
         }
       : null,
   )
 
   const lies = article
-    ? ARTICLES.filter(
+    ? articles.filter(
         (autre) =>
           autre.slug !== article.slug &&
           (autre.categorie === article.categorie ||
@@ -69,12 +75,12 @@ export default function ArticlePage() {
     <>
       <Section tone="light" padded={false} className="pt-32 pb-20 lg:pt-44 lg:pb-28">
         <Container className="max-w-3xl space-y-8">
-          <Breadcrumb titreFinal={article.titre} />
+          <Breadcrumb titreFinal={titre} />
 
           <div className="space-y-4">
             <Eyebrow>{article.categorie}</Eyebrow>
-            <h1 className="font-display uppercase text-display-lg text-balance">{article.titre}</h1>
-            <p className="text-body-lg text-ink-500">{article.extrait}</p>
+            <h1 className="font-display uppercase text-display-lg text-balance">{titre}</h1>
+            <p className="text-body-lg text-ink-500">{extrait}</p>
             {(article.date || article.lecture) && (
               <p className="text-caption text-ink-500">
                 {[

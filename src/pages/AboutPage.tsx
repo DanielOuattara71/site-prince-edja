@@ -1,7 +1,7 @@
 import { txt } from '@/lib/texteLangue'
 import { useLangue } from '@/i18n/contexteLangue'
 import { SITE } from '@/acces/site'
-import { DISTINCTIONS, MILESTONES } from '@/acces/preuves'
+import { usePreuves } from '@/api/usePreuves'
 import { useSeo } from '@/hooks/useSeo'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
@@ -47,6 +47,7 @@ const SOMMAIRE = [
 
 export default function AboutPage() {
   const { langue } = useLangue()
+  const { DISTINCTIONS, MILESTONES } = usePreuves()
   useSeo({
     title: 'À propos · Prince Edja',
     description:

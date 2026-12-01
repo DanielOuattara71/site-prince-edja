@@ -8,11 +8,36 @@
  */
 import { adresseApi } from '@/lib/formulaire'
 import type { Langue } from '@/i18n/dictionnaire'
-import { ficheProduit, pageProduits, type ProduitPublic } from '@/schemas/api-publique'
+import {
+  contenuPublic,
+  ficheProduit,
+  listeContenus,
+  pageContenus,
+  pageProduits,
+  pageProjet,
+  type ProduitPublic,
+} from '@/schemas/api-publique'
 
 const TTL_MS = 60_000
 
-export type FamilleRuntime = 'produits'
+export type FamilleRuntime =
+  | 'produits'
+  | 'articles'
+  | 'episodes'
+  | 'projets'
+  | 'destinations'
+  | 'presse'
+  | 'distinctions'
+  | 'jalons'
+  | 'partenaires'
+  | 'offres'
+  | 'villes'
+  | 'archive'
+  | 'univers'
+  | 'pages-projets'
+  | 'galeries'
+  | 'photos-fixes'
+  | 'site'
 
 const cache = new Map<string, { valeur: unknown; expire: number }>()
 const enCours = new Map<string, Promise<unknown>>()
@@ -51,9 +76,82 @@ async function chargerProduits(langue: Langue): Promise<ProduitPublic[]> {
   )
 }
 
-const CHARGEURS: Record<FamilleRuntime, (langue: Langue) => Promise<unknown>> = {
-  produits: chargerProduits,
+async function chargerContenus(famille: string, langue: Langue): Promise<unknown[]> {
+  const items: unknown[] = []
+  for (let page = 1; ; page += 1) {
+    const lot = pageContenus.parse(
+      await lire(`/contenus/${famille}?langue=${langue}&pageSize=100&page=${page}`),
+    )
+    items.push(...lot.items)
+    if (items.length >= lot.total || lot.items.length === 0) break
+  }
+  // La liste d'articles ne porte pas le corps : la fiche seule le contient (§ 18.1).
+  if (famille === 'articles') {
+    return Promise.all(
+      items.map(async (item) => {
+        const objet = contenuPublic.parse(item)
+        if (!objet.slug) return objet
+        return {
+          ...objet,
+          ...contenuPublic.parse(
+            await lire(`/contenus/articles/${encodeURIComponent(objet.slug)}?langue=${langue}`),
+          ),
+        }
+      }),
+    )
+  }
+  return items
 }
+
+async function chargerPagesProjets(langue: Langue): Promise<Record<string, unknown>> {
+  const projets = (await chargerContenus('projets', langue)) as Array<{ slug?: string | null }>
+  const pages: Record<string, unknown> = {}
+  await Promise.all(
+    projets.map(async (projet) => {
+      if (!projet.slug) return
+      pages[projet.slug] = pageProjet.parse(
+        await lire(`/projets/${encodeURIComponent(projet.slug)}/page?langue=${langue}`),
+      )
+    }),
+  )
+  return pages
+}
+
+async function chargerGaleries(langue: Langue): Promise<Record<string, unknown>> {
+  const galeries: Record<string, unknown> = {}
+  await Promise.all(
+    ['accueil', 'boutique'].map(async (emplacement) => {
+      galeries[emplacement] = listeContenus.parse(
+        await lire(`/galeries?emplacement=${emplacement}&langue=${langue}`),
+      )
+    }),
+  )
+  return galeries
+}
+
+const FAMILLES_CONTENUS = [
+  'articles',
+  'episodes',
+  'projets',
+  'destinations',
+  'presse',
+  'distinctions',
+  'jalons',
+  'partenaires',
+  'offres',
+  'villes',
+  'archive',
+  'univers',
+] as const
+
+const CHARGEURS = {
+  produits: chargerProduits,
+  ...Object.fromEntries(FAMILLES_CONTENUS.map((f) => [f, (l: Langue) => chargerContenus(f, l)])),
+  'pages-projets': chargerPagesProjets,
+  galeries: chargerGaleries,
+  'photos-fixes': async (langue: Langue) => listeContenus.parse(await lire(`/photos-fixes?langue=${langue}`)),
+  site: async (langue: Langue) => lire(`/site?langue=${langue}`),
+} as unknown as Record<FamilleRuntime, (langue: Langue) => Promise<unknown>>
 
 /** Données live d'une famille, ou `null` si l'API n'est pas configurée. */
 export function donneesApiDisponibles(): boolean {

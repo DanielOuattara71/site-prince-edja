@@ -1,10 +1,9 @@
-import { ARCHIVE, NAVIGATION_ARCHIVE } from '@/acces/projets'
+import { NAVIGATION_ARCHIVE } from '@/acces/projets'
 import { libelleFiabilite } from '@/lib/fiabilite'
-import { PROJETS } from '@/acces/projets'
+import { useProjets } from '@/api/useProjets'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
 import { couvertureProjet } from '@/lib/visuels'
 
-const PROJET_ARCHIVE = PROJETS.find((projet) => projet.slug === 'archive-dafrique')
 import { useSeo } from '@/hooks/useSeo'
 import { useLangue } from '@/i18n/contexteLangue'
 import { Section } from '@/components/layout/Section'
@@ -15,6 +14,8 @@ import { Stagger } from '@/components/motion/Stagger'
 import { Button } from '@/components/ui/Button'
 
 export default function ArchivePage() {
+  const { ARCHIVE, PROJETS } = useProjets()
+  const PROJET_ARCHIVE = PROJETS.find((projet) => projet.slug === 'archive-dafrique')
   const { l } = useLangue()
 
   useSeo({

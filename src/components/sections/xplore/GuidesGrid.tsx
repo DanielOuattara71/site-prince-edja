@@ -1,4 +1,5 @@
-import { EPISODES_XPLORE } from '@/acces/projets'
+import { EPISODES_XPLORE as EPISODES_BUILD } from '@/acces/projets'
+import { useProjets } from '@/api/useProjets'
 import type { Episode } from '@/types'
 import { Container } from '@/components/layout/Container'
 import { Reveal } from '@/components/motion/Reveal'
@@ -6,14 +7,20 @@ import { PdfCard } from '@/components/ui/PdfCard'
 import { useLangue } from '@/i18n/contexteLangue'
 
 export function GuidesGrid() {
-  const guides = EPISODES_XPLORE.filter((episode) => episode.guide)
   // Les guides viennent de l'admin : sans aucun PDF livré, pas de titre au-dessus du vide.
-  // Le hook de langue reste dans l'enfant : ce cas vide ne monte aucun composant traduit.
-  if (guides.length === 0) return null
-  return <GuidesGridContenu guides={guides} />
+  // Le contrôle reste sur les données du build pour ne monter aucun hook inutile.
+  if (EPISODES_BUILD.every((episode) => !episode.guide)) return null
+  return <GuidesGridContenu />
 }
 
-function GuidesGridContenu({ guides }: { guides: Episode[] }) {
+function GuidesGridContenu() {
+  const { EPISODES_XPLORE } = useProjets()
+  const guides = EPISODES_XPLORE.filter((episode) => episode.guide)
+  if (guides.length === 0) return null
+  return <GuidesGridCorps guides={guides} />
+}
+
+function GuidesGridCorps({ guides }: { guides: Episode[] }) {
   const { l } = useLangue()
 
   return (

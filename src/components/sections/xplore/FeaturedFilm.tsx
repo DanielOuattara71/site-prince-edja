@@ -1,4 +1,4 @@
-import { EPISODES_XPLORE } from '@/acces/projets'
+import { useProjets } from '@/api/useProjets'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Reveal } from '@/components/motion/Reveal'
@@ -9,6 +9,7 @@ import { useLangue } from '@/i18n/contexteLangue'
 
 export function FeaturedFilm() {
   const { l, langue } = useLangue()
+  const { EPISODES_XPLORE } = useProjets()
   const featured = EPISODES_XPLORE[0]
   const titre = langue === 'en' && featured.titreEn ? featured.titreEn : featured.titre
   const pitch = langue === 'en' && featured.pitchEn ? featured.pitchEn : featured.pitch

@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { useSeo, useJsonLd } from '@/hooks/useSeo'
-import { EPISODES } from '@/acces/projets'
+import { useProjets } from '@/api/useProjets'
 import { libelleTag } from '@/acces/tags'
 import { useLangue } from '@/i18n/contexteLangue'
 import { Section } from '@/components/layout/Section'
@@ -20,6 +20,7 @@ import { Reveal } from '@/components/motion/Reveal'
 
 export default function EpisodeDetailPage() {
   const { slug } = useParams<{ slug: string }>()
+  const { EPISODES } = useProjets()
   const episode = EPISODES.find((item) => item.slug === slug)
   const { t, l, langue } = useLangue()
   const titre = episode

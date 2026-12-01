@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
-import { PROJETS, type Projet } from '@/acces/projets'
+import { type Projet } from '@/acces/projets'
+import { useProjets } from '@/api/useProjets'
 import { categoriesAffichees } from '@/lib/categories'
 import { useSeo } from '@/hooks/useSeo'
 import { useLangue } from '@/i18n/contexteLangue'
@@ -29,10 +30,6 @@ const HERO_HISTOIRES = photoOuRepli(
  * client, 06/11/2026). Elles remplacent les sept filtres écrits en dur et leurs correspondances
  * à la main (format, thème, statut mêlés).
  */
-const CATEGORIES_PROJETS = categoriesAffichees(
-  'projet',
-  PROJETS.map((projet) => projet.categorie),
-)
 
 function CarteProjet({ projet }: { projet: Projet }) {
   const { l, langue } = useLangue()
@@ -103,6 +100,11 @@ function CarteProjet({ projet }: { projet: Projet }) {
 
 export default function HistoiresPage() {
   const { t, l, langue } = useLangue()
+  const { PROJETS } = useProjets()
+  const categoriesProjets = useMemo(
+    () => categoriesAffichees('projet', PROJETS.map((projet) => projet.categorie)),
+    [PROJETS],
+  )
   const [filtre, setFiltre] = useState<string | null>(null)
 
   useSeo({
@@ -239,7 +241,7 @@ export default function HistoiresPage() {
             >
               {l({ fr: 'Tous les projets', en: 'All projects' })}
             </button>
-            {CATEGORIES_PROJETS.map(({ nom }) => (
+            {categoriesProjets.map(({ nom }) => (
               <button
                 key={nom}
                 type="button"

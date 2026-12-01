@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EPISODES_XPLORE } from '@/acces/projets'
+import { useProjets } from '@/api/useProjets'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Stagger } from '@/components/motion/Stagger'
@@ -11,6 +11,7 @@ import { useLangue } from '@/i18n/contexteLangue'
 
 export function FilmsList() {
   const { l, langue } = useLangue()
+  const { EPISODES_XPLORE } = useProjets()
   const [activeImage, setActiveImage] = useState<string | null>(null)
 
   return (

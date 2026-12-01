@@ -1,22 +1,31 @@
 import { createContext, useContext } from 'react'
 import type { Langue } from '@/i18n/dictionnaire'
-import type { ProduitPublic } from '@/schemas/api-publique'
+import type { FamilleRuntime } from '@/api/donnees-runtime'
 
 export type EtatChargement = 'initial' | 'chargement' | 'pret' | 'erreur'
 
+const cle = (famille: FamilleRuntime, langue: Langue) => `${famille}:${langue}`
+
 export interface ContexteDonneesApi {
-  produits: Partial<Record<Langue, ProduitPublic[]>>
-  etat: Partial<Record<Langue, EtatChargement>>
-  erreur: Partial<Record<Langue, string | null>>
-  charger: (langue: Langue, forcer?: boolean) => Promise<void>
+  donnees: Record<string, unknown>
+  etat: Record<string, EtatChargement>
+  erreur: Record<string, string | null>
+  charger: (famille: FamilleRuntime, langue: Langue, forcer?: boolean) => Promise<void>
 }
 
 export const ContexteDonneesApi = createContext<ContexteDonneesApi | null>(null)
 
-export function useDonneesApi(): ContexteDonneesApi {
-  const contexte = useContext(ContexteDonneesApi)
-  if (!contexte) {
-    throw new Error('useDonneesApi doit être utilisé dans <FournisseurDonneesApi>')
-  }
-  return contexte
+/** Sans fournisseur (tests de composants, rendu isolé), on retombe sur les données du build :
+ *  aucun fetch, aucun état de chargement — jamais une page vide à cause d'un contexte absent. */
+const CONTEXTE_REPLI: ContexteDonneesApi = {
+  donnees: {},
+  etat: {},
+  erreur: {},
+  charger: async () => {},
 }
+
+export function useDonneesApi(): ContexteDonneesApi {
+  return useContext(ContexteDonneesApi) ?? CONTEXTE_REPLI
+}
+
+export { cle as cleDonnees }

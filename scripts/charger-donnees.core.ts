@@ -9,19 +9,9 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { z } from 'zod'
-import { ficheProduit, imagePublique, pageProduits, produit } from '../src/schemas/api-publique.ts'
+import { contenuPublic, ficheProduit, imagePublique, pageProduits, pageProjet, produit } from '../src/schemas/api-publique.ts'
 
 // --- Formes attendues (contrat § 18.1) : souples sur les champs propres, strictes sur l'essentiel ---
-
-/** Un contenu public : son identifiant, sa traduction dans la langue, aucun champ interne. */
-const contenuPublic = z.looseObject({
-  id: z.string(),
-  slug: z.string().nullable().optional(),
-  traduction: z.record(z.string(), z.unknown()).nullable().optional(),
-  image: imagePublique.nullable().optional(),
-  statut: z.never().optional(),
-  champsAFournir: z.never().optional(),
-})
 
 const page = <T extends z.ZodType>(element: T) =>
   z.object({
@@ -30,16 +20,6 @@ const page = <T extends z.ZodType>(element: T) =>
     pageSize: z.number(),
     total: z.number(),
   })
-
-/** Page complète d'un projet (contrat 1.15.0 § 32.4), déjà assemblée par l'API. */
-const pageProjet = z.object({
-  projet: contenuPublic,
-  episodes: z.array(contenuPublic),
-  destinations: z.array(contenuPublic),
-  villes: z.array(contenuPublic),
-  entrees: z.array(contenuPublic),
-  partenaires: z.array(contenuPublic),
-})
 
 const categorie = z.object({ slug: z.string(), nom: z.string(), compte: z.number() })
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ARTICLES } from '@/acces/journal'
+import { useArticles } from '@/api/useArticles'
 import { categoriesAffichees } from '@/lib/categories'
 import { cn } from '@/lib/cn'
 import { useSeo } from '@/hooks/useSeo'
@@ -13,6 +13,7 @@ import { AfricanPattern } from '@/components/motifs/AfricanPattern'
 import { useLangue } from '@/i18n/contexteLangue'
 
 export default function JournalPage() {
+  const { articles } = useArticles()
   const { langue, t } = useLangue()
   const en = langue === 'en'
   useSeo({
@@ -23,14 +24,14 @@ export default function JournalPage() {
 
   const [filtre, setFiltre] = useState<string | null>(null)
 
-  const [featured] = ARTICLES
+  const [featured] = articles
   // La une est filtrée avec les autres. L'exclure de la liste affichait la carte
   // « à la une » d'une catégorie en même temps que « aucun article dans cette
   // catégorie » — la page se contredisait elle-même. Sans filtre, la grille reprend
   // la liste privée de cette une, sinon elle s'afficherait deux fois.
   const visibles = filtre
-    ? ARTICLES.filter((article) => article.categorie === filtre)
-    : ARTICLES.slice(1)
+    ? articles.filter((article) => article.categorie === filtre)
+    : articles.slice(1)
 
   return (
     <>
@@ -92,7 +93,7 @@ export default function JournalPage() {
               {/* Les catégories de l'admin, visibles et non vides (src/lib/categories.ts). */}
               {categoriesAffichees(
                 'article',
-                ARTICLES.map((a) => a.categorie),
+                articles.map((a) => a.categorie),
               ).map(({ nom: categorie }) => (
                 <button
                   key={categorie}

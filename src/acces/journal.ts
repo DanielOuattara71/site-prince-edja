@@ -10,16 +10,17 @@ import type { Article } from '@/types'
 import { versArticle, type ArticlePublic } from './adaptateurs'
 import { lireGenere, lireGenereEn, SOURCE_API } from './source'
 
-const ARTICLES_FR: Article[] = SOURCE_API
-  ? lireGenere<ArticlePublic[]>('articles').map(versArticle)
+export function assemblerArticles(fr: ArticlePublic[], en: ArticlePublic[]): Article[] {
+  const anglais = en.map(versArticle)
+  return fr.map(versArticle).map((a) => {
+    const traduit = anglais.find((x) => x.slug === a.slug)
+    return { ...a, titreEn: traduit?.titre ?? null, extraitEn: traduit?.extrait ?? null }
+  })
+}
+
+export const ARTICLES: Article[] = SOURCE_API
+  ? assemblerArticles(
+      lireGenere<ArticlePublic[]>('articles'),
+      lireGenereEn<ArticlePublic[]>('articles') ?? [],
+    )
   : ARTICLES_DEPART
-
-/** Version anglaise des articles, si chargée ; alignée par slug ; repli FR au runtime. */
-const ARTICLES_EN: Article[] = SOURCE_API
-  ? (lireGenereEn<ArticlePublic[]>('articles') ?? []).map(versArticle)
-  : []
-
-export const ARTICLES: Article[] = ARTICLES_FR.map((a) => {
-  const en = ARTICLES_EN.find((x) => x.slug === a.slug)
-  return { ...a, titreEn: en?.titre ?? null, extraitEn: en?.extrait ?? null }
-})

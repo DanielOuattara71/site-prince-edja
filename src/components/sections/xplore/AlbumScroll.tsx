@@ -4,7 +4,7 @@ import {motion,
   useScroll,
   useTransform} from 'motion/react'
 import { MoveRight } from 'lucide-react'
-import { EPISODES_XPLORE } from '@/acces/projets'
+import { useProjets } from '@/api/useProjets'
 import type { Episode } from '@/types'
 import { cn } from '@/lib/cn'
 import { Button } from '@/components/ui/Button'
@@ -71,9 +71,11 @@ function Panel({ episode, index }: { episode: Episode; index: number }) {
  * projet passe ceux du projet (contrat 1.15.0 § 32.5). Le composant reste identique des deux
  * côtés : c'est la même grammaire visuelle, pas une copie.
  */
-export function AlbumScroll({ episodes = EPISODES_XPLORE }: { episodes?: Episode[] }) {
+export function AlbumScroll({ episodes }: { episodes?: Episode[] }) {
   const { l } = useLangue()
-  const COUNT = episodes.length
+  const { EPISODES_XPLORE } = useProjets()
+  const liste = episodes ?? EPISODES_XPLORE
+  const COUNT = liste.length
   const sectionRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({
@@ -93,7 +95,7 @@ export function AlbumScroll({ episodes = EPISODES_XPLORE }: { episodes?: Episode
   if (reducedMotion) {
     return (
       <section aria-label="Album des épisodes" className="bg-night-900">
-        {episodes.map((episode, index) => (
+        {liste.map((episode, index) => (
           <div key={episode.slug} className="h-svh">
             <Panel episode={episode} index={index} />
           </div>
@@ -115,7 +117,7 @@ export function AlbumScroll({ episodes = EPISODES_XPLORE }: { episodes?: Episode
     >
       <div className="grain sticky top-0 h-svh overflow-hidden">
         <motion.div style={{ x }} className="flex h-full w-full">
-          {episodes.map((episode, index) => (
+          {liste.map((episode, index) => (
             <Panel key={episode.slug} episode={episode} index={index} />
           ))}
         </motion.div>

@@ -46,38 +46,44 @@ const SLUGS_EPISODES = new Map(
 )
 const CHEMINS = { episodes: SLUGS_EPISODES }
 
-const PRESS_FR: PressItem[] = SOURCE_API
-  ? lireGenere<PressePublique[]>('presse').map(versPresse)
+export const assemblerPresse = (fr: PressePublique[], en: PressePublique[]): PressItem[] => {
+  const traduit = en.map(versPresse)
+  return fr.map(versPresse).map((p) => {
+    const trouve = traduit.find((x) => x.source === p.source && x.date === p.date)
+    return { ...p, titreEn: trouve?.titre ?? null, resumeEn: trouve?.resume ?? null }
+  })
+}
+export const PRESS: PressItem[] = SOURCE_API
+  ? assemblerPresse(lireGenere<PressePublique[]>('presse'), lireGenereEn<PressePublique[]>('presse') ?? [])
   : PRESSE_DEPART
-const PRESS_EN: PressItem[] = SOURCE_API
-  ? (lireGenereEn<PressePublique[]>('presse') ?? []).map(versPresse)
-  : []
-export const PRESS: PressItem[] = PRESS_FR.map((p) => {
-  const en = PRESS_EN.find((x) => x.source === p.source && x.date === p.date)
-  return { ...p, titreEn: en?.titre ?? null, resumeEn: en?.resume ?? null }
-})
 
-const JALONS_FR: Milestone[] = SOURCE_API
-  ? lireGenere<JalonPublic[]>('jalons').map(versJalon)
+export const assemblerJalons = (fr: JalonPublic[], en: JalonPublic[]): Milestone[] => {
+  const traduit = en.map(versJalon)
+  return fr.map(versJalon).map((j) => {
+    const trouve = traduit.find((x) => x.periode === j.periode)
+    return { ...j, titreEn: trouve?.titre ?? null, descriptionEn: trouve?.description ?? null }
+  })
+}
+export const MILESTONES: Milestone[] = SOURCE_API
+  ? assemblerJalons(lireGenere<JalonPublic[]>('jalons'), lireGenereEn<JalonPublic[]>('jalons') ?? [])
   : JALONS_DEPART
-const JALONS_EN: Milestone[] = SOURCE_API
-  ? (lireGenereEn<JalonPublic[]>('jalons') ?? []).map(versJalon)
-  : []
-export const MILESTONES: Milestone[] = JALONS_FR.map((j) => {
-  const en = JALONS_EN.find((x) => x.periode === j.periode)
-  return { ...j, titreEn: en?.titre ?? null, descriptionEn: en?.description ?? null }
-})
 
-const DISTINCTIONS_FR: Distinction[] = SOURCE_API
-  ? lireGenere<DistinctionPublique[]>('distinctions').map(versDistinction)
+export const assemblerDistinctions = (
+  fr: DistinctionPublique[],
+  en: DistinctionPublique[],
+): Distinction[] => {
+  const traduit = en.map(versDistinction)
+  return fr.map(versDistinction).map((d) => {
+    const trouve = traduit.find((x) => x.id === d.id)
+    return { ...d, titreEn: trouve?.titre ?? null, descriptionEn: trouve?.description ?? null }
+  })
+}
+export const DISTINCTIONS: Distinction[] = SOURCE_API
+  ? assemblerDistinctions(
+      lireGenere<DistinctionPublique[]>('distinctions'),
+      lireGenereEn<DistinctionPublique[]>('distinctions') ?? [],
+    )
   : DISTINCTIONS_DEPART
-const DISTINCTIONS_EN: Distinction[] = SOURCE_API
-  ? (lireGenereEn<DistinctionPublique[]>('distinctions') ?? []).map(versDistinction)
-  : []
-export const DISTINCTIONS: Distinction[] = DISTINCTIONS_FR.map((d) => {
-  const en = DISTINCTIONS_EN.find((x) => x.id === d.id)
-  return { ...d, titreEn: en?.titre ?? null, descriptionEn: en?.description ?? null }
-})
 export const PARTENAIRES: Partenaire[] = SOURCE_API
   ? lireGenere<PartenairePublic[]>('partenaires').map(versPartenaire)
   : PARTENAIRES_DEPART
@@ -85,16 +91,16 @@ export const OFFRES: Offre[] = SOURCE_API
   ? lireGenere<OffrePublique[]>('offres').map(versOffre)
   : OFFRES_DEPART
 
-const UNIVERS_FR: Univers[] = SOURCE_API
-  ? lireGenere<UniversPublic[]>('univers').map((u) => versUnivers(u))
+export const assemblerUnivers = (fr: UniversPublic[], en: UniversPublic[]): Univers[] => {
+  const traduit = en.map((u) => versUnivers(u))
+  return fr.map((u) => versUnivers(u)).map((u) => {
+    const trouve = traduit.find((x) => x.numero === u.numero)
+    return { ...u, nomEn: trouve?.nom ?? null, pitchEn: trouve?.pitch ?? null }
+  })
+}
+export const UNIVERS: Univers[] = SOURCE_API
+  ? assemblerUnivers(lireGenere<UniversPublic[]>('univers'), lireGenereEn<UniversPublic[]>('univers') ?? [])
   : UNIVERS_DEPART
-const UNIVERS_EN: Univers[] = SOURCE_API
-  ? (lireGenereEn<UniversPublic[]>('univers') ?? []).map((u) => versUnivers(u))
-  : []
-export const UNIVERS: Univers[] = UNIVERS_FR.map((u) => {
-  const en = UNIVERS_EN.find((x) => x.numero === u.numero)
-  return { ...u, nomEn: en?.nom ?? null, pitchEn: en?.pitch ?? null }
-})
 
 export const GALLERY: GalleryItem[] = (() => {
   if (!SOURCE_API) return GALLERY_DEPART

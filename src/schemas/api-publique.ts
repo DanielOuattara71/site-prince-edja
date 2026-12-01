@@ -13,6 +13,35 @@ export const imagePublique = z.object({
   declinaisons: z.array(z.object({ largeur: z.number(), url: z.string() })),
 })
 
+/** Un contenu public générique : son identifiant, sa traduction dans la langue, aucun champ interne. */
+export const contenuPublic = z.looseObject({
+  id: z.string(),
+  slug: z.string().nullable().optional(),
+  traduction: z.record(z.string(), z.unknown()).nullable().optional(),
+  image: imagePublique.nullable().optional(),
+  statut: z.never().optional(),
+  champsAFournir: z.never().optional(),
+})
+
+export const pageContenus = z.object({
+  items: z.array(contenuPublic),
+  page: z.number(),
+  pageSize: z.number(),
+  total: z.number(),
+})
+
+export const listeContenus = z.object({ items: z.array(contenuPublic) })
+
+/** Page complète d'un projet (contrat 1.15.0 § 32.4), déjà assemblée par l'API. */
+export const pageProjet = z.object({
+  projet: contenuPublic,
+  episodes: z.array(contenuPublic),
+  destinations: z.array(contenuPublic),
+  villes: z.array(contenuPublic),
+  entrees: z.array(contenuPublic),
+  partenaires: z.array(contenuPublic),
+})
+
 export const produit = z.looseObject({
   type: z.enum(['bijou', 'livre']),
   slug: z.string(),

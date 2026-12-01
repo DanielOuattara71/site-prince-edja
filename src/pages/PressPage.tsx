@@ -1,7 +1,7 @@
 import { txt } from '@/lib/texteLangue'
 import { useLangue } from '@/i18n/contexteLangue'
 import type { PressItem } from '@/types'
-import { PRESS } from '@/acces/preuves'
+import { usePreuves } from '@/api/usePreuves'
 import { useSeo } from '@/hooks/useSeo'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
@@ -63,6 +63,7 @@ function PressCard({ item, index }: PressCardProps) {
 }
 
 export default function PressPage() {
+  const { PRESS } = usePreuves()
   useSeo({
     title: 'Médias & Presse · Prince Edja',
     description:

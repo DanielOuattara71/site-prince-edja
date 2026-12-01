@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { useParams } from 'react-router'
-import { pageProjet } from '@/acces/projets'
+import { usePageProjet } from '@/api/usePageProjet'
 import { useSeo } from '@/hooks/useSeo'
 import { useLangue } from '@/i18n/contexteLangue'
 import { libelleFiabilite } from '@/lib/fiabilite'
@@ -27,7 +27,7 @@ const CarteParcours = lazy(() =>
 export default function ProjetPage() {
   const { slug } = useParams()
   const { l, langue } = useLangue()
-  const page = slug ? pageProjet(slug) : null
+  const page = usePageProjet(slug ?? '')
   const titre =
     page && langue === 'en' && page.projet.titreEn ? page.projet.titreEn : page?.projet.titre
   const accroche =
