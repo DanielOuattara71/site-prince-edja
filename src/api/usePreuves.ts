@@ -24,12 +24,12 @@ export function usePreuves() {
   const univers = useFamilleApi<UniversPublic[]>('univers')
 
   return {
-    PRESS: presse.actif ? assemblerPresse(presse.actif, []) : PRESS,
-    MILESTONES: jalons.actif ? assemblerJalons(jalons.actif, []) : MILESTONES,
-    DISTINCTIONS: distinctions.actif
+    PRESS: presse.actif?.length ? assemblerPresse(presse.actif, []) : PRESS,
+    MILESTONES: jalons.actif?.length ? assemblerJalons(jalons.actif, []) : MILESTONES,
+    DISTINCTIONS: distinctions.actif?.length
       ? assemblerDistinctions(distinctions.actif, [])
       : DISTINCTIONS,
-    UNIVERS: univers.actif ? assemblerUnivers(univers.actif, []) : UNIVERS,
+    UNIVERS: univers.actif?.length ? assemblerUnivers(univers.actif, []) : UNIVERS,
     recharger: () => Promise.all([presse.recharger(), jalons.recharger(), distinctions.recharger(), univers.recharger()]),
   }
 }
