@@ -32,7 +32,7 @@ async function chargerProduits(langue: Langue): Promise<ProduitPublic[]> {
   const items: ProduitPublic[] = []
   for (let page = 1; ; page += 1) {
     const lot = pageProduits.parse(
-      await lire(`/boutique/produits?langue=${langue}&pageSize=100&page=${page}`),
+      await lire(`/boutique/produits?langue=${langue}&pageSize=48&page=${page}`),
     )
     items.push(...lot.items)
     if (page >= lot.totalPages || lot.items.length === 0) break
