@@ -82,7 +82,7 @@ export { PROMESSE_NEWSLETTER, SEGMENTS_NEWSLETTER } from '@/data/newsletter'
 export type { SegmentNewsletter } from '@/data/newsletter'
 
 /** Identité publique (contrat 1.20.0 § 37.2). */
-interface IdentitePublique {
+export interface IdentitePublique {
   nom: string
   email: string
   linkedin: string | null
@@ -113,9 +113,9 @@ interface IdentitePublique {
 
 /** La maison remplit l'identité depuis l'admin. Un champ vide laisse l'actif du dépôt en place :
  *  aucun texte n'est inventé pour combler ce que l'API ne fournit pas. */
-function construireSite(): SiteInfo {
+export function construireSite(force?: IdentitePublique | null): SiteInfo {
   const heros = photoFixe('accueil.heros')
-  const identite = SOURCE_API ? lireGenere<IdentitePublique>('site') : null
+  const identite = force ?? (SOURCE_API ? lireGenere<IdentitePublique>('site') : null)
   const deLIdentite = identite?.heroImage
   const imageHero = heros
     ? { url: heros.url, srcSet: srcsetFixe(heros) }

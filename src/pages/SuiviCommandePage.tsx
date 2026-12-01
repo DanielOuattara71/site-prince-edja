@@ -77,7 +77,7 @@ export default function SuiviCommandePage() {
     setAnnulationEnCours(true)
     setErreurAnnulation('')
     try {
-      await annulerCommande(numero)
+      await annulerCommande(numero, email)
       setCommande(await lireCommande(numero, email))
       setConfirmer(false)
     } catch (e) {

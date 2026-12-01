@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { Minus, Plus, Trash2 } from 'lucide-react'
 import { useSeo } from '@/hooks/useSeo'
@@ -25,6 +25,7 @@ export default function CommandePage() {
   const [email, setEmail] = useState('')
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState('')
+  const cleIdempotence = useRef('')
 
   useSeo({
     title: 'Votre panier · Edja Shop',
@@ -37,9 +38,13 @@ export default function CommandePage() {
     if (lignes.length === 0) return
     setEnvoi(true)
     setErreur('')
+    if (!cleIdempotence.current) {
+      cleIdempotence.current = `commande-${crypto.randomUUID()}`
+    }
     try {
-      const commande: CommandeCreee = await creerCommande(lignes, { nom, email }, 'fr')
+      const commande: CommandeCreee = await creerCommande(lignes, { nom, email }, 'fr', cleIdempotence.current)
       vider()
+      cleIdempotence.current = ''
       // En simulation, aucun prestataire externe n'est contacté : on ouvre le suivi public.
       // En production, c'est Wave qui fournit l'URL de paiement à ouvrir par le navigateur.
       if (commande.fournisseur === 'simulation') {

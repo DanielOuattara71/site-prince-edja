@@ -2,6 +2,8 @@ import { Section } from '@/components/layout/Section'
 import { Marquee } from '@/components/motion/Marquee'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { PARTENAIRES } from '@/acces/preuves'
+import { useFamilleApi } from '@/api/useFamilleApi'
+import { versPartenaire, type PartenairePublic } from '@/acces/adaptateurs'
 
 /** w-44 (176 px) + mr-8 (32 px) : largeur d'une tuile et de son écart en piste. */
 const PAS_TUILE = 208
@@ -22,12 +24,14 @@ const VITESSE = 60
  * revient seule dès la première entrée. Une tuile sans logo montre le nom seul.
  */
 export function Collaborations() {
-  if (PARTENAIRES.length === 0) return null
+  const api = useFamilleApi<PartenairePublic[]>('partenaires')
+  const partenaires = api.actif ? api.actif.map(versPartenaire) : PARTENAIRES
+  if (partenaires.length === 0) return null
 
-  const repetitions = Math.ceil(TUILES_MIN / PARTENAIRES.length)
+  const repetitions = Math.ceil(TUILES_MIN / partenaires.length)
   // La durée suit la longueur de piste : la vitesse reste constante quand la
   // liste s'étoffe, au lieu de s'accélérer à chaque ajout.
-  const duration = Math.round((repetitions * PARTENAIRES.length * PAS_TUILE) / VITESSE)
+  const duration = Math.round((repetitions * partenaires.length * PAS_TUILE) / VITESSE)
 
   return (
     <Section tone="light" container={false}>
@@ -52,8 +56,8 @@ export function Collaborations() {
           défilement continu. */}
       <div className="mt-16">
         <Marquee duration={duration}>
-          {Array.from({ length: repetitions * PARTENAIRES.length }, (_, index) => {
-            const partenaire = PARTENAIRES[index % PARTENAIRES.length]
+          {Array.from({ length: repetitions * partenaires.length }, (_, index) => {
+            const partenaire = partenaires[index % partenaires.length]
             return (
               <div
                 key={index}

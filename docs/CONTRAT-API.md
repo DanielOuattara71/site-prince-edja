@@ -1,6 +1,6 @@
 # CONTRAT-API — Prince EDJA
 
-> **Version 1.21.0 · 22/11/2026 · ARRÊTÉE.**
+> **Version 1.22.0 · 01/12/2026 · ARRÊTÉE.**
 > Contrat de la face d'administration (`/admin/api/v1`) entre l'interface d'admin (`admin/`) et
 > le back end (`prince-edja-api`). Depuis la 1.13.0, la **face publique (§ 18) est normative** pour
 > le site comme pour le back end : elle n'est plus une annexe de référence.
@@ -195,6 +195,8 @@ interface ErreurApi {
 | 403 | `DROIT_INSUFFISANT` | Action interdite par le tableau de droits, sans règle plus précise | — |
 | 404 | `NON_TROUVE` | Objet absent, ou objet d'un autre créateur pour un vendeur (RG-22) | — |
 | 409 | `VERSION_PERIMEE` | `version` envoyée ≠ version courante | `{ versionCourante: number }` |
+| 409 | `IDEMPOTENCE_EN_COURS` | Une opération identique est déjà en cours | `{ cle }` |
+| 409 | `IDEMPOTENCE_CONFLIT` | Clé d’idempotence réutilisée avec un autre payload, utilisateur ou commande | `{ cle }` |
 | 422 | `VALIDATION` | Corps ou paramètre invalide, champ inconnu, champ en lecture seule | `{ erreurs: { champ: string, message: string }[] }` |
 | 422 | `RG-03` | Exigences de publication non remplies | `{ manquants: { champ: string, langue?: Langue, message: string }[] }` |
 | 422 | `RG-xx` | Autre règle de gestion violée (RG-04, RG-06, RG-08, RG-10, RG-16, RG-20, RG-21, RG-27…) | Selon la règle ; RG-08 : `{ usages: Usage[] }` ; RG-04 : `{ suggestion: string }` |
@@ -1243,6 +1245,7 @@ développement : la valeur par défaut est sûre et modifiable sans rupture.
 | 1.19.0 | 21/11/2026 | § 36 (demandé par le client le 21/11) **arrêtée** : un média peut voir son **fichier remplacé** sans changer d'identifiant — `POST /medias/:id/remplacer` (multipart `fichier` + `version`). Textes, crédit, emplacement et usages conservés ; nouvelles clés de stockage et déclinaisons, version incrémentée. Lève l'interdiction du § 11.2 et comble l'écart avec ECRANS § 5.1. | Responsable technique (admin et back end) |
 | 1.20.0 | 21/11/2026 | § 37 (demandé par le client le 21/11) **arrêtée** : le site public lit enfin l'identité, les étiquettes et les réglages depuis l'API — `GET /public/api/v1/site`, `GET /public/api/v1/etiquettes` et consommation de `/reglages`. L'écran admin `/identite` est ouvert, les écrans `/navigation` et `/textes-interface` réintégrés. Aucune route existante modifiée. | Responsable technique (admin et back end) |
 | 1.21.0 | 22/11/2026 | § 38 (demandé par le client le 22/11) **arrêtée** : l'envoi d'un média admin n'exige plus d'`emplacement` — l'absence de champ vaut `null` (« emplacement non précisé »). Règle de la 1.6.0 § 23.1 levée ; filtre, lecture et `PATCH` inchangés. Minior : champ passé facultatif. | Responsable technique (admin et back end) |
+| 1.22.0 | 01/12/2026 | § 39 **arrêtée** : paiement idempotent et traçable — `Idempotency-Key`/`idempotencyKey`, `UNIQUE`, payload hash, rejeu, `IDEMPOTENCE_EN_COURS`, `IDEMPOTENCE_CONFLIT`, tables `paiement_tentative`, `evenement_paiement`, `remboursement`, `outbox`. Additif. | Responsable technique (admin et back end) |
 
 ---
 
@@ -1733,7 +1736,7 @@ Additive : aucune route supprimée, aucun champ retiré ou renommé, aucune nouv
 | `POST /public/api/v1/commandes` | `{ lignes: [{ varianteId, quantite }], client: { nom, email }, langue }` → `{ commande, wave_launch_url }` | Le total est calculé serveur ; chaque variante doit être publiée et disponible ; le stock est réservé ; session Wave créée |
 | `GET /public/api/v1/commandes/:numero` | État de la commande, sans donnée sensible | Lecture par numéro + e-mail de la commande (ou jeton) — jamais un numéro seul |
 | `POST /public/api/v1/webhooks/wave` | Corps brut signé → `200` rapide | Vérification `Wave-Signature` sur le corps brut ; événement stocké puis traité de façon asynchrone |
-| `POST /public/api/v1/commandes/:numero/annuler` | — | Libère le stock d'une commande encore `en_attente` ; expire la session Wave |
+| `POST /public/api/v1/commandes/:numero/annuler` | `{ email }` | Vérifie email + numéro ; libère le stock d'une commande encore `en_attente` ; expire la session Wave |
 
 Limitation de débit sur ces routes. Aucune donnée de carte bancaire ne transite par le site : Wave gère le moyen de paiement.
 
@@ -2087,3 +2090,16 @@ Filtres, droits, usages, journalisation : inchangés.
 
 Aucune suppression de données ; aucun champ public cassé ; le champ `emplacement` demeure optionnel
 à l’écriture et lisible comme `string | null` à la lecture.
+
+### 39. Version 1.22.0 — paiement idempotent et traçable (ARRÊTÉE)
+
+Extension additive ; aucune réponse publique existante n’est retirée ni renommée.
+
+1. `POST /public/api/v1/commandes` accepte l’en-tête `Idempotency-Key` (recommandé) **ou** le champ facultatif `idempotencyKey`, longueur 16–200. La clé est persistée avant exécution.
+2. Une requête identique rejouée renvoie le résultat déjà enregistré. Une clé en cours renvoie `409 IDEMPOTENCE_EN_COURS`. Une clé réutilisée avec un autre payload, utilisateur ou commande renvoie `409 IDEMPOTENCE_CONFLIT`. Deux requêtes concurrentes ne créent pas deux paiements.
+3. Le client ne fournit jamais le montant définitif, le statut, `providerTransactionId`, `paymentStatus` ni `wave_launch_url` sans revérification serveur. Les réessais d’une opération logique réutilisent la même clé.
+4. Données additives : `providerTransactionId`, `idempotencyKey`, `marchandReference`, `failureReason`, `devise`, `confirmeLe` sur les paiements ; `paiement_tentative`, `evenement_paiement` enrichi, `remboursement`, `outbox`. Ces tables internes ne modifient pas les payloads publics du contrat.
+5. Une clé d’idempotence ne peut pas être rejouée avec un payload différent ni appartenir à une autre commande ou un autre utilisateur.
+6. Webhook `checkout.session.completed` exige `payment_status=succeeded`, `data.id` = session interne, `client_reference`, `amount`, `currency`, et `transaction_id` ; le backend vérifie la commande `en_attente`, le montant exact et la devise. Mismatch → `PAYMENT_RECONCILIATION_MISMATCH`, aucune mise en `payee`. `checkout.session.payment_failed` → `echouee` + libération du stock. Doublon / événement déjà traité sans nouvel effet.
+7. `POST /public/api/v1/commandes/:numero/annuler` exige `{ email }` appartenant à la commande (contrat de suivi `numero + email`). Sans correspondance → `404`, sans révéler si le numéro existe.
+8. Effets locaux dans la même transaction + `outbox` ; emails/effets externes sont traités hors transaction, sans supposer atomicité SQL + provider.

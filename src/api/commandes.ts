@@ -29,6 +29,7 @@ export async function creerCommande(
   lignes: LignePanier[],
   client: { nom: string; email: string },
   langue: 'fr' | 'en',
+  idempotencyKey?: string,
 ): Promise<CommandeCreee> {
   const base = adresseApi()
   if (!base) throw new Error('Commande indisponible : API non configurée.')
@@ -39,6 +40,7 @@ export async function creerCommande(
       lignes: lignes.map((l) => ({ varianteId: l.varianteId, quantite: l.quantite })),
       client,
       langue,
+      ...(idempotencyKey ? { idempotencyKey } : {}),
     }),
   })
   if (!reponse.ok) throw new Error(await messageErreur(reponse))
@@ -46,11 +48,13 @@ export async function creerCommande(
 }
 
 /** Annulation d'une commande encore en attente (contrat 1.14.0 § 31.4). */
-export async function annulerCommande(numero: string): Promise<void> {
+export async function annulerCommande(numero: string, email: string): Promise<void> {
   const base = adresseApi()
   if (!base) throw new Error('Annulation indisponible : API non configurée.')
   const reponse = await fetch(`${base}/public/api/v1/commandes/${encodeURIComponent(numero)}/annuler`, {
     method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email }),
   })
   if (!reponse.ok) throw new Error(await messageErreur(reponse))
 }

@@ -16,7 +16,7 @@ import type {
   UniversPublic,
 } from '@/acces/adaptateurs'
 
-/** Preuves éditoriales :presse, distinctions, parcours et univers, rafraîchies en silence. */
+/** Preuves éditoriales : presse, distinctions, parcours et univers, rafraîchies en silence. */
 export function usePreuves() {
   const presse = useFamilleApi<PressePublique[]>('presse')
   const jalons = useFamilleApi<JalonPublic[]>('jalons')
