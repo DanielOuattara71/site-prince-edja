@@ -447,6 +447,11 @@ export function versGalerie(g: GaleriePublique, chemins: CheminsContenus = {}): 
     speed: g.parallaxe ?? 0,
     label: texte(g.traduction, 'etiquette') || undefined,
     external: Boolean(g.lienExterne && !g.cible) || undefined,
+    // Cloudinary : on transmet les URLs/declinaisons fournies ; on n'en fabrique aucune.
+    srcSet:
+      g.image?.declinaisons.length && g.image.declinaisons.length > 0
+        ? g.image.declinaisons.map((d) => `${d.url} ${d.largeur}w`).join(', ')
+        : undefined,
   }
 }
 

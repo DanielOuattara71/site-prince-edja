@@ -36,6 +36,7 @@ export type FamilleRuntime =
   | 'univers'
   | 'pages-projets'
   | 'galeries'
+  | 'galerie'
   | 'photos-fixes'
   | 'site'
 

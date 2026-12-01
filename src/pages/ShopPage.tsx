@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { GALERIE_SHOP } from '@/acces/boutique'
+import { useGalerieBoutique } from '@/api/useGaleries'
 import { useCatalogue } from '@/api/useCatalogue'
 import { CatalogueSquelette } from '@/components/shop/EtatsBoutique'
 import { useSeo } from '@/hooks/useSeo'
@@ -82,6 +82,7 @@ export default function ShopPage() {
 
   const { t, l } = useLangue()
   const catalogueLive = useCatalogue()
+  const galerieShop = useGalerieBoutique()
   const { page } = usePagination()
   useSeo({
     title: page > 1 ? `${t('boutique.page')} ${page}` : 'Edja Shop · Bijoux et livres',
@@ -214,10 +215,10 @@ export default function ShopPage() {
 
       {/* Mosaïque lookbook : plein écran sans cadre, à la façon Slight Twist.
           Contract 1.16.0 : aucune photo validée dans l'admin = aucun lookbook affiché. */}
-      {GALERIE_SHOP.length > 0 ? (
+      {galerieShop.length > 0 ? (
         <Section tone="light" className="bg-sand-100" padded={false} container={false}>
           <div id="galerie" className="scroll-mt-24">
-            <LookbookPleinEcran images={GALERIE_SHOP} onOuvrir={setGalerieIndex} />
+            <LookbookPleinEcran images={galerieShop} onOuvrir={setGalerieIndex} />
           </div>
         </Section>
       ) : null}
@@ -226,8 +227,8 @@ export default function ShopPage() {
 
       <div aria-hidden className="h-20 bg-sand-50 sm:h-24" />
 
-      {GALERIE_SHOP.length > 0 ? (
-        <GalerieLightbox images={GALERIE_SHOP} index={galerieIndex} onChangeIndex={setGalerieIndex} />
+      {galerieShop.length > 0 ? (
+        <GalerieLightbox images={galerieShop} index={galerieIndex} onChangeIndex={setGalerieIndex} />
       ) : null}
     </>
   )

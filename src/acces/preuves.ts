@@ -44,7 +44,7 @@ const SLUGS_EPISODES = new Map(
     (episode) => (episode.slug ? [[episode.id, `/xplore/${episode.slug}`] as const] : []),
   ),
 )
-const CHEMINS = { episodes: SLUGS_EPISODES }
+export const CHEMINS = { episodes: SLUGS_EPISODES }
 
 export const assemblerPresse = (fr: PressePublique[], en: PressePublique[]): PressItem[] => {
   const traduit = en.map(versPresse)

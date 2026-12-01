@@ -214,6 +214,7 @@ export interface GalleryItem {
   speed: number
   label?: string
   external?: boolean
+  srcSet?: string
 }
 
 /**
