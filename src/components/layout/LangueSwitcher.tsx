@@ -1,4 +1,4 @@
-import { LANGUES_ACTIVES } from '@/acces/site'
+import { useLanguesActives } from '@/api/useReglages'
 import { useLangue } from '@/i18n/contexteLangue'
 import { cn } from '@/lib/cn'
 
@@ -19,6 +19,7 @@ interface Props {
  */
 export function LangueSwitcher({ tone = 'sombre', className }: Props) {
   const { langue, definirLangue, t, afficherLangue } = useLangue()
+  const languesActives = useLanguesActives()
   const sombre = tone === 'sombre'
 
   return (
@@ -27,7 +28,7 @@ export function LangueSwitcher({ tone = 'sombre', className }: Props) {
       aria-label={t('langue.etiquette')}
       className={cn('inline-flex items-center gap-1', className)}
     >
-      {LANGUES_ACTIVES.map((entree) => {
+      {languesActives.map((entree) => {
         const actif = entree.code === langue
         // Or sur fond clair : 1.9:1, interdit. Là-bas l'actif passe en terracotta,
         // l'inactif en ink-500, le pas le plus clair qui tienne sur tous les sables.

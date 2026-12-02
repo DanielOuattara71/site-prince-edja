@@ -64,7 +64,7 @@ function construirePagesLegales(): PageLegaleAvecCorps[] {
 export const PAGES_LEGALES: PageLegaleAvecCorps[] = construirePagesLegales()
 
 /** Langues actives : le réglage admin pilote le sélecteur ; le français reste toujours offert. */
-interface ReglagesPublics {
+export interface ReglagesPublics {
   boutiqueEnLigne: boolean
   multiVendeurs: boolean
   languesActives: string[]

@@ -40,6 +40,8 @@ export type FamilleRuntime =
   | 'galerie'
   | 'photos-fixes'
   | 'site'
+  | 'reglages'
+  | 'etiquettes'
 
 const cache = new Map<string, { valeur: unknown; expire: number }>()
 const enCours = new Map<string, Promise<unknown>>()
@@ -153,6 +155,8 @@ const CHARGEURS = {
   galeries: chargerGaleries,
   'photos-fixes': async (langue: Langue) => listePhotosFixes.parse(await lire(`/photos-fixes?langue=${langue}`)).items,
   site: async (langue: Langue) => lire(`/site?langue=${langue}`),
+  reglages: async (_langue: Langue) => lire(`/reglages`),
+  etiquettes: async (langue: Langue) => lire(`/etiquettes?langue=${langue}`),
 } as unknown as Record<FamilleRuntime, (langue: Langue) => Promise<unknown>>
 
 /** Données live d'une famille, ou `null` si l'API n'est pas configurée. */
