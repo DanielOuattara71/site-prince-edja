@@ -17,6 +17,7 @@
  */
 import { spawn } from 'node:child_process'
 import http from 'node:http'
+import https from 'node:https'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -29,11 +30,17 @@ const PUBLIC_BASE = (process.env.PUBLIC_BASE ?? '/site-prince-edja').replace(/\/
 const PUBLIC_ORIGIN = (
   process.env.PUBLIC_ORIGIN ?? `http://127.0.0.1:${PUBLIC_PORT}`
 ).replace(/\/+$/, '')
-const PRINCE_API_URL = (process.env.PRINCE_API_URL ?? `http://127.0.0.1:${API_PORT}`).replace(
-  /\/+$/,
-  '',
-)
+const PRINCE_API_URL = (
+  process.env.PRINCE_API_URL ?? process.env.API_URL ?? `http://127.0.0.1:${API_PORT}`
+).replace(/\/+$/, '')
 const PUBLIC_API_URL = (process.env.PUBLIC_API_URL ?? PUBLIC_ORIGIN).replace(/\/+$/, '')
+
+/** API déjà hébergée (ex. Render) → NE PAS spawner une seconde `prince-edja-api`. */
+const PRINCE_API_EXTERNE =
+  process.env.SPAWN_API === '0' ||
+  (PRINCE_API_URL.startsWith('https://') &&
+    !PRINCE_API_URL.includes('127.0.0.1') &&
+    !PRINCE_API_URL.includes('localhost'))
 
 const enfants = []
 const arreter = () => {
@@ -64,44 +71,51 @@ function versApi(url) {
   return url.startsWith('/public/api/v1') || url.startsWith('/admin/api/v1')
 }
 
-/** Proxy HTTP minimal vers un service interne. */
-function proxy(req, res, port) {
-  const cible = http.request(
+/** Proxy HTTP minimal vers un service interne OU externe. */
+function proxy(req, res, cible) {
+  const base = typeof cible === 'number' ? `http://127.0.0.1:${cible}` : cible
+  const u = new URL(base)
+  const transport = u.protocol === 'https:' ? https : http
+  const requete = transport.request(
     {
-      hostname: '127.0.0.1',
-      port,
+      protocol: u.protocol,
+      hostname: u.hostname,
+      port: u.port || (u.protocol === 'https:' ? 443 : 80),
       path: req.url,
       method: req.method,
-      headers: { ...req.headers, host: `127.0.0.1:${port}` },
+      headers: { ...req.headers, host: u.host },
     },
     (upstream) => {
       res.writeHead(upstream.statusCode ?? 502, upstream.headers)
       upstream.pipe(res)
     },
   )
-  cible.on('error', (e) => {
+  requete.on('error', (e) => {
     res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8' })
     res.end(`Service indisponible : ${e.message}`)
   })
-  req.pipe(cible)
+  req.pipe(requete)
 }
 
-// 1. API backend interne. `PUBLIC_API_URL` pour l'API pointe vers l'origine publique (proxy), pas la DB.
-lancer(
-  process.execPath,
-  ['dist/index.js'],
-  API_ROOT,
-  {
-    NODE_ENV: process.env.NODE_ENV ?? 'production',
-    PORT: String(API_PORT),
-    PUBLIC_API_URL,
-    PUBLIC_SITE_ORIGIN: PUBLIC_ORIGIN,
-    PUBLIC_SITE_URL: `${PUBLIC_ORIGIN}${PUBLIC_BASE}/`,
-    ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS ?? PUBLIC_ORIGIN,
-    ADMIN_URL: process.env.ADMIN_URL ?? `${PUBLIC_ORIGIN}/admin`,
-  },
-  'prince-edja-api',
-)
+// 1. API backend interne UNIQUEMENT si tu ne l'as pas déjà hébergée.
+// Si `PRINCE_API_URL=https://backend...` (ou `SPAWN_API=0`), on ne spawne PAS une 2e API.
+if (!PRINCE_API_EXTERNE) {
+  lancer(
+    process.execPath,
+    ['dist/index.js'],
+    API_ROOT,
+    {
+      NODE_ENV: process.env.NODE_ENV ?? 'production',
+      PORT: String(API_PORT),
+      PUBLIC_API_URL,
+      PUBLIC_SITE_ORIGIN: PUBLIC_ORIGIN,
+      PUBLIC_SITE_URL: `${PUBLIC_ORIGIN}${PUBLIC_BASE}/`,
+      ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS ?? PUBLIC_ORIGIN,
+      ADMIN_URL: process.env.ADMIN_URL ?? `${PUBLIC_ORIGIN}/admin`,
+    },
+    'prince-edja-api',
+  )
+}
 
 // 2. Site dynamique interne. `PUBLIC_API_URL` interne vers l'API ; l'app navigateur a l'origine publique.
 lancer(
@@ -123,7 +137,7 @@ lancer(
 http
   .createServer((req, res) => {
     const url = req.url ?? '/'
-    if (versApi(url)) return proxy(req, res, API_PORT)
+    if (versApi(url)) return proxy(req, res, PRINCE_API_EXTERNE ? PRINCE_API_URL : API_PORT)
     return proxy(req, res, SITE_PORT)
   })
   .listen(PUBLIC_PORT, () => {
