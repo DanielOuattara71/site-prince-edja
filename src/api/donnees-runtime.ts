@@ -38,6 +38,7 @@ export type FamilleRuntime =
   | 'pages-projets'
   | 'galeries'
   | 'galerie'
+  | 'pages-legales'
   | 'photos-fixes'
   | 'site'
   | 'reglages'

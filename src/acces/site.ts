@@ -42,9 +42,9 @@ function corpsVide(corps: CorpsPublie | null): boolean {
   return true
 }
 
-function construirePagesLegales(): PageLegaleAvecCorps[] {
-  if (!SOURCE_API) return PAGES_LEGALES_DEPART.map((p) => ({ ...p, corps: null }))
-  const api = lireGenere<PageLegalePublique[]>('pages-legales')
+export function construirePagesLegales(apiOverride?: PageLegalePublique[]): PageLegaleAvecCorps[] {
+  if (!SOURCE_API && !apiOverride) return PAGES_LEGALES_DEPART.map((p) => ({ ...p, corps: null }))
+  const api = apiOverride ?? lireGenere<PageLegalePublique[]>('pages-legales')
   const parCle = new Map(api.map((p) => [p.cle, p]))
   return PAGES_LEGALES_DEPART.map((p) => {
     const trouvee = parCle.get(p.chemin.slice(1))
