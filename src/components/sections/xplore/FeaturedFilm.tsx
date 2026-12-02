@@ -11,6 +11,8 @@ export function FeaturedFilm() {
   const { l, langue } = useLangue()
   const { EPISODES_XPLORE } = useProjets()
   const featured = EPISODES_XPLORE[0]
+  // Aucun épisode attaché : pas de bloc à afficher, mais jamais un crash.
+  if (!featured) return null
   const titre = langue === 'en' && featured.titreEn ? featured.titreEn : featured.titre
   const pitch = langue === 'en' && featured.pitchEn ? featured.pitchEn : featured.pitch
 
