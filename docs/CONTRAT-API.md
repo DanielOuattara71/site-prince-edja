@@ -1,6 +1,6 @@
 # CONTRAT-API — Prince EDJA
 
-> **Version 1.22.0 · 01/12/2026 · ARRÊTÉE.**
+> **Version 1.23.0 · 02/12/2026 · ARRÊTÉE.**
 > Contrat de la face d'administration (`/admin/api/v1`) entre l'interface d'admin (`admin/`) et
 > le back end (`prince-edja-api`). Depuis la 1.13.0, la **face publique (§ 18) est normative** pour
 > le site comme pour le back end : elle n'est plus une annexe de référence.
@@ -1246,6 +1246,7 @@ développement : la valeur par défaut est sûre et modifiable sans rupture.
 | 1.20.0 | 21/11/2026 | § 37 (demandé par le client le 21/11) **arrêtée** : le site public lit enfin l'identité, les étiquettes et les réglages depuis l'API — `GET /public/api/v1/site`, `GET /public/api/v1/etiquettes` et consommation de `/reglages`. L'écran admin `/identite` est ouvert, les écrans `/navigation` et `/textes-interface` réintégrés. Aucune route existante modifiée. | Responsable technique (admin et back end) |
 | 1.21.0 | 22/11/2026 | § 38 (demandé par le client le 22/11) **arrêtée** : l'envoi d'un média admin n'exige plus d'`emplacement` — l'absence de champ vaut `null` (« emplacement non précisé »). Règle de la 1.6.0 § 23.1 levée ; filtre, lecture et `PATCH` inchangés. Minior : champ passé facultatif. | Responsable technique (admin et back end) |
 | 1.22.0 | 01/12/2026 | § 39 **arrêtée** : paiement idempotent et traçable — `Idempotency-Key`/`idempotencyKey`, `UNIQUE`, payload hash, rejeu, `IDEMPOTENCE_EN_COURS`, `IDEMPOTENCE_CONFLIT`, tables `paiement_tentative`, `evenement_paiement`, `remboursement`, `outbox`. Additif. | Responsable technique (admin et back end) |
+| 1.23.0 | 02/12/2026 | § 40 **arrêtée** : `DEPLOY_HOOK_URL` facultatif, publication no-rebuild sans `WEBHOOK_ABSENT`, `BUILD_CALLBACK_SECRET` si hook. Additif. | Responsable technique (admin et back end) |
 
 ---
 
@@ -2103,3 +2104,7 @@ Extension additive ; aucune réponse publique existante n’est retirée ni reno
 6. Webhook `checkout.session.completed` exige `payment_status=succeeded`, `data.id` = session interne, `client_reference`, `amount`, `currency`, et `transaction_id` ; le backend vérifie la commande `en_attente`, le montant exact et la devise. Mismatch → `PAYMENT_RECONCILIATION_MISMATCH`, aucune mise en `payee`. `checkout.session.payment_failed` → `echouee` + libération du stock. Doublon / événement déjà traité sans nouvel effet.
 7. `POST /public/api/v1/commandes/:numero/annuler` exige `{ email }` appartenant à la commande (contrat de suivi `numero + email`). Sans correspondance → `404`, sans révéler si le numéro existe.
 8. Effets locaux dans la même transaction + `outbox` ; emails/effets externes sont traités hors transaction, sans supposer atomicité SQL + provider.
+
+## 40. Version 1.23.0 — hook rebuild contenu facultatif (ARRÊTÉE)
+
+`DEPLOY_HOOK_URL` devient facultatif, y compris en production. `BUILD_CALLBACK_SECRET` n’est exigé que si `DEPLOY_HOOK_URL` est présente. Sans hook, la publication est persistée puis marquée `reussie` sans `WEBHOOK_ABSENT`, sans appel externe et sans callback. `serve:dynamic`/`useFamilleApi` + invalidation servent le contenu sans rebuild. Le hook reste utilisable pour un rebuild manuel/automatique ; production no-rebuild n’est plus contrainte de fournir `DEPLOY_HOOK_URL`.
