@@ -12,8 +12,10 @@ import { lireGenere, SOURCE_API } from './source'
 
 export type { FamilleCategorie, CategorieSite } from '@/data/categories'
 
-export const CATEGORIES: CategorieSite[] = SOURCE_API
+const CATEGORIES_API: CategorieSite[] = SOURCE_API
   ? (['article', 'produit', 'projet'] as const).flatMap((famille) =>
       versCategories(famille, lireGenere<CategoriePublique[]>(`categories-${famille}`)),
     )
-  : CATEGORIES_DEPART
+  : []
+// Une liste API vide ne vide pas les filtres : repli sur les catégories de départ (pas d'invention).
+export const CATEGORIES: CategorieSite[] = CATEGORIES_API.length > 0 ? CATEGORIES_API : CATEGORIES_DEPART
