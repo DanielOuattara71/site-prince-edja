@@ -1,7 +1,7 @@
 import { txt } from '@/lib/texteLangue'
 import { useEffect, useRef, useState } from 'react'
-import { CONTACT_MOTIFS } from '@/acces/preuves'
 import { usePreuves } from '@/api/usePreuves'
+import { useMotifsContact } from '@/api/useMotifsContact'
 import { useSite } from '@/api/useSite'
 import { useSeo } from '@/hooks/useSeo'
 import { Section } from '@/components/layout/Section'
@@ -14,8 +14,8 @@ import { useLangue } from '@/i18n/contexteLangue'
 import { Button } from '@/components/ui/Button'
 import { AvisFormulaireFerme } from '@/components/ui/AvisFormulaireFerme'
 
-const SUBJECT_OPTIONS = (langue: 'fr' | 'en') => [
-  ...CONTACT_MOTIFS.map((motif) => txt(motif, 'titre', langue)),
+const SUBJECT_OPTIONS = (motifs: ReturnType<typeof useMotifsContact>, langue: 'fr' | 'en') => [
+  ...motifs.map((motif) => txt(motif, 'titre', langue)),
   langue === 'en' ? 'Other request' : 'Autre demande',
 ]
 
@@ -23,6 +23,7 @@ type FormStatus = 'idle' | 'sending' | 'success' | 'error' | 'messagerie'
 
 function ContactForm() {
   const { t, langue } = useLangue()
+  const motifsContact = useMotifsContact()
   const SITE = useSite()
   const formRef = useRef<HTMLFormElement>(null)
   const succesRef = useRef<HTMLDivElement>(null)
@@ -110,7 +111,7 @@ function ContactForm() {
       <Select
         label="Votre demande"
         id="demande"
-        options={SUBJECT_OPTIONS(langue)}
+        options={SUBJECT_OPTIONS(motifsContact, langue)}
         optionVide="Choisissez votre demande"
         required
       />
@@ -148,6 +149,7 @@ function ContactForm() {
 
 export default function ContactPage() {
   const { langue } = useLangue()
+  const motifsContact = useMotifsContact()
   const SITE = useSite()
   const { UNIVERS } = usePreuves()
   useSeo({
@@ -176,7 +178,7 @@ export default function ContactPage() {
 
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-12 lg:col-span-5">
-            {CONTACT_MOTIFS.map((motif, index) => (
+            {motifsContact.map((motif, index) => (
               <Reveal key={motif.numero} delay={index * 0.06}>
                 <div className="border-t border-sand-200 pt-6">
                   <p aria-hidden className="font-display text-heading-sm text-clay-600">

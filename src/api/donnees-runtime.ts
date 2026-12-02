@@ -39,6 +39,7 @@ export type FamilleRuntime =
   | 'galeries'
   | 'galerie'
   | 'pages-legales'
+  | 'motif-contact'
   | 'photos-fixes'
   | 'site'
   | 'reglages'
@@ -146,6 +147,7 @@ const FAMILLES_CONTENUS = [
   'offres',
   'villes',
   'archive',
+  'motif-contact',
   'univers',
 ] as const
 
