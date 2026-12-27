@@ -7,7 +7,11 @@ import { txt } from '@/lib/texteLangue'
 import { useSeo } from '@/hooks/useSeo'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
-import { Stagger } from '@/components/motion/Stagger'
+import { Devoile } from '@/components/motion/Devoile'
+import { Reveal } from '@/components/motion/Reveal'
+import { LazyImage } from '@/components/media/LazyImage'
+import { TitreAjuste } from '@/components/ui/TitreAjuste'
+import { srcsetContenu } from '@/lib/images'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
@@ -79,26 +83,46 @@ export default function ArticlePage() {
 
   return (
     <>
-      <Section tone="light" padded={false} className="pt-32 pb-20 lg:pt-44 lg:pb-28">
-        <Container className="max-w-3xl space-y-8">
-          <Breadcrumb titreFinal={titre} />
+      <Section
+        tone="light"
+        container={false}
+        padded={false}
+        className="marge-large pt-32 pb-20 lg:pt-40 lg:pb-28"
+      >
+        <Breadcrumb titreFinal={titre} />
 
-          <div className="space-y-4">
+        <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-12 lg:gap-5">
+          <div className="space-y-3 lg:col-span-10">
             <Eyebrow>{article.categorie}</Eyebrow>
-            <h1 className="font-display uppercase text-display-lg text-balance">{titre}</h1>
-            <p className="text-body-lg text-ink-500">{extrait}</p>
-            {(article.date || article.lecture) && (
-              <p className="text-caption text-ink-500">
-                {[
-                  article.date ? formatDate(article.date) : null,
-                  article.lecture ? `${article.lecture} min de lecture` : null,
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </p>
-            )}
+            <TitreAjuste texte={titre} niveau={1} />
           </div>
+          <p className="max-w-2xl text-body-lg text-ink-700 lg:col-span-6">{extrait}</p>
+          {(article.date || article.lecture) && (
+            <p className="text-caption text-ink-500 lg:col-span-4 lg:col-start-9 lg:self-end lg:text-right">
+              {[
+                article.date ? formatDate(article.date) : null,
+                article.lecture ? `${article.lecture} min de lecture` : null,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+          )}
+        </div>
 
+        {article.image ? (
+          <Devoile retard={0.25} className="mt-10 aspect-4/3 lg:mt-14 lg:aspect-21/9">
+            <LazyImage
+              src={article.image}
+              srcSet={srcsetContenu(article.image)}
+              sizes="100vw"
+              alt=""
+              priority
+              className="h-full w-full"
+            />
+          </Devoile>
+        ) : null}
+
+        <div className="mx-auto mt-14 max-w-3xl space-y-8 lg:mt-20">
           {article.corps ? <CorpsRiche corps={article.corps} /> : null}
 
           {article.pdf ? (
@@ -106,7 +130,10 @@ export default function ArticlePage() {
               <div className="max-w-md space-y-2">
                 <p className="label-caps text-clay-600">Version PDF</p>
                 <p className="text-body text-ink-700">
-                  {l({ fr: 'La maison tient cet article en version imprimable, pour lectrices et lecteurs hors ligne.', en: 'A printable version of this article is available for offline reading.' })}
+                  {l({
+                    fr: 'La maison tient cet article en version imprimable, pour lectrices et lecteurs hors ligne.',
+                    en: 'A printable version of this article is available for offline reading.',
+                  })}
                 </p>
               </div>
               <Button href={article.pdf} external variant="primary">
@@ -115,9 +142,14 @@ export default function ArticlePage() {
             </div>
           ) : article.corps ? null : (
             <div className="space-y-2 rounded-xl border border-sand-200 bg-sand-100 p-6">
-              <p className="label-caps text-ink-500">{l({ fr: 'Rédaction en cours', en: 'Being written' })}</p>
+              <p className="label-caps text-ink-500">
+                {l({ fr: 'Rédaction en cours', en: 'Being written' })}
+              </p>
               <p className="text-body text-ink-700">
-                {l({ fr: "Cet article n'est pas encore publié. Il rejoindra le journal dès que sa rédaction est terminée.", en: 'This article is not published yet. It will join the journal as soon as it is finished.' })}
+                {l({
+                  fr: "Cet article n'est pas encore publié. Il rejoindra le journal dès que sa rédaction est terminée.",
+                  en: 'This article is not published yet. It will join the journal as soon as it is finished.',
+                })}
               </p>
             </div>
           )}
@@ -130,12 +162,12 @@ export default function ArticlePage() {
               {l({ fr: 'Être prévenu de la parution', en: 'Tell me when it is out' })}
             </Button>
           </div>
-        </Container>
+        </div>
       </Section>
 
       {lies.length > 0 && (
-        <Section tone="light" className="bg-sand-150">
-          <Container className="space-y-10">
+        <Section tone="light" container={false} className="marge-large bg-sand-150">
+          <div className="space-y-10 lg:space-y-14">
             <div className="space-y-2">
               <Eyebrow>{l({ fr: 'À lire ensuite', en: 'Read next' })}</Eyebrow>
               <h2 className="font-display uppercase text-display-lg">
@@ -144,17 +176,28 @@ export default function ArticlePage() {
                   .
                 </span>
               </h2>
-              <p className="text-body text-ink-500">{l({ fr: 'Même thème, même pays ou même projet.', en: 'Same theme, same country or same project.' })}</p>
+              <p className="text-body text-ink-500">
+                {l({
+                  fr: 'Même thème, même pays ou même projet.',
+                  en: 'Same theme, same country or same project.',
+                })}
+              </p>
             </div>
-            <Stagger className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-              {lies.map((autre) => (
-                <ArticleCard key={autre.slug} article={autre} />
+            <div className="grid gap-x-5 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              {lies.map((autre, rang) => (
+                <Reveal key={autre.slug} delay={rang * 0.08}>
+                  <ArticleCard
+                    article={autre}
+                    cadre="aspect-16/10"
+                    rang={rang}
+                    sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+                  />
+                </Reveal>
               ))}
-            </Stagger>
-          </Container>
+            </div>
+          </div>
         </Section>
       )}
-
     </>
   )
 }
