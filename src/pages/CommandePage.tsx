@@ -39,8 +39,8 @@ export default function CommandePage() {
   const indisponible = lignes.some((ligne) => ligne.prixIndicatif == null)
 
   useSeo({
-    title: 'Votre panier · Edja Shop',
-    description: 'Finalisez votre commande d’objets Edja Shop.',
+    title: l({ fr: 'Votre panier · Edja Shop', en: 'Your basket · Edja Shop' }),
+    description: l({ fr: 'Finalisez votre commande d’objets Edja Shop.', en: 'Complete your Edja Shop order.' }),
     indexable: false,
   })
 
@@ -84,7 +84,7 @@ export default function CommandePage() {
         window.location.href = commande.waveLaunchUrl
       }
     } catch (e) {
-      setErreur(e instanceof Error ? e.message : 'Une erreur est survenue.')
+      setErreur(e instanceof Error ? e.message : l({ fr: 'Une erreur est survenue.', en: 'Something went wrong.' }))
     } finally {
       setEnvoi(false)
     }

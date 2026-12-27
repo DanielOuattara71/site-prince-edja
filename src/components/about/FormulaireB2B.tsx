@@ -26,7 +26,7 @@ type Statut = 'idle' | 'sending' | 'success' | 'error' | 'messagerie'
  * visiteur (décision du client, rapport d'audit V2 § 8.1).
  */
 export function FormulaireB2B() {
-  const { t } = useLangue()
+  const { l, t } = useLangue()
   const formRef = useRef<HTMLFormElement>(null)
   const [statut, setStatut] = useState<Statut>('idle')
 
@@ -56,24 +56,24 @@ export function FormulaireB2B() {
         {!formulairesOuverts && <AvisFormulaireFerme />}
 
         <div className="grid gap-6 sm:grid-cols-2">
-          <Input label="Entreprise" id="b2b-entreprise" autoComplete="organization" required />
-          <Input label="Pays" id="b2b-pays" autoComplete="country-name" required />
+          <Input label={l({ fr: 'Entreprise', en: 'Company' })} id="b2b-entreprise" autoComplete="organization" required />
+          <Input label={l({ fr: 'Pays', en: 'Country' })} id="b2b-pays" autoComplete="country-name" required />
         </div>
 
         <Select
-          label="Type de collaboration"
+          label={l({ fr: 'Type de collaboration', en: 'Type of collaboration' })}
           id="b2b-type"
           options={OFFRES.map((offre) => offre.titre)}
           optionVide={t('b2b.choisirType')}
           required
         />
-        <Input label="Calendrier envisagé" id="b2b-calendrier" required />
+        <Input label={l({ fr: 'Calendrier envisagé', en: 'Expected timeline' })} id="b2b-calendrier" required />
         <Input label="Budget (optionnel)" id="b2b-budget" />
 
         {/* Écart signalé : hors de la liste des champs du CDC, nécessaire pour répondre. */}
-        <Input label="Votre email" id="b2b-email" type="email" autoComplete="email" required />
+        <Input label={l({ fr: 'Votre email', en: 'Your email' })} id="b2b-email" type="email" autoComplete="email" required />
 
-        <Textarea label="Votre message" id="b2b-message" required />
+        <Textarea label={l({ fr: 'Votre message', en: 'Your message' })} id="b2b-message" required />
 
         {/* Champ piège du contrat (`siteWeb`) : invisible au regard, laissé vide par un
             humain, rempli par les scripts automatiques. */}
@@ -91,7 +91,7 @@ export function FormulaireB2B() {
             {statut === 'sending'
               ? 'Envoi en cours…'
               : formulairesOuverts
-                ? 'Envoyer la demande'
+                ? l({ fr: 'Envoyer la demande', en: 'Send the request' })
                 : t('formulaire.preparer')}
           </Button>
           {/* Messages d'état montés en permanence : créés au moment de l'événement, ils

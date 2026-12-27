@@ -1,3 +1,4 @@
+import { useLangue } from '@/i18n/contexteLangue'
 import { SITE } from '@/acces/site'
 import { photoOuRepli } from '@/acces/photos'
 import { Container } from '@/components/layout/Container'
@@ -19,6 +20,7 @@ import { img } from '@/lib/images'
  * tant que rien n'a été assigné (aucune image inventée).
  */
 export function IntroBio() {
+  const { l } = useLangue()
   const portrait = photoOuRepli('accueil.portrait', img(`images/a-propos/portrait-edja.jpg`))
 
   return (
@@ -30,7 +32,7 @@ export function IntroBio() {
               src={portrait.src}
               srcSet={portrait.srcSet}
               sizes="(max-width: 1024px) 100vw, 40vw"
-              alt="Prince Edja, portrait éditorial"
+              alt={l({ fr: 'Prince Edja, portrait éditorial', en: 'Prince Edja, editorial portrait' })}
               ratio="4/5"
               className="overflow-hidden rounded-md bg-sand-200"
             />

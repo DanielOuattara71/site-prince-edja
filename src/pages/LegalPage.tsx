@@ -28,7 +28,7 @@ export default function LegalPage() {
         <Container className="space-y-4">
           <h1 className="font-display uppercase text-display-lg">Page introuvable.</h1>
           <Button to="/" variant="dark">
-            Retour à l'accueil
+            {l({ fr: "Retour à l'accueil", en: 'Back to home' })}
           </Button>
         </Container>
       </Section>

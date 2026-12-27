@@ -1,8 +1,10 @@
+import { useLangue } from '@/i18n/contexteLangue'
 import { useRef } from 'react'
 import {motion, useScroll, useTransform} from 'motion/react'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 export function ManifesteHorizontal() {
+  const { l } = useLangue()
   const ref = useRef<HTMLElement>(null)
   const reducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({
@@ -15,13 +17,13 @@ export function ManifesteHorizontal() {
     return (
       <section ref={ref} className="section-y bg-sand-50" aria-label="Manifeste">
         <h2 className="mx-auto max-w-5xl px-6 font-display uppercase text-display-lg text-ink-900">
-          L’Afrique n’est pas une destination
+          {l({ fr: 'L’Afrique n’est pas une destination', en: 'Africa is not a destination' })}
           <span aria-hidden className="text-clay-500">
             .
           </span>
         </h2>
         <p className="mx-auto mt-6 max-w-3xl px-6 font-quote italic text-heading-sm text-leaf-600">
-          C’est une multitude de mondes.
+          {l({ fr: 'C’est une multitude de mondes.', en: 'It is a multitude of worlds.' })}
         </p>
       </section>
     )
@@ -37,7 +39,7 @@ export function ManifesteHorizontal() {
         chapeau glisse encore — un déplacement court, qui reste dans le cadre.
       */}
       <h2 className="mx-auto max-w-5xl px-6 font-display uppercase text-display-lg text-ink-900">
-        L’Afrique n’est pas une destination
+        {l({ fr: 'L’Afrique n’est pas une destination', en: 'Africa is not a destination' })}
         <span aria-hidden className="text-clay-500">
           .
         </span>
@@ -46,7 +48,7 @@ export function ManifesteHorizontal() {
         style={{ x: xLead }}
         className="mx-auto mt-6 max-w-3xl px-6 font-quote italic text-heading-sm text-leaf-600"
       >
-        C’est une multitude de mondes.
+        {l({ fr: 'C’est une multitude de mondes.', en: 'It is a multitude of worlds.' })}
       </motion.p>
     </section>
   )

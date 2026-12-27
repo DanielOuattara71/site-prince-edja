@@ -1,3 +1,4 @@
+import { useLangue } from '@/i18n/contexteLangue'
 import { AUDIENCE, AUDIENCE_PROFILS } from '@/acces/preuves'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
@@ -6,10 +7,11 @@ import { formatNombre } from '@/lib/format'
 
 /** Cellule sans chiffre validé : un tiret sobre à l'œil, une phrase pour les lecteurs d'écran. */
 function NonCommunique() {
+  const { l } = useLangue()
   return (
     <>
       <span aria-hidden>—</span>
-      <span className="sr-only">non communiqué</span>
+      <span className="sr-only">{l({ fr: 'non communiqué', en: 'not disclosed' })}</span>
     </>
   )
 }
@@ -22,6 +24,7 @@ function NonCommunique() {
  * s'affiche à côté d'eux.
  */
 export function Audience() {
+  const { l } = useLangue()
   // N'apparaît que ce qui porte au moins un chiffre : une ligne ou un profil entièrement vide
   // affichait « À fournir », un texte d'atelier (audit V2-03, décision § 8.5).
   const LIGNES = AUDIENCE.filter((ligne) => ligne.taille !== null || ligne.portee !== null)
@@ -31,9 +34,9 @@ export function Audience() {
     <Section tone="light" className="scroll-mt-32" id="audience">
       <Container className="space-y-12">
         <div className="space-y-2">
-          <Eyebrow>L’audience</Eyebrow>
+          <Eyebrow>{l({ fr: 'L’audience', en: 'The audience' })}</Eyebrow>
           <h2 className="font-display uppercase text-display-lg">
-            Qui écoute
+            {l({ fr: 'Qui écoute', en: 'Who is listening' })}
             <span aria-hidden className="text-clay-500">
               .
             </span>
@@ -45,7 +48,7 @@ export function Audience() {
         {LIGNES.length > 0 && (
           <div
             role="region"
-            aria-label="Audience par plateforme"
+            aria-label={l({ fr: 'Audience par plateforme', en: 'Audience by platform' })}
             tabIndex={0}
             // `relative` : le texte `sr-only` des cellules vides est positionné en absolu ;
             // sans ancêtre positionné, il sortait du cadre et élargissait la page à 390 px.
@@ -58,13 +61,13 @@ export function Audience() {
                     Plateforme
                   </th>
                   <th scope="col" className="py-3 pr-4">
-                    Abonnés
+                    {l({ fr: 'Abonnés', en: 'Followers' })}
                   </th>
                   <th scope="col" className="py-3 pr-4">
-                    Portée mensuelle
+                    {l({ fr: 'Portée mensuelle', en: 'Monthly reach' })}
                   </th>
                   <th scope="col" className="py-3">
-                    Validé le
+                    {l({ fr: 'Validé le', en: 'Checked on' })}
                   </th>
                 </tr>
               </thead>

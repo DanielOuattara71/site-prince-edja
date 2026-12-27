@@ -1,3 +1,4 @@
+import { useLangue } from '@/i18n/contexteLangue'
 import { useMemo } from 'react'
 import { ImageSite } from '@/components/media/ImageSite'
 import type { GalerieImage } from '@/types'
@@ -37,14 +38,15 @@ function construireRangees(images: GalerieImage[]): GalerieImage[][] {
  * rythme ; le titre et la légende n'apparaissent qu'au survol ou au focus.
  */
 export function LookbookPleinEcran({ images, onOuvrir }: Props) {
+  const { l } = useLangue()
   const rangees = useMemo(() => construireRangees(images), [images])
 
   return (
-    <section aria-label="Galerie de la maison" className="bg-sand-100">
+    <section aria-label={l({ fr: 'Galerie de la maison', en: 'The house gallery' })} className="bg-sand-100">
       <div className="px-4 pt-12 sm:px-6 sm:pt-16">
-        <Eyebrow>La galerie</Eyebrow>
+        <Eyebrow>{l({ fr: 'La galerie', en: 'The gallery' })}</Eyebrow>
         <h2 className="mt-4 font-display uppercase text-display-lg">
-          Regard
+          {l({ fr: 'Regard', en: 'A closer look' })}
           <span aria-hidden className="text-clay-500">
             .
           </span>
@@ -61,7 +63,7 @@ export function LookbookPleinEcran({ images, onOuvrir }: Props) {
                 key={image.src}
                 type="button"
                 onClick={() => onOuvrir(index)}
-                aria-label={`Agrandir ${image.titre} en plein écran`}
+                aria-label={l({ fr: `Agrandir ${image.titre} en plein écran`, en: `View ${image.titre} full screen` })}
                 className={
                   'group relative block overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-600 ' +
                   (rangee.length === 1

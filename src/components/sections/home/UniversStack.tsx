@@ -1,3 +1,4 @@
+import { useLangue } from '@/i18n/contexteLangue'
 import { UNIVERS } from '@/acces/preuves'
 import { cn } from '@/lib/cn'
 import { Container } from '@/components/layout/Container'
@@ -9,6 +10,7 @@ const HEADER_OFFSET = 96
 const STACK_STEP = 14
 
 export function UniversStack() {
+  const { l } = useLangue()
   if (UNIVERS.length === 0) return null
   const lastIndex = UNIVERS.length - 1
 
@@ -16,7 +18,7 @@ export function UniversStack() {
     <Section tone="light">
       <Container>
         <SectionHeading
-          eyebrow="Les six piliers"
+          eyebrow={l({ fr: 'Les six piliers', en: 'The six pillars' })}
           title={
             <>
               Raconter. Explorer.
@@ -27,7 +29,7 @@ export function UniversStack() {
               </span>
             </>
           }
-          lead="Six manières de servir le récit africain, du terrain à la scène."
+          lead={l({ fr: 'Six manières de servir le récit africain, du terrain à la scène.', en: 'Six ways to serve the African story, from the field to the stage.' })}
         />
 
         <div className="mt-16">
@@ -71,7 +73,7 @@ export function UniversStack() {
                   tone={isLast ? 'light' : 'dark'}
                   className="justify-self-start sm:justify-self-end"
                 >
-                  Découvrir
+                  {l({ fr: 'Découvrir', en: 'Discover' })}
                 </ArrowLink>
               </article>
             )

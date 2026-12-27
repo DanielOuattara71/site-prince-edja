@@ -25,7 +25,9 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
  * Les mots arrivent un à un (stagger), en lignes : chaque ligne se termine par
  * `finDeLigne`, les mots de la dernière ligne portent l’accent (`accent` → `text-clay-600`).
  */
-const MOTS_TITRE = [
+type MotTitre = { texte: string; finDeLigne?: boolean; accent?: boolean }
+const MOTS_TITRE: Record<'fr' | 'en', MotTitre[]> = {
+  fr: [
   { texte: 'Voulez-vous', finDeLigne: true },
   { texte: 'découvrir' },
   { texte: 'et', finDeLigne: true },
@@ -36,10 +38,25 @@ const MOTS_TITRE = [
   { texte: 'mon', accent: true },
   { texte: 'univers', accent: true },
   { texte: '?', finDeLigne: true },
-]
+  ],
+  en: [
+    { texte: 'Would' },
+    { texte: 'you', finDeLigne: true },
+    { texte: 'like' },
+    { texte: 'to' },
+    { texte: 'discover', finDeLigne: true },
+    { texte: 'and' },
+    { texte: 'travel' },
+    { texte: 'with', finDeLigne: true },
+    { texte: 'me' },
+    { texte: 'in' },
+    { texte: 'my', accent: true },
+    { texte: 'world?', accent: true, finDeLigne: true },
+  ],
+}
 
 export function MascotteSection() {
-  const { t } = useLangue()
+  const { l, t, langue } = useLangue()
   const reducedMotion = useReducedMotion()
 
   // Apparition de la mascotte : fondu + légère translation verticale depuis le bas.
@@ -48,9 +65,10 @@ export function MascotteSection() {
   const invisibleTitre = reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }
   const visibleTitre = { opacity: 1, y: 0 }
 
+  const mots = MOTS_TITRE[langue]
   // Les mots du titre défilent les uns après les autres, en lignes (sauts après `finDeLigne`).
-  const enfantsDuTitre: ReactNode[] = MOTS_TITRE.flatMap((mot, index) => {
-    const dernier = index === MOTS_TITRE.length - 1
+  const enfantsDuTitre: ReactNode[] = mots.flatMap((mot, index) => {
+    const dernier = index === mots.length - 1
     const enfants: ReactNode[] = [
       <motion.span
         key={`mot-${index}`}
@@ -110,8 +128,7 @@ export function MascotteSection() {
 
             <Reveal delay={1.35}>
               <p className="mt-6 max-w-2xl text-body-lg text-ink-500">
-                Des paysages fascinants, des cultures authentiques et des histoires à découvrir.
-                L’aventure commence ici.
+                {l({ fr: 'Des paysages fascinants, des cultures authentiques et des histoires à découvrir. L’aventure commence ici.', en: 'Fascinating landscapes, authentic cultures and stories to discover. The adventure starts here.' })}
               </p>
             </Reveal>
 

@@ -1,3 +1,4 @@
+import { useLangue } from '@/i18n/contexteLangue'
 import { GALLERY_QUOTE } from '@/acces/preuves'
 import { EPISODES_XPLORE } from '@/acces/projets'
 import { Container } from '@/components/layout/Container'
@@ -17,6 +18,7 @@ import { img } from '@/lib/images'
  * portrait plutôt qu'une bannière, pour que la parole soit le sujet.
  */
 export function CitationEncadree() {
+  const { l } = useLangue()
   return (
     <Section tone="light" className="relative isolate overflow-hidden bg-sand-100">
       {/* Le motif symétrique reste au-dessus du portrait, dans la marge haute :
@@ -59,7 +61,7 @@ export function CitationEncadree() {
           <div className="overflow-hidden rounded-xl bg-sand-200">
             <LazyImage
               src={img(`images/a-propos/portrait-edja.jpg`)}
-              alt="Prince Edja, lunettes et bijoux or"
+              alt={l({ fr: 'Prince Edja, lunettes et bijoux or', en: 'Prince Edja, glasses and gold jewellery' })}
               ratio="1/1"
             />
           </div>
@@ -104,6 +106,7 @@ export function BandeParallaxe() {
  * vert de marque reste au hero et aux surfaces forest, la photo ici parle seule.
  */
 export function BlocSuivant() {
+  const { l } = useLangue()
   const premier = EPISODES_XPLORE[0]
 
   return (
@@ -120,7 +123,7 @@ export function BlocSuivant() {
 
         <Container className="relative flex h-full flex-col justify-end pb-10 lg:pb-14">
           <div className="space-y-4">
-            <p className="label-caps text-gold-400">Suivant · La série</p>
+            <p className="label-caps text-gold-400">{l({ fr: 'Suivant · La série', en: 'Next · The series' })}</p>
             <h2 className="max-w-2xl font-display uppercase text-display-lg">
               X'PLORE
               <span aria-hidden className="text-clay-500">
@@ -128,14 +131,13 @@ export function BlocSuivant() {
               </span>
             </h2>
             <p className="max-w-xl text-body-lg text-cream-100/75">
-              Six routes, six histoires, une Côte d'Ivoire filmée à hauteur d'homme. Les objets
-              d’Edja Shop viennent de ces mêmes territoires.
+              {l({ fr: "Six routes, six histoires, une Côte d'Ivoire filmée à hauteur d'homme. Les objets d’Edja Shop viennent de ces mêmes territoires.", en: 'Six roads, six stories, a Côte d’Ivoire filmed at eye level. The pieces in Edja Shop come from these same lands.' })}
             </p>
             <div className="pt-2">
               {/* `to` et pas `href` : un lien interne rechargé ferait repartir la SPA
                   de zéro, perdant le défilement et l'état. */}
               <Button to="/xplore" variant="ghost-light" magnetic={false}>
-                Découvrir la série
+                {l({ fr: 'Découvrir la série', en: 'Discover the series' })}
               </Button>
             </div>
           </div>

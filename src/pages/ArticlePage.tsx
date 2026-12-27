@@ -18,7 +18,7 @@ import { CorpsRiche } from '@/lib/corpsRiche'
 
 export default function ArticlePage() {
   const { slug } = useParams<{ slug: string }>()
-  const { langue } = useLangue()
+  const { l, langue } = useLangue()
   const article = ARTICLES.find((item) => item.slug === slug)
   const enVerification = useVerificationAbsence(!article, langue)
   const titre = article ? txt(article, 'titre', langue) : ''
@@ -106,30 +106,28 @@ export default function ArticlePage() {
               <div className="max-w-md space-y-2">
                 <p className="label-caps text-clay-600">Version PDF</p>
                 <p className="text-body text-ink-700">
-                  La maison tient cet article en version imprimable, pour lecteuses et lecteurs
-                  hors ligne.
+                  {l({ fr: 'La maison tient cet article en version imprimable, pour lectrices et lecteurs hors ligne.', en: 'A printable version of this article is available for offline reading.' })}
                 </p>
               </div>
               <Button href={article.pdf} external variant="primary">
-                Télécharger le PDF
+                {l({ fr: 'Télécharger le PDF', en: 'Download the PDF' })}
               </Button>
             </div>
           ) : article.corps ? null : (
             <div className="space-y-2 rounded-xl border border-sand-200 bg-sand-100 p-6">
-              <p className="label-caps text-ink-500">Rédaction en cours</p>
+              <p className="label-caps text-ink-500">{l({ fr: 'Rédaction en cours', en: 'Being written' })}</p>
               <p className="text-body text-ink-700">
-                Cet article n'est pas encore publié. Il rejoindra le journal dès que sa rédaction est
-                terminée.
+                {l({ fr: "Cet article n'est pas encore publié. Il rejoindra le journal dès que sa rédaction est terminée.", en: 'This article is not published yet. It will join the journal as soon as it is finished.' })}
               </p>
             </div>
           )}
 
           <div className="flex flex-wrap gap-4">
             <Button to="/journal" variant="dark">
-              Tous les articles
+              {l({ fr: 'Tous les articles', en: 'All articles' })}
             </Button>
             <Button to="/contact" variant="ghost-dark">
-              Être prévenu de la parution
+              {l({ fr: 'Être prévenu de la parution', en: 'Tell me when it is out' })}
             </Button>
           </div>
         </Container>
@@ -139,14 +137,14 @@ export default function ArticlePage() {
         <Section tone="light" className="bg-sand-150">
           <Container className="space-y-10">
             <div className="space-y-2">
-              <Eyebrow>À lire ensuite</Eyebrow>
+              <Eyebrow>{l({ fr: 'À lire ensuite', en: 'Read next' })}</Eyebrow>
               <h2 className="font-display uppercase text-display-lg">
-                Articles liés
+                {l({ fr: 'Articles liés', en: 'Related articles' })}
                 <span aria-hidden className="text-clay-500">
                   .
                 </span>
               </h2>
-              <p className="text-body text-ink-500">Même thème, même pays ou même projet.</p>
+              <p className="text-body text-ink-500">{l({ fr: 'Même thème, même pays ou même projet.', en: 'Same theme, same country or same project.' })}</p>
             </div>
             <Stagger className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {lies.map((autre) => (

@@ -80,9 +80,9 @@ export default function ShopPage() {
   const { t, l } = useLangue()
   const { page } = usePagination()
   useSeo({
-    title: page > 1 ? `${t('boutique.page')} ${page}` : 'Edja Shop · Bijoux et livres',
+    title: page > 1 ? `${t('boutique.page')} ${page}` : l({ fr: 'Edja Shop · Bijoux et livres', en: 'Edja Shop · Jewellery and books' }),
     description:
-      'Des objets qui parlent, des symboles qui relient : les bijoux et les livres d’Edja Shop, la boutique de Prince Edja.',
+      l({ fr: 'Des objets qui parlent, des symboles qui relient : les bijoux et les livres d’Edja Shop, la boutique de Prince Edja.', en: 'Objects that speak, symbols that connect: the jewellery and books of Edja Shop, Prince Edja’s shop.' }),
     requete: page > 1 ? `?page=${page}` : '',
   })
 
@@ -125,9 +125,9 @@ export default function ShopPage() {
         <div className="mx-auto max-w-7xl">
           <div>
             <h2 className="mt-4 font-display uppercase text-display-xl text-ink-900">
-              LA
+              {l({ fr: 'La', en: 'The' })}
               <br />
-              COLLECTION
+              Collection
               <br />
               TRIBE
               <span aria-hidden className="text-clay-600">

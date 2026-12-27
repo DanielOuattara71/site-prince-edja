@@ -6,15 +6,15 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 
 /** Les huit offres de collaboration du CDC. Libellés du CDC, descriptions à valider. */
 export function Offres() {
-  const { langue } = useLangue()
+  const { l, langue } = useLangue()
   if (OFFRES.length === 0) return null
   return (
     <Section tone="light" className="scroll-mt-32 bg-sand-150" id="offres">
       <Container className="space-y-12">
         <div className="space-y-2">
-          <Eyebrow>{langue === 'en' ? 'The offers' : 'Les offres'}</Eyebrow>
+          <Eyebrow>{langue === 'en' ? 'The offers' : l({ fr: 'Les offres', en: 'The offers' })}</Eyebrow>
           <h2 className="font-display uppercase text-display-lg">
-            {langue === 'en' ? 'Eight ways to collaborate' : 'Huit façons de collaborer'}
+            {langue === 'en' ? 'Eight ways to collaborate' : l({ fr: 'Huit façons de collaborer', en: 'Eight ways to work together' })}
             <span aria-hidden className="text-clay-500">
               .
             </span>

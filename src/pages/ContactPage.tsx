@@ -21,7 +21,7 @@ const SUBJECT_OPTIONS = (motifs: typeof CONTACT_MOTIFS, langue: 'fr' | 'en') => 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error' | 'messagerie'
 
 function ContactForm() {
-  const { t, langue } = useLangue()
+  const { l, t, langue } = useLangue()
   const formRef = useRef<HTMLFormElement>(null)
   const succesRef = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<FormStatus>('idle')
@@ -62,14 +62,13 @@ function ContactForm() {
         className="flex h-full flex-col items-start justify-center gap-5 rounded-xl border border-sand-200 bg-sand-100 p-10"
       >
         <p className="font-display uppercase text-heading-md text-ink-900">
-          Message envoyé
+          {l({ fr: 'Message envoyé', en: 'Message sent' })}
           <span aria-hidden className="text-clay-500">
             .
           </span>
         </p>
         <p className="text-body text-ink-500">
-          Merci, l’équipe revient vers vous rapidement. Pour une demande presse urgente, écrivez
-          directement à {SITE.email}.
+          {l({ fr: 'Merci, l’équipe revient vers vous rapidement. Pour une demande presse urgente, écrivez directement à', en: 'Thank you, the team will get back to you soon. For an urgent press request, write directly to' })} {SITE.email}.
         </p>
         <Button variant="ghost-dark" onClick={() => setStatus('idle')}>
           Envoyer un autre message
@@ -96,9 +95,9 @@ function ContactForm() {
         aria-hidden
       />
 
-      <Input label="Votre nom" id="nom" autoComplete="name" required placeholder="Nom et prénom" />
+      <Input label={l({ fr: 'Votre nom', en: 'Your name' })} id="nom" autoComplete="name" required placeholder={l({ fr: 'Nom et prénom', en: 'First and last name' })} />
       <Input
-        label="Votre email"
+        label={l({ fr: 'Votre email', en: 'Your email' })}
         id="email"
         type="email"
         autoComplete="email"
@@ -106,17 +105,17 @@ function ContactForm() {
         placeholder="vous@exemple.com"
       />
       <Select
-        label="Votre demande"
+        label={l({ fr: 'Votre demande', en: 'Your request' })}
         id="demande"
         options={SUBJECT_OPTIONS(CONTACT_MOTIFS, langue)}
-        optionVide="Choisissez votre demande"
+        optionVide={l({ fr: 'Choisissez votre demande', en: 'Choose your request' })}
         required
       />
       <Textarea
-        label="Votre message"
+        label={l({ fr: 'Votre message', en: 'Your message' })}
         id="message"
         required
-        placeholder="Parlons du prochain récit…"
+        placeholder={l({ fr: 'Parlons du prochain récit…', en: 'Let’s talk about the next story…' })}
       />
 
       {/* Messages d'état montés en permanence : insérés au moment de l'événement, ils
@@ -128,7 +127,7 @@ function ContactForm() {
       <div role="alert" aria-live="assertive" className="min-h-6">
         {status === 'error' ? (
           <p className="text-caption font-semibold text-clay-700">
-            L’envoi n’a pas abouti. Écrivez-nous à {SITE.email}.
+            {l({ fr: 'L’envoi n’a pas abouti. Écrivez-nous à', en: 'Your message could not be sent. Write to us at' })} {SITE.email}.
           </p>
         ) : null}
       </div>
@@ -137,7 +136,7 @@ function ContactForm() {
         {status === 'sending'
           ? 'Envoi en cours…'
           : formulairesOuverts
-            ? 'Envoyer le message'
+            ? l({ fr: 'Envoyer le message', en: 'Send the message' })
             : t('formulaire.preparer')}
       </Button>
     </form>
@@ -145,11 +144,11 @@ function ContactForm() {
 }
 
 export default function ContactPage() {
-  const { langue } = useLangue()
+  const { l, langue } = useLangue()
   useSeo({
     title: 'Contact · Prince Edja',
     description:
-      'Partenariats, productions, conférences, presse, projections : parlons du prochain récit. Abidjan · Côte d’Ivoire.',
+      l({ fr: 'Partenariats, productions, conférences, presse, projections : parlons du prochain récit. Abidjan · Côte d’Ivoire.', en: 'Partnerships, productions, talks, press, screenings: let’s talk about the next story. Abidjan · Côte d’Ivoire.' }),
   })
 
   return (
@@ -158,15 +157,13 @@ export default function ContactPage() {
         <div className="max-w-3xl space-y-6">
           <Eyebrow>Contact</Eyebrow>
           <h1 className="font-display uppercase text-display-lg">
-            Parlons du prochain récit
+            {l({ fr: 'Parlons du prochain récit', en: 'Let’s talk about the next story' })}
             <span aria-hidden className="text-clay-500">
               .
             </span>
           </h1>
           <p className="max-w-2xl text-body-lg text-ink-500">
-            Partenariats, productions, conférences, presse, projections et collaborations de marque.
-            Décrivez votre projet en quelques lignes : la réponse vient d'une personne, pas d'un
-            formulaire.
+            {l({ fr: "Partenariats, productions, conférences, presse, projections et collaborations de marque. Décrivez votre projet en quelques lignes : la réponse vient d'une personne, pas d'un formulaire.", en: 'Partnerships, productions, talks, press, screenings and brand collaborations. Describe your project in a few lines: a person replies, not a form.' })}
           </p>
         </div>
 
@@ -203,10 +200,9 @@ export default function ContactPage() {
 
             <Reveal delay={0.25}>
               <div className="border-t border-sand-200 pt-6">
-                <p className="label-caps text-ink-500">Délai de réponse</p>
+                <p className="label-caps text-ink-500">{l({ fr: 'Délai de réponse', en: 'Response time' })}</p>
                 <p className="mt-2 max-w-md text-body text-ink-700">
-                  Chaque demande reçoit une réponse humaine sous 24 heures ouvrées. Si le projet
-                  n'est pas le bon, on le dit, et on oriente vers quelqu'un pour qui il l'est.
+                  {l({ fr: "Chaque demande reçoit une réponse humaine sous 24 heures ouvrées. Si le projet n'est pas le bon, on le dit, et on oriente vers quelqu'un pour qui il l'est.", en: 'Every request gets a human reply within 24 working hours. If the project is not right for us, we say so and point you to someone it suits.' })}
                 </p>
               </div>
             </Reveal>
@@ -222,9 +218,9 @@ export default function ContactPage() {
             Césure majeure `mt-24` (échelle maison). */}
         <div className="mt-24 space-y-10">
           <div className="space-y-2">
-            <Eyebrow>Les univers</Eyebrow>
+            <Eyebrow>{l({ fr: 'Les univers', en: 'The worlds' })}</Eyebrow>
             <h2 className="font-display uppercase text-display-lg">
-              Six maisons dans la maison
+              {l({ fr: 'Six maisons dans la maison', en: 'Six houses within the house' })}
               <span aria-hidden className="text-clay-500">
                 .
               </span>

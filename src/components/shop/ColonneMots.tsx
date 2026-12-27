@@ -1,24 +1,44 @@
+import type { Libelle } from '@/acces/site'
+import { useLangue } from '@/i18n/contexteLangue'
 import { AfricanPattern } from '@/components/motifs/AfricanPattern'
 
 interface Mot {
-  mot: string
-  gloss: string
+  mot: Libelle
+  gloss: Libelle
   /**
    * Mot de la glosse à mettre en valeur : or, italique, serif. Absent = pas de mise
    * en valeur. On découpe la glosse sur ce mot plutôt que de le baliser à la main,
    * pour que la copie reste une phrase lisible dans le fichier de données.
    */
-  emphase?: string
+  emphase?: Libelle
 }
 
 const MOTS: Mot[] = [
-  { mot: 'Mémoire', gloss: 'Ce que le symbole retient avant de devenir un objet.' },
-  { mot: 'Transmission', gloss: 'Ce qu’il passe à celui qui le porte après vous.' },
-  { mot: 'Matière', gloss: 'Bronze, laiton, argent : façonnés à la main.' },
+  { mot: { fr: 'Mémoire', en: 'Memory' },
+    gloss: {
+      fr: 'Ce que le symbole retient avant de devenir un objet.',
+      en: 'What the symbol holds before it becomes an object.',
+    },
+  },
+  { mot: { fr: 'Transmission', en: 'Passing on' },
+    gloss: {
+      fr: 'Ce qu’il passe à celui qui le porte après vous.',
+      en: 'What it hands to whoever wears it after you.',
+    },
+  },
+  { mot: { fr: 'Matière', en: 'Material' },
+    gloss: {
+      fr: 'Bronze, laiton, argent : façonnés à la main.',
+      en: 'Bronze, brass, silver: shaped by hand.',
+    },
+  },
   {
-    mot: 'Édition',
-    gloss: 'Des séries numérotées, jamais reproduites à l’identique.',
-    emphase: 'numérotées',
+    mot: { fr: 'Édition', en: 'Edition' },
+    gloss: {
+      fr: 'Des séries numérotées, jamais reproduites à l’identique.',
+      en: 'Numbered series, never reproduced identically.',
+    },
+    emphase: { fr: 'numérotées', en: 'Numbered' },
   },
 ]
 
@@ -36,18 +56,19 @@ function Filigrane() {
 
 /** Glosse, avec le mot mis en valeur en serif italique or. */
 function Glosse({ entree }: { entree: Mot }) {
-  if (!entree.emphase || !entree.gloss.includes(entree.emphase)) {
-    return <>{entree.gloss}</>
-  }
+  const { l } = useLangue()
+  const gloss = l(entree.gloss)
+  const emphase = entree.emphase ? l(entree.emphase) : ''
+  if (!emphase || !gloss.includes(emphase)) return <>{gloss}</>
 
-  const [avant, apres] = entree.gloss.split(entree.emphase)
+  const [avant, apres] = gloss.split(emphase)
 
   return (
     <>
       {avant}
       {/* `font-quote` est la serif déjà présente (Fraunces). On n'ajoute pas de
           quatrième famille typographique pour un mot. */}
-      <em className="font-quote italic text-gold-400">{entree.emphase}</em>
+      <em className="font-quote italic text-gold-400">{emphase}</em>
       {apres}
     </>
   )
@@ -61,6 +82,7 @@ function Glosse({ entree }: { entree: Mot }) {
  * pour cette page.)
  */
 export function ColonneMots() {
+  const { l } = useLangue()
   return (
     <section className="relative overflow-hidden bg-forest-950 py-20 text-cream-100 lg:py-28">
       <Filigrane />
@@ -88,8 +110,8 @@ export function ColonneMots() {
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <dl className="grid gap-8 sm:grid-cols-2">
           {MOTS.map((entree) => (
-            <div key={entree.mot} className="border-t border-cream-100/25 pt-4">
-              <dt className="font-display text-heading-md uppercase">{entree.mot}</dt>
+            <div key={entree.mot.fr} className="border-t border-cream-100/25 pt-4">
+              <dt className="font-display text-heading-md uppercase">{l(entree.mot)}</dt>
               <dd className="mt-2 max-w-sm text-body-lg text-cream-100/70">
                 <Glosse entree={entree} />
               </dd>

@@ -40,7 +40,7 @@ export default function EpisodeDetailPage() {
   useSeo({
     title: episode
       ? `${titre} · ${episode.lieu} · X'PLORE`
-      : "Épisode · X'PLORE Côte d’Ivoire",
+      : l({ fr: "Épisode · X'PLORE Côte d’Ivoire", en: "Episode · X'PLORE Côte d’Ivoire" }),
     description: pitch ?? undefined,
   })
 

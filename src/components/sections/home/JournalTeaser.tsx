@@ -1,3 +1,4 @@
+import { useLangue } from '@/i18n/contexteLangue'
 import { ARTICLES } from '@/acces/journal'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
@@ -7,6 +8,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { ArrowLink } from '@/components/ui/ArrowLink'
 
 export function JournalTeaser() {
+  const { l } = useLangue()
   if (ARTICLES.length === 0) return null
 
   return (
@@ -14,19 +16,19 @@ export function JournalTeaser() {
       <Container>
         <div className="mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
-            eyebrow="Le journal"
+            eyebrow={l({ fr: 'Le journal', en: 'The journal' })}
             title={
               <>
-                Idées & récits
+                {l({ fr: 'Idées & récits', en: 'Ideas & stories' })}
                 <span aria-hidden className="text-clay-500">
                   .
                 </span>
               </>
             }
-            lead="Tourisme, culture, nation branding et mémoires africaines : la lettre de route de Prince Edja."
+            lead={l({ fr: 'Tourisme, culture, nation branding et mémoires africaines : la lettre de route de Prince Edja.', en: 'Tourism, culture, nation branding and African memories: notes from the road by Prince Edja.' })}
           />
           <ArrowLink to="/journal" className="shrink-0">
-            Tous les articles
+            {l({ fr: 'Tous les articles', en: 'All articles' })}
           </ArrowLink>
         </div>
 

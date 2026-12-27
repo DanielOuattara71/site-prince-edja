@@ -1,3 +1,4 @@
+import { useLangue } from '@/i18n/contexteLangue'
 import { useEffect, useRef, useState } from 'react'
 import {animate, useInView} from 'motion/react'
 import { EASE_EXPO } from '@/lib/motion'
@@ -19,8 +20,9 @@ export function StatItem({
   suffix = '',
   label,
   date,
-  aFournir = 'À fournir',
+  aFournir,
 }: StatItemProps) {
+  const { l } = useLangue()
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.6 })
   const reducedMotion = useReducedMotion()
@@ -41,7 +43,7 @@ export function StatItem({
   return (
     <div ref={ref}>
       {value === null ? (
-        <p className="font-display uppercase text-heading-sm text-ink-500">{aFournir}</p>
+        <p className="font-display uppercase text-heading-sm text-ink-500">{aFournir ?? l({ fr: 'À fournir', en: 'Not provided' })}</p>
       ) : (
         <p className="font-display uppercase text-heading-md text-ink-900 tnum">
           <span className="sr-only">

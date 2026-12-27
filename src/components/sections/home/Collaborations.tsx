@@ -1,3 +1,4 @@
+import { useLangue } from '@/i18n/contexteLangue'
 import { Section } from '@/components/layout/Section'
 import { ImageSite } from '@/components/media/ImageSite'
 import { Marquee } from '@/components/motion/Marquee'
@@ -23,6 +24,7 @@ const VITESSE = 60
  * revient seule dès la première entrée. Une tuile sans logo montre le nom seul.
  */
 export function Collaborations() {
+  const { l } = useLangue()
   if (PARTENAIRES.length === 0) return null
 
   const repetitions = Math.ceil(TUILES_MIN / PARTENAIRES.length)
@@ -37,7 +39,7 @@ export function Collaborations() {
       <div className="px-5 sm:px-8">
         <SectionHeading
           className="max-w-none"
-          eyebrow="Ils ont travaillé avec Prince"
+          eyebrow={l({ fr: 'Ils ont travaillé avec Prince', en: 'They have worked with Prince' })}
           title={
             <>
               Collaboration

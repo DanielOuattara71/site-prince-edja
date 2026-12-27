@@ -126,7 +126,7 @@ export function CarteParcours({
         la carte ne dépend plus d'un serveur de tuiles.
       */
       map.attributionControl.setPrefix('')
-      map.attributionControl.addAttribution('Frontières © Natural Earth · tracé OSRM')
+      map.attributionControl.addAttribution(l({ fr: 'Frontières © Natural Earth · tracé OSRM', en: 'Borders © Natural Earth · route by OSRM' }))
 
       const fond = L.layerGroup().addTo(map)
 

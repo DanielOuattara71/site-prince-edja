@@ -1,3 +1,4 @@
+import { useLangue } from '@/i18n/contexteLangue'
 import { useCallback, useEffect, useState } from 'react'
 import {AnimatePresence, motion} from 'motion/react'
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
@@ -23,6 +24,7 @@ interface Props {
  * mais le vocabulaire change : on parle d'images, pas de pièces.
  */
 export function GalerieLightbox({ images, index, onChangeIndex }: Props) {
+  const { l } = useLangue()
   const ouvert = index !== null
   const [zoome, setZoome] = useState(false)
   const surface = usePiegeFocus<HTMLDivElement>(ouvert)
@@ -85,7 +87,7 @@ export function GalerieLightbox({ images, index, onChangeIndex }: Props) {
                 type="button"
                 onClick={() => setZoome((valeur) => !valeur)}
                 aria-pressed={zoome}
-                aria-label={zoome ? 'Réduire l’image' : 'Agrandir l’image'}
+                aria-label={zoome ? l({ fr: 'Réduire l’image', en: 'Shrink the image' }) : l({ fr: 'Agrandir l’image', en: 'Enlarge the image' })}
                 className="relative min-h-0 flex-1 cursor-zoom-in overflow-hidden"
               >
                 <motion.img
@@ -115,7 +117,7 @@ export function GalerieLightbox({ images, index, onChangeIndex }: Props) {
                   <button
                     type="button"
                     onClick={precedent}
-                    aria-label="Image précédente"
+                    aria-label={l({ fr: 'Image précédente', en: 'Previous image' })}
                     className="inline-flex size-11 items-center justify-center rounded-full border border-cream-100/25 transition-colors hover:bg-cream-100 hover:text-ink-900"
                   >
                     <ArrowLeft aria-hidden className="size-5" />

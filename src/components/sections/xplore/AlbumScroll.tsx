@@ -95,7 +95,7 @@ export function AlbumScroll({ episodes }: { episodes?: Episode[] }) {
 
   if (reducedMotion) {
     return (
-      <section aria-label="Album des épisodes" className="bg-night-900">
+      <section aria-label={l({ fr: 'Album des épisodes', en: 'Episode album' })} className="bg-night-900">
         {liste.map((episode, index) => (
           <div key={episode.slug} className="h-svh">
             <Panel episode={episode} index={index} />

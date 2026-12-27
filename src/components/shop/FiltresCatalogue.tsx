@@ -74,7 +74,7 @@ function SelectPilule({
 }
 
 export function FiltresCatalogue() {
-  const { t, langue } = useLangue()
+  const { l, t, langue } = useLangue()
   const donnees = useEtatDonnees()
   const { present } = useDemande()
   const [params, setParams] = useSearchParams()
@@ -164,11 +164,11 @@ export function FiltresCatalogue() {
     >
       <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-12">
-          <p className="label-caps text-clay-700">La collection</p>
+          <p className="label-caps text-clay-700">{l({ fr: 'La collection', en: 'The collection' })}</p>
           <h2 className="mt-4 font-display uppercase text-display-lg text-ink-900">
-            Le
+            {l({ fr: 'Le', en: 'The' })}
             <br />
-            catalogue
+            {l({ fr: 'catalogue', en: 'catalogue' })}
             <span aria-hidden className="text-clay-600">
               .
             </span>

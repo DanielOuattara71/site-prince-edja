@@ -25,14 +25,14 @@ export function Footer() {
             <div className="max-w-2xl space-y-5">
               <p className="label-caps text-gold-400">Contact</p>
               <h2 className="font-display uppercase text-display-lg">
-                Parlons du prochain récit
+                {l({ fr: 'Parlons du prochain récit', en: 'Let’s talk about the next story' })}
                 <span aria-hidden className="text-clay-500">
                   .
                 </span>
               </h2>
             </div>
             <Button to="/contact" variant="primary">
-              Travailler avec Prince
+              {l({ fr: 'Travailler avec Prince', en: 'Work with Prince' })}
             </Button>
           </div>
 
@@ -68,7 +68,7 @@ export function Footer() {
                 </span>
               </p>
               <p className="text-caption text-cream-100/60">
-                Disponible pour partenariats, médias et événements.
+                {l({ fr: 'Disponible pour partenariats, médias et événements.', en: 'Available for partnerships, media and events.' })}
               </p>
               <LangueSwitcher className="pt-2" />
             </div>

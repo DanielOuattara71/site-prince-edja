@@ -2,6 +2,7 @@ import { z } from 'zod'
 import {
   cibleInterneEcriture,
   cibleInterneSchema,
+  datePartielleLueSchema,
   datePartielleSchema,
   idSchema,
   langueSchema,
@@ -30,7 +31,7 @@ export const chiffreAudienceSchema = z.object({
   plateforme: z.string(),
   taille: z.number().int().nullable(),
   portee: z.number().int().nullable(),
-  dateValidation: datePartielleSchema.nullable(),
+  dateValidation: datePartielleLueSchema.nullable(),
   source: z.string().nullable(),
   ordre: z.number().int(),
   version: versionSchema,

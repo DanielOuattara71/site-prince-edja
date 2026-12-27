@@ -108,9 +108,9 @@ export default function HistoiresPage() {
   const [filtre, setFiltre] = useState<string | null>(null)
 
   useSeo({
-    title: 'Histoires · La plateforme documentaire · Prince Edja',
+    title: l({ fr: 'Histoires · La plateforme documentaire · Prince Edja', en: 'Stories · The documentary platform · Prince Edja' }),
     description:
-      'Documentaires, séries, histoire, patrimoine, tourisme et archives : les projets de Prince Edja, du terrain à l’écran.',
+      l({ fr: 'Documentaires, séries, histoire, patrimoine, tourisme et archives : les projets de Prince Edja, du terrain à l’écran.', en: 'Documentaries, series, history, heritage, tourism and archives: Prince Edja’s projects, from the field to the screen.' }),
   })
 
   const aLaUne = PROJETS.find((projet) => !projet.aFournir)
@@ -152,7 +152,7 @@ export default function HistoiresPage() {
 
         <Container className="relative z-10 space-y-6">
           <h1 className="font-display uppercase text-display-lg text-cream-100">
-            {langue === 'en' ? 'Stories' : 'Des histoires'}
+            {langue === 'en' ? 'Stories' : l({ fr: 'Des histoires', en: 'Stories' })}
             <br />
             {langue === 'en' ? 'that travel' : 'qui voyagent'}
             <span aria-hidden className="text-clay-500">

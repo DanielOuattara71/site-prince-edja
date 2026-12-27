@@ -19,7 +19,7 @@ export default function NotFoundPage() {
   useSeo({
     title: 'Page introuvable · Prince Edja',
     description:
-      "Cette page n'existe pas ou plus. Retrouvez les histoires, la série X'PLORE et Edja Shop.",
+      l({ fr: "Cette page n'existe pas ou plus. Retrouvez les histoires, la série X'PLORE et Edja Shop.", en: "This page does not exist, or no longer does. Find the stories, the X'PLORE series and Edja Shop." }),
     indexable: false,
   })
 

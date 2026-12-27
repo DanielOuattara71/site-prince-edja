@@ -58,8 +58,8 @@ export default function SuiviCommandePage() {
   }
 
   useSeo({
-    title: 'Suivi de commande · Edja Shop',
-    description: 'Suivez l’état de votre commande Edja Shop.',
+    title: l({ fr: 'Suivi de commande · Edja Shop', en: 'Order tracking · Edja Shop' }),
+    description: l({ fr: 'Suivez l’état de votre commande Edja Shop.', en: 'Follow your Edja Shop order.' }),
     indexable: false,
   })
 
@@ -102,7 +102,7 @@ export default function SuiviCommandePage() {
       setCommande(await lireCommande(numero, jeton))
       setConfirmer(false)
     } catch (e) {
-      setErreurAnnulation(e instanceof Error ? e.message : 'Une erreur est survenue.')
+      setErreurAnnulation(e instanceof Error ? e.message : l({ fr: 'Une erreur est survenue.', en: 'Something went wrong.' }))
     } finally {
       setAnnulationEnCours(false)
     }

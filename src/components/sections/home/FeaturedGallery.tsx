@@ -1,3 +1,4 @@
+import { useLangue } from '@/i18n/contexteLangue'
 import { Link } from 'react-router'
 import { GALLERY, GALLERY_QUOTE } from '@/acces/preuves'
 import { cn } from '@/lib/cn'
@@ -42,6 +43,7 @@ const SPANS_GALERIE = [
 ] as const
 
 export function FeaturedGallery() {
+  const { l } = useLangue()
   const galerie = GALLERY
   return (
     <section aria-label="Galerie" data-curseur="galerie" className="section-y bg-sand-50">
@@ -51,16 +53,16 @@ export function FeaturedGallery() {
           ces marges pour que les bords gauches restent alignés. */}
       <div className="mx-auto max-w-[80rem] px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Carnet de route"
+          eyebrow={l({ fr: 'Carnet de route', en: 'Travel notebook' })}
           title={
             <>
-              Chaque image est une route
+              {l({ fr: 'Chaque image est une route', en: 'Every image is a road' })}
               <span aria-hidden className="text-clay-500">
                 .
               </span>
             </>
           }
-          lead="Films, bijoux, portraits : un aperçu du voyage en images. Cliquez pour suivre la route."
+          lead={l({ fr: 'Films, bijoux, portraits : un aperçu du voyage en images. Cliquez pour suivre la route.', en: 'Films, jewellery, portraits: a glimpse of the journey in pictures. Click to follow the road.' })}
         />
       </div>
 
@@ -78,7 +80,7 @@ export function FeaturedGallery() {
               opacite={0.07}
               className="-right-6 -top-6 -z-10 h-28 w-28 lg:h-36 lg:w-36"
             />
-            <p className="label-caps text-gold-400">Revue de presse</p>
+            <p className="label-caps text-gold-400">{l({ fr: 'Revue de presse', en: 'Press review' })}</p>
             <blockquote className="flex-1 font-quote italic leading-snug text-heading-sm">
               {GALLERY_QUOTE.texte}
             </blockquote>
@@ -95,7 +97,7 @@ export function FeaturedGallery() {
                 </div>
               </div>
               <ArrowLink href={GALLERY_QUOTE.url} external tone="light" className="shrink-0">
-                Lire
+                {l({ fr: 'Lire', en: 'Read' })}
               </ArrowLink>
             </div>
           </div>
@@ -115,7 +117,7 @@ export function FeaturedGallery() {
       <Reveal className="relative z-10 mx-auto -mt-14 max-w-[80rem] px-4 sm:px-6">
         <div className="mx-auto flex max-w-xl flex-col items-center justify-between gap-4 rounded-xl bg-sand-100 p-4 pl-8 border border-sand-200 sm:flex-row sm:rounded-full">
           <p className="text-button font-semibold text-ink-900">
-            Un projet, une histoire à raconter ?
+            {l({ fr: 'Un projet, une histoire à raconter ?', en: 'A project, a story to tell?' })}
           </p>
           <Button to="/contact" variant="primary" magnetic={false}>
             Parlons-en

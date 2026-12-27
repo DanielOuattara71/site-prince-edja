@@ -282,7 +282,7 @@ export default function ProjetPage() {
               </Stagger>
             ) : null}
             <div className="rounded-xl border border-sand-200 bg-sand-100 p-8">
-              <h2 className="font-display uppercase text-heading-md">Rigueur éditoriale</h2>
+              <h2 className="font-display uppercase text-heading-md">{l({ fr: 'Rigueur éditoriale', en: 'Editorial rigour' })}</h2>
               <p className="mt-3 max-w-2xl text-body text-ink-700">
                 {l({
                   fr: 'Chaque entrée cite ses sources et distingue l’histoire documentée, la mémoire orale et l’interprétation.',

@@ -18,9 +18,9 @@ export default function ArchivePage() {
   const { l } = useLangue()
 
   useSeo({
-    title: 'Archive d’Afrique · Projets & Histoires · Prince Edja',
+    title: l({ fr: 'Archive d’Afrique · Projets & Histoires · Prince Edja', en: 'Archive of Africa · Projects & Stories · Prince Edja' }),
     description:
-      'Bibliothèque de mémoires : personnages, événements, traditions, objets, lieux, photographies et récits oraux.',
+      l({ fr: 'Bibliothèque de mémoires : personnages, événements, traditions, objets, lieux, photographies et récits oraux.', en: 'A library of memories: people, events, traditions, objects, places, photographs and oral accounts.' }),
   })
 
   return (
@@ -38,9 +38,9 @@ export default function ArchivePage() {
           </div>
         ) : null}
         <Container className="space-y-6">
-          <Eyebrow tone="dark">Archive d’Afrique</Eyebrow>
+          <Eyebrow tone="dark">{l({ fr: 'Archive d’Afrique', en: 'Archive of Africa' })}</Eyebrow>
           <h1 className="font-display uppercase text-display-lg text-cream-100">
-            Ce que nous ne racontons pas disparaît
+            {l({ fr: 'Ce que nous ne racontons pas disparaît', en: 'What we do not tell disappears' })}
             <span aria-hidden className="text-clay-500">
               .
             </span>
@@ -58,9 +58,9 @@ export default function ArchivePage() {
         <Container className="space-y-10">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div className="space-y-2">
-              <Eyebrow>La bibliothèque</Eyebrow>
+              <Eyebrow>{l({ fr: 'La bibliothèque', en: 'The library' })}</Eyebrow>
               <h2 className="font-display uppercase text-display-lg">
-                Naviguer par
+                {l({ fr: 'Naviguer par', en: 'Browse by' })}
                 <span aria-hidden className="text-clay-500">
                   .
                 </span>
@@ -143,7 +143,7 @@ export default function ArchivePage() {
           </Stagger>
 
           <div className="rounded-xl border border-sand-200 bg-sand-100 p-8">
-            <h2 className="font-display uppercase text-heading-md">Rigueur éditoriale</h2>
+            <h2 className="font-display uppercase text-heading-md">{l({ fr: 'Rigueur éditoriale', en: 'Editorial rigour' })}</h2>
             <p className="mt-3 max-w-2xl text-body text-ink-700">
               {l({
                 fr: 'Trois niveaux sont distingués sur chaque entrée : l’histoire documentée (sources citées), la mémoire orale (récits recueillis) et l’interprétation (lecture de la maison). Une entrée sans source n’est pas publiée.',

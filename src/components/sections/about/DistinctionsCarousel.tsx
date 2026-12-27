@@ -20,7 +20,7 @@ function isPlaceholder(src: string): boolean {
 }
 
 function Card({ d }: { d: Distinction }) {
-  const { langue } = useLangue()
+  const { l, langue } = useLangue()
   const placeholder = isPlaceholder(d.image)
   const [open, setOpen] = useState(false)
   return (
@@ -44,7 +44,10 @@ function Card({ d }: { d: Distinction }) {
             type="button"
             onClick={() => setOpen(true)}
             className="h-full w-full"
-            aria-label={`Agrandir ${txt(d, 'titre', langue)} en plein écran`}
+            aria-label={l({
+              fr: `Agrandir ${txt(d, 'titre', langue)} en plein écran`,
+              en: `View ${txt(d, 'titre', langue)} full screen`,
+            })}
           >
             <ImageSite
               src={d.image}
@@ -93,14 +96,14 @@ function Card({ d }: { d: Distinction }) {
                   rel="noreferrer"
                   className="pointer-events-auto mt-3 inline-flex min-h-11 items-center gap-1.5 text-caption font-semibold text-cream-100 underline-offset-4 hover:text-gold-400 hover:underline"
                 >
-                  Voir la source →
+                  {l({ fr: 'Voir la source →', en: 'See the source →' })}
                 </a>
               )}
             </div>
           </div>
           {!placeholder && (
             <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-cream-100/80 px-3 py-1 text-caption font-semibold tracking-wide text-ink-700 opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
-              Cliquer pour agrandir
+              {l({ fr: 'Cliquer pour agrandir', en: 'Click to enlarge' })}
             </span>
           )}
         </>
@@ -120,7 +123,7 @@ function Card({ d }: { d: Distinction }) {
  * précédente était un simple bouton plein écran — aucun de ces points n'était traité.
  */
 function Agrandissement({ d, onFermer }: { d: Distinction; onFermer: () => void }) {
-  const { langue } = useLangue()
+  const { l, langue } = useLangue()
   const surface = usePiegeFocus<HTMLDivElement>(true)
   useLockBodyScroll(true)
   const reduit = useReducedMotion()
@@ -142,7 +145,7 @@ function Agrandissement({ d, onFermer }: { d: Distinction; onFermer: () => void 
     >
       <button
         type="button"
-        aria-label="Fermer l’agrandissement"
+        aria-label={l({ fr: 'Fermer l’agrandissement', en: 'Close the enlarged view' })}
         onClick={onFermer}
         className="absolute inset-0 cursor-zoom-out"
       />
@@ -196,6 +199,7 @@ interface Props {
 }
 
 export function DistinctionsCarousel({ distinctions, titre, lead, className }: Props) {
+  const { l } = useLangue()
   const reduced = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const items = distinctions ?? DISTINCTIONS
@@ -237,7 +241,7 @@ export function DistinctionsCarousel({ distinctions, titre, lead, className }: P
     return (
       <section aria-label="Mes distinctions" className={cn('section-y bg-sand-50', className)}>
         <Container>
-          <p className="text-ink-500">Aucune distinction ajoutée.</p>
+          <p className="text-ink-500">{l({ fr: 'Aucune distinction ajoutée.', en: 'No distinction added.' })}</p>
         </Container>
       </section>
     )
@@ -270,7 +274,7 @@ export function DistinctionsCarousel({ distinctions, titre, lead, className }: P
             <div className="hidden items-center gap-2 lg:flex">
               <button
                 type="button"
-                aria-label="Précédent"
+                aria-label={l({ fr: 'Précédent', en: 'Previous' })}
                 onClick={() => scrollTo(index - 1)}
                 className="flex size-11 items-center justify-center rounded-full border border-sand-200 bg-sand-50 text-ink-700 hover:bg-ink-900 hover:text-cream-100"
               >
@@ -278,7 +282,7 @@ export function DistinctionsCarousel({ distinctions, titre, lead, className }: P
               </button>
               <button
                 type="button"
-                aria-label="Suivant"
+                aria-label={l({ fr: 'Suivant', en: 'Next' })}
                 onClick={() => scrollTo(index + 1)}
                 className="flex size-11 items-center justify-center rounded-full border border-sand-200 bg-sand-50 text-ink-700 hover:bg-ink-900 hover:text-cream-100"
               >

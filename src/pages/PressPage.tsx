@@ -63,10 +63,11 @@ function PressCard({ item, index }: PressCardProps) {
 }
 
 export default function PressPage() {
+  const { l } = useLangue()
   useSeo({
-    title: 'Médias & Presse · Prince Edja',
+    title: l({ fr: 'Médias & Presse · Prince Edja', en: 'Media & Press · Prince Edja' }),
     description:
-      'Interviews, portraits et distinctions : TV5MONDE, Fraternité Matin, Ministère du Tourisme, Afrique Magazine et plus.',
+      l({ fr: 'Interviews, portraits et distinctions : TV5MONDE, Fraternité Matin, Ministère du Tourisme, Afrique Magazine et plus.', en: 'Interviews, portraits and awards: TV5MONDE, Fraternité Matin, Ministry of Tourism, Afrique Magazine and more.' }),
   })
 
   return (
@@ -90,15 +91,15 @@ export default function PressPage() {
           <Breadcrumb className="mb-8" />
 
           <div className="max-w-3xl space-y-6">
-            <Eyebrow>Revue de presse</Eyebrow>
+            <Eyebrow>{l({ fr: 'Revue de presse', en: 'Press review' })}</Eyebrow>
             <h1 className="font-display uppercase text-display-lg">
-              Médias &amp; presse
+              {l({ fr: 'Médias & presse', en: 'Media & press' })}
               <span aria-hidden className="text-clay-500">
                 .
               </span>
             </h1>
             <p className="max-w-2xl text-body-lg text-ink-500">
-              Interviews, portraits, distinctions et récits autour du travail de Prince Edja.
+              {l({ fr: 'Interviews, portraits, distinctions et récits autour du travail de Prince Edja.', en: 'Interviews, portraits, awards and stories about Prince Edja’s work.' })}
             </p>
           </div>
 
@@ -116,8 +117,8 @@ export default function PressPage() {
         est une seule entrée de navigation, elle couvre les deux. Hors du Container, sa
         piste touche les bords de la fenêtre comme le carrousel de la boutique. */}
       <DistinctionsCarousel
-        titre="Des moments qui comptent"
-        lead="Distinctions et moments forts du parcours."
+        titre={l({ fr: 'Des moments qui comptent', en: 'Moments that matter' })}
+        lead={l({ fr: 'Distinctions et moments forts du parcours.', en: 'Awards and highlights of the journey.' })}
       />
 
       <Section tone="light" className="bg-sand-150">
@@ -153,9 +154,9 @@ export default function PressPage() {
           {ELEMENTS_MARQUE.some((element) => element.fichier) && (
             <div className="mb-20 space-y-8">
               <div className="space-y-2">
-                <Eyebrow>Éléments de marque</Eyebrow>
+                <Eyebrow>{l({ fr: 'Éléments de marque', en: 'Brand assets' })}</Eyebrow>
                 <h2 className="font-display uppercase text-display-lg">
-                  Portraits, logos, éléments
+                  {l({ fr: 'Portraits, logos, éléments', en: 'Portraits, logos, assets' })}
                   <span aria-hidden className="text-clay-500">
                     .
                   </span>
@@ -180,7 +181,7 @@ export default function PressPage() {
               <div className="space-y-2">
                 <Eyebrow>Apparitions</Eyebrow>
                 <h2 className="font-display uppercase text-display-lg">
-                  Médias, panels, conférences
+                  {l({ fr: 'Médias, panels, conférences', en: 'Media, panels, talks' })}
                   <span aria-hidden className="text-clay-500">
                     .
                   </span>
@@ -207,14 +208,13 @@ export default function PressPage() {
               <div className="max-w-xl space-y-3">
                 <p className="label-caps text-gold-400">Presse & programmation</p>
                 <h2 className="font-display uppercase text-heading-md">
-                  Interviews, festivals et interventions
+                  {l({ fr: 'Interviews, festivals et interventions', en: 'Interviews, festivals and talks' })}
                   <span aria-hidden className="text-clay-500">
                     .
                   </span>
                 </h2>
                 <p className="text-body text-cream-100/70">
-                  Plateaux, portraits, accréditations et demande d’images : l’équipe revient vers
-                  vous rapidement.
+                  {l({ fr: 'Plateaux, portraits, accréditations et demande d’images : l’équipe revient vers vous rapidement.', en: 'Studio interviews, portraits, accreditations and image requests: the team will get back to you soon.' })}
                 </p>
               </div>
               <div className="flex shrink-0 flex-wrap gap-3">
@@ -223,7 +223,7 @@ export default function PressPage() {
                   href="mailto:contact@ohenetour.com?subject=Demande%20m%C3%A9dia%20-%20Prince%20Edja"
                   variant="primary"
                 >
-                  Contacter l’équipe
+                  {l({ fr: 'Contacter l’équipe', en: 'Contact the team' })}
                 </Button>
               </div>
             </div>

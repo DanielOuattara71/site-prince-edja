@@ -1,3 +1,4 @@
+import type { Libelle } from '@/acces/site'
 import { txt } from '@/lib/texteLangue'
 import { useLangue } from '@/i18n/contexteLangue'
 import { SITE } from '@/acces/site'
@@ -28,29 +29,29 @@ import { img } from '@/lib/images'
  * Les cinq engagements du CDC : les thèmes sont nommés par le CDC, leurs textes restent à écrire
  * avec la maison. Un engagement sans texte s'affiche avec son titre seul.
  */
-const ENGAGEMENTS: { titre: string; texte: string }[] = [
-  { titre: 'La culture', texte: '' },
-  { titre: 'La transmission', texte: '' },
-  { titre: 'Le tourisme', texte: '' },
-  { titre: 'La mémoire', texte: '' },
-  { titre: 'L’image du continent', texte: '' },
+const ENGAGEMENTS: { titre: Libelle; texte: string }[] = [
+  { titre: { fr: 'La culture', en: 'Culture' }, texte: '' },
+  { titre: { fr: 'La transmission', en: 'Passing it on' }, texte: '' },
+  { titre: { fr: 'Le tourisme', en: 'Tourism' }, texte: '' },
+  { titre: { fr: 'La mémoire', en: 'Memory' }, texte: '' },
+  { titre: { fr: 'L’image du continent', en: 'The continent’s image' }, texte: '' },
 ]
 
 /** Sommaire de la page : tout tient sur un seul écran, les sections restent atteignables. */
 const SOMMAIRE = [
-  { ancre: 'parcours', libelle: 'Le parcours' },
-  { ancre: 'engagements', libelle: 'Ce que je défends' },
-  { ancre: 'audience', libelle: 'Audience' },
-  { ancre: 'offres', libelle: 'Offres' },
-  { ancre: 'collaborer', libelle: 'Collaborer' },
+  { ancre: 'parcours', libelle: { fr: 'Le parcours', en: 'The journey' } },
+  { ancre: 'engagements', libelle: { fr: 'Ce que je défends', en: 'What I stand for' } },
+  { ancre: 'audience', libelle: { fr: 'Audience', en: 'Audience' } },
+  { ancre: 'offres', libelle: { fr: 'Offres', en: 'Offers' } },
+  { ancre: 'collaborer', libelle: { fr: 'Collaborer', en: 'Work together' } },
 ]
 
 export default function AboutPage() {
-  const { langue } = useLangue()
+  const { l, langue } = useLangue()
   useSeo({
-    title: 'À propos · Prince Edja',
+    title: l({ fr: 'À propos · Prince Edja', en: 'About · Prince Edja' }),
     description:
-      'Parcours, mission, audience, offres et collaborations de Prince Edja : briser les clichés, préserver la mémoire et faire du tourisme un pont entre les peuples.',
+      l({ fr: 'Parcours, mission, audience, offres et collaborations de Prince Edja : briser les clichés, préserver la mémoire et faire du tourisme un pont entre les peuples.', en: 'Journey, mission, audience, offers and collaborations of Prince Edja: breaking clichés, preserving memory and making tourism a bridge between peoples.' }),
   })
   const portrait = photoOuRepli(
     'apropos.portrait',
@@ -65,7 +66,7 @@ export default function AboutPage() {
             <div className="space-y-6 lg:col-span-7">
               <Eyebrow>Prince Edja</Eyebrow>
               <h1 className="font-display uppercase text-display-lg">
-                Raconter l’Afrique depuis l’Afrique
+                {l({ fr: 'Raconter l’Afrique depuis l’Afrique', en: 'Telling Africa from Africa' })}
                 <span aria-hidden className="text-clay-500">
                   .
                 </span>
@@ -89,7 +90,7 @@ export default function AboutPage() {
 
               <div className="flex flex-wrap gap-3 pt-2">
                 <Button to="/contact" variant="dark">
-                  Travailler avec Prince
+                  {l({ fr: 'Travailler avec Prince', en: 'Work with Prince' })}
                 </Button>
                 {/* Bio et press kit téléchargeables : liens ajoutés quand les fichiers
                     existent. Les annoncer « à fournir » était un texte d'atelier (§ 8.5). */}
@@ -101,7 +102,7 @@ export default function AboutPage() {
                 src={portrait.src}
                 srcSet={portrait.srcSet}
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                alt="Prince Edja, storyteller et producteur audiovisuel"
+                alt={l({ fr: 'Prince Edja, storyteller et producteur audiovisuel', en: 'Prince Edja, storyteller and audiovisual producer' })}
                 ratio="4/5"
                 range={4}
                 zoomOnHover
@@ -117,7 +118,7 @@ export default function AboutPage() {
           {/* Sommaire : la page réunit le parcours, l'audience, les offres et le
               formulaire. Sans lui, une page aussi longue deviendrait un défilement
               sans repère. */}
-          <nav aria-label="Sommaire de la page" className="mt-16 border-t border-sand-200 pt-8">
+          <nav aria-label={l({ fr: 'Sommaire de la page', en: 'Page contents' })} className="mt-16 border-t border-sand-200 pt-8">
             <ul className="flex flex-wrap gap-2">
               {SOMMAIRE.map((entree) => (
                 <li key={entree.ancre}>
@@ -125,7 +126,7 @@ export default function AboutPage() {
                     href={`#${entree.ancre}`}
                     className="inline-flex min-h-11 items-center rounded-md border border-sand-300 px-4 text-caption font-semibold text-ink-700 transition-colors duration-(--d-fast) hover:bg-sand-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-600"
                   >
-                    {entree.libelle}
+                    {l(entree.libelle)}
                   </a>
                 </li>
               ))}
@@ -166,10 +167,10 @@ export default function AboutPage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="space-y-8 lg:col-span-5">
-              <Eyebrow>Le parcours</Eyebrow>
+              <Eyebrow>{l({ fr: 'Le parcours', en: 'The journey' })}</Eyebrow>
               <Reveal>
                 <h2 className="font-display uppercase text-display-lg">
-                  Onze ans au service du récit
+                  {l({ fr: 'Onze ans au service du récit', en: 'Eleven years serving the story' })}
                   <span aria-hidden className="text-clay-500">
                     .
                   </span>
@@ -219,7 +220,7 @@ export default function AboutPage() {
             className="-z-10 top-0 right-16 hidden h-24 w-32 lg:block xl:right-20 xl:h-32 xl:w-44"
           />
           <div className="space-y-2">
-            <Eyebrow>Ce que je défends</Eyebrow>
+            <Eyebrow>{l({ fr: 'Ce que je défends', en: 'What I stand for' })}</Eyebrow>
             <h2 className="font-display uppercase text-display-lg">
               Cinq engagements
               <span aria-hidden className="text-clay-500">
@@ -230,11 +231,11 @@ export default function AboutPage() {
           <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {ENGAGEMENTS.map((engagement) => (
               <div
-                key={engagement.titre}
+                key={engagement.titre.fr}
                 className="rounded-xl border border-sand-200 bg-sand-50 p-6"
               >
                 <h3 className="font-display uppercase text-heading-sm text-ink-900">
-                  {engagement.titre}
+                  {l(engagement.titre)}
                 </h3>
                 {engagement.texte && (
                   <p className="mt-2 text-body text-ink-500">{engagement.texte}</p>
@@ -253,14 +254,13 @@ export default function AboutPage() {
           <div className="space-y-2">
             <Eyebrow>Collaborer</Eyebrow>
             <h2 className="font-display uppercase text-display-lg">
-              Parlons de votre projet
+              {l({ fr: 'Parlons de votre projet', en: 'Let’s talk about your project' })}
               <span aria-hidden className="text-clay-500">
                 .
               </span>
             </h2>
             <p className="max-w-2xl text-body text-ink-500">
-              Entreprise, pays, type de collaboration, calendrier, budget optionnel et message.
-              L'équipe répond directement.
+              {l({ fr: "Entreprise, pays, type de collaboration, calendrier, budget optionnel et message. L'équipe répond directement.", en: 'Company, country, type of collaboration, timeline, optional budget and message. The team replies directly.' })}
             </p>
           </div>
           <FormulaireB2B />

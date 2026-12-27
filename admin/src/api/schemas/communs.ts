@@ -29,6 +29,22 @@ export const slugSchema = z
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Minuscules, chiffres et tirets seulement.')
 /** `AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`. */
 export const datePartielleSchema = z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/)
+
+const MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'
+/**
+ * Date partielle en lecture. Les parutions reprises de l'ancien site portent une date écrite en
+ * toutes lettres (« 01 juillet 2025 ») : convertie ici, sinon la fiche ne s'ouvrait pas. Une date
+ * illisible devient vide et reste à ressaisir.
+ */
+export const datePartielleLueSchema = z.string().transform((brut): string | null => {
+  if (datePartielleSchema.safeParse(brut).success) return brut
+  const lu = /^(?:(\d{1,2})(?:er)?\s+)?(\p{L}+)\s+(\d{4})$/u.exec(brut.trim().toLowerCase())
+  const mois = lu ? MOIS.split(' ').indexOf(lu[2] ?? '') + 1 : 0
+  if (!lu || mois === 0) return null
+  return [lu[3], String(mois).padStart(2, '0'), ...(lu[1] ? [lu[1].padStart(2, '0')] : [])].join(
+    '-',
+  )
+})
 export const versionSchema = z.number().int().positive()
 
 /** Traductions en lecture : une langue peut manquer. */

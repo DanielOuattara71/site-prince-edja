@@ -13,12 +13,12 @@ import { AfricanPattern } from '@/components/motifs/AfricanPattern'
 import { useLangue } from '@/i18n/contexteLangue'
 
 export default function JournalPage() {
-  const { langue, t } = useLangue()
+  const { l, langue, t } = useLangue()
   const en = langue === 'en'
   useSeo({
-    title: 'Journal · Idées & récits',
+    title: l({ fr: 'Journal · Idées & récits', en: 'Journal · Ideas & stories' }),
     description:
-      'Tourisme, culture, nation branding, hospitalité et mémoires africaines : le journal de Prince Edja.',
+      l({ fr: 'Tourisme, culture, nation branding, hospitalité et mémoires africaines : le journal de Prince Edja.', en: 'Tourism, culture, nation branding, hospitality and African memories: Prince Edja’s journal.' }),
   })
 
   const [filtre, setFiltre] = useState<string | null>(null)
@@ -51,9 +51,9 @@ export default function JournalPage() {
 
         <Container>
           <div className="max-w-3xl space-y-6">
-            <Eyebrow>{en ? 'Journal' : 'Le journal'}</Eyebrow>
+            <Eyebrow>{en ? 'Journal' : l({ fr: 'Le journal', en: 'The journal' })}</Eyebrow>
             <h1 className="font-display uppercase text-display-lg">
-              {en ? 'Ideas & stories' : 'Idées & récits'}
+              {en ? 'Ideas & stories' : l({ fr: 'Idées & récits', en: 'Ideas & stories' })}
               <span aria-hidden className="text-clay-500">
                 .
               </span>
@@ -61,7 +61,7 @@ export default function JournalPage() {
             <p className="max-w-2xl text-body-lg text-ink-500">
               {en
                 ? 'More than thirty countries. One Africa. Every journey becomes an encounter, an image, and a story to share.'
-                : 'Plus de trente pays. Une seule Afrique. Chaque voyage devient une rencontre, une image et une histoire à transmettre.'}
+                : l({ fr: 'Plus de trente pays. Une seule Afrique. Chaque voyage devient une rencontre, une image et une histoire à transmettre.', en: 'More than thirty countries. One Africa. Every trip becomes an encounter, an image and a story to pass on.' })}
             </p>
           </div>
 
@@ -69,7 +69,7 @@ export default function JournalPage() {
               la grille filtrée. */}
           {!filtre && featured && (
             <Reveal className="mt-20 border-t border-sand-200 pt-14">
-              <p className="label-caps mb-8 text-clay-600">{en ? 'Featured' : 'À la une'}</p>
+              <p className="label-caps mb-8 text-clay-600">{en ? 'Featured' : l({ fr: 'À la une', en: 'Featured' })}</p>
               <ArticleCard article={featured} featured priority niveau={2} />
             </Reveal>
           )}
@@ -87,7 +87,7 @@ export default function JournalPage() {
                     : 'border-sand-300 text-ink-700 hover:bg-sand-200',
                 )}
               >
-                {en ? 'All articles' : 'Tous les articles'}
+                {en ? 'All articles' : l({ fr: 'Tous les articles', en: 'All articles' })}
               </button>
               {/* Les catégories de l'admin, visibles et non vides (src/lib/categories.ts). */}
               {categoriesAffichees(

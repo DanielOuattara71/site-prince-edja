@@ -5,6 +5,7 @@ import {
   cibleInterneEcriture,
   cibleInterneSchema,
   contenuBaseShape,
+  datePartielleLueSchema,
   datePartielleSchema,
   idSchema,
   resumeContenuSchema,
@@ -125,7 +126,7 @@ export const projetSchema = z.object({
   ...contenuBaseShape,
   format: z.enum(FORMATS_PROJET),
   avancement: z.enum(AVANCEMENTS_PROJET),
-  annee: datePartielleSchema.nullable(),
+  annee: datePartielleLueSchema.nullable(),
   imageId: idSchema.nullable(),
   /** Catégorie de la famille `projet` (SCHEMAS § 5, facultative). */
   categorieId: idSchema.nullable().optional(),
@@ -314,7 +315,7 @@ export const NATURES_DISTINCTION = ['distinction', 'fonction_officielle'] as con
 export const distinctionSchema = z.object({
   ...contenuBaseShape,
   nature: z.enum(NATURES_DISTINCTION),
-  annee: datePartielleSchema.nullable(),
+  annee: datePartielleLueSchema.nullable(),
   organisme: z.string().nullable(),
   lien: z.string().nullable(),
   imageId: idSchema.nullable(),
@@ -340,7 +341,7 @@ export const ecritureDistinction = ecriture({
 export const presseSchema = z.object({
   ...contenuBaseShape,
   source: z.string(),
-  datePublication: datePartielleSchema.nullable(),
+  datePublication: datePartielleLueSchema.nullable(),
   lien: z.string().nullable(),
   avatarId: idSchema.nullable(),
   aLaUne: z.boolean(),
