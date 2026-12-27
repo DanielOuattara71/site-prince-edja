@@ -84,7 +84,7 @@ function Card({ d }: { d: Distinction }) {
                 {d.delivreePar ?? 'Distinction'}
               </p>
               {!placeholder && (
-                <h3 className="mt-2 font-display uppercase text-heading-sm leading-[0.95] text-cream-100">
+                <h3 className="mt-2 font-display uppercase text-heading-sm text-cream-100">
                   {txt(d, 'titre', langue)}
                 </h3>
               )}

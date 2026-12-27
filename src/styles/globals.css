@@ -56,12 +56,14 @@
   --font-sans: 'Manrope Variable', system-ui, sans-serif;
   --font-quote: 'Fraunces Variable', Georgia, serif;
 
+  /* Interligne des titres : une capitale accentuée d’Anton monte à 1,11 em. En dessous de 1,16,
+     l’accent recouvre la ligne du dessus (`scripts/titres.test.ts`). */
   --text-display-xl: clamp(3.5rem, 13vw, 12rem);
-  --text-display-xl--line-height: 0.92;
+  --text-display-xl--line-height: 1.16;
   --text-display-lg: clamp(2.75rem, 7vw, 6rem);
-  --text-display-lg--line-height: 0.95;
+  --text-display-lg--line-height: 1.16;
   --text-heading-md: clamp(1.75rem, 3.2vw, 2.75rem);
-  --text-heading-md--line-height: 1.05;
+  --text-heading-md--line-height: 1.16;
   --text-heading-sm: clamp(1.25rem, 1.8vw, 1.5rem);
   --text-heading-sm--line-height: 1.2;
   --text-body-lg: clamp(1.0625rem, 1vw, 1.1875rem);

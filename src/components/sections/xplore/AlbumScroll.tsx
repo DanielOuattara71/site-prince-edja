@@ -47,7 +47,7 @@ function Panel({ episode, index }: { episode: Episode; index: number }) {
 
       <div
         className={cn(
-          'relative z-10 flex h-full max-w-2xl flex-col justify-center gap-5 px-5 sm:px-8 lg:px-16 xl:px-20',
+          'relative z-10 flex h-full max-w-2xl flex-col justify-center gap-5 px-5 sm:px-8 lg:max-w-4xl lg:px-16 xl:px-20',
           alignRight && 'lg:ml-auto lg:text-right',
         )}
       >

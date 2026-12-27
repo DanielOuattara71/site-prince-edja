@@ -179,7 +179,7 @@ export default function HistoiresPage() {
                 to={aLaUne.route ?? `/xplore/${aLaUne.slug}`}
                 className="group grid gap-6 rounded-xl border border-sand-200 bg-sand-50 p-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-4"
               >
-                <div className="lg:col-span-7">
+                <div className="lg:col-span-6">
                   {aLaUne.image ? (
                     <LazyImage
                       src={aLaUne.image}
@@ -196,8 +196,8 @@ export default function HistoiresPage() {
                     </div>
                   )}
                 </div>
-                <div className="space-y-5 px-2 pb-3 lg:col-span-5 lg:px-4 lg:py-6">
-                  <h2 className="font-display uppercase text-display-lg leading-[0.95]">
+                <div className="space-y-5 px-2 pb-3 lg:col-span-6 lg:px-4 lg:py-6">
+                  <h2 className="font-display uppercase text-display-lg">
                     {langue === 'en' && aLaUne.titreEn ? aLaUne.titreEn : aLaUne.titre}
                     <span aria-hidden className="text-clay-500">
                       .

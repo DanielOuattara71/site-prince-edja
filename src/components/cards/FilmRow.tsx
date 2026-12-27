@@ -27,7 +27,7 @@ export function FilmRow({ numero, titre, lieu, pitch, image, to, onEnter, onLeav
       </span>
 
       <div className="min-w-0">
-        <h3 className="truncate font-display uppercase text-heading-md transition-colors duration-(--d-base) group-hover:text-clay-500 sm:text-display-lg sm:group-hover:text-clay-500">
+        <h3 className="font-display uppercase text-heading-md transition-colors duration-(--d-base) group-hover:text-clay-500 sm:text-display-lg sm:group-hover:text-clay-500">
           {titre}
         </h3>
         <LazyImage

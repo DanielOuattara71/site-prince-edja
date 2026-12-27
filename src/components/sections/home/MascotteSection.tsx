@@ -80,14 +80,14 @@ export function MascotteSection() {
           ease: EASE_EXPO,
           delay: index * STAGGER_STEP,
         }}
-        className={cn('mr-2 inline-block', mot.accent ? 'text-clay-600' : undefined)}
+        className={cn('inline-block', mot.accent ? 'text-clay-600' : undefined)}
       >
         {mot.texte}
       </motion.span>,
     ]
-    if (!dernier && mot.finDeLigne) {
-      enfants.push(<br key={`saut-${index}`} />)
-    }
+    // Une vraie espace entre les mots : elle suit la taille du titre et sépare les mots pour un
+    // lecteur d’écran.
+    if (!dernier) enfants.push(mot.finDeLigne ? <br key={`saut-${index}`} /> : ' ')
     return enfants
   })
 

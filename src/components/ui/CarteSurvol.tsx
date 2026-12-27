@@ -81,7 +81,7 @@ export function CarteSurvol({
                 {sousTitre}
               </p>
             )}
-            <h3 className="mt-2 font-display text-heading-sm uppercase leading-none tracking-wide text-cream-100">
+            <h3 className="mt-2 font-display text-heading-sm uppercase tracking-wide text-cream-100">
               {titre}
             </h3>
             {children && (

@@ -28,9 +28,9 @@ export function TextRevealLines({ lines, as = 'p', delay = 0, className }: TextR
   return (
     <Tag aria-label={lines.join(' ')} className={className}>
       {lines.map((line, index) => (
-        <span key={line} aria-hidden className="block overflow-hidden pb-[0.14em]">
+        <span key={line} aria-hidden className="-my-[0.16em] block overflow-hidden py-[0.16em]">
           <motion.span
-            initial={{ y: '112%' }}
+            initial={{ y: '130%' }}
             animate={{ y: '0%' }}
             transition={{
               duration: 0.85,

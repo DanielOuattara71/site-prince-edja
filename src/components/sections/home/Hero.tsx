@@ -79,7 +79,7 @@ export function Hero() {
             as="h1"
             lines={['PRINCE EDJA']}
             delay={base + 0.22}
-            className="font-display uppercase text-display-lg leading-[0.92] text-cream-100"
+            className="font-display uppercase text-display-lg text-cream-100"
           />
 
           <motion.p

@@ -94,7 +94,7 @@ export default function TasteTravelPage() {
           </Stagger>
 
           <div className="mt-24 grid gap-8 border-t border-cream-100/25 pt-16 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-7">
               <Eyebrow tone="dark">{l({ fr: 'L’intention', en: 'The intention' })}</Eyebrow>
               <div className="mt-6 space-y-1">
                 {['Voir', 'Goûter', 'Comprendre'].map((word, index) => (
@@ -109,7 +109,7 @@ export default function TasteTravelPage() {
                 ))}
               </div>
             </div>
-            <Reveal delay={0.15} className="self-end lg:col-span-7">
+            <Reveal delay={0.15} className="self-end lg:col-span-5">
               <div className="space-y-7">
                 <p className="max-w-xl text-body-lg text-cream-100/70">
                   {l({ fr: 'Un film conçu pour voyager sur les écrans, dans les festivals, au sein des hôtels et auprès de tous ceux qui veulent découvrir une Afrique contemporaine et désirable.', en: 'A film made to travel on screens, in festivals, in hotels and to everyone who wants to discover a contemporary, desirable Africa.' })}
