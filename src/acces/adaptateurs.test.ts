@@ -175,6 +175,7 @@ describe('adaptateurs de la vue publique (S2)', () => {
       titre: 'Exemple : portrait',
       resume: 'Exemple : résumé.',
       url: 'https://exemple.test/a',
+      aLaUne: false,
     })
     expect(
       versDistinction({

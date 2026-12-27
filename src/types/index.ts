@@ -190,6 +190,8 @@ export interface PressItem {
   titreEn?: string | null
   resumeEn?: string | null
   url: string
+  /** Mis en avant en tête de la page Presse, depuis l'admin. */
+  aLaUne?: boolean
 }
 
 export interface Milestone {

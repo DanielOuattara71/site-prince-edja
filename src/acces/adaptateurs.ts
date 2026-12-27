@@ -102,6 +102,7 @@ export interface PressePublique extends ContenuPublic {
   source: string
   datePublication?: string | null
   lien?: string | null
+  aLaUne?: boolean
 }
 
 export interface DistinctionPublique extends ContenuPublic {
@@ -330,6 +331,7 @@ export function versPresse(p: PressePublique): PressItem {
     titre: titreDe(p),
     resume: texte(p.traduction, 'resume'),
     url: p.lien ?? '',
+    aLaUne: p.aLaUne ?? false,
   }
 }
 

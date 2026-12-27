@@ -1,4 +1,7 @@
+import type { CSSProperties } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { txt } from '@/lib/texteLangue'
+import { largeurTitre } from '@/lib/titre-plein'
 import { useLangue } from '@/i18n/contexteLangue'
 import type { PressItem } from '@/types'
 import { PRESS } from '@/acces/preuves'
@@ -32,31 +35,67 @@ const ELEMENTS_MARQUE: { nom: string; fichier: string | null }[] = [
 /** Médias, panels, conférences : date et support, aucune entrée sans source. */
 const APPARITIONS: { titre: string; support: string; date: string }[] = []
 
-interface PressCardProps {
-  item: PressItem
-  index: number
+/** L'article en avant : celui coché « à la une » dans l'admin, sinon le premier de la liste. */
+function ArticleEnAvant({ item }: { item: PressItem }) {
+  const { l, langue } = useLangue()
+  return (
+    <a
+      href={item.url}
+      target="_blank"
+      rel="noreferrer"
+      className="group grid gap-x-5 gap-y-8 bg-clay-700 p-6 text-cream-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600 lg:grid-cols-12 lg:items-end lg:p-10"
+    >
+      <div className="lg:col-span-7">
+        <p className="label-caps">
+          {l({ fr: 'À la une', en: 'Featured' })} · {item.date}
+        </p>
+        <div
+          className="titre-ajuste titre-ajuste--geant mt-4"
+          style={{ '--largeur': largeurTitre(item.source).toFixed(3) } as CSSProperties}
+        >
+          <p className="font-display uppercase">{item.source}</p>
+        </div>
+      </div>
+      <div className="lg:col-span-5">
+        <h2 className="font-display uppercase text-balance text-heading-md">
+          {txt(item, 'titre', langue)}
+        </h2>
+        <p className="mt-3 max-w-xl text-body-lg">{txt(item, 'resume', langue)}</p>
+        <span className="mt-4 inline-flex min-h-11 items-center gap-2 text-button font-semibold">
+          {l({ fr: 'Lire l’article', en: 'Read the article' })}
+          <ArrowUpRight
+            aria-hidden
+            className="size-4 transition-transform duration-(--d-fast) group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </span>
+      </div>
+    </a>
+  )
 }
 
-function PressCard({ item, index }: PressCardProps) {
+function PressCard({ item, index }: { item: PressItem; index: number }) {
   const { langue } = useLangue()
   return (
     <a
       href={item.url}
       target="_blank"
       rel="noreferrer"
-      className="group grid grid-cols-[auto_1fr] items-start gap-x-6 gap-y-2 border-t border-sand-200 py-8 transition-colors duration-(--d-base) hover:border-clay-500/70"
+      className="group grid grid-cols-[3rem_1fr] items-baseline gap-y-3 border-t border-sand-300 py-8 transition-colors duration-(--d-base) hover:border-clay-500 lg:grid-cols-12 lg:gap-x-5 lg:py-10"
     >
-      <span aria-hidden className="font-display text-heading-sm text-clay-600">
+      <span aria-hidden className="font-display text-heading-sm text-clay-600 tnum">
         {String(index + 1).padStart(2, '0')}
       </span>
-      <div className="min-w-0">
-        <p className="label-caps text-ink-500">
-          {item.source} · {item.date}
+      <div className="lg:col-span-5">
+        <p className="font-display uppercase text-balance text-heading-md text-ink-900 transition-colors duration-(--d-base) group-hover:text-clay-600">
+          {item.source}
         </p>
-        <h2 className="mt-2 font-display uppercase text-heading-sm text-ink-900 transition-colors duration-(--d-base) group-hover:text-clay-600 sm:text-heading-md">
+        <p className="label-caps mt-2 text-ink-500">{item.date}</p>
+      </div>
+      <div className="col-start-2 lg:col-span-6 lg:col-start-7">
+        <h2 className="font-display uppercase text-heading-sm text-ink-900">
           {txt(item, 'titre', langue)}
         </h2>
-        <p className="mt-2 max-w-xl text-body text-ink-500">{txt(item, 'resume', langue)}</p>
+        <p className="mt-2 max-w-xl text-body text-ink-700">{txt(item, 'resume', langue)}</p>
       </div>
     </a>
   )
@@ -64,18 +103,22 @@ function PressCard({ item, index }: PressCardProps) {
 
 export default function PressPage() {
   const { l } = useLangue()
+  const enAvant = PRESS.find((item) => item.aLaUne) ?? PRESS[0]
   useSeo({
     title: l({ fr: 'Médias & Presse · Prince Edja', en: 'Media & Press · Prince Edja' }),
-    description:
-      l({ fr: 'Interviews, portraits et distinctions : TV5MONDE, Fraternité Matin, Ministère du Tourisme, Afrique Magazine et plus.', en: 'Interviews, portraits and awards: TV5MONDE, Fraternité Matin, Ministry of Tourism, Afrique Magazine and more.' }),
+    description: l({
+      fr: 'Interviews, portraits et distinctions : TV5MONDE, Fraternité Matin, Ministère du Tourisme, Afrique Magazine et plus.',
+      en: 'Interviews, portraits and awards: TV5MONDE, Fraternité Matin, Ministry of Tourism, Afrique Magazine and more.',
+    }),
   })
 
   return (
     <>
       <Section
         tone="light"
+        container={false}
         padded={false}
-        className="relative isolate overflow-hidden pt-32 pb-20 lg:pt-44 lg:pb-28"
+        className="marge-large relative isolate overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28"
       >
         {/* Spirale dans la marge droite, plus basse que les anneaux du Journal :
             même registre, composition différente. */}
@@ -87,30 +130,37 @@ export default function PressPage() {
           />
         </div>
 
-        <Container>
-          <Breadcrumb className="mb-8" />
+        <Breadcrumb className="mb-8" />
 
-          <div className="max-w-3xl space-y-6">
-            <Eyebrow>{l({ fr: 'Revue de presse', en: 'Press review' })}</Eyebrow>
-            <h1 className="font-display uppercase text-display-lg">
-              {l({ fr: 'Médias & presse', en: 'Media & press' })}
-              <span aria-hidden className="text-clay-500">
-                .
-              </span>
-            </h1>
-            <p className="max-w-2xl text-body-lg text-ink-500">
-              {l({ fr: 'Interviews, portraits, distinctions et récits autour du travail de Prince Edja.', en: 'Interviews, portraits, awards and stories about Prince Edja’s work.' })}
-            </p>
-          </div>
+        <div className="max-w-3xl space-y-6">
+          <Eyebrow>{l({ fr: 'Revue de presse', en: 'Press review' })}</Eyebrow>
+          <h1 className="font-display uppercase text-display-lg">
+            {l({ fr: 'Médias & presse', en: 'Media & press' })}
+            <span aria-hidden className="text-clay-500">
+              .
+            </span>
+          </h1>
+          <p className="max-w-2xl text-body-lg text-ink-500">
+            {l({
+              fr: 'Interviews, portraits, distinctions et récits autour du travail de Prince Edja.',
+              en: 'Interviews, portraits, awards and stories about Prince Edja’s work.',
+            })}
+          </p>
+        </div>
 
-          <div className="mt-20 border-b border-sand-200">
-            <Stagger>
-              {PRESS.map((item, index) => (
-                <PressCard key={item.url} item={item} index={index} />
-              ))}
-            </Stagger>
-          </div>
-        </Container>
+        {enAvant && (
+          <Reveal className="mt-14 lg:mt-20">
+            <ArticleEnAvant item={enAvant} />
+          </Reveal>
+        )}
+
+        <div className="mt-14 border-b border-sand-300 lg:mt-20">
+          <Stagger>
+            {PRESS.filter((item) => item !== enAvant).map((item, index) => (
+              <PressCard key={item.url} item={item} index={index} />
+            ))}
+          </Stagger>
+        </div>
       </Section>
 
       {/* Les distinctions vivent ici, et nulle part ailleurs : « Presse & distinctions »
@@ -118,7 +168,10 @@ export default function PressPage() {
         piste touche les bords de la fenêtre comme le carrousel de la boutique. */}
       <DistinctionsCarousel
         titre={l({ fr: 'Des moments qui comptent', en: 'Moments that matter' })}
-        lead={l({ fr: 'Distinctions et moments forts du parcours.', en: 'Awards and highlights of the journey.' })}
+        lead={l({
+          fr: 'Distinctions et moments forts du parcours.',
+          en: 'Awards and highlights of the journey.',
+        })}
       />
 
       <Section tone="light" className="bg-sand-150">
@@ -208,13 +261,19 @@ export default function PressPage() {
               <div className="max-w-xl space-y-3">
                 <p className="label-caps text-gold-400">Presse & programmation</p>
                 <h2 className="font-display uppercase text-heading-md">
-                  {l({ fr: 'Interviews, festivals et interventions', en: 'Interviews, festivals and talks' })}
+                  {l({
+                    fr: 'Interviews, festivals et interventions',
+                    en: 'Interviews, festivals and talks',
+                  })}
                   <span aria-hidden className="text-clay-500">
                     .
                   </span>
                 </h2>
                 <p className="text-body text-cream-100/70">
-                  {l({ fr: 'Plateaux, portraits, accréditations et demande d’images : l’équipe revient vers vous rapidement.', en: 'Studio interviews, portraits, accreditations and image requests: the team will get back to you soon.' })}
+                  {l({
+                    fr: 'Plateaux, portraits, accréditations et demande d’images : l’équipe revient vers vous rapidement.',
+                    en: 'Studio interviews, portraits, accreditations and image requests: the team will get back to you soon.',
+                  })}
                 </p>
               </div>
               <div className="flex shrink-0 flex-wrap gap-3">

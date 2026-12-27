@@ -3,71 +3,110 @@ import { ImageSite } from '@/components/media/ImageSite'
 import { useLangue } from '@/i18n/contexteLangue'
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import {motion} from 'motion/react'
+import { motion } from 'motion/react'
 import type { Distinction } from '@/types'
 import { DISTINCTIONS } from '@/acces/preuves'
 import { DUR, EASE_EXPO } from '@/lib/motion'
 import { cn } from '@/lib/cn'
-import { Container } from '@/components/layout/Container'
+import { AfricanPattern, type MotifAfricain } from '@/components/motifs/AfricanPattern'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Reveal } from '@/components/motion/Reveal'
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll'
 import { usePiegeFocus } from '@/hooks/usePiegeFocus'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
-function isPlaceholder(src: string): boolean {
-  return src.includes('placeholder')
+const DECORS: { fond: string; motif: MotifAfricain }[] = [
+  { fond: 'bg-clay-700', motif: 'symetrique-04' },
+  { fond: 'bg-forest-900', motif: 'circulaire-03' },
+  { fond: 'bg-ink-700', motif: 'lineaire-05' },
+  { fond: 'bg-night-900', motif: 'spiral-02' },
+]
+
+/** Sans photo, la distinction reste lisible en entier : l'année en grand, sur un motif. */
+function CarteSansPhoto({ d, rang }: { d: Distinction; rang: number }) {
+  const { l, langue } = useLangue()
+  const { fond, motif } = DECORS[rang % DECORS.length]!
+  return (
+    <article
+      className={cn(
+        'relative isolate flex h-full min-h-112 flex-col overflow-hidden p-6 text-cream-100 lg:p-7',
+        fond,
+      )}
+    >
+      <AfricanPattern
+        motif={motif}
+        couleur="currentColor"
+        opacite={0.13}
+        className="-right-14 -top-6 -z-10 size-60"
+      />
+      <p className="font-display text-display-lg tnum">{d.annee}</p>
+      <div className="mt-auto pt-10">
+        <p className="label-caps flex items-center gap-2">
+          <span aria-hidden className="size-1.5 rounded-full bg-gold-400" />
+          {d.delivreePar ?? 'Distinction'}
+        </p>
+        <h3 className="mt-3 font-display uppercase text-balance text-heading-sm">
+          {txt(d, 'titre', langue)}
+        </h3>
+        <p className="mt-3 text-body">{txt(d, 'description', langue)}</p>
+        {d.url && (
+          <a
+            href={d.url}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-2 inline-flex min-h-11 items-center text-caption font-semibold underline-offset-4 hover:underline"
+          >
+            {l({ fr: 'Voir la source →', en: 'See the source →' })}
+          </a>
+        )}
+      </div>
+    </article>
+  )
 }
 
-function Card({ d }: { d: Distinction }) {
+function Card({ d, rang }: { d: Distinction; rang: number }) {
+  return d.image && !d.image.includes('placeholder') ? (
+    <CarteAvecPhoto d={d} />
+  ) : (
+    <CarteSansPhoto d={d} rang={rang} />
+  )
+}
+
+function CarteAvecPhoto({ d }: { d: Distinction }) {
   const { l, langue } = useLangue()
-  const placeholder = isPlaceholder(d.image)
   const [open, setOpen] = useState(false)
   return (
     <article className="group relative h-full overflow-hidden rounded-md border border-sand-200/70 bg-sand-50">
       {/*
         L'image occupe toute la carte ; les informations n'apparaissent qu'au survol,
-        sous un voile encre. Le gabarit « photo à venir » garde son propre texte visible,
-        car il n'a rien d'autre à montrer.
+        sous un voile encre.
       */}
       <div className="relative aspect-[4/5] max-h-[70vh] overflow-hidden bg-sand-100">
-        {placeholder ? (
-          // Sans photo, la carte reste typographique : le titre seul, sur la nuit. Les
-          // mentions « template » étaient des textes d'atelier (audit V2-03, § 8.5).
-          <div className="grain flex h-full w-full flex-col items-center justify-center bg-night-900 p-8 text-center">
-            <p className="max-w-[18ch] font-display uppercase text-heading-sm leading-none text-cream-100/80">
-              {txt(d, 'titre', langue)}
-            </p>
-          </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="h-full w-full"
-            aria-label={l({
-              fr: `Agrandir ${txt(d, 'titre', langue)} en plein écran`,
-              en: `View ${txt(d, 'titre', langue)} full screen`,
-            })}
-          >
-            <ImageSite
-              src={d.image}
-              alt={txt(d, 'titre', langue)}
-              loading="lazy"
-              decoding="async"
-              sizes="(max-width: 640px) 88vw, 560px"
-              className="h-full w-full object-cover transition duration-(--d-reveal) ease-expo group-hover:scale-[1.03] group-focus-within:scale-[1.03]"
-            />
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="h-full w-full"
+          aria-label={l({
+            fr: `Agrandir ${txt(d, 'titre', langue)} en plein écran`,
+            en: `View ${txt(d, 'titre', langue)} full screen`,
+          })}
+        >
+          <ImageSite
+            src={d.image}
+            alt={txt(d, 'titre', langue)}
+            loading="lazy"
+            decoding="async"
+            sizes="(max-width: 640px) 88vw, 560px"
+            className="h-full w-full object-cover transition duration-(--d-reveal) ease-expo group-hover:scale-[1.03] group-focus-within:scale-[1.03]"
+          />
+        </button>
 
         <span className="label-caps pointer-events-none absolute left-4 top-4 rounded-full border border-cream-100/10 bg-night-900/50 px-3.5 py-1.5 text-cream-100/80 backdrop-blur-md">
           {d.annee}
         </span>
 
         {/* Voile et informations : visibles au survol, au focus du clavier, et en
-            permanence sur les écrans sans pointeur fin (pas de survol au doigt).
-            Le gabarit garde son titre visible en permanence : il ne le répète donc
-            pas dans le voile. */}
+            permanence sur les écrans sans pointeur fin (pas de survol au doigt). */}
         <>
           <span
             aria-hidden
@@ -83,12 +122,12 @@ function Card({ d }: { d: Distinction }) {
                 <span aria-hidden className="size-1.5 rounded-full bg-gold-400" />
                 {d.delivreePar ?? 'Distinction'}
               </p>
-              {!placeholder && (
-                <h3 className="mt-2 font-display uppercase text-heading-sm text-cream-100">
-                  {txt(d, 'titre', langue)}
-                </h3>
-              )}
-              <p className="mt-2 text-caption leading-relaxed text-cream-100/75">{txt(d, 'description', langue)}</p>
+              <h3 className="mt-2 font-display uppercase text-heading-sm text-cream-100">
+                {txt(d, 'titre', langue)}
+              </h3>
+              <p className="mt-2 text-caption leading-relaxed text-cream-100/75">
+                {txt(d, 'description', langue)}
+              </p>
               {d.url && (
                 <a
                   href={d.url}
@@ -101,15 +140,13 @@ function Card({ d }: { d: Distinction }) {
               )}
             </div>
           </div>
-          {!placeholder && (
-            <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-cream-100/80 px-3 py-1 text-caption font-semibold tracking-wide text-ink-700 opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
-              {l({ fr: 'Cliquer pour agrandir', en: 'Click to enlarge' })}
-            </span>
-          )}
+          <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-cream-100/80 px-3 py-1 text-caption font-semibold tracking-wide text-ink-700 opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
+            {l({ fr: 'Cliquer pour agrandir', en: 'Click to enlarge' })}
+          </span>
         </>
       </div>
 
-      {open && !placeholder && <Agrandissement d={d} onFermer={() => setOpen(false)} />}
+      {open && <Agrandissement d={d} onFermer={() => setOpen(false)} />}
     </article>
   )
 }
@@ -240,9 +277,11 @@ export function DistinctionsCarousel({ distinctions, titre, lead, className }: P
   if (!items.length) {
     return (
       <section aria-label="Mes distinctions" className={cn('section-y bg-sand-50', className)}>
-        <Container>
-          <p className="text-ink-500">{l({ fr: 'Aucune distinction ajoutée.', en: 'No distinction added.' })}</p>
-        </Container>
+        <div className="marge-large">
+          <p className="text-ink-500">
+            {l({ fr: 'Aucune distinction ajoutée.', en: 'No distinction added.' })}
+          </p>
+        </div>
       </section>
     )
   }
@@ -250,14 +289,14 @@ export function DistinctionsCarousel({ distinctions, titre, lead, className }: P
   if (reduced) {
     return (
       <section aria-label="Mes distinctions" className={cn('section-y bg-sand-50', className)}>
-        <Container>
+        <div className="marge-large">
           <Entete titre={titre} lead={lead} />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((d) => (
-              <Card key={d.id} d={d} />
+            {items.map((d, i) => (
+              <Card key={d.id} d={d} rang={i} />
             ))}
           </div>
-        </Container>
+        </div>
       </section>
     )
   }
@@ -267,7 +306,7 @@ export function DistinctionsCarousel({ distinctions, titre, lead, className }: P
       aria-label="Mes distinctions"
       className={cn('section-y overflow-hidden bg-sand-50', className)}
     >
-      <Container>
+      <div className="marge-large">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Entete titre={titre} lead={lead} />
@@ -291,7 +330,7 @@ export function DistinctionsCarousel({ distinctions, titre, lead, className }: P
             </div>
           </div>
         </Reveal>
-      </Container>
+      </div>
 
       <Reveal delay={0.12} y={24}>
         <div className="relative mt-10">
@@ -307,7 +346,7 @@ export function DistinctionsCarousel({ distinctions, titre, lead, className }: P
               // La section est montée hors du Container de la page : la piste est déjà
               // pleine largeur, une gouttière suffit. Des marges négatives la
               // pousseraient au-delà de la fenêtre.
-              'scroll-pl-4 px-4 sm:scroll-pl-6 sm:px-6',
+              'marge-large scroll-pl-4 sm:scroll-pl-6 lg:scroll-pl-9',
               'flex snap-x snap-mandatory gap-[2px] overflow-x-auto pb-4',
               'scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
             )}
@@ -321,7 +360,7 @@ export function DistinctionsCarousel({ distinctions, titre, lead, className }: P
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: DUR.reveal, ease: EASE_EXPO, delay: 0.14 + i * 0.06 }}
               >
-                <Card d={d} />
+                <Card d={d} rang={i} />
               </motion.div>
             ))}
           </motion.div>
