@@ -185,7 +185,7 @@ export const TRAVEL_CITIES: TravelCity[] = [
   {
     nom: 'Dakar',
     intention: 'Élégance, mémoire et identité sénégalaise.',
-    image: img(`images/voyage/dakar.jpg`),
+    image: '',
     tags: {
       ...TAGS_DESTINATION,
       pays: ['Sénégal'],
@@ -195,7 +195,7 @@ export const TRAVEL_CITIES: TravelCity[] = [
   {
     nom: 'Conakry',
     intention: 'Rythmes, paysages et générosité guinéenne.',
-    image: img(`images/voyage/conakry.jpg`),
+    image: '',
     tags: {
       ...TAGS_DESTINATION,
       pays: ['Guinée'],

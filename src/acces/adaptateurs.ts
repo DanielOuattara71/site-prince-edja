@@ -7,7 +7,7 @@
  * Les étiquettes (`pays`, `theme`) n'arrivent qu'en identifiants (`tagIds`) : elles restent vides
  * tant que le contrat ne les résout pas (docs/QUESTIONS.md).
  */
-import { estMediaProvisoire, TUILE_BOUTIQUE, visuelAVenir } from './photos-provisoires'
+import { estMediaProvisoire, imageDuSujet, TUILE_BOUTIQUE, visuelAVenir } from './photos-provisoires'
 import type { CategorieSite, FamilleCategorie } from '@/data/categories'
 import type { Partenaire } from '@/data/collaborations'
 import type { Destination } from '@/data/destinations'
@@ -264,6 +264,13 @@ const PAGE_DU_TEMPLATE: Record<Projet['template'], string> = {
   bibliotheque: '/archive-afrique',
 }
 
+/**
+ * Note de travail encore présente dans l'admin sur trois projets. Texte validé par le client le
+ * 27/12/2026 ; un texte modifié dans l'admin s'affiche tel quel.
+ */
+const sansNoteInterne = (accroche: string) =>
+  accroche === 'Projet annoncé par le CDC.' ? 'Un documentaire en préparation.' : accroche
+
 export function versProjet(
   p: ProjetPublic,
   chemins: CheminsContenus = {},
@@ -273,17 +280,17 @@ export function versProjet(
   return {
     slug: slugDe(p),
     titre: titreDe(p) || texte(p.traduction, 'titre'),
-    accroche: texte(p.traduction, 'accroche'),
+    accroche: sansNoteInterne(texte(p.traduction, 'accroche')),
     format: p.format,
     annee: p.annee ?? '',
     pays: [],
     statut: STATUTS[p.avancement],
     theme: [],
-    image: url(p.image),
+    image: imageDuSujet(url(p.image)),
     categorie: p.categorie?.nom ?? '',
     template,
     citation: texte(p.traduction, 'citation'),
-    bandeau: url(p.bandeau),
+    bandeau: imageDuSujet(url(p.bandeau)),
     aFournir: false,
     route:
       cheminDeCible(p.cible, chemins) ??
@@ -333,7 +340,7 @@ export function versDistinction(d: DistinctionPublique): Distinction {
     titre: titreDe(d),
     delivreePar: d.organisme ?? undefined,
     description: texte(d.traduction, 'description'),
-    image: url(d.image),
+    image: imageDuSujet(url(d.image)),
     url: d.lien ?? undefined,
   }
 }
@@ -364,7 +371,7 @@ export function versVille(v: VillePublic): TravelCity {
   return {
     nom: titreDe(v, 'nom'),
     intention: texte(v.traduction, 'intention'),
-    image: url(v.image),
+    image: imageDuSujet(url(v.image)),
     tags: { format: 'destination', projet: 'TASTE_TRAVEL', pays: [], ville: [] },
   }
 }

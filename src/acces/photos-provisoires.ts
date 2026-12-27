@@ -21,20 +21,25 @@ const MEDIAS_PROVISOIRES = [
 ]
 
 /**
- * Photos d'un autre lieu, reprises pour Taste & Travel : elles restent celles de leur épisode, mais
- * n'illustrent ni une ville ni le film sur la cuisine. Même règle : une vraie photo s'affiche seule.
+ * Images à ne pas montrer hors de leur sujet. Une vraie image envoyée dans l'admin a un autre
+ * identifiant et s'affiche donc d'elle-même.
  */
-const PHOTOS_D_AILLEURS = [
+const IMAGES_ECARTEES = [
+  // Photos d'un autre lieu : elles restent celles de leur film, mais n'illustrent ni une ville ni
+  // Taste & Travel.
   '11fbc4e4-ce8c-442a-a96b-d59acdf39985', // plage de Sassandra : Dakar et l'affiche du film
   'cc1a3d39-c8f3-4197-a6c2-1a0365d4aba5', // cascade de Tiassalé : Conakry
-  'bandeau-littoral',
-  'images/voyage/dakar.jpg',
-  'images/voyage/conakry.jpg',
+  // Visuels « IMAGE À VENIR » : X'PLORE et les quatre distinctions.
+  '63de3c78-2edd-4307-a92a-41d350683322',
+  'b165ec54-ae60-4d02-a9e7-e7587f691802',
+  '8cb6aad2-febe-4a2f-b5b7-f583908fdba1',
+  '819d9cee-5392-49cb-8911-a595c40bac32',
+  '9d56b9f4-d505-418b-b7b1-f08501feeab9',
 ]
 
-/** Photo d'une ville ou du film, ou rien si elle montre un autre lieu. */
-export const photoDuLieu = (url = ''): string =>
-  PHOTOS_D_AILLEURS.some((id) => url.includes(id)) ? '' : url
+/** L'image d'une ville, d'un projet ou d'une distinction, ou rien si elle est écartée. */
+export const imageDuSujet = (url: string): string =>
+  IMAGES_ECARTEES.some((id) => url.includes(id)) ? '' : url
 
 export const estMediaProvisoire = (url: string): boolean =>
   MEDIAS_PROVISOIRES.some((id) => url.includes(id))

@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react'
-import { photoDuLieu } from '@/acces/photos-provisoires'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
 import { AfricanPattern, type MotifAfricain } from '@/components/motifs/AfricanPattern'
 import { useLangue } from '@/i18n/contexteLangue'
@@ -19,7 +18,7 @@ const ROMAINS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
 /** Un acte du film : une ville sur tout l'écran, son nom en grand, sa phrase en sous-titre. */
 export function Acte({ ville, rang }: { ville: TravelCity; rang: number }) {
   const { l, t, langue } = useLangue()
-  const photo = photoDuLieu(ville.image)
+  const photo = ville.image
   const decor = DECORS[rang % DECORS.length]!
 
   return (

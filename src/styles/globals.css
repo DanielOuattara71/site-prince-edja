@@ -395,6 +395,16 @@
   }
 }
 
+/* Grand titre venu de l'admin : jamais plus large que sa colonne (`TitreAjuste`). */
+.titre-ajuste {
+  container-type: inline-size;
+}
+.titre-ajuste > * {
+  font-size: min(var(--text-display-lg), calc(100cqw / var(--largeur) * 0.98));
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
 /* Taste & Travel : l'écran de cinéma s'ouvre au défilement (`EcranCinema`). `--ouverture` va de 0
    (format 2,39:1) à 1 (toute la fenêtre). */
 .projection {

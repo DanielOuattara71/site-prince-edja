@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { useParams } from 'react-router'
-import { pageProjet } from '@/acces/projets'
+import { pageProjet, visuelDuProjet } from '@/acces/projets'
 import { useVerificationAbsence } from '@/api/rafraichissement'
 import { FicheSquelette } from '@/components/shop/EtatsBoutique'
 import { useSeo } from '@/hooks/useSeo'
@@ -63,7 +63,8 @@ export default function ProjetPage() {
 
   const { projet, episodes, destinations, villes, entrees, partenaires } = page
   // Aucun visuel inventé : si le projet n'a ni bandeau ni affiche, la page n'en affiche pas.
-  const bandeau = projet.bandeau || projet.image
+  const bandeau =
+    projet.bandeau || (projet.template === 'film' ? visuelDuProjet(projet) : projet.image)
   const guides = episodes.filter((e) => e.guide)
   const sansContenu =
     episodes.length === 0 && entrees.length === 0 && villes.length === 0
@@ -138,8 +139,8 @@ export default function ProjetPage() {
             </h2>
             <p className="max-w-2xl text-body text-ink-700">
               {l({
-                fr: 'Les contenus de ce projet sont en cours de préparation. Ils seront publiés ici dès que la maison les aura validés.',
-                en: 'This project’s content is being prepared. It will be published here once the house has validated it.',
+                fr: 'Les contenus de ce projet sont en cours de préparation. Ils seront publiés ici.',
+                en: 'This project’s content is being prepared. It will be published here.',
               })}
             </p>
             <Button to="/contact" variant="dark">

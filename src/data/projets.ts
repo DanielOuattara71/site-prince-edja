@@ -6,8 +6,6 @@
  * comme squelettes au statut « en préparation », jamais remplis de plausible.
  */
 
-import { BANDEAU_FORET, BANDEAU_LITTORAL } from '@/lib/images'
-
 export type StatutProjet = 'disponible' | 'en production' | 'en préparation'
 
 export interface Projet {
@@ -53,7 +51,7 @@ export const PROJETS: Projet[] = [
     pays: ['Côte d’Ivoire'],
     statut: 'disponible',
     theme: ['Nature', 'Mémoire'],
-    image: BANDEAU_FORET,
+    image: '',
     aFournir: false,
     route: '/xplore',
   },
@@ -68,7 +66,7 @@ export const PROJETS: Projet[] = [
     pays: ['Côte d’Ivoire'],
     statut: 'disponible',
     theme: ['Gastronomie', 'Culture'],
-    image: BANDEAU_LITTORAL,
+    image: '',
     aFournir: false,
     route: '/taste-and-travel',
   },
@@ -77,7 +75,7 @@ export const PROJETS: Projet[] = [
     categorie: 'Film',
     template: 'film',
     titre: 'Chant des Côtes',
-    accroche: 'Projet annoncé par le CDC.',
+    accroche: 'Un documentaire en préparation.',
     format: 'Documentaire',
     annee: '',
     pays: [],
@@ -91,7 +89,7 @@ export const PROJETS: Projet[] = [
     categorie: 'Film',
     template: 'film',
     titre: 'Les Nuances du Zaouli',
-    accroche: 'Projet annoncé par le CDC.',
+    accroche: 'Un documentaire en préparation.',
     format: 'Documentaire',
     annee: '',
     pays: [],
@@ -105,7 +103,7 @@ export const PROJETS: Projet[] = [
     categorie: 'Film',
     template: 'film',
     titre: 'Sur la Route du MASA',
-    accroche: 'Projet annoncé par le CDC.',
+    accroche: 'Un documentaire en préparation.',
     format: 'Documentaire',
     annee: '',
     pays: [],

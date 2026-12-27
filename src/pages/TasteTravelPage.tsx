@@ -1,7 +1,6 @@
 import { useLangue } from '@/i18n/contexteLangue'
 import { PROJETS, TRAVEL_CITIES, TRAVEL_PARTNERS, TRAVEL_PROGRAMME } from '@/acces/projets'
 import { photoOuRepli } from '@/acces/photos'
-import { photoDuLieu } from '@/acces/photos-provisoires'
 import { SITE } from '@/acces/site'
 import { useSeo } from '@/hooks/useSeo'
 import { Section } from '@/components/layout/Section'
@@ -20,7 +19,7 @@ import { img } from '@/lib/images'
 export default function TasteTravelPage() {
   const { l } = useLangue()
   const projet = PROJETS.find((p) => p.slug === 'taste-and-travel')
-  const affiche = photoDuLieu(projet?.bandeau || projet?.image)
+  const affiche = projet?.bandeau || projet?.image
   const ecran = affiche
     ? { src: affiche, alt: 'Taste & Travel' }
     : {

@@ -103,7 +103,11 @@ export default function EpisodeDetailPage() {
           <h1 className="font-display uppercase text-display-lg text-cream-100">{titre}</h1>
           <p className="max-w-2xl text-body-lg text-cream-100/80">{pitch}</p>
           <p className="label-caps text-cream-100/60">
-            {[l({ fr: 'Documentaire', en: 'Documentary' }), episode.tags.annee, libelleTag(episode.tags.pays?.[0])]
+            {[
+              l({ fr: 'Documentaire', en: 'Documentary' }),
+              episode.tags.annee,
+              libelleTag(episode.tags.pays?.[0]),
+            ]
               .filter(Boolean)
               .join(' · ')}
           </p>
@@ -118,7 +122,9 @@ export default function EpisodeDetailPage() {
               <Eyebrow>{l({ fr: 'Regards', en: 'Glimpses' })}</Eyebrow>
               <h2 className="font-display uppercase text-heading-md">
                 {l({ fr: 'Images du tournage', en: 'Behind the scenes' })}
-                <span aria-hidden className="text-clay-500">.</span>
+                <span aria-hidden className="text-clay-500">
+                  .
+                </span>
               </h2>
             </div>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -149,7 +155,7 @@ export default function EpisodeDetailPage() {
               </span>
             </h2>
           </div>
-          <TerritoireEpisode lieu={episode.lieu} />
+          <TerritoireEpisode />
         </Container>
       </Section>
 
@@ -179,7 +185,10 @@ export default function EpisodeDetailPage() {
           <div className="space-y-2">
             <Eyebrow>{l({ fr: 'Ce projet', en: 'This project' })}</Eyebrow>
             <h2 className="font-display uppercase text-display-lg">
-              {l({ fr: 'Le voir, le programmer, le soutenir', en: 'Watch it, schedule it, support it' })}
+              {l({
+                fr: 'Le voir, le programmer, le soutenir',
+                en: 'Watch it, schedule it, support it',
+              })}
               <span aria-hidden className="text-clay-500">
                 .
               </span>
@@ -207,7 +216,6 @@ export default function EpisodeDetailPage() {
         </Container>
       </Section>
 
-
       {episode.guide && (
         <p className="sr-only">
           <Link to="/xplore">{t('nav.etiquette')}</Link>
@@ -218,15 +226,15 @@ export default function EpisodeDetailPage() {
 }
 
 /** Carte miniature du lieu de l'épisode. La carte complète est sur la page X'PLORE. */
-function TerritoireEpisode({ lieu }: { lieu: string }) {
+function TerritoireEpisode() {
   const { l } = useLangue()
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-center">
       <p className="max-w-2xl text-body-lg text-ink-700">
         {l({
-          fr: `Contexte culturel, environnemental et historique de ${lieu} : à rédiger avec la maison. La carte interactive de Côte d’Ivoire regroupe les six étapes de la saison.`,
-          en: `Cultural, environmental and historical context of ${lieu}: to be written with the house. The interactive map of Côte d'Ivoire gathers the six stops of the season.`,
+          fr: 'La carte interactive de Côte d’Ivoire regroupe les six étapes de la saison.',
+          en: "The interactive map of Côte d'Ivoire gathers the six stops of the season.",
         })}
       </p>
       <Link

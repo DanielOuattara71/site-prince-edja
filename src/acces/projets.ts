@@ -27,6 +27,7 @@ import {
   type VillePublic,
 } from './adaptateurs'
 import type { Partenaire } from '@/data/collaborations'
+import { img } from '@/lib/images'
 import { parNumero, parOrdre } from './ordre'
 import { lireFamille, SOURCE_API, surDonnees } from './source'
 
@@ -51,8 +52,24 @@ export let CHEMINS: CheminsContenus = {}
 let PAGES: Record<string, PageProjetPublique> = {}
 let SLUGS_EPISODES = new Map<string, string>()
 
+/** L'archive a sa propre page, plus complète que la page type d'un projet. */
 const versProjetDuSite = (p: ProjetPublic) =>
-  versProjet(p, CHEMINS, { routeParDefaut: `/projets/${p.slug}` })
+  versProjet(p, CHEMINS, {
+    routeParDefaut: p.slug === 'archive-dafrique' ? '/archive-afrique' : `/projets/${p.slug}`,
+  })
+
+/**
+ * Visuel d'un projet sur sa carte : son affiche de l'admin, sinon une vraie photo de son sujet,
+ * sinon rien (un motif de la maison prend la place).
+ */
+export function visuelDuProjet(projet: Projet): string {
+  if (projet.image) return projet.image
+  // L'affiche provisoire de la série annonçait Taï : c'est le lieu de ce film.
+  if (projet.slug === 'xplore-cote-divoire')
+    return EPISODES_XPLORE.find((e) => e.slug === 'la-foret-debout')?.image ?? ''
+  if (projet.slug === 'taste-and-travel') return img('images/boutique/portes/mambo.jpg')
+  return ''
+}
 
 /** Étapes de la carte : chacune porte le numéro de son film, et la route suit cet ordre. */
 const etapes = (destinations: DestinationPublique[]): Destination[] =>

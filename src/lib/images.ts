@@ -20,8 +20,6 @@ export const img = (chemin: `images/${string}`): string =>
  */
 const DESIGN = 'https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/accueil/'
 export const MASCOTTE = `${DESIGN}mascotte-a36e3e1f`
-export const BANDEAU_LITTORAL = `${DESIGN}bandeau-littoral-cd87787f`
-export const BANDEAU_FORET = `${DESIGN}bandeau-foret-dc2ce77e`
 export const LOGO_TV5MONDE = `${DESIGN}logo-tv5monde-dd03cf75`
 /** Vignette des liens partagés : en JPEG, que tous les réseaux sociaux savent lire. */
 export const IMAGE_PARTAGE = `${DESIGN}partage-e8485796.jpg`
