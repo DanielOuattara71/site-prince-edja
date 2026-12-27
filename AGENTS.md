@@ -104,6 +104,9 @@ Aucun pre-commit hook.
 - **Achat** : `ACHAT_ACTIF` suit `reglages.achatOuvert` (réglage de l'admin **et** `VENTE_EN_LIGNE` du serveur). `boutiqueEnLigne` seul n'affiche que les prix. Il faut aussi **une zone de livraison** (`ZONES_LIVRAISON`, saisie dans Réglages › Livraison) et des **CGV publiées** ; les frais sont calculés par le serveur (contrat 1.28.0 § 47). Plusieurs variantes : la fiche fait choisir, `prixVariante` donne le prix de chacune. Le suivi d'une commande passe par `?jeton=`, jamais par l'e-mail (contrat § 46).
 
 ## Gotchas
+- **Ordre des listes** (`src/acces/ordre.ts`) : l'API publique classe par date de modification. Le site trie projets, offres et villes selon l'ordre de l'admin (`parOrdre`), les films et les étapes de la carte selon leur numéro (`parNumero`). Le numéro affiché sur la carte est celui du film.
+- **Taste & Travel, « Le film »** (choix du client, 27/12/2026) : `EcranCinema` (seul moment fort, `.projection` dans `globals.css`), un `Acte` par ville de l'admin, puis le générique. `photoDuLieu` (`photos-provisoires.ts`) écarte les photos d'un autre lieu reprises d'un épisode ; une vraie photo envoyée dans l'admin s'affiche d'elle-même. Seul endroit où `gold-400` sert de fond (texte `ink-900`).
+- **Fenêtre d'inscription** : après une minute, jamais sur `/commande…`, ni pendant une saisie ou par-dessus une autre fenêtre.
 - **Photos provisoires** : `src/acces/photos-provisoires.ts` liste les photos de banque d'images à ne jamais montrer comme des pièces. À supprimer quand les vraies photos sont dans l'admin.
 - `Eyebrow` (`src/components/ui/Eyebrow.tsx`) est le marqueur de section de cette branche, avec `tone` et, pour un identifiant de contenu (épisode, objet), `num`. La numérotation des sections et son tiret ont été retirés.
 - `StatItem` (`src/components/ui/StatItem.tsx`) est **thémé clair** (`text-ink-900`) et prend `value`/`suffix`/`label` en props, pas un objet. Ne pas l'utiliser sur un fond `night-*`.

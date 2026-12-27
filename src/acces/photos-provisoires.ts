@@ -20,6 +20,22 @@ const MEDIAS_PROVISOIRES = [
   'images_boutique_agadez', // tuile « Edja Shop » de la galerie d'accueil
 ]
 
+/**
+ * Photos d'un autre lieu, reprises pour Taste & Travel : elles restent celles de leur épisode, mais
+ * n'illustrent ni une ville ni le film sur la cuisine. Même règle : une vraie photo s'affiche seule.
+ */
+const PHOTOS_D_AILLEURS = [
+  '11fbc4e4-ce8c-442a-a96b-d59acdf39985', // plage de Sassandra : Dakar et l'affiche du film
+  'cc1a3d39-c8f3-4197-a6c2-1a0365d4aba5', // cascade de Tiassalé : Conakry
+  'bandeau-littoral',
+  'images/voyage/dakar.jpg',
+  'images/voyage/conakry.jpg',
+]
+
+/** Photo d'une ville ou du film, ou rien si elle montre un autre lieu. */
+export const photoDuLieu = (url = ''): string =>
+  PHOTOS_D_AILLEURS.some((id) => url.includes(id)) ? '' : url
+
 export const estMediaProvisoire = (url: string): boolean =>
   MEDIAS_PROVISOIRES.some((id) => url.includes(id))
 
