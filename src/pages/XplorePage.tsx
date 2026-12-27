@@ -3,7 +3,6 @@ import { useLangue } from '@/i18n/contexteLangue'
 import { compter, majuscule } from '@/lib/compter'
 import { lazy, Suspense } from 'react'
 import { Section } from '@/components/layout/Section'
-import { Container } from '@/components/layout/Container'
 import { Reveal } from '@/components/motion/Reveal'
 import { TitrePlein } from '@/components/motion/TitrePlein'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
@@ -101,9 +100,9 @@ export default function XplorePage() {
         </div>
       </Section>
 
-      <Section tone="light" className="bg-sand-150">
-        <Container className="space-y-8">
-          <div className="space-y-2">
+      <Section id="carte" tone="light" container={false} className="marge-large bg-sand-150">
+        <div className="mb-10 grid gap-5 lg:mb-14 lg:grid-cols-12 lg:items-end">
+          <div className="space-y-2 lg:col-span-8">
             <Eyebrow>{l({ fr: 'La carte', en: 'The map' })}</Eyebrow>
             <h2 className="font-display uppercase text-display-lg">
               {l({
@@ -114,24 +113,23 @@ export default function XplorePage() {
                 .
               </span>
             </h2>
-            <p className="max-w-2xl text-body text-ink-500">
-              {l({
-                fr: `Les ${compter(etapes, 'fr', 'étapes', 'étapes')} de la saison, sur la carte de la Côte d'Ivoire. Cliquez sur une étape pour ouvrir sa fiche. Les saisons suivantes s'ajouteront au même réseau.`,
-                en: `The ${compter(etapes, 'en', 'stops', 'stops')} of the season, on the map of Côte d'Ivoire. Click a stop to open its page. Future seasons will join the same network.`,
-              })}
-            </p>
           </div>
-          <Suspense
-            fallback={
-              <div
-                aria-hidden
-                className="cadre-carte w-full rounded-md border border-sand-200 bg-sand-100"
-              />
-            }
-          >
-            <CarteParcours etapes={DESTINATIONS} />
-          </Suspense>
-        </Container>
+          <p className="max-w-2xl text-body text-ink-500 lg:col-span-4">
+            {l({
+              fr: `Les ${compter(etapes, 'fr', 'étapes', 'étapes')} de la saison, sur la carte de la Côte d'Ivoire. Cliquez sur une étape pour ouvrir sa fiche. Les saisons suivantes s'ajouteront au même réseau.`,
+              en: `The ${compter(etapes, 'en', 'stops', 'stops')} of the season, on the map of Côte d'Ivoire. Click a stop to open its page. Future seasons will join the same network.`,
+            })}
+          </p>
+        </div>
+        <Suspense
+          fallback={
+            <div aria-hidden className="carte-parcours relative rounded-md bg-sand-100">
+              <div className="cadre-carte" />
+            </div>
+          }
+        >
+          <CarteParcours etapes={DESTINATIONS} />
+        </Suspense>
       </Section>
 
       <AlbumScroll />

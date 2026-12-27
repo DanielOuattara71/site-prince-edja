@@ -687,13 +687,24 @@ body.curseur-on .perle {
   grand écran.
 */
 .cadre-carte {
-  height: clamp(360px, 62svh, 720px);
+  height: clamp(340px, 112vw, 62svh);
   /* Leaflet pose ses panneaux à z-index 200–800 et ses contrôles jusqu'à 1000. Sans
      contexte d'empilement propre, ils dépassent la barre fixe (z-50) et le menu (z-40)
      quand on défile la carte sous l'en-tête. z-index 0 confine toute la carte au-dessous :
      l'échelle du site reste respectée, les contrôles restent au-dessus de la carte. */
   position: relative;
   z-index: 0;
+}
+/* Sur ordinateur, la carte prend la hauteur de la fiche et de la liste posées à côté. */
+@media (min-width: 64rem) {
+  .carte-parcours {
+    min-height: clamp(560px, 84svh, 820px);
+  }
+  .carte-parcours .cadre-carte {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
 }
 
 /* Héros de l'accueil. Sur téléphone, la photo occupe le haut de page au format 4/5 (jamais plus de
@@ -722,78 +733,163 @@ body.curseur-on .perle {
    deux aplats distincts, pas comme un même fond. */
 .leaflet-container {
   font-family: var(--font-sans);
-  background: var(--color-sand-50);
+  background: none;
 }
 
-.leaflet-control-attribution {
+.leaflet-container .leaflet-control-attribution {
   font-size: 10px;
   color: var(--color-ink-500);
-  background: var(--color-sand-50) !important;
+  background: rgb(250 246 238 / 88%);
 }
 
-.leaflet-control-attribution a {
-  color: var(--color-clay-600);
+.leaflet-container .leaflet-control-scale {
+  margin: 0 0 12px 12px;
+  padding: 2px 8px 6px;
+  border-radius: 4px;
+  background: rgb(250 246 238 / 88%);
 }
-
-/* Boutons de zoom à 44 px (cibles tactiles) : Leaflet les dessine à 30 px (audit V2-08).
-   Même spécificité que `.leaflet-touch .leaflet-bar a`, déclarée après : elle l'emporte. */
-.leaflet-container .leaflet-control-zoom a {
-  width: 44px;
-  height: 44px;
-  line-height: 44px;
-}
-
-/* Pastille d'étape : nuit, filet or, numéro. Remplace l'épingle bleue par défaut. */
-.marqueur-etape {
+.leaflet-container .leaflet-control-scale-line {
+  border: 0;
+  border-bottom: 1px solid var(--color-ink-500);
   background: none;
-  border: none;
+  color: var(--color-ink-500);
+  font-size: 11px;
+  text-shadow: none;
 }
 
-.marqueur-etape__pastille {
-  display: flex;
-  width: 42px;
-  height: 42px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  border: 1.5px solid var(--color-gold-400);
-  background: var(--color-night-900);
+/* Noms du pays et de la mer : du décor, sous les repères et jamais cliquable. */
+.carte-legende span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.carte-legende--pays {
   color: var(--color-cream-100);
-  font-size: var(--text-caption);
-  font-weight: 700;
+  opacity: 0.22;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 3.25rem);
   letter-spacing: 0.04em;
-  /* Ombre portée : sur un fond de carte clair, la pastille doit se détacher sans
-     changer de couleur — l'or et la nuit restent lisibles tels quels. */
-  box-shadow: 0 4px 14px rgb(20 16 11 / 35%);
-  transition:
-    width 0.3s ease,
-    height 0.3s ease,
-    background-color 0.3s ease;
+  text-transform: uppercase;
+}
+.carte-legende--mer {
+  color: var(--color-ink-500);
+  font-family: var(--font-quote);
+  font-size: var(--text-caption);
+  font-style: italic;
+  letter-spacing: 0.08em;
 }
 
-.marqueur-etape__pastille:hover,
-.marqueur-etape:focus-visible .marqueur-etape__pastille {
-  background: var(--color-clay-600);
+/* La route se trace d'une étape à la suivante (`pathLength="1"` sur chaque ligne). */
+.trace-etape {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+[data-tracee] .trace-etape {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--rang) * 0.5s);
 }
 
-/* Étiquette de ville, posée en permanence au-dessus de la pastille. */
-.etiquette-etape {
-  border: none;
+/* Repère d'étape : pastille or et nom, dont le côté est choisi par `placerEtiquettes`.
+   Ses mesures sont celles de `REPERE` et `REPERE_MOBILE` (src/lib/etiquettes-carte.ts). */
+.marqueur-etape {
+  --rayon: 17px;
+  --ecart: 6px;
+  outline: none;
+}
+.marqueur-etape__corps {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.marqueur-etape__pastille {
+  position: relative;
+  display: grid;
+  width: calc(var(--rayon) * 2);
+  height: calc(var(--rayon) * 2);
+  place-items: center;
   border-radius: 9999px;
-  background: var(--color-sand-50);
-  box-shadow: 0 2px 10px rgb(28 20 13 / 22%);
+  background: var(--color-gold-400);
+  box-shadow: 0 0 0 3px rgb(15 31 20 / 55%);
   color: var(--color-ink-900);
-  font-family: var(--font-sans);
   font-size: var(--text-caption);
   font-weight: 700;
-  letter-spacing: 0.02em;
-  padding: 3px 10px;
+  transition:
+    background-color var(--d-fast) ease,
+    color var(--d-fast) ease;
+}
+.marqueur-etape__nom {
+  position: absolute;
+  height: 26px;
+  padding-inline: 8px;
+  border-radius: 4px;
+  background: var(--color-sand-50);
+  box-shadow: 0 2px 8px rgb(15 31 20 / 22%);
+  color: var(--color-ink-900);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 26px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+[data-petite='true'] .marqueur-etape {
+  --rayon: 13px;
+  --ecart: 4px;
+}
+[data-petite='true'] .marqueur-etape__pastille {
+  font-size: 11px;
+}
+[data-petite='true'] .marqueur-etape__nom {
+  height: 21px;
+  padding-inline: 6px;
+  font-size: 12px;
+  line-height: 21px;
+}
+[data-cote='droite'] .marqueur-etape__nom {
+  left: calc(50% + var(--rayon) + var(--ecart));
+}
+[data-cote='gauche'] .marqueur-etape__nom {
+  right: calc(50% + var(--rayon) + var(--ecart));
+}
+[data-cote='bas'] .marqueur-etape__nom {
+  top: calc(50% + var(--rayon) + var(--ecart));
+}
+[data-cote='haut'] .marqueur-etape__nom {
+  bottom: calc(50% + var(--rayon) + var(--ecart));
+}
+.marqueur-etape[data-actif] .marqueur-etape__pastille {
+  background: var(--color-clay-600);
+  color: var(--color-cream-100);
+}
+.marqueur-etape[data-actif] .marqueur-etape__pastille::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 1.5px solid var(--color-gold-400);
+  border-radius: 9999px;
+}
+.marqueur-etape:focus-visible .marqueur-etape__pastille {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 7px;
 }
 
-.etiquette-etape::before {
-  /* La pointe par défaut vise le haut : sur une étiquette au-dessus du marqueur, elle
-     pointerait à l'envers. */
-  display: none;
+.fiche-etape {
+  animation: fiche-etape var(--d-base) ease both;
+}
+@keyframes fiche-etape {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fiche-etape {
+    animation: none;
+  }
+  [data-tracee] .trace-etape {
+    transition: none;
+  }
 }
 
 /* La carte doit rester dans son cadre, sans débordement de tuiles. */
@@ -801,29 +897,3 @@ body.curseur-on .perle {
   max-width: none !important;
 }
 
-/* Fenêtre d'information : aux tokens du site, avec son anneau de focus. */
-.leaflet-popup-content-wrapper {
-  border-radius: 8px;
-  border: 1px solid var(--color-sand-200);
-  background: var(--color-sand-50);
-  color: var(--color-ink-900);
-  box-shadow: 0 18px 40px rgb(28 20 13 / 18%);
-}
-
-.leaflet-popup-tip {
-  background: var(--color-sand-50);
-  border: 1px solid var(--color-sand-200);
-}
-
-.leaflet-popup-content {
-  margin: 14px 18px;
-  min-width: 180px;
-}
-
-.leaflet-container a.leaflet-popup-close-button {
-  color: var(--color-ink-500);
-}
-
-.leaflet-container a.leaflet-popup-close-button:hover {
-  color: var(--color-ink-900);
-}

@@ -153,13 +153,11 @@ export default function ProjetPage() {
       {projet.template === 'film' ? (
         <>
           {destinations.length > 0 ? (
-            <Section tone="light">
-              <Container className="space-y-8">
-                <Eyebrow>{l({ fr: 'La carte', en: 'The map' })}</Eyebrow>
-                <Suspense fallback={<div className="min-h-96" aria-busy="true" />}>
-                  <CarteParcours etapes={destinations} />
-                </Suspense>
-              </Container>
+            <Section tone="light" container={false} className="marge-large bg-sand-150">
+              <Eyebrow className="mb-8">{l({ fr: 'La carte', en: 'The map' })}</Eyebrow>
+              <Suspense fallback={<div className="carte-parcours" aria-busy="true" />}>
+                <CarteParcours etapes={destinations} />
+              </Suspense>
             </Section>
           ) : null}
 
