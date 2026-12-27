@@ -17,17 +17,15 @@ const exe = process.env.HOME + '/.cache/ms-playwright/chromium-1248/chrome-linux
     .goto('http://127.0.0.1:4173/site-prince-edja/boutique/oba', { waitUntil: 'networkidle' })
     .catch(() => null)
   await page.waitForTimeout(2500)
-  const imgs = await page
-    .locator('main img')
-    .evaluateAll((els) =>
-      els.map((el) => ({
-        src: el.getAttribute('src')?.slice(0, 80),
-        complete: el.complete,
-        w: el.naturalWidth,
-        h: el.naturalHeight,
-        alt: el.getAttribute('alt'),
-      })),
-    )
+  const imgs = await page.locator('main img').evaluateAll((els) =>
+    els.map((el) => ({
+      src: el.getAttribute('src')?.slice(0, 80),
+      complete: el.complete,
+      w: el.naturalWidth,
+      h: el.naturalHeight,
+      alt: el.getAttribute('alt'),
+    })),
+  )
   console.log(JSON.stringify(imgs, null, 2))
   await browser.close()
 })().catch((e) => {

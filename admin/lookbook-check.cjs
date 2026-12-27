@@ -17,15 +17,13 @@ const exe = process.env.HOME + '/.cache/ms-playwright/chromium-1248/chrome-linux
   })
   await page.waitForTimeout(1500)
   await page.screenshot({ path: '/tmp/lookbook-section.png', fullPage: false })
-  const counts = await page
-    .locator('#galerie img')
-    .evaluateAll((els) =>
-      els.map((el) => ({
-        src: el.src.split('/').pop(),
-        complete: el.complete,
-        w: el.naturalWidth,
-      })),
-    )
+  const counts = await page.locator('#galerie img').evaluateAll((els) =>
+    els.map((el) => ({
+      src: el.src.split('/').pop(),
+      complete: el.complete,
+      w: el.naturalWidth,
+    })),
+  )
   console.log('images:', JSON.stringify(counts))
   await browser.close()
 })().catch((e) => {
