@@ -126,20 +126,6 @@ const ECRANS_LIVRES: Record<string, RouteObject[]> = {
       default: (await import('@/features/editorial/ecrans')).FormulaireOffres,
     }),
   }),
-  // Pages fixes : ensemble fermé, pas d'écran « nouveau » (§ 9.15).
-  '/pages': [
-    {
-      index: true,
-      lazy: async () => ({ Component: (await import('@/features/editorial/ecrans')).ListePages }),
-    },
-    {
-      path: ':id',
-      lazy: async () => ({
-        Component: (await import('@/features/editorial/ecrans')).FormulairePages,
-      }),
-    },
-    { path: '*', element: <Introuvable /> },
-  ],
   '/createurs': ecransContenu({
     liste: () => import('@/features/createurs/ListeCreateurs'),
     formulaire: () => import('@/features/createurs/FormulaireCreateur'),

@@ -204,6 +204,8 @@ function EditeurArticle({ contenu: initial, surCree }: ProprietesEditeur<Article
               name="imageId"
               render={({ field, fieldState }) => (
                 <PanneauImage
+                  emplacementParDefaut="Article de presse"
+                  dossier="articles"
                   valeur={field.value}
                   surChange={field.onChange}
                   erreur={fieldState.error?.message}

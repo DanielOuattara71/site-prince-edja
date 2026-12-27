@@ -126,6 +126,9 @@ function PhotosFixes() {
         </ul>
       )}
       <SelecteurMedia
+        key={cible?.cle}
+        dossier="accueil"
+        familles={cible?.cle === 'accueil.heros' ? ['image', 'video'] : ['image']}
         ouverte={cible !== null}
         {...(cible ? { titre: `${t('surLeSite.changer')} — ${cible.libelle}` } : {})}
         surFermeture={() => setCible(null)}

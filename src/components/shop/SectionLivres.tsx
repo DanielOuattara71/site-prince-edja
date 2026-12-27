@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
+import { ImageSite } from '@/components/media/ImageSite'
 import { LIVRES } from '@/acces/boutique'
-import { srcsetCloudinary } from '@/lib/images'
 import type { Bijou } from '@/types'
 import { formatFCFA } from '@/lib/format'
 import { useLangue } from '@/i18n/contexteLangue'
@@ -38,9 +38,8 @@ export function CarteLivre({ livre }: { livre: Bijou }) {
   return (
     <article className="group">
       <div className="relative aspect-4/5 overflow-hidden bg-sand-200">
-        <img
+        <ImageSite
           src={livre.image}
-          srcSet={srcsetCloudinary(livre.image)}
           sizes="auto, (max-width: 640px) 50vw, 25vw"
           alt={`Maquette de couverture du livre fictif ${livre.nom}`}
           loading="lazy"

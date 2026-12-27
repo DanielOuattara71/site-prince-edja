@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
+import { ImageSite } from '@/components/media/ImageSite'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
-import { srcsetCloudinary } from '@/lib/images'
 
 interface Props {
   /** Visuel de la carte. */
@@ -54,9 +54,8 @@ export function CarteSurvol({
         className="block overflow-hidden rounded-md bg-sand-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600"
       >
         <div className="relative" style={{ aspectRatio: ratio }}>
-          <img
+          <ImageSite
             src={image}
-            srcSet={srcsetCloudinary(image)}
             sizes="auto, (max-width: 640px) 100vw, 33vw"
             alt={alt}
             loading="lazy"

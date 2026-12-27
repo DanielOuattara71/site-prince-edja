@@ -13,17 +13,22 @@ import { t } from '@/i18n/fr'
  */
 const MESSAGES: Record<string, string> = {
   WEBHOOK_ABSENT: 'Aucun service de reconstruction n’est configuré pour cet environnement.',
+  CACHE_NON_VIDE:
+    'Le site n’a pas répondu après cinq essais. Il se mettra à jour seul en quelques minutes ; vous pouvez aussi relancer.',
   DELAI_DEPASSE: 'Le site n’a pas confirmé sa mise à jour dans les 15 minutes.',
 }
 
 export function SuiviPublication({
   publicationId,
   surRelance,
+  page = '/',
 }: {
   publicationId: string
   /** Fourni par l'écran « Publication » : le lien devient une action réelle. Sans lui
    *  (éditeur de contenu), on renvoie vers l'écran de suivi. */
   surRelance?: () => void
+  /** Page du site où le changement se voit. */
+  page?: string
 }) {
   const requete = useQuery({
     queryKey: cles.publication(publicationId),
@@ -37,7 +42,21 @@ export function SuiviPublication({
   if (!publication) return null
 
   if (publication.etat === 'reussie') {
-    return <Alerte ton="succes">{t('suivi.reussie')}</Alerte>
+    return (
+      <Alerte ton="succes">
+        <p>
+          <span className="font-semibold">{t('suivi.reussie')}</span>{' '}
+          <a
+            href={page}
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold underline underline-offset-4"
+          >
+            {t('suivi.voir')}
+          </a>
+        </p>
+      </Alerte>
+    )
   }
   if (publication.etat === 'echec') {
     const motif = publication.messageErreur ?? ''

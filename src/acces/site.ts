@@ -2,6 +2,7 @@
  * Couche d'accès — identité, menu, pied de page, pages légales et réglages. Le menu du code sert
  * tant que l'équipe n'a pas enregistré le sien dans l'admin (contrat 1.25.0 § 42).
  */
+import { srcSetDe } from '@/lib/images'
 import {
   NAV_PRINCIPALE as NAV_DEPART,
   CTA_PRINCIPAL as CTA_DEPART,
@@ -25,7 +26,7 @@ export interface PageLegaleAvecCorps extends PageLegale {
 
 import { SITE as SITE_DEPART, isDarkTop } from '@/data/site'
 import type { SiteInfo } from '@/types'
-import { photoFixe, srcsetFixe } from './photos'
+import { photoFixe } from './photos'
 
 /** CorpsPublié = tableau de nœuds OU { type:'doc', content:[...] }
     (l'API renvoie l'un ou l'autre, historiquement). */
@@ -102,15 +103,16 @@ function appliquerNavigation(n: NavigationPublique | null): void {
 }
 
 interface ReglagesPublics {
-  boutiqueEnLigne: boolean
+  /** Le serveur accepte les commandes (contrat 1.26.0 § 45). `boutiqueEnLigne` n'ouvre que les prix. */
+  achatOuvert?: boolean
   languesActives: string[]
 }
 /** Langues actives : le réglage admin pilote le sélecteur ; le français reste toujours offert. */
 export let LANGUES_ACTIVES: typeof LANGUES = LANGUES
 /**
- * Parcours d'achat visible (réglage « Boutique en ligne » de l'admin). Fermé, les points d'entrée
- * sont grisés et la demande de devis reste la seule action. Le serveur a son propre verrou
- * (contrat 1.24.0 § 41) : ce réglage ne suffit jamais à encaisser.
+ * Parcours d'achat ouvert. Fermé, les points d'entrée sont grisés et la demande de devis reste la
+ * seule action. Le réglage « Vente en ligne » de l'admin affiche les prix ; l'achat demande en plus
+ * l'accord du serveur (contrat 1.24.0 § 41).
  */
 export let ACHAT_ACTIF = false
 
@@ -142,31 +144,18 @@ interface IdentitePublique {
     source: string | null
     ordre: number
   }[]
-  heroImage: {
-    url: string
-    alt: string
-    declinaisons: { largeur: number; url: string }[]
-  } | null
+  heroImage: { url: string } | null
 }
 
 /** La maison remplit l'identité depuis l'admin. Un champ vide laisse l'actif du dépôt en place :
  *  aucun texte n'est inventé pour combler ce que l'API ne fournit pas. */
 function construireSite(identite: IdentitePublique | null): SiteInfo {
   const heros = photoFixe('accueil.heros')
-  const deLIdentite = identite?.heroImage
-  const imageHero = heros
-    ? { url: heros.url, srcSet: srcsetFixe(heros) }
-    : deLIdentite
-      ? {
-          url: deLIdentite.url,
-          srcSet:
-            deLIdentite.declinaisons.map((d) => `${d.url} ${d.largeur}w`).join(', ') || undefined,
-        }
-      : null
+  const imageHero = heros?.url ?? identite?.heroImage?.url
   const base: SiteInfo = {
     ...SITE_DEPART,
-    heroImage: imageHero?.url ?? SITE_DEPART.heroImage,
-    heroSrcSet: imageHero ? imageHero.srcSet : SITE_DEPART.heroSrcSet,
+    heroImage: imageHero ?? SITE_DEPART.heroImage,
+    heroSrcSet: imageHero ? srcSetDe(imageHero) : SITE_DEPART.heroSrcSet,
   }
   if (!identite) return base
   return {
@@ -205,9 +194,9 @@ surDonnees(() => {
   SITE = construireSite(lireFamille<IdentitePublique>('site'))
   PAGES_LEGALES = construirePagesLegales(lireFamille<PageLegalePublique[]>('pages-legales'))
   appliquerNavigation(lireFamille<NavigationPublique | null>('navigation'))
-  const { languesActives, boutiqueEnLigne } = lireFamille<ReglagesPublics>('reglages')
+  const { languesActives, achatOuvert } = lireFamille<ReglagesPublics>('reglages')
   const visibles = LANGUES.filter((l) => languesActives.includes(l.code))
   LANGUES_ACTIVES = visibles.length > 0 ? visibles : LANGUES.filter((l) => l.code === 'fr')
-  ACHAT_ACTIF = boutiqueEnLigne
+  ACHAT_ACTIF = achatOuvert ?? false
 })
 export { isDarkTop }

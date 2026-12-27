@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { App } from '@/app/App'
+import { magasin } from '@/api/mocks/magasin'
 import { navigation, parametres, textesInterface } from '@/api/endpoints/reglages'
 import { connecter, utiliserFauxServeur, type RoleEssai } from '@/test/faux-serveur'
 import { violationsGraves } from '@/test/axe'
@@ -24,6 +25,17 @@ async function ouvrir(role: RoleEssai, chemin: string) {
 }
 
 describe('lot 4 — réglages singletons', () => {
+  it('le super-admin affiche les prix du site en retapant son adresse', async () => {
+    await ouvrir('super', '/parametres')
+    fireEvent.click(await screen.findByRole('switch', { name: /Afficher les prix/ }))
+    const dialogue = await screen.findByRole('dialog', { name: /Afficher les prix/ })
+    fireEvent.change(within(dialogue).getByRole('textbox'), {
+      target: { value: 'super@exemple.test' },
+    })
+    fireEvent.click(within(dialogue).getByRole('button', { name: 'Confirmer' }))
+    await waitFor(() => expect(magasin.parametres.boutiqueEnLigne).toBe(true))
+  })
+
   it('la vente en ligne reste fermée ; les durées de conservation se modifient', async () => {
     const parametresActuels = await parametres.lire()
     expect(parametresActuels.boutiqueEnLigne).toBe(false)

@@ -3,6 +3,7 @@ import { SITE } from '@/acces/site'
 import { useLangue } from '@/i18n/contexteLangue'
 import { introDelay, EASE_EXPO } from '@/lib/motion'
 import { Container } from '@/components/layout/Container'
+import { VideoHeros } from '@/components/media/VideoHeros'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
 import { TextRevealLines } from '@/components/motion/TextRevealLines'
 import { AfricanPattern } from '@/components/motifs/AfricanPattern'
@@ -34,7 +35,9 @@ export function Hero() {
           alt=""
           priority
           className="h-full w-full"
-        />
+        >
+          <VideoHeros image={SITE.heroImage} />
+        </ParallaxImage>
         {/*
           Deux voiles, plus quatre. Le film noir global (`overlay-cinema`) assombrissait
           toute l'image à 55 % : la photo ne se lisait plus, et sa disparition suffit à

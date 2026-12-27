@@ -1,4 +1,5 @@
 import { txt } from '@/lib/texteLangue'
+import { ImageSite } from '@/components/media/ImageSite'
 import { useLangue } from '@/i18n/contexteLangue'
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
@@ -45,7 +46,7 @@ function Card({ d }: { d: Distinction }) {
             className="h-full w-full"
             aria-label={`Agrandir ${txt(d, 'titre', langue)} en plein écran`}
           >
-            <img
+            <ImageSite
               src={d.image}
               alt={txt(d, 'titre', langue)}
               loading="lazy"
@@ -153,7 +154,7 @@ function Agrandissement({ d, onFermer }: { d: Distinction; onFermer: () => void 
         aria-label={txt(d, 'titre', langue)}
         className="relative flex items-center justify-center"
       >
-        <img
+        <ImageSite
           src={d.image}
           alt={txt(d, 'titre', langue)}
           className="max-h-[90vh] max-w-[92vw] rounded-md object-contain"

@@ -3,7 +3,12 @@ import { CircleAlert, FileText, Search, Upload } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { medias, type ParametresMedias } from '@/api/endpoints/contenus'
-import { TYPES_MEDIA_ACCEPTES, type Media, type EnvoiMedia } from '@/api/schemas/medias'
+import {
+  refusFichier,
+  TYPES_MEDIA_ACCEPTES,
+  type Media,
+  type EnvoiMedia,
+} from '@/api/schemas/medias'
 import { useSession } from '@/auth/contexte-session'
 import { peut } from '@/auth/permissions'
 import { FiltreCreateur } from '@/components/createurs/SelecteurCreateur'
@@ -89,8 +94,11 @@ export default function Mediatheque() {
     for (const [index, fichier] of fichiers.entries()) {
       let resultat: Envoi
       try {
-        await medias.envoyer(fichier, champs)
-        resultat = { nom: fichier.name, etat: 'reussi' }
+        const refus = refusFichier(fichier)
+        if (!refus) await medias.envoyer(fichier, champs)
+        resultat = refus
+          ? { nom: fichier.name, etat: 'refuse', message: refus }
+          : { nom: fichier.name, etat: 'reussi' }
       } catch (erreur) {
         resultat = { nom: fichier.name, etat: 'refuse', message: messageErreur(erreur) }
       }

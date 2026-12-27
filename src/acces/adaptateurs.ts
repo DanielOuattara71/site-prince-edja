@@ -34,6 +34,9 @@ export interface ImagePublique {
   alt: string
   largeur: number | null
   hauteur: number | null
+  /** Vidéo dont `url` est l'image d'attente, et point de cadrage (contrat 1.26.0 § 44). */
+  video?: string | null
+  cadrage?: { x: number; y: number }
   declinaisons: { largeur: number; url: string }[]
 }
 
@@ -449,12 +452,6 @@ export function versGalerie(g: GaleriePublique, chemins: CheminsContenus = {}): 
     speed: g.parallaxe ?? 0,
     label: texte(g.traduction, 'etiquette') || undefined,
     external: Boolean(g.lienExterne && !g.cible) || undefined,
-    // Cloudinary : on transmet les URLs/declinaisons fournies ; à défaut,
-    // le composant d'image demande des largeurs réduites (`srcsetCloudinary`).
-    srcSet:
-      g.image?.declinaisons.length && g.image.declinaisons.length > 0
-        ? g.image.declinaisons.map((d) => `${d.url} ${d.largeur}w`).join(', ')
-        : undefined,
   }
 }
 

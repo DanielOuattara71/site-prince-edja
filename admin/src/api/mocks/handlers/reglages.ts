@@ -319,10 +319,6 @@ export const handlersReglages = [
           'Désactivez d’abord les comptes vendeurs actifs.',
         )
     }
-    if (modifications.boutiqueEnLigne === true) {
-      return erreur(422, 'VALIDATION', 'Vente en ligne non disponible dans cette version.')
-    }
-
     const avant = structuredClone(magasin.parametres)
     Object.assign(magasin.parametres, modifications, { version: magasin.parametres.version + 1 })
     magasin.languesActives = [...magasin.parametres.languesActives]

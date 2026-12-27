@@ -8,21 +8,17 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/motion/Reveal'
 import { AfricanPattern } from '@/components/motifs/AfricanPattern'
-import { img } from '@/lib/images'
+import { MASCOTTE, srcSetDe } from '@/lib/images'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 /**
  * Mascotte exploratrice en paille — le petit guide qui incarne l’univers du voyage.
  *
- * Le fichier source (à la racine du projet) est une planche RGBA : la copie servie vit
- * dans `public/images/mascotte/`. Ce n’est pas un asset animé : les animations ci-dessous
+ * L’original transparent est dans Cloudinary (`src/lib/images.ts`). Ce n’est pas un asset animé : les animations ci-dessous
  * concernent l’image entière, sans déformation ni recolorisation (aucune articulation de
  * tête, de bras, ni le flottement de l’écharpe n’étant simulés — un asset animé serait
  * nécessaire pour animer le personnage lui-même).
  */
-const MASCOTTE_SRC = img(`images/mascotte/mascotte-exploratrice-en-paille.webp`)
-const MASCOTTE_MOBILE = img(`images/mascotte/mascotte-exploratrice-en-paille-640.webp`)
-
 /**
  * « Voulez-vous découvrir et voyager avec moi dans mon univers ? »
  *
@@ -151,12 +147,12 @@ export function MascotteSection() {
               className="relative z-10 flex w-full max-w-[20rem] justify-center lg:max-w-[32rem]"
             >
               <motion.img
-                src={MASCOTTE_SRC}
-                srcSet={`${MASCOTTE_MOBILE} 640w, ${MASCOTTE_SRC} 947w`}
+                src={MASCOTTE}
+                srcSet={srcSetDe(MASCOTTE)}
                 sizes="(max-width: 1024px) 20rem, 32rem"
                 alt="Mascotte exploratrice en paille"
-                width={947}
-                height={1024}
+                width={1206}
+                height={1304}
                 loading="lazy"
                 decoding="async"
                 className="h-auto w-full"

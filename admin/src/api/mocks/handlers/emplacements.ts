@@ -46,9 +46,14 @@ export const handlersEmplacements = [
       const media = trouverMedia(mediaId)
       if (!media) return erreur(422, 'VALIDATION', 'Ce média n’existe pas.', { champ: 'mediaId' })
       if (!media.mime.startsWith('image/'))
-        return erreur(422, 'VALIDATION', 'Une photo fixe doit être une image.', {
-          champ: 'mediaId',
-        })
+        return erreur(
+          422,
+          'VALIDATION',
+          'Cet emplacement attend une image. Une vidéo ne va que dans le héros de l’accueil.',
+          {
+            champ: 'mediaId',
+          },
+        )
       const sansAlt = magasin.languesActives.filter(
         (l) => !media.decoratif && !media.traductions[l]?.texteAlt.trim(),
       )

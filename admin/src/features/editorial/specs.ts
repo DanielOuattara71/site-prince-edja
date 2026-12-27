@@ -8,7 +8,6 @@ import {
   jalons,
   livres,
   offres,
-  pages,
   pagesLegales,
   partenaires,
   presse,
@@ -651,34 +650,6 @@ export const SPEC_OFFRES: SpecRessource = {
   lateral: [],
   libelles: {},
   api: api(offres),
-}
-
-export const SPEC_PAGES: SpecRessource = {
-  ressource: 'pages',
-  chemin: '/pages',
-  titreListe: t('menu.pages'),
-  nouveau: t('menu.pages'),
-  champTitre: 'titre',
-  slug: false,
-  fermee: true,
-  colonneIdentifiant: { champ: 'cle', libelle: t('page.cle') },
-  principal: [{ type: 'blocs', cle: 'blocs', libelle: t('page.blocs'), aide: t('page.blocsAide') }],
-  traduits: [
-    { cle: 'titre', libelle: t('page.titre'), requis: true, max: 200, vide: 'chaine' },
-    { cle: 'chapo', libelle: t('page.chapo'), multiligne: true, max: 600, vide: 'null' },
-    { cle: 'seoTitre', libelle: t('page.seoTitre'), requis: true, max: 70, vide: 'null' },
-    {
-      cle: 'seoDescription',
-      libelle: t('page.seoDescription'),
-      requis: true,
-      multiligne: true,
-      max: 160,
-      vide: 'null',
-    },
-  ],
-  lateral: [{ type: 'image', cle: 'imageId', libelle: t('page.image') }],
-  libelles: {},
-  api: api(pages),
 }
 
 // --- Lot 4 (§ 9.9, § 9.13 à 9.16) ---

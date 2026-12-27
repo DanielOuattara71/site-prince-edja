@@ -1,12 +1,6 @@
 import { http } from 'msw'
 import { LANGUES } from '@/api/schemas/communs'
-import {
-  modificationMediaSchema,
-  POIDS_MAX_IMAGE,
-  POIDS_MAX_PDF,
-  TYPES_MEDIA_ACCEPTES,
-  type Media,
-} from '@/api/schemas/medias'
+import { modificationMediaSchema, refusFichier, type Media } from '@/api/schemas/medias'
 import { ID_CREATEUR_PRINCIPAL } from '@/api/mocks/donnees'
 import { autoriser, versionPerimee } from '@/api/mocks/garde'
 import { horodatage, journaliser, magasin, resumeCompte } from '@/api/mocks/magasin'
@@ -48,6 +42,7 @@ export const handlersMedias = [
       ]
       if (q && !textes.some((texte) => texte.toLowerCase().includes(q))) return false
       if (p.get('mime') === 'image' && !media.mime.startsWith('image/')) return false
+      if (p.get('mime') === 'video' && !media.mime.startsWith('video/')) return false
       if (p.get('mime') === 'pdf' && media.mime !== 'application/pdf') return false
       if (p.get('createur') && media.createurId !== p.get('createur')) return false
       if (p.get('aFournir') === 'true' && media.champsAFournir.length === 0) return false
@@ -92,19 +87,8 @@ export const handlersMedias = [
       return erreur(422, 'VALIDATION', 'Aucun fichier reçu.', { champ: 'fichier' })
     }
     // Le vrai serveur lit le type dans le contenu ; le faux se fie à l'en-tête.
-    if (!(TYPES_MEDIA_ACCEPTES as readonly string[]).includes(fichier.type)) {
-      return erreur(422, 'FICHIER_REFUSE', 'Ce type de fichier n’est pas accepté.', {
-        champ: 'fichier',
-        details: { raison: 'type' },
-      })
-    }
-    const limite = fichier.type === 'application/pdf' ? POIDS_MAX_PDF : POIDS_MAX_IMAGE
-    if (fichier.size > limite || fichier.size === 0) {
-      return erreur(422, 'FICHIER_REFUSE', 'Ce fichier est trop lourd.', {
-        champ: 'fichier',
-        details: { raison: 'taille' },
-      })
-    }
+    const refus = refusFichier(fichier) ?? (fichier.size === 0 ? 'Le fichier est vide.' : null)
+    if (refus) return erreur(422, 'FICHIER_REFUSE', refus, { champ: 'fichier' })
     const texte = (cle: string) => {
       const valeur = formulaire?.get(cle)
       return typeof valeur === 'string' && valeur.trim() ? valeur.trim() : null
@@ -114,6 +98,8 @@ export const handlersMedias = [
     const media: Media = {
       id,
       url: urlApercu(fichier, id),
+      video: null,
+      cadrage: { x: 50, y: 50 },
       mime: fichier.type,
       largeur: null,
       hauteur: null,
@@ -157,15 +143,8 @@ export const handlersMedias = [
     if (!fichier) {
       return erreur(422, 'VALIDATION', 'Aucun fichier reçu.', { champ: 'fichier' })
     }
-    if (!(TYPES_MEDIA_ACCEPTES as readonly string[]).includes(fichier.type)) {
-      return erreur(422, 'FICHIER_REFUSE', 'Ce type de fichier n’est pas accepté.', {
-        champ: 'fichier',
-      })
-    }
-    const limite = fichier.type === 'application/pdf' ? POIDS_MAX_PDF : POIDS_MAX_IMAGE
-    if (fichier.size > limite || fichier.size === 0) {
-      return erreur(422, 'FICHIER_REFUSE', 'Ce fichier est trop lourd.', { champ: 'fichier' })
-    }
+    const refus = refusFichier(fichier) ?? (fichier.size === 0 ? 'Le fichier est vide.' : null)
+    if (refus) return erreur(422, 'FICHIER_REFUSE', refus, { champ: 'fichier' })
     const perimee = versionPerimee(Number(formulaire?.get('version')), media.version)
     if (perimee) return perimee
     const avant = { ...media }

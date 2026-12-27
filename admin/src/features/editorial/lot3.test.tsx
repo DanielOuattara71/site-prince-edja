@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { App } from '@/app/App'
 import { archive, pages, presse, univers } from '@/api/endpoints/editorial'
@@ -13,7 +13,7 @@ import {
 } from '@/features/gabarits/declaratif'
 import { violationsGraves } from '@/test/axe'
 import { connecter, utiliserFauxServeur, type RoleEssai } from '@/test/faux-serveur'
-import { SPEC_ARCHIVE, SPEC_PAGES } from './specs'
+import { SPEC_ARCHIVE } from './specs'
 
 /** Étape 7 : distinctions, presse, archive, univers, jalons, offres, pages (section 13). */
 
@@ -34,10 +34,9 @@ async function ouvrir(role: RoleEssai, chemin: string) {
 const titre = (nom: string | RegExp) => screen.findByRole('heading', { level: 1, name: nom })
 
 describe('conversions', () => {
-  it('une source sans adresse part à null ; les blocs d’une page vont dans sa traduction', () => {
+  it('une source sans adresse part à null', () => {
     const [entree] = magasin.archive
-    const [accueil] = magasin.pages
-    if (!entree || !accueil) throw new Error('Jeu d’exemple absent.')
+    if (!entree) throw new Error('Jeu d’exemple absent.')
     const valeurs = valeursDepuis(SPEC_ARCHIVE, entree as unknown as ContenuDeclaratif)
     valeurs['sources'] = [
       { libelle: 'Exemple : archives', url: ' ', type: 'ecrite' },
@@ -45,15 +44,6 @@ describe('conversions', () => {
     expect(
       versModification(SPEC_ARCHIVE, valeurs, entree as unknown as ContenuDeclaratif)['sources'],
     ).toEqual([{ libelle: 'Exemple : archives', url: null, type: 'ecrite' }])
-    const page = valeursDepuis(SPEC_PAGES, accueil as unknown as ContenuDeclaratif)
-    ;(page['blocs'] as Record<string, Record<string, string>>)['fr'] = {
-      'accueil.manifeste': 'Exemple',
-    }
-    const corps = versModification(SPEC_PAGES, page, accueil as unknown as ContenuDeclaratif)
-    expect(corps).not.toHaveProperty('blocs')
-    expect(corps['traductions']).toMatchObject({
-      fr: { blocs: { 'accueil.manifeste': 'Exemple' } },
-    })
   })
 })
 
@@ -127,6 +117,7 @@ describe('règles simulées', () => {
     expect(creation?.status).toBe(403)
     const [accueil] = magasin.pages
     if (!accueil) throw new Error('Jeu d’exemple absent.')
+    if (!accueil) throw new Error('Jeu d’exemple absent.')
     const inconnue = await echec(
       pages.modifier(accueil.id, {
         traductions: { fr: { titre: 'Exemple', blocs: { 'cle.inventee': 'x' } } },
@@ -153,27 +144,6 @@ describe('écrans', () => {
       ]),
     )
     expect(await violationsGraves(container)).toEqual([])
-  })
-
-  // Écran retiré du menu et des routes (C2) : test conservé, décision en C9 (docs/ELEMENTS-RETIRES.md).
-  it.skip('pages : onze pages, ni création ni suppression ; les blocs de l’accueil se saisissent', async () => {
-    await ouvrir('admin', '/pages')
-    const tableau = await screen.findByRole('table', { name: 'Pages du site' })
-    expect(within(tableau).getAllByRole('row')).toHaveLength(12)
-    expect(screen.queryByRole('link', { name: /^Nouve/ })).toBeNull()
-    expect(within(tableau).queryAllByRole('checkbox')).toHaveLength(0)
-    fireEvent.click(within(tableau).getByRole('link', { name: 'Exemple — page accueil' }))
-    await titre('Exemple — page accueil')
-    fireEvent.change(screen.getByLabelText('accueil.manifeste (FR)'), {
-      target: { value: 'Exemple : manifeste' },
-    })
-    fireEvent.click(screen.getAllByRole('button', { name: 'Enregistrer' })[0] as HTMLElement)
-    await waitFor(() =>
-      expect(magasin.pages.find((p) => p.cle === 'accueil')?.traductions.fr?.blocs).toEqual({
-        'accueil.manifeste': 'Exemple : manifeste',
-        'accueil.signature': '',
-      }),
-    )
   })
 
   it('distinctions, presse : listes et ordre d’affichage', async () => {

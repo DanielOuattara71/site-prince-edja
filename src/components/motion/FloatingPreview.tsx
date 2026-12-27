@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { ImageSite } from '@/components/media/ImageSite'
 import {AnimatePresence,
   motion,
   useSpring,
@@ -51,7 +52,7 @@ export function FloatingPreview({ src }: FloatingPreviewProps) {
           style={{ x, y, rotate: tilt, width: PREVIEW_WIDTH, height: PREVIEW_HEIGHT }}
           className="pointer-events-none fixed top-0 left-0 z-30 overflow-hidden rounded-md"
         >
-          <img src={src} alt="" aria-hidden className="h-full w-full object-cover" />
+          <ImageSite src={src} alt="" aria-hidden className="h-full w-full object-cover" />
         </motion.div>
       )}
     </AnimatePresence>

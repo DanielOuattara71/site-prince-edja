@@ -2,7 +2,6 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { App } from '@/app/App'
 import { medias } from '@/api/endpoints/contenus'
-import { ErreurApi } from '@/api/erreurs'
 import { mediasInitiaux } from '@/api/mocks/donnees'
 import { IDS_EXEMPLE } from '@/api/mocks/donnees'
 import { magasin } from '@/api/mocks/magasin'
@@ -44,13 +43,6 @@ describe('grille', () => {
     const envoyer = vi
       .spyOn(medias, 'envoyer')
       .mockResolvedValueOnce({ ...exemple, id: crypto.randomUUID() })
-      .mockRejectedValueOnce(
-        new ErreurApi({
-          status: 422,
-          code: 'FICHIER_REFUSE',
-          message: 'Ce type de fichier n’est pas accepté.',
-        }),
-      )
     await ouvrir('editeur', '/medias')
     await grille()
     const champ = document.querySelector('input[type="file"][multiple]') as HTMLInputElement
@@ -67,7 +59,8 @@ describe('grille', () => {
     fireEvent.click(within(dialogue).getByRole('button', { name: 'Envoyer des fichiers' }))
     expect(await screen.findByText(/envoyé ; à décrire/)).toBeTruthy()
     expect(await screen.findByText(/refusé : Ce type de fichier n’est pas accepté/)).toBeTruthy()
-    expect(envoyer.mock.calls.map(([fichier]) => fichier.name)).toEqual(['a.png', 'b.txt'])
+    // Un type refusé d'avance ne part pas au serveur.
+    expect(envoyer.mock.calls.map(([fichier]) => fichier.name)).toEqual(['a.png'])
     expect(envoyer.mock.calls[0]?.[1]).toEqual({ emplacement: null })
   })
 })

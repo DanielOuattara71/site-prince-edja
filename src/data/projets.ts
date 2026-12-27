@@ -6,7 +6,7 @@
  * comme squelettes au statut « en préparation », jamais remplis de plausible.
  */
 
-import { img } from '@/lib/images'
+import { BANDEAU_FORET, BANDEAU_LITTORAL } from '@/lib/images'
 
 export type StatutProjet = 'disponible' | 'en production' | 'en préparation'
 
@@ -53,7 +53,7 @@ export const PROJETS: Projet[] = [
     pays: ['Côte d’Ivoire'],
     statut: 'disponible',
     theme: ['Nature', 'Mémoire'],
-    image: img(`images/xplore/bandeau-foret.jpg`),
+    image: BANDEAU_FORET,
     aFournir: false,
     route: '/xplore',
   },
@@ -68,7 +68,7 @@ export const PROJETS: Projet[] = [
     pays: ['Côte d’Ivoire'],
     statut: 'disponible',
     theme: ['Gastronomie', 'Culture'],
-    image: img(`images/voyage/bandeau-littoral.jpg`),
+    image: BANDEAU_LITTORAL,
     aFournir: false,
     route: '/taste-and-travel',
   },

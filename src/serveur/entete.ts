@@ -1,4 +1,5 @@
 /** Assemblage du document : gabarit construit par Vite + page rendue + balises + données. */
+import { IMAGE_PARTAGE } from '@/lib/images'
 import { ID_DONNEES, type Instantane } from '@/acces/source'
 import type { PageRendue } from '@/entry-server'
 
@@ -34,7 +35,7 @@ export function assemblerPage(
 ): string {
   let html = gabarit
   for (const motif of A_REMPLACER) html = html.replace(motif, '')
-  const image = new URL(page.image ?? '/images/og-prince-edja.jpg', origine).href
+  const image = new URL(page.image ?? IMAGE_PARTAGE, origine).href
   const balises = [
     `<title>${contenuTexte(page.titre)}</title>`,
     ...(page.description

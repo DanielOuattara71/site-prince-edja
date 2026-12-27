@@ -10,8 +10,8 @@
  * premier échec. Déposer les fichiers au bon nom suffit à les faire apparaître :
  * aucun code ni aucune donnée à modifier.
  */
-import { photoFixe, srcsetFixe } from '@/acces/photos'
-import { img, srcsetCloudinary } from '@/lib/images'
+import { photoFixe } from '@/acces/photos'
+import { img, srcSetDe } from '@/lib/images'
 
 import { SITE } from '@/acces/site'
 
@@ -25,10 +25,10 @@ import { SITE } from '@/acces/site'
  *
  * Les médias servis par l'API sont des URL absolues : en leur appliquant `-640.jpg`, on
  * fabriquerait une URL inexistante (404, image vide). Ceux de Cloudinary passent par
- * `srcsetCloudinary` ; pour les autres, le navigateur utilise l'image source.
+ * `srcSetDe` ; pour les autres, le navigateur utilise l'image source.
  */
 export const srcsetContenu = (src: string): string | undefined => {
-  if (/^https?:\/\//.test(src)) return srcsetCloudinary(src)
+  if (/^https?:\/\//.test(src)) return srcSetDe(src)
   if (!src.endsWith('.jpg')) return undefined
   return `${src.replace(/\.jpg$/, '-640.jpg')} 640w, ${src} 1600w`
 }
@@ -69,7 +69,7 @@ export function couvertureBoutique(): { src: string; srcSet?: string; sizes?: st
   const bandeau = photoFixe('boutique.bandeau')
   return {
     src: bandeau?.url ?? SITE.heroImage,
-    srcSet: bandeau ? srcsetFixe(bandeau) : SITE.heroSrcSet,
+    srcSet: bandeau ? srcSetDe(bandeau.url) : SITE.heroSrcSet,
     sizes: SITE.heroSizes,
   }
 }

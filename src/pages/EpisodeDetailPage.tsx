@@ -126,13 +126,6 @@ export default function EpisodeDetailPage() {
                 <li key={`${illustration.url}-${index}`}>
                   <LazyImage
                     src={illustration.url}
-                    srcSet={
-                      illustration.declinaisons.length > 0
-                        ? illustration.declinaisons
-                            .map((d) => `${d.url} ${d.largeur}w`)
-                            .join(', ')
-                        : undefined
-                    }
                     sizes="(max-width: 768px) 100vw, 33vw"
                     alt={illustration.alt}
                     ratio="4/3"

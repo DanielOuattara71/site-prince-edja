@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
+import { ImageSite } from '@/components/media/ImageSite'
 import {motion,
   useMotionValueEvent,
   useScroll,
   useTransform} from 'motion/react'
 import { MoveRight } from 'lucide-react'
 import { EPISODES_XPLORE } from '@/acces/projets'
-import { srcsetCloudinary } from '@/lib/images'
 import type { Episode } from '@/types'
 import { cn } from '@/lib/cn'
 import { Button } from '@/components/ui/Button'
@@ -20,9 +20,8 @@ function Panel({ episode, index }: { episode: Episode; index: number }) {
 
   return (
     <article className="relative h-full w-screen shrink-0 overflow-hidden">
-      <img
+      <ImageSite
         src={episode.image}
-        srcSet={srcsetCloudinary(episode.image)}
         sizes="100vw"
         alt=""
         loading={index === 0 ? 'eager' : 'lazy'}

@@ -1,10 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { CircleAlert, Upload } from 'lucide-react'
+import { CircleAlert, FileText, Upload } from 'lucide-react'
 import { useDeferredValue, useState } from 'react'
 import { cles } from '@/api/cles'
 import { medias, type ParametresMedias } from '@/api/endpoints/contenus'
+import { ErreurApi } from '@/api/erreurs'
 import type { Langue } from '@/api/schemas/communs'
-import { TYPES_MEDIA_ACCEPTES, type Media } from '@/api/schemas/medias'
+import { refusFichier, TYPES_MEDIA_ACCEPTES, type Dossier, type Media } from '@/api/schemas/medias'
 import { useSession } from '@/auth/contexte-session'
 import { Alerte } from '@/components/ui/Alerte'
 import { BoiteDialogue } from '@/components/ui/BoiteDialogue'
@@ -28,7 +29,16 @@ import { messageErreur } from '@/lib/message-erreur'
  * <SelecteurMedia ouverte={ouverte} surFermeture={() => setOuverte(false)}
  *   surChoix={(media) => setValue('imageId', media.id, { shouldDirty: true })} />
  */
-const IMAGES_ACCEPTEES = TYPES_MEDIA_ACCEPTES.filter((type) => type.startsWith('image/')).join(',')
+type Famille = 'image' | 'video' | 'pdf'
+const accepte = (famille: Famille) =>
+  TYPES_MEDIA_ACCEPTES.filter((type) =>
+    famille === 'pdf' ? type === 'application/pdf' : type.startsWith(`${famille}/`),
+  ).join(',')
+const LIBELLES_FAMILLE = {
+  image: 'media.familleImage',
+  video: 'media.familleVideo',
+  pdf: 'media.famillePdf',
+} as const
 
 export function SelecteurMedia({
   ouverte,
@@ -36,6 +46,8 @@ export function SelecteurMedia({
   surChoix,
   titre = t('media.choisir'),
   emplacementParDefaut,
+  familles = ['image'],
+  dossier,
 }: {
   ouverte: boolean
   surFermeture: () => void
@@ -43,7 +55,12 @@ export function SelecteurMedia({
   titre?: string
   /** Emplacement suggéré avant l'upload : sans le remplir, l'upload doit quand même pouvoir aller. */
   emplacementParDefaut?: string | undefined
+  /** Types proposés ; plusieurs : un choix apparaît (le héros accepte une photo ou une vidéo). */
+  familles?: readonly Famille[]
+  /** Dossier où ranger un nouvel envoi. */
+  dossier?: Dossier | undefined
 }) {
+  const [famille, setFamille] = useState<Famille>(familles[0] ?? 'image')
   const { moi } = useSession()
   const actives: Langue[] = moi?.reglages.languesActives ?? ['fr']
   const client = useQueryClient()
@@ -67,7 +84,7 @@ export function SelecteurMedia({
 
   const terme = useDeferredValue(recherche.trim())
   const parametres: ParametresMedias = {
-    mime: 'image',
+    mime: famille,
     pageSize: 24,
     ...(terme ? { q: terme } : {}),
   }
@@ -85,8 +102,14 @@ export function SelecteurMedia({
   }
 
   const envoi = useMutation({
-    mutationFn: (fichier: File) =>
-      medias.envoyer(fichier, { emplacement: emplacementEnvoi.trim() || null }),
+    mutationFn: (fichier: File) => {
+      const refus = refusFichier(fichier)
+      if (refus) throw new ErreurApi({ status: 422, code: 'FICHIER_REFUSE', message: refus })
+      return medias.envoyer(fichier, {
+        emplacement: emplacementEnvoi.trim() || null,
+        ...(dossier ? { dossier } : {}),
+      })
+    },
     onSuccess: (media) => {
       void client.invalidateQueries({ queryKey: ['medias'] })
       selectionner(media)
@@ -170,6 +193,25 @@ export function SelecteurMedia({
           onChange={(evenement) => setRecherche(evenement.target.value)}
           className="min-w-60 flex-1"
         />
+        {familles.length > 1 ? (
+          <fieldset className="flex min-h-11 items-center gap-4">
+            <legend className="sr-only">{t('media.famille')}</legend>
+            {familles.map((f) => (
+              <label key={f} className="inline-flex items-center gap-2 text-body">
+                <input
+                  type="radio"
+                  name="famille-media"
+                  checked={famille === f}
+                  onChange={() => {
+                    setFamille(f)
+                    setSelection(null)
+                  }}
+                />
+                {t(LIBELLES_FAMILLE[f])}
+              </label>
+            ))}
+          </fieldset>
+        ) : null}
         {!emplacementParDefaut ? (
           <>
             <Champ
@@ -196,10 +238,12 @@ export function SelecteurMedia({
         ) : null}
         <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-ink-500 bg-sand-50 px-4 text-button font-semibold text-ink-900 hover:bg-sand-100 has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-clay-600">
           <Upload aria-hidden className="size-4" />
-          {envoi.isPending ? t('media.envoiEnCours') : t('media.envoyer')}
+          {envoi.isPending
+            ? t('media.envoiEnCours')
+            : t(famille === 'image' ? 'media.envoyer' : 'media.envoyerFichier')}
           <input
             type="file"
-            accept={IMAGES_ACCEPTEES}
+            accept={accepte(famille)}
             className="sr-only"
             disabled={envoi.isPending}
             onChange={(evenement) => {
@@ -234,12 +278,18 @@ export function SelecteurMedia({
                     choisi ? 'border-clay-600 bg-sand-100' : 'border-transparent',
                   )}
                 >
-                  <img
-                    src={media.url}
-                    alt=""
-                    loading="lazy"
-                    className="aspect-[4/3] w-full rounded-md bg-sand-200 object-cover"
-                  />
+                  {media.mime === 'application/pdf' ? (
+                    <span className="flex aspect-[4/3] w-full items-center justify-center rounded-md bg-sand-200">
+                      <FileText aria-hidden className="size-8 text-ink-700" />
+                    </span>
+                  ) : (
+                    <img
+                      src={media.url}
+                      alt=""
+                      loading="lazy"
+                      className="aspect-[4/3] w-full rounded-md bg-sand-200 object-cover"
+                    />
+                  )}
                   <span className="line-clamp-2 text-caption text-ink-900">
                     {alt ?? (
                       <span className="inline-flex items-center gap-1 font-semibold text-clay-700">

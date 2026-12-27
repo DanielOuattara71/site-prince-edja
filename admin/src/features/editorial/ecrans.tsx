@@ -9,7 +9,6 @@ import {
   SPEC_JALONS,
   SPEC_LIVRES,
   SPEC_OFFRES,
-  SPEC_PAGES,
   SPEC_PAGES_LEGALES,
   SPEC_PARTENAIRES,
   SPEC_PRESSE,
@@ -114,12 +113,6 @@ export function ListeOffres() {
 }
 export function FormulaireOffres() {
   return <FormulaireDeclaratif spec={SPEC_OFFRES} />
-}
-export function ListePages() {
-  return <ListeDeclarative spec={SPEC_PAGES} />
-}
-export function FormulairePages() {
-  return <FormulaireDeclaratif spec={SPEC_PAGES} />
 }
 export function ListeLivres() {
   return <ListeDeclarative spec={SPEC_LIVRES} />

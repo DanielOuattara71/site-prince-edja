@@ -1,4 +1,5 @@
 import { Section } from '@/components/layout/Section'
+import { ImageSite } from '@/components/media/ImageSite'
 import { Marquee } from '@/components/motion/Marquee'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { PARTENAIRES } from '@/acces/preuves'
@@ -61,7 +62,7 @@ export function Collaborations() {
               >
                 {partenaire.logo && (
                   <span className="flex w-full items-center justify-center">
-                    <img
+                    <ImageSite
                       src={partenaire.logo}
                       alt=""
                       className="h-10 w-auto max-w-full object-contain"

@@ -387,6 +387,8 @@ function PanneauDocument({
       <SelecteurMedia
         ouverte={ouvert}
         titre={t('declaratif.choisirDocument')}
+        familles={['pdf']}
+        dossier="documents"
         surFermeture={() => setOuvert(false)}
         surChoix={(choisi) => {
           setOuvert(false)

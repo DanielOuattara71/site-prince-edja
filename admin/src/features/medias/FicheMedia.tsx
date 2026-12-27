@@ -5,15 +5,16 @@ import { useNavigate, useParams } from 'react-router'
 import { Introuvable } from '@/app/pages-erreur'
 import { cles } from '@/api/cles'
 import { medias } from '@/api/endpoints/contenus'
-import { aLeCode, estErreurApi, usagesDe } from '@/api/erreurs'
+import { aLeCode, ErreurApi, estErreurApi, usagesDe } from '@/api/erreurs'
 import type { Langue } from '@/api/schemas/communs'
-import { TYPES_MEDIA_ACCEPTES, type Media } from '@/api/schemas/medias'
+import { refusFichier, TYPES_MEDIA_ACCEPTES, type Media } from '@/api/schemas/medias'
 import { useSession } from '@/auth/contexte-session'
 import { peut } from '@/auth/permissions'
 import { AvertissementSortie } from '@/components/formulaire/AvertissementSortie'
 import { ChampTraduit } from '@/components/formulaire/ChampTraduit'
 import { FilAriane } from '@/components/layout/FilAriane'
 import { TitrePage } from '@/components/layout/TitrePage'
+import { PointCadrage } from '@/components/medias/PointCadrage'
 import { PanneauUsages } from '@/components/medias/PanneauUsages'
 import { useNotifications } from '@/components/retours/contexte-notifications'
 import { Bouton } from '@/components/ui/Bouton'
@@ -31,7 +32,7 @@ import { messageErreur } from '@/lib/message-erreur'
  * Fiche d'un média (section 9) : texte alternatif et légende en FR et EN, crédit, image
  * décorative, déclinaisons, usages. La suppression d'un média utilisé est refusée (RG-08) et
  * remplacée par la liste de ses usages ; le fichier se remplace en place (contrat 1.19.0 § 36).
- * Le recadrage n'existe pas dans cette version (contrat § 11.3).
+ * L'image n'est jamais recadrée : on choisit le point à garder visible (contrat 1.26.0 § 44).
  */
 export default function FicheMedia() {
   const { id = '' } = useParams()
@@ -50,6 +51,7 @@ interface Saisie {
   credit: string
   decoratif: boolean
   emplacement: string
+  cadrage: Media['cadrage']
 }
 
 const depuis = (media: Media): Saisie => ({
@@ -58,6 +60,7 @@ const depuis = (media: Media): Saisie => ({
   credit: media.credit ?? '',
   decoratif: media.decoratif,
   emplacement: media.emplacement ?? '',
+  cadrage: media.cadrage,
 })
 
 const LIBELLES = { texteAlt: 'Texte alternatif', credit: 'Crédit' }
@@ -82,6 +85,7 @@ function Fiche({ media }: { media: Media }) {
       medias.modifier(media.id, {
         version: media.version,
         decoratif: saisie.decoratif,
+        cadrage: saisie.cadrage,
         credit: saisie.credit.trim() || null,
         emplacement: saisie.emplacement.trim() || null,
         traductions: Object.fromEntries(
@@ -110,7 +114,11 @@ function Fiche({ media }: { media: Media }) {
   })
 
   const remplacement = useMutation({
-    mutationFn: (fichier: File) => medias.remplacer(media.id, fichier, media.version),
+    mutationFn: (fichier: File) => {
+      const refus = refusFichier(fichier)
+      if (refus) throw new ErreurApi({ status: 422, code: 'FICHIER_REFUSE', message: refus })
+      return medias.remplacer(media.id, fichier, media.version)
+    },
     onSuccess: (suivant) => {
       client.setQueryData(cles.media(suivant.id), suivant)
       void client.invalidateQueries({ queryKey: ['medias'] })
@@ -225,11 +233,21 @@ function Fiche({ media }: { media: Media }) {
         </form>
 
         <aside className="space-y-5">
-          {image ? (
-            <img
-              src={media.url}
-              alt={media.decoratif ? '' : (media.traductions.fr?.texteAlt ?? '')}
+          {media.video ? (
+            <video
+              src={media.video}
+              poster={media.url}
+              controls
+              muted
               className="w-full rounded-md bg-sand-200"
+            />
+          ) : null}
+          {image || media.video ? (
+            <PointCadrage
+              url={media.url}
+              valeur={saisie.cadrage}
+              surChange={(cadrage) => setSaisie({ ...saisie, cadrage })}
+              desactive={!modifiable}
             />
           ) : (
             <a

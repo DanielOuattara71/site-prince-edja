@@ -1,6 +1,6 @@
 # CONTRAT-API — Prince EDJA
 
-> **Version 1.25.0 · 27/12/2026 · ARRÊTÉE.**
+> **Version 1.26.0 · 27/12/2026 · ARRÊTÉE.**
 > Contrat de la face d'administration (`/admin/api/v1`) entre l'interface d'admin (`admin/`) et
 > le back end (`prince-edja-api`). Depuis la 1.13.0, la **face publique (§ 18) est normative** pour
 > le site comme pour le back end : elle n'est plus une annexe de référence.
@@ -979,7 +979,7 @@ Ressource de liste, sans cycle de vie, ordonnable : `GET /audience`, `POST /audi
 
 - `confirmationEmail` : l'e-mail **du compte qui agit**, retapé. Absent ou faux → `422 VALIDATION`.
 - Activer `multiVendeurs` : refusé tant qu'un bijou n'a pas de créateur. Le désactiver : refusé tant qu'un compte vendeur actif existe (`422 MULTI_VENDEURS_INACTIF`).
-- Activer `boutiqueEnLigne` : refusé dans cette version (`422 VALIDATION`, « vente en ligne non disponible ») tant que la phase 7 n'est pas livrée (§ 17).
+- Activer `boutiqueEnLigne` : permis depuis la 1.26.0 (§ 45) ; affiche les prix, sans ouvrir l'achat.
 
 ### 13.4 `navigation` — `GET /navigation`, `PATCH /navigation`
 Source : `src/data/navigation.ts`. Document unique remplacé en entier à chaque `PATCH`.
@@ -1117,7 +1117,7 @@ interface TableauDeBord {
 | Interrupteur | Faux (cette version) |
 |---|---|
 | `multiVendeurs` | Un seul créateur actif, le principal. Aucun compte ni invitation vendeur. Routes `/invitations`, `/auth/invitation/accepter` et `/moi/createur` → `404`. Filtres « créateur » masqués dans l'admin. |
-| `boutiqueEnLigne` | Mode « sur demande ». Aucune route de commande, de paiement ou de reversement. Activation refusée (§ 13.3). |
+| `boutiqueEnLigne` | Mode « sur demande ». Aucune route de commande, de paiement ou de reversement. Affichage des prix permis depuis la 1.26.0 (§ 45). |
 
 Ces fonctions sont décrites par l'analyse conceptuelle (RG-24 à RG-28, RG-V1 à RG-V3) et par
 `PROMPT-ESPACE-VENDEUR-PRINCE-EDJA.md`. Elles feront l'objet d'une version **mineure** de ce contrat
@@ -1251,6 +1251,7 @@ développement : la valeur par défaut est sûre et modifiable sans rupture.
 | 1.23.0 | 02/12/2026 | § 40 **arrêtée** : `DEPLOY_HOOK_URL` facultatif, publication no-rebuild sans `WEBHOOK_ABSENT`, `BUILD_CALLBACK_SECRET` si hook. Additif. | Responsable technique (admin et back end) |
 | 1.24.0 | 27/12/2026 | § 41 (demandé par le client le 27/12) **arrêtée** : vente en ligne fermée côté serveur par défaut en production (`VENTE_EN_LIGNE`, `503 VENTE_FERMEE`) ; commandes, compteurs et remboursements réservés aux admins. | Responsable technique (admin et back end) |
 | 1.25.0 | 27/12/2026 | § 42 et § 43 (demandés par le client le 27/12) **arrêtées** : instantané public en un appel, menu, textes et audience publics, dimensions des photos fixes, vidage du cache du site à la publication, anciens fichiers conservés. Extension additive. | Responsable technique (admin et back end) |
+| 1.26.0 | 27/12/2026 | § 44 et § 45 (demandés par le client le 27/12) **arrêtées** : point de cadrage, vidéo du héros, dossiers de rangement des médias, affichage des prix séparé de l'ouverture de l'achat. Extension additive. | Responsable technique (admin et back end) |
 
 ---
 
@@ -2145,3 +2146,20 @@ Extension additive ; aucune réponse publique existante n’est retirée ni reno
 3. `SITE_PURGE_URL` absente : aucun appel, le comportement du § 40 est inchangé. Présente, elle exige `SITE_PURGE_SECRET` (32 caractères au moins).
 4. Modifier un texte alternatif, un crédit ou le fichier d'un média **utilisé**, ou le libellé d'une étiquette, ouvre aussi une publication.
 5. `POST /medias/:id/remplacer` conserve l'ancien fichier en stockage (amende le § 36) : une page en cache peut encore l'afficher. Aucun effacement automatique.
+
+## 44. Version 1.26.0 — cadrage, vidéo et dossiers des médias (ARRÊTÉE)
+
+> Statut : **arrêtée le 27/12/2026**. Demandée par le client le même jour. Extension additive.
+
+1. `Media` porte `cadrage: { x, y }` (entiers de 0 à 100, `50, 50` par défaut) : le point de l'image à garder visible quand elle est rognée. `PATCH /medias/:id` accepte `cadrage`. Amende le § 11.3 : l'image elle-même n'est jamais recadrée.
+2. `Media` porte `video: string | null`. Pour une vidéo, `url` est son image d'attente et `video` le fichier : un affichage qui ignore les vidéos montre une image.
+3. Toute image publique (§ 18.1) porte aussi `cadrage` et `video`.
+4. `POST /medias` et `/remplacer` acceptent MP4, MOV et WebM, 30 Mo au plus par défaut (`MEDIA_POIDS_MAX_VIDEO_MO`). `GET /medias` accepte `mime=video`.
+5. Une vidéo ne se place que dans l'emplacement `accueil.heros` ; ailleurs, `422 VALIDATION`.
+6. `POST /medias` accepte `dossier` : `produits`, `articles`, `accueil`, `documents` ou `medias` (défaut). Un PDF va toujours dans `documents`. Le remplacement garde le dossier. Les fichiers déjà envoyés ne bougent pas.
+7. Un fichier refusé par le fournisseur de stockage répond `422 FICHIER_REFUSE`, avec la cause dans le message.
+
+## 45. Version 1.26.0 — afficher les prix sans ouvrir l'achat (ARRÊTÉE)
+
+1. `PATCH /parametres` accepte `boutiqueEnLigne: true` (super-administrateur, avec `confirmationEmail`). Amende le § 13.3. Les prix et les stocks deviennent publics, et le § 10 exige alors un prix et un stock pour publier.
+2. `GET /public/api/v1/reglages` et l'instantané ajoutent `achatOuvert: boolean` : vrai seulement si `boutiqueEnLigne` est vrai **et** si le serveur autorise la vente (`VENTE_EN_LIGNE`, § 41). Le site n'affiche le panier et le paiement que si `achatOuvert` est vrai.

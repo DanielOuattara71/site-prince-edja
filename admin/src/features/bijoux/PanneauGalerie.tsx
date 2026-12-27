@@ -3,6 +3,7 @@ import { ImagePlus } from 'lucide-react'
 import { useState } from 'react'
 import { cles } from '@/api/cles'
 import { medias } from '@/api/endpoints/contenus'
+import type { Dossier } from '@/api/schemas/medias'
 import { SelecteurMedia } from '@/components/medias/SelecteurMedia'
 import { ListeOrdonnable } from '@/components/listes/ListeOrdonnable'
 import { Bouton } from '@/components/ui/Bouton'
@@ -23,7 +24,9 @@ export function PanneauGalerie({
   libelle = t('bijou.galerie'),
   aide = t('bijou.galerieAide'),
   id = 'galerieMediaIds',
+  dossier,
 }: {
+  dossier?: Dossier | undefined
   valeur: string[]
   surChange: (ids: string[]) => void
   desactive: boolean
@@ -88,6 +91,7 @@ export function PanneauGalerie({
         </Bouton>
       )}
       <SelecteurMedia
+        dossier={dossier}
         ouverte={ouvert}
         surFermeture={() => setOuvert(false)}
         surChoix={(choisi) => {

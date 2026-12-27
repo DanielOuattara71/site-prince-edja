@@ -24,6 +24,7 @@ import { DialogueConflit } from '@/features/gabarits/DialogueConflit'
 import { textesDe } from '@/features/gabarits/textes-saisis'
 import { DialogueRefus } from '@/features/gabarits/DialogueRefus'
 import { SuiviPublication } from '@/features/gabarits/SuiviPublication'
+import { pagePublique } from '@/features/gabarits/page-publique'
 import type { ContenuEditable, Editeur } from '@/features/gabarits/useEditeurContenu'
 import { t } from '@/i18n/fr'
 import { FUSEAU } from '@/lib/dates'
@@ -194,7 +195,12 @@ export function GabaritFormulaire<C extends ContenuEditable, V extends FieldValu
         surAction={editeur.action}
         actionEnCours={editeur.enregistrant ? 'enregistrer' : cycle.enCours}
       />
-      {cycle.publicationId ? <SuiviPublication publicationId={cycle.publicationId} /> : null}
+      {cycle.publicationId ? (
+        <SuiviPublication
+          publicationId={cycle.publicationId}
+          page={pagePublique(editeur.ressource, contenu)}
+        />
+      ) : null}
       {contenu?.statut === 'brouillon' && contenu.dernierMotifRefus ? (
         <Alerte ton="info">
           <p className="font-semibold">{t('article.refuse')}</p>

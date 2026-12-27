@@ -6,7 +6,7 @@
  */
 import { lireFamille, SOURCE_API, surDonnees } from './source'
 import type { ImagePublique } from './adaptateurs'
-import { srcsetCloudinary } from '@/lib/images'
+import { srcSetDe } from '@/lib/images'
 
 export interface PhotoFixe {
   cle: string
@@ -24,15 +24,9 @@ surDonnees(() => {
 /** La photo d'un emplacement, ou `null` si jamais assignée. */
 export const photoFixe = (cle: string): ImagePublique | null => PHOTOS.get(cle)?.image ?? null
 
-/** Attribut `srcSet` d'une photo (déclinaisons WebP générées à l'envoi). */
-export const srcsetFixe = (image: ImagePublique): string =>
-  image.declinaisons.length > 0
-    ? image.declinaisons.map((d) => `${d.url} ${d.largeur}w`).join(', ')
-    : (srcsetCloudinary(image.url) ?? image.url)
-
 /** Résolution complète d'un emplacement, avec repli sur un chemin du dépôt. */
 export function photoOuRepli(cle: string, repli: string): { src: string; srcSet?: string } {
   const image = photoFixe(cle)
   if (!image) return { src: repli }
-  return { src: image.url, srcSet: srcsetFixe(image) }
+  return { src: image.url, srcSet: srcSetDe(image.url) }
 }

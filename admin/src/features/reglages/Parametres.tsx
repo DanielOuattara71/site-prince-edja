@@ -24,8 +24,8 @@ import { messageErreur } from '@/lib/message-erreur'
  * Réglages généraux du site (contrat § 13.3) : singleton `GET` + `PATCH` avec `version`.
  * Chaque champ porte son « qui modifie » : durées de conservation, destinataires et langues
  * pour l'admin ; fenêtre de regroupement et interrupteurs pour le super-admin, dont l'e-mail
- * du compte doit être retapé (RG-16). La vente en ligne reste fermée : le serveur refuse
- * tout passage à `true`, l'interrupteur s'affiche donc désactivé.
+ * du compte doit être retapé (RG-16). « Afficher les prix » n'ouvre pas le paiement : le serveur a
+ * son propre verrou (contrat 1.26.0 § 45).
  */
 
 /** Une liste d'e-mails saisie en texte : une adresse par ligne (ou séparées par des virgules). */
@@ -42,6 +42,7 @@ export default function Parametres() {
   const admin = peut(moi?.compte, 'modifier', 'parametres')
   const superAdmin = moi?.compte.role === 'super_admin'
   const [multiVendeursOuvert, setMultiVendeursOuvert] = useState(false)
+  const [boutiqueOuverte, setBoutiqueOuverte] = useState(false)
 
   const requete = useQuery({
     queryKey: cles.parametres(),
@@ -113,13 +114,30 @@ export default function Parametres() {
         <Interrupteur
           libelle={t('parametres.boutiqueEnLigne')}
           actif={reglages.boutiqueEnLigne}
-          desactive
-          surChange={() => {
-            /* la vente en ligne reste fermée (§ 13.3) */
-          }}
-          aide={<span>{t('parametres.venteFermee')}</span>}
+          desactive={!superAdmin}
+          surChange={() => setBoutiqueOuverte(true)}
+          aide={<span>{t('parametres.boutiqueEnLigneAide')}</span>}
         />
       </div>
+      <Confirmation
+        ouverte={boutiqueOuverte}
+        titre={t(reglages.boutiqueEnLigne ? 'parametres.boutiqueOff' : 'parametres.boutiqueOn')}
+        consequence={t(
+          reglages.boutiqueEnLigne ? 'parametres.boutiqueOffTexte' : 'parametres.boutiqueOnTexte',
+        )}
+        libelleConfirmer={t('formulaire.confirmer')}
+        saisieAttendue={moi?.compte.email ?? ''}
+        enCours={ecrire.isPending}
+        surConfirmer={() => {
+          ecrire.mutate({
+            boutiqueEnLigne: !reglages.boutiqueEnLigne,
+            confirmationEmail: moi?.compte.email ?? '',
+            version: reglages.version,
+          })
+          setBoutiqueOuverte(false)
+        }}
+        surAnnuler={() => setBoutiqueOuverte(false)}
+      />
       {multiVendeursOuvert ? (
         <Confirmation
           ouverte={multiVendeursOuvert}

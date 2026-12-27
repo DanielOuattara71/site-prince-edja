@@ -62,7 +62,7 @@ export function instantane(
         ].map((nom) => [nom, []]),
       ),
       'pages-projets': {},
-      reglages: { boutiqueEnLigne: false, multiVendeurs: false, languesActives: ['fr', 'en'] },
+      reglages: { boutiqueEnLigne: false, achatOuvert: false, multiVendeurs: false, languesActives: ['fr', 'en'] },
       site: {
         nom: 'Exemple Edja', email: 'contact@exemple.test', linkedin: null, linkedinLabel: null,
         localisation: null, role: null, signature: 'Signature exemple', manifeste: 'Manifeste exemple',

@@ -1,7 +1,8 @@
 import { useRef } from 'react'
+import type { ReactNode } from 'react'
 import {motion, useScroll, useTransform} from 'motion/react'
 import { cn } from '@/lib/cn'
-import { srcsetCloudinary } from '@/lib/images'
+import { cadrageDe, srcSetDe } from '@/lib/images'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 interface ParallaxImageProps {
@@ -16,6 +17,8 @@ interface ParallaxImageProps {
   sizes?: string
   className?: string
   imgClassName?: string
+  /** Calque posé sur l'image (vidéo du héros). */
+  children?: ReactNode
 }
 
 export function ParallaxImage({
@@ -29,6 +32,7 @@ export function ParallaxImage({
   sizes,
   className,
   imgClassName,
+  children,
 }: ParallaxImageProps) {
   const ref = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
@@ -49,15 +53,16 @@ export function ParallaxImage({
       >
         <motion.img
           src={src}
-          srcSet={srcSet ?? srcsetCloudinary(src)}
+          srcSet={srcSet ?? srcSetDe(src)}
           sizes={sizes ?? (priority ? '100vw' : 'auto, 100vw')}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}
           fetchPriority={priority ? 'high' : 'auto'}
-          style={reducedMotion ? undefined : { y }}
+          style={{ ...cadrageDe(src), ...(reducedMotion ? {} : { y }) }}
           className={cn('h-full w-full scale-[1.15] object-cover', imgClassName)}
         />
+        {children}
       </div>
     </div>
   )

@@ -127,7 +127,7 @@ describe('parcours admin', () => {
       'publie',
     )
     avancer(5000)
-    expect(await screen.findByText('Le site est à jour.', {}, { timeout: 8000 })).toBeTruthy()
+    expect(await screen.findByText('En ligne.', {}, { timeout: 8000 })).toBeTruthy()
   }, 40_000)
 
   it('un refus exige un motif, conservé sur le contenu', async () => {

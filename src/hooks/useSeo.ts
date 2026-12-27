@@ -1,3 +1,4 @@
+import { IMAGE_PARTAGE } from '@/lib/images'
 import { useEffect } from 'react'
 import { ORIGINE_SITE } from '@/lib/origine'
 
@@ -12,7 +13,6 @@ export interface SeoOptions {
   image?: string
 }
 
-const IMAGE_PARTAGE = '/images/og-prince-edja.jpg'
 
 /**
  * Prérendu (entry-server) : les pages n'ont pas d'effet à jouer côté serveur, donc pas de

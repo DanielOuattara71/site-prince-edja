@@ -183,6 +183,8 @@ export function mediasInitiaux(): Media[] {
         : null,
     createurId: ID_CREATEUR_PRINCIPAL,
     usages: 0,
+    video: null,
+    cadrage: { x: 50, y: 50 },
     declinaisons: [480, 960, 1600].map((largeur) => ({
       largeur,
       url: `/mock-medias/${id}-${largeur}.webp`,

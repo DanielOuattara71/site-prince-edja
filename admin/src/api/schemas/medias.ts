@@ -19,16 +19,50 @@ export const TYPES_MEDIA_ACCEPTES = [
   'image/gif',
   'image/svg+xml',
   'application/pdf',
+  'video/mp4',
+  'video/quicktime',
+  'video/webm',
 ] as const
 /** Limites par défaut du serveur : une aide à la saisie, le refus du serveur fait foi (D-20). */
 export const POIDS_MAX_IMAGE = 10 * 1024 * 1024
 export const POIDS_MAX_PDF = 25 * 1024 * 1024
+export const POIDS_MAX_VIDEO = 30 * 1024 * 1024
+
+export const poidsMax = (type: string) =>
+  type === 'application/pdf'
+    ? POIDS_MAX_PDF
+    : type.startsWith('video/')
+      ? POIDS_MAX_VIDEO
+      : POIDS_MAX_IMAGE
+
+/** Refus évident, dit avant l'envoi. Un type inconnu du navigateur (« ») part au serveur, qui juge. */
+export function refusFichier(fichier: { type: string; size: number }): string | null {
+  if (fichier.type && !(TYPES_MEDIA_ACCEPTES as readonly string[]).includes(fichier.type))
+    return 'Ce type de fichier n’est pas accepté. Formats possibles : JPEG, PNG, WebP, AVIF, GIF, SVG, PDF, MP4, MOV, WebM.'
+  const mo = (octets: number) => Math.ceil(octets / 1024 / 1024)
+  const limite = poidsMax(fichier.type)
+  return fichier.size > limite
+    ? `Ce fichier est trop lourd : ${mo(fichier.size)} Mo pour ${mo(limite)} Mo permis.`
+    : null
+}
+
+/** Dossiers de rangement (contrat 1.26.0 § 44). */
+export const DOSSIERS = ['produits', 'articles', 'accueil', 'documents', 'medias'] as const
+export type Dossier = (typeof DOSSIERS)[number]
+
+const cadrageSchema = z.object({
+  x: z.number().int().min(0).max(100),
+  y: z.number().int().min(0).max(100),
+})
 
 const traductionMediaLecture = z.object({ texteAlt: z.string(), legende: z.string().nullable() })
 
 export const mediaSchema = z.object({
   id: idSchema,
   url: z.string().min(1),
+  /** Fichier vidéo ; `url` est alors son image d'attente (1.26.0 § 44). */
+  video: z.string().nullable().default(null),
+  cadrage: cadrageSchema.default({ x: 50, y: 50 }),
   mime: z.string(),
   largeur: z.number().int().positive().nullable(),
   hauteur: z.number().int().positive().nullable(),
@@ -58,6 +92,7 @@ export const modificationMediaSchema = z.strictObject({
   decoratif: z.boolean().optional(),
   emplacement: z.string().max(120).nullable().optional(),
   createurId: idSchema.optional(),
+  cadrage: cadrageSchema.optional(),
   version: versionSchema,
 })
 export type ModificationMedia = z.infer<typeof modificationMediaSchema>
@@ -71,5 +106,6 @@ export const envoiMediaSchema = z.strictObject({
   /** Facultatif à l'envoi (contrat 1.21.0 § 38) — absent ou vide = « emplacement non précisé ». */
   emplacement: z.string().trim().max(120).nullable().optional(),
   createurId: idSchema.optional(),
+  dossier: z.enum(DOSSIERS).optional(),
 })
 export type EnvoiMedia = z.infer<typeof envoiMediaSchema>

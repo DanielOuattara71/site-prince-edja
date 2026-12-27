@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { ImageSite } from '@/components/media/ImageSite'
 import type { GalerieImage } from '@/types'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { srcsetContenu } from '@/lib/visuels'
@@ -68,7 +69,7 @@ export function LookbookPleinEcran({ images, onOuvrir }: Props) {
                     : 'aspect-square')
                 }
               >
-                <img
+                <ImageSite
                   src={image.src}
                   srcSet={srcsetContenu(image.src)}
                   sizes={rangee.length === 1 ? '100vw' : '(max-width: 640px) 50vw, 50vw'}

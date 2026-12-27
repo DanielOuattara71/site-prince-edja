@@ -1,8 +1,8 @@
 import { useVerificationAbsence } from '@/api/rafraichissement'
+import { ImageSite } from '@/components/media/ImageSite'
 import { FicheSquelette } from '@/components/shop/EtatsBoutique'
 import { Link, useParams } from 'react-router'
 import { DESTINATIONS, EPISODES } from '@/acces/projets'
-import { srcsetCloudinary } from '@/lib/images'
 import { BIJOUX } from '@/acces/boutique'
 import { useSeo } from '@/hooks/useSeo'
 
@@ -69,9 +69,8 @@ export default function DestinationPage() {
         className="relative pt-32 pb-20 lg:pt-44 lg:pb-28"
       >
         <div aria-hidden className="absolute inset-0">
-          <img
+          <ImageSite
             src={episode.image}
-            srcSet={srcsetCloudinary(episode.image)}
             sizes="100vw"
             alt=""
             className="h-full w-full object-cover"

@@ -71,7 +71,7 @@ export interface ParametresMedias {
   q?: string
   /** Sous-chaîne insensible à la casse sur l'emplacement (contrat 1.6.0 § 23.1). */
   emplacement?: string
-  mime?: 'image' | 'pdf'
+  mime?: 'image' | 'pdf' | 'video'
   createur?: string
   aFournir?: boolean
   nonUtilise?: boolean

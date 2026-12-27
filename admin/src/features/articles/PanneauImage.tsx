@@ -3,6 +3,7 @@ import { ImagePlus } from 'lucide-react'
 import { useState } from 'react'
 import { cles } from '@/api/cles'
 import { medias } from '@/api/endpoints/contenus'
+import type { Dossier } from '@/api/schemas/medias'
 import { SelecteurMedia } from '@/components/medias/SelecteurMedia'
 import { Bouton } from '@/components/ui/Bouton'
 import { MessageErreurChamp } from '@/components/ui/EnveloppeChamp'
@@ -21,6 +22,8 @@ export function PanneauImage({
   libelle = t('article.image'),
   id = 'imageId',
   requis = false,
+  emplacementParDefaut,
+  dossier,
 }: {
   valeur: string | null
   surChange: (id: string | null) => void
@@ -30,6 +33,7 @@ export function PanneauImage({
   requis?: boolean
   /** Emplacement suggéré avant l'upload (conservé si vide : pas d'obligation, RG-08). */
   emplacementParDefaut?: string | undefined
+  dossier?: Dossier | undefined
 }) {
   const [ouvert, setOuvert] = useState(false)
   const media = useQuery({
@@ -82,7 +86,8 @@ export function PanneauImage({
           setOuvert(false)
           surChange(choisi.id)
         }}
-        emplacementParDefaut="Article de presse"
+        emplacementParDefaut={emplacementParDefaut}
+        dossier={dossier}
       />
     </fieldset>
   )

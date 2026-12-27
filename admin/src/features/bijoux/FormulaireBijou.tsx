@@ -241,6 +241,7 @@ function EditeurBijou({ contenu: initial, surCree }: ProprietesEditeur<Bijou>) {
             name="imageId"
             render={({ field, fieldState }) => (
               <PanneauImage
+                dossier="produits"
                 valeur={field.value}
                 surChange={field.onChange}
                 erreur={fieldState.error?.message}
@@ -252,6 +253,7 @@ function EditeurBijou({ contenu: initial, surCree }: ProprietesEditeur<Bijou>) {
             name="galerieMediaIds"
             render={({ field }) => (
               <PanneauGalerie
+                dossier="produits"
                 valeur={field.value}
                 surChange={field.onChange}
                 desactive={!modifiable}

@@ -11,6 +11,8 @@
  * `surDonnees` à chaque instantané. Les composants les lisent pendant leur rendu, jamais au
  * chargement d'un module.
  */
+import { enregistrerMedias } from '@/lib/images'
+
 export const SOURCE_API = import.meta.env.PUBLIC_DATA_SOURCE === 'api'
 
 /** Identifiant de la balise JSON qui porte les données dans le HTML. */
@@ -57,6 +59,9 @@ export function appliquerInstantane(suivant: Instantane): void {
   version += 1
   for (const ecouteur of ecouteurs) ecouteur()
 }
+
+// Premier calcul : les adresses des médias sont connues avant tout le reste.
+surDonnees(() => enregistrerMedias(courant?.donnees))
 
 export const instantaneCourant = (): Instantane | null => courant
 export const versionDonnees = (): number => version

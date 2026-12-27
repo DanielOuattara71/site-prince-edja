@@ -1,35 +1,96 @@
 /**
- * Résolveur unique des images servies par le dépôt (`public/images/`).
+ * Adresses des images et des vidéos du site : tout passe par ce fichier, aucune page n'écrit une
+ * adresse Cloudinary à la main.
  *
- * Développement et build par défaut : chemin local sous la base du site
- * (`${BASE_URL}images/…`), exactement comme avant. Pour la mise en ligne :
- * **`PUBLIC_IMAGES_BASE_URL`** (adresse du dossier Cloudinary du site, p. ex.
- * `https://res.cloudinary.com/<cloud>/image/upload/prince-edja/site`) redirige tous les
- * visuels vers le CDN — les fichiers **restent dans `public/images/`** (repli local,
- * régénération, exemples). Jamais les deux : sans la variable, le site se comporte
- * comme hier. Le push des fichiers se fait avec `scripts/pousser-images-cloudinary.mjs`
- * le jour de la mise en ligne (voir `docs/IMAGES-CLOUDINARY.md`).
+ * L'admin envoie les médias à Cloudinary. L'API donne leur adresse d'origine ; Cloudinary fabrique
+ * à la demande le format et le poids adaptés (`f_auto,q_auto`), dans une courte liste de largeurs.
+ * Le point de cadrage choisi dans l'admin devient la position de l'image dans son cadre.
  */
 const BASE_CLOUDINARY = import.meta.env.PUBLIC_IMAGES_BASE_URL?.trim().replace(/\/+$/, '')
 
+/** Image livrée avec le code (`public/images/`), ou sa copie Cloudinary si la base est donnée. */
 export const img = (chemin: `images/${string}`): string =>
-  BASE_CLOUDINARY ? `${BASE_CLOUDINARY}/${chemin.slice('images/'.length)}` : `${import.meta.env.BASE_URL}${chemin}`
-
-const LARGEURS_CLOUDINARY = [480, 960, 1600]
+  BASE_CLOUDINARY
+    ? `${BASE_CLOUDINARY}/${chemin.slice('images/'.length)}`
+    : `${import.meta.env.BASE_URL}${chemin}`
 
 /**
- * `srcSet` d'un média Cloudinary livré sans déclinaisons.
- *
- * Les photos envoyées depuis l'admin sont stockées en taille d'origine (jusqu'à 550 Ko) : c'est
- * Cloudinary qui les réduit et choisit le format (`f_auto,q_auto`), sans nouveau fichier à
- * envoyer. `undefined` pour toute autre adresse, ou si elle porte déjà une transformation.
+ * Images du design rangées dans Cloudinary (dossier `accueil`), envoyées le 27/12/2026. L'adresse
+ * contient l'empreinte du fichier : une nouvelle image a une nouvelle adresse.
  */
-export function srcsetCloudinary(url: string): string | undefined {
-  const parties = /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(.+)$/.exec(url)
-  if (!parties) return undefined
-  const [, debut, reste] = parties
-  if (/^[a-z]{1,3}_[^/]+\//.test(reste)) return undefined
-  return LARGEURS_CLOUDINARY.map(
-    (l) => `${debut}f_auto,q_auto,c_limit,w_${l}/${reste} ${l}w`,
-  ).join(', ')
+const DESIGN = 'https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/accueil/'
+export const MASCOTTE = `${DESIGN}mascotte-a36e3e1f`
+export const BANDEAU_LITTORAL = `${DESIGN}bandeau-littoral-cd87787f`
+export const BANDEAU_FORET = `${DESIGN}bandeau-foret-dc2ce77e`
+export const LOGO_TV5MONDE = `${DESIGN}logo-tv5monde-dd03cf75`
+/** Vignette des liens partagés : en JPEG, que tous les réseaux sociaux savent lire. */
+export const IMAGE_PARTAGE = `${DESIGN}partage-e8485796.jpg`
+
+const LARGEURS = [480, 960, 1600]
+
+/** Ce que l'API sait d'un média, retrouvé par son adresse. */
+interface Media {
+  video: string | null
+  cadrage: { x: number; y: number }
+  declinaisons: { largeur: number; url: string }[]
+}
+let medias: ReadonlyMap<string, Media> = new Map()
+
+/** Relève tous les médias d'un instantané, où qu'ils soient. */
+export function enregistrerMedias(donnees: unknown): void {
+  const trouves = new Map<string, Media>()
+  const parcourir = (valeur: unknown): void => {
+    if (Array.isArray(valeur)) return valeur.forEach(parcourir)
+    if (!valeur || typeof valeur !== 'object') return
+    const m = valeur as Partial<Media> & { url?: unknown }
+    if (typeof m.url === 'string' && Array.isArray(m.declinaisons))
+      trouves.set(m.url, {
+        video: m.video ?? null,
+        cadrage: m.cadrage ?? { x: 50, y: 50 },
+        declinaisons: m.declinaisons,
+      })
+    else Object.values(valeur).forEach(parcourir)
+  }
+  parcourir(donnees)
+  medias = trouves
+}
+
+/** Découpe une adresse Cloudinary d'origine ; `null` pour toute autre adresse. */
+function decouper(url: string): { debut: string; reste: string } | null {
+  const [, debut, reste] =
+    /^(https:\/\/res\.cloudinary\.com\/[^/]+\/(?:image|video)\/upload\/)(.+)$/.exec(url) ?? []
+  // `so_0/` est l'image d'attente d'une vidéo ; toute autre transformation reste telle quelle.
+  if (!debut || !reste || /^(?!so_0\/)[a-z]{1,3}_[^/]+\//.test(reste)) return null
+  return { debut, reste }
+}
+
+/** `srcSet` d'une image de contenu, ou `undefined` si elle n'existe qu'en une taille. */
+export function srcSetDe(url: string): string | undefined {
+  const parties = decouper(url)
+  if (parties) {
+    const attente = parties.reste.startsWith('so_0/')
+    const id = attente ? parties.reste.slice('so_0/'.length) : parties.reste
+    const options = attente ? 'so_0,q_auto' : 'f_auto,q_auto'
+    return LARGEURS.map(
+      (l) => `${parties.debut}${options},c_limit,w_${l}/${id} ${l}w`,
+    ).join(', ')
+  }
+  const declinaisons = medias.get(url)?.declinaisons ?? []
+  return declinaisons.map((d) => `${d.url} ${d.largeur}w`).join(', ') || undefined
+}
+
+/** Position de l'image dans son cadre ; rien si le centre convient. */
+export function cadrageDe(url: string): { objectPosition: string } | undefined {
+  const c = medias.get(url)?.cadrage
+  return c && (c.x !== 50 || c.y !== 50) ? { objectPosition: `${c.x}% ${c.y}%` } : undefined
+}
+
+/** Vidéo muette et courte d'un média (20 s au plus), adaptée à la largeur de l'écran. */
+export function videoDe(url: string, largeurEcran: number): string | null {
+  const video = medias.get(url)?.video
+  if (!video) return null
+  const parties = decouper(video)
+  if (!parties) return video
+  const largeur = largeurEcran < 768 ? 720 : 1600
+  return `${parties.debut}f_auto:video,q_auto,ac_none,du_20,c_limit,w_${largeur}/${parties.reste}`
 }

@@ -1,5 +1,5 @@
 import type { GalleryItem } from '@/types'
-import { img } from '@/lib/images'
+import { img, LOGO_TV5MONDE } from '@/lib/images'
 
 export const GALLERY: GalleryItem[] = [
   {
@@ -58,5 +58,5 @@ export const GALLERY_QUOTE = {
   source: 'TV5MONDE',
   date: '2024',
   url: 'https://information.tv5monde.com/afrique/video/prince-edja-fait-decouvrir-lafrique-autrement-2761333',
-  avatar: img(`images/presse/tv5monde.jpg`),
+  avatar: LOGO_TV5MONDE,
 }
