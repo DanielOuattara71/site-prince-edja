@@ -21,7 +21,7 @@ interface ArticleCardProps {
 
 export function ArticleCard({ article, featured = false, priority = false, niveau = 3 }: ArticleCardProps) {
   const Titre = `h${niveau}` as const
-  const { langue, t } = useLangue()
+  const { langue, t, l } = useLangue()
   const titre = langue === 'en' && article.titreEn ? article.titreEn : article.titre
   const extrait = langue === 'en' && article.extraitEn ? article.extraitEn : article.extrait
   return (
@@ -34,17 +34,19 @@ export function ArticleCard({ article, featured = false, priority = false, nivea
           : 'group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600'
       }
     >
-      <ParallaxImage
-        src={article.image}
-        alt=""
-        ratio={featured ? '16/9' : '16/10'}
-        range={featured ? 6 : 4}
-        srcSet={srcsetContenu(article.image)}
-        sizes={featured ? SIZES_LARGE : SIZES_CARTE}
-        priority={priority}
-        zoomOnHover
-        className="rounded-md"
-      />
+      <div data-rond={article.statut === 'publié' ? l({ fr: 'Lire', en: 'Read' }) : undefined}>
+        <ParallaxImage
+          src={article.image}
+          alt=""
+          ratio={featured ? '16/9' : '16/10'}
+          range={featured ? 6 : 4}
+          srcSet={srcsetContenu(article.image)}
+          sizes={featured ? SIZES_LARGE : SIZES_CARTE}
+          priority={priority}
+          zoomOnHover
+          className="rounded-md"
+        />
+      </div>
       <div className={featured ? 'space-y-4' : 'mt-5 flex flex-1 flex-col space-y-3'}>
         <div className="flex flex-wrap items-center gap-3">
           <Tag tone={article.slug === 'afrique-multitude-de-mondes' ? 'sage' : 'light'}>

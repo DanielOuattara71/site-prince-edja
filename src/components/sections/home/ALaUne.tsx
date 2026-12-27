@@ -49,7 +49,10 @@ export function ALaUne() {
             state={depuisCarte(article ? 'article' : 'episode')}
             className="group grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600"
           >
-            <div className="lg:col-span-7">
+            <div
+              data-rond={article ? l({ fr: 'Lire', en: 'Read' }) : undefined}
+              className="lg:col-span-7"
+            >
               <LazyImage
                 src={une.image}
                 alt={une.titre}
