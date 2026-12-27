@@ -5,7 +5,9 @@ import {motion,
   useScroll,
   useTransform} from 'motion/react'
 import { MoveRight } from 'lucide-react'
+import { parNumero } from '@/acces/ordre'
 import { EPISODES_XPLORE } from '@/acces/projets'
+import { FondMotif } from '@/components/motifs/FondMotif'
 import type { Episode } from '@/types'
 import { cn } from '@/lib/cn'
 import { Button } from '@/components/ui/Button'
@@ -20,13 +22,17 @@ function Panel({ episode, index }: { episode: Episode; index: number }) {
 
   return (
     <article className="relative h-full w-screen shrink-0 overflow-hidden">
-      <ImageSite
-        src={episode.image}
-        sizes="100vw"
-        alt=""
-        loading={index === 0 ? 'eager' : 'lazy'}
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+      {episode.image ? (
+        <ImageSite
+          src={episode.image}
+          sizes="100vw"
+          alt=""
+          loading={index === 0 ? 'eager' : 'lazy'}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      ) : (
+        <FondMotif numero={episode.numero} cote={alignRight ? 'gauche' : 'droite'} />
+      )}
       <div
         className={cn(
           'absolute inset-0',
@@ -75,7 +81,8 @@ function Panel({ episode, index }: { episode: Episode; index: number }) {
  */
 export function AlbumScroll({ episodes }: { episodes?: Episode[] }) {
   const { l } = useLangue()
-  const liste = episodes ?? EPISODES_XPLORE
+  // La saison se lit du film 01 au dernier, comme sur la carte.
+  const liste = episodes ?? parNumero(EPISODES_XPLORE)
   const COUNT = liste.length
   const sectionRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
@@ -88,7 +95,8 @@ export function AlbumScroll({ episodes }: { episodes?: Episode[] }) {
   const [index, setIndex] = useState(0)
 
   useMotionValueEvent(scrollYProgress, 'change', (value) => {
-    setIndex(Math.min(COUNT - 1, Math.max(0, Math.floor(value * COUNT))))
+    // Le panneau qui occupe le plus d'écran, d'après la même course que `x`.
+    setIndex(Math.round(value * (COUNT - 1)))
   })
 
   if (COUNT === 0) return null
@@ -142,7 +150,7 @@ export function AlbumScroll({ episodes }: { episodes?: Episode[] }) {
           style={{ opacity: hintOpacity }}
           className="label-caps absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 text-cream-100/70 md:flex"
         >
-          {l({ fr: 'Scroll pour feuilleteer', en: 'Scroll to browse' })}
+          {l({ fr: 'Scroll pour feuilleter', en: 'Scroll to browse' })}
           <MoveRight aria-hidden className="size-4 text-gold-400" />
         </motion.p>
       </div>

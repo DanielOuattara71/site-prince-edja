@@ -5,6 +5,7 @@ import { useLangue } from '@/i18n/contexteLangue'
 import { Container } from '@/components/layout/Container'
 import { Section } from '@/components/layout/Section'
 import { Reveal } from '@/components/motion/Reveal'
+import { TuileAVenir } from '@/components/motifs/TuileAVenir'
 import { LazyImage } from '@/components/media/LazyImage'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { depuisCarte } from '@/lib/trajets-rideau'
@@ -53,12 +54,18 @@ export function ALaUne() {
               data-rond={article ? l({ fr: 'Lire', en: 'Read' }) : undefined}
               className="lg:col-span-7"
             >
-              <LazyImage
-                src={une.image}
-                alt={une.titre}
-                ratio="16/10"
-                className="overflow-hidden rounded-md bg-sand-200"
-              />
+              {une.image ? (
+                <LazyImage
+                  src={une.image}
+                  alt={une.titre}
+                  ratio="16/10"
+                  className="overflow-hidden rounded-md bg-sand-200"
+                />
+              ) : (
+                <div className="aspect-16/10 overflow-hidden rounded-md">
+                  <TuileAVenir rang={0} mention={t('boutique.photoAVenir')} />
+                </div>
+              )}
             </div>
 
             <div className="space-y-5 lg:col-span-5">

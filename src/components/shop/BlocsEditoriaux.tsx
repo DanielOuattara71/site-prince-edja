@@ -1,4 +1,5 @@
 import { useLangue } from '@/i18n/contexteLangue'
+import { compter, majuscule } from '@/lib/compter'
 import { GALLERY_QUOTE } from '@/acces/preuves'
 import { EPISODES_XPLORE } from '@/acces/projets'
 import { Container } from '@/components/layout/Container'
@@ -112,17 +113,21 @@ export function BandeParallaxe() {
  */
 export function BlocSuivant() {
   const { l } = useLangue()
-  const premier = EPISODES_XPLORE[0]
+  // Le dernier film qui a sa photo : ce bloc ne vit que par son image.
+  const film = EPISODES_XPLORE.find((episode) => episode.image)
+  const n = EPISODES_XPLORE.length
 
   return (
     <section className="relative overflow-hidden bg-night-900 text-cream-100">
       <div className="relative h-[52svh]">
-        <ParallaxImage
-          src={premier.image}
-          alt=""
-          range={7}
-          className="absolute inset-0 h-[125%] w-full"
-        />
+        {film ? (
+          <ParallaxImage
+            src={film.image}
+            alt=""
+            range={7}
+            className="absolute inset-0 h-[125%] w-full"
+          />
+        ) : null}
         <div aria-hidden className="overlay-cinema absolute inset-0" />
         <div aria-hidden className="overlay-hero-scrim absolute inset-0" />
 
@@ -139,8 +144,8 @@ export function BlocSuivant() {
             </h2>
             <p className="max-w-xl text-body-lg text-cream-100/75">
               {l({
-                fr: "Six routes, six histoires, une Côte d'Ivoire filmée à hauteur d'homme. Les objets d’Edja Shop viennent de ces mêmes territoires.",
-                en: 'Six roads, six stories, a Côte d’Ivoire filmed at eye level. The pieces in Edja Shop come from these same lands.',
+                fr: `${majuscule(compter(n, 'fr', 'une route', 'routes'))}, ${compter(n, 'fr', 'une histoire', 'histoires')}, une Côte d'Ivoire filmée à hauteur d'homme. Les objets d’Edja Shop viennent de ces mêmes territoires.`,
+                en: `${majuscule(compter(n, 'en', 'one road', 'roads'))}, ${compter(n, 'en', 'one story', 'stories')}, a Côte d’Ivoire filmed at eye level. The pieces in Edja Shop come from these same lands.`,
               })}
             </p>
             <div className="pt-2">

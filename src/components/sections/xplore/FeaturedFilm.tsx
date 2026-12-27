@@ -3,12 +3,13 @@ import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Reveal } from '@/components/motion/Reveal'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
+import { TuileAVenir } from '@/components/motifs/TuileAVenir'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import { useLangue } from '@/i18n/contexteLangue'
 
 export function FeaturedFilm() {
-  const { l, langue } = useLangue()
+  const { l, t, langue } = useLangue()
   const featured = EPISODES_XPLORE[0]
   // Aucun épisode attaché : pas de bloc à afficher, mais jamais un crash.
   if (!featured) return null
@@ -21,15 +22,24 @@ export function FeaturedFilm() {
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <div className="relative overflow-hidden rounded-md">
-              <ParallaxImage
-                src={featured.image}
-                alt={l({
-                  fr: `Affiche du film ${featured.titre}`,
-                  en: `Film poster: ${titre}`,
-                })}
-                ratio="16/9"
-                range={3}
-              />
+              {featured.image ? (
+                <ParallaxImage
+                  src={featured.image}
+                  alt={l({
+                    fr: `Affiche du film ${featured.titre}`,
+                    en: `Film poster: ${titre}`,
+                  })}
+                  ratio="16/9"
+                  range={3}
+                />
+              ) : (
+                <div className="aspect-video">
+                  <TuileAVenir
+                    rang={Number.parseInt(featured.numero, 10) || 0}
+                    mention={t('boutique.photoAVenir')}
+                  />
+                </div>
+              )}
               {/* Pas de glyphe de lecture : il n'y a pas de lecteur sur cette page, et
                   un bouton « play » qui ne joue rien est une promesse creuse. */}
             </div>

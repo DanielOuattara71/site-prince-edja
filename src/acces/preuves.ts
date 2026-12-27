@@ -28,6 +28,7 @@ import {
 } from './adaptateurs'
 import { CHEMINS } from './projets'
 import { parOrdre } from './ordre'
+import { imageDuFilm } from './photos-provisoires'
 import { lireFamille, SOURCE_API, surDonnees } from './source'
 
 export { AUDIENCE_PROFILS } from '@/data/audience'
@@ -83,7 +84,7 @@ surDonnees(() => {
   const lienSur = (g: GalleryItem): GalleryItem =>
     g.to?.startsWith('/xplore/') && !publies.has(g.to) ? { ...g, to: '/xplore' } : g
   const galerie = lireFamille<GaleriePublique[]>('galerie')
-    .filter((g) => g.emplacement === 'accueil')
+    .filter((g) => g.emplacement === 'accueil' && imageDuFilm(g.image?.url ?? ''))
     .sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0))
     .map((g) => versGalerie(g, CHEMINS))
   // Sans image publiée, les visuels de départ tiennent la place (images historiques de la maison).

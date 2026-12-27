@@ -2,15 +2,16 @@ import { useVerificationAbsence } from '@/api/rafraichissement'
 import { FicheSquelette } from '@/components/shop/EtatsBoutique'
 import { Link, useParams } from 'react-router'
 import { useSeo, useJsonLd } from '@/hooks/useSeo'
-import { EPISODES } from '@/acces/projets'
+import { DESTINATIONS, EPISODES } from '@/acces/projets'
 import { libelleTag } from '@/acces/tags'
 import { useLangue } from '@/i18n/contexteLangue'
+import { compter } from '@/lib/compter'
+import { FondFilm } from '@/components/xplore/FondFilm'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
-import { ParallaxImage } from '@/components/media/ParallaxImage'
 import { LazyImage } from '@/components/media/LazyImage'
 import { Reveal } from '@/components/motion/Reveal'
 
@@ -83,26 +84,19 @@ export default function EpisodeDetailPage() {
         container={false}
         className="relative pt-32 pb-20 lg:pt-44 lg:pb-28"
       >
-        <div aria-hidden className="absolute inset-0">
-          <ParallaxImage
-            src={episode.image}
-            alt=""
-            priority
-            range={5}
-            className="absolute inset-0 h-[120%] w-full"
-          />
-          <div className="overlay-cinema absolute inset-0" />
-          <div className="overlay-hero-scrim absolute inset-0" />
-        </div>
+        <FondFilm image={episode.image} numero={episode.numero} />
 
         <Container className="relative space-y-6">
-          <Breadcrumb className="[&_a]:text-cream-100/60 [&_span]:text-cream-100/80" />
-          <Eyebrow num={episode.numero} tone="dark">
+          <Breadcrumb
+            titreFinal={titre ?? episode.titre}
+            className="text-cream-100 [&_a]:text-cream-100/90 [&_a:hover]:text-cream-100 [&_span]:text-cream-100"
+          />
+          <Eyebrow num={episode.numero} tone="dark" className="text-cream-100/90">
             Film · {episode.lieu}
           </Eyebrow>
           <h1 className="font-display uppercase text-display-lg text-cream-100">{titre}</h1>
-          <p className="max-w-2xl text-body-lg text-cream-100/80">{pitch}</p>
-          <p className="label-caps text-cream-100/60">
+          <p className="max-w-2xl text-body-lg text-cream-100">{pitch}</p>
+          <p className="label-caps text-cream-100/90">
             {[
               l({ fr: 'Documentaire', en: 'Documentary' }),
               episode.tags.annee,
@@ -228,13 +222,14 @@ export default function EpisodeDetailPage() {
 /** Carte miniature du lieu de l'épisode. La carte complète est sur la page X'PLORE. */
 function TerritoireEpisode() {
   const { l } = useLangue()
+  const etapes = DESTINATIONS.length
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-center">
       <p className="max-w-2xl text-body-lg text-ink-700">
         {l({
-          fr: 'La carte interactive de Côte d’Ivoire regroupe les six étapes de la saison.',
-          en: "The interactive map of Côte d'Ivoire gathers the six stops of the season.",
+          fr: `La carte interactive de Côte d’Ivoire regroupe les ${compter(etapes, 'fr', 'étapes', 'étapes')} de la saison.`,
+          en: `The interactive map of Côte d'Ivoire gathers the ${compter(etapes, 'en', 'stops', 'stops')} of the season.`,
         })}
       </p>
       <Link

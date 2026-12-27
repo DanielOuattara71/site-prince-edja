@@ -7,7 +7,7 @@
  * Les étiquettes (`pays`, `theme`) n'arrivent qu'en identifiants (`tagIds`) : elles restent vides
  * tant que le contrat ne les résout pas (docs/QUESTIONS.md).
  */
-import { estMediaProvisoire, imageDuSujet, TUILE_BOUTIQUE, visuelAVenir } from './photos-provisoires'
+import { estMediaProvisoire, imageDuFilm, imageDuSujet, TUILE_BOUTIQUE, visuelAVenir } from './photos-provisoires'
 import type { CategorieSite, FamilleCategorie } from '@/data/categories'
 import type { Partenaire } from '@/data/collaborations'
 import type { Destination } from '@/data/destinations'
@@ -243,7 +243,7 @@ export function versEpisode(e: EpisodePublic): Episode {
     titre: titreDe(e),
     lieu: texte(e.traduction, 'lieu'),
     pitch: texte(e.traduction, 'pitch'),
-    image: url(e.image),
+    image: imageDuFilm(url(e.image)),
     guide: e.guide?.url,
     projetId: e.projetId ?? null,
     illustrations: e.illustrations ?? [],

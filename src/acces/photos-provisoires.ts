@@ -41,6 +41,20 @@ const IMAGES_ECARTEES = [
 export const imageDuSujet = (url: string): string =>
   IMAGES_ECARTEES.some((id) => url.includes(id)) ? '' : url
 
+/**
+ * Photos sans rapport avec leur film (signalées par le client le 27/12/2026) : le film affiche un
+ * motif de la maison en attendant la sienne.
+ */
+const IMAGES_DE_FILM_ECARTEES = [
+  'becc5d32-62cd-47cf-be35-e47f7449625e', // zèbres : « Les Îles mémoire » (îles Ehotilé)
+  'ae7fa516-bbec-4088-9887-ac6bbb08bef5', // éléphant : « Le Dernier » (rhinocéros)
+  'images_episodes_bouake', // le même éléphant, dans la galerie de l'accueil
+]
+
+/** L'image d'un film, ou rien si elle montre un autre sujet. */
+export const imageDuFilm = (url: string): string =>
+  IMAGES_DE_FILM_ECARTEES.some((id) => url.includes(id)) ? '' : url
+
 export const estMediaProvisoire = (url: string): boolean =>
   MEDIAS_PROVISOIRES.some((id) => url.includes(id))
 

@@ -3,14 +3,6 @@ import { img, LOGO_TV5MONDE } from '@/lib/images'
 
 export const GALLERY: GalleryItem[] = [
   {
-    src: img(`images/episodes/bouake.jpg`),
-    alt: 'Le Dernier, le dernier rhinocéros blanc de Bouaké',
-    to: '/xplore/le-dernier',
-    ratio: '4/3',
-    speed: 5,
-    label: 'Bouaké',
-  },
-  {
     src: img(`images/episodes/tai.jpg`),
     alt: 'La Forêt debout, la forêt primaire de Taï',
     to: '/xplore/la-foret-debout',

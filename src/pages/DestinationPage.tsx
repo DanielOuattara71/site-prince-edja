@@ -1,5 +1,4 @@
 import { useVerificationAbsence } from '@/api/rafraichissement'
-import { ImageSite } from '@/components/media/ImageSite'
 import { FicheSquelette } from '@/components/shop/EtatsBoutique'
 import { Link, useParams } from 'react-router'
 import { DESTINATIONS, EPISODES } from '@/acces/projets'
@@ -12,6 +11,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import { useLangue } from '@/i18n/contexteLangue'
+import { FondFilm } from '@/components/xplore/FondFilm'
 import { nomBijou } from '@/acces/boutique'
 import { LazyImage } from '@/components/media/LazyImage'
 import { depuisCarte } from '@/lib/trajets-rideau'
@@ -69,25 +69,19 @@ export default function DestinationPage() {
         container={false}
         className="relative pt-32 pb-20 lg:pt-44 lg:pb-28"
       >
-        <div aria-hidden className="absolute inset-0">
-          <ImageSite
-            src={episode.image}
-            sizes="100vw"
-            alt=""
-            className="h-full w-full object-cover"
-          />
-          <div className="overlay-cinema absolute inset-0" />
-          <div className="overlay-hero-scrim absolute inset-0" />
-        </div>
+        <FondFilm image={episode.image} numero={episode.numero} />
         <Container className="relative space-y-6">
-          <Breadcrumb className="[&_a]:text-cream-100/60 [&_span]:text-cream-100/80" />
-          <Eyebrow num={episode.numero} tone="dark">
+          <Breadcrumb
+            titreFinal={destination.nom}
+            className="text-cream-100 [&_a]:text-cream-100/90 [&_a:hover]:text-cream-100 [&_span]:text-cream-100"
+          />
+          <Eyebrow num={episode.numero} tone="dark" className="text-cream-100/90">
             {l({ fr: 'Étape', en: 'Stop' })} {destination.nom}
           </Eyebrow>
           <h1 className="font-display uppercase text-display-lg text-cream-100">
             {destination.nom}
           </h1>
-          <p className="max-w-2xl text-body-lg text-cream-100/80">
+          <p className="max-w-2xl text-body-lg text-cream-100">
             {langue === 'en' && episode.pitchEn ? episode.pitchEn : episode.pitch}
           </p>
           <div className="flex flex-wrap gap-3 pt-2">

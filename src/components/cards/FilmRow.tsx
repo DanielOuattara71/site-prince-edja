@@ -32,14 +32,16 @@ export function FilmRow({ numero, titre, lieu, pitch, image, to, onEnter, onLeav
         <h3 className="font-display uppercase text-heading-md transition-colors duration-(--d-base) group-hover:text-clay-500 sm:text-display-lg sm:group-hover:text-clay-500">
           {titre}
         </h3>
-        <LazyImage
-          src={image}
-          srcSet={srcsetContenu(image)}
-          sizes={SIZES_CARTE}
-          alt=""
-          ratio="16/10"
-          className="mt-4 rounded-md lg:hidden"
-        />
+        {image ? (
+          <LazyImage
+            src={image}
+            srcSet={srcsetContenu(image)}
+            sizes={SIZES_CARTE}
+            alt=""
+            ratio="16/10"
+            className="mt-4 rounded-md lg:hidden"
+          />
+        ) : null}
         {pitch && <p className="mt-2 max-w-md text-caption text-cream-100/60">{pitch}</p>}
       </div>
 

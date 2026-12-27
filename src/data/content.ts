@@ -91,7 +91,7 @@ export const EPISODES: Episode[] = [
     titre: 'Le Dernier',
     lieu: 'Bouaké',
     pitch: 'Le dernier rhinocéros blanc d’Afrique de l’Ouest.',
-    image: img(`images/episodes/bouake.jpg`),
+    image: '',
     tags: {
       ...TAGS_FILM,
       pays: CÔTE_D_IVOIRE,
@@ -161,7 +161,7 @@ export const EPISODES: Episode[] = [
     titre: 'Les Îles mémoire',
     lieu: 'Adiaké',
     pitch: 'Les îles Ehotilé, entre patrimoine et transmission.',
-    image: img(`images/episodes/adiake.jpg`),
+    image: '',
     tags: {
       ...TAGS_FILM,
       pays: CÔTE_D_IVOIRE,
