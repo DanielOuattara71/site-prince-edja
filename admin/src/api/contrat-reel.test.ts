@@ -147,7 +147,10 @@ describe.runIf(actif)('contrat de l’admin contre le vrai back end (E2)', () =>
     const familles = await categories.lister({ pageSize: 100 }, undefined, { famille: 'projet' })
     const film = familles.items.find((c) => c.traductions.fr?.nom === 'Film')
     expect(film).toBeDefined()
+    // Une affiche est obligatoire : un projet ne s'enregistre pas sans photo.
+    const photo = (await medias.lister({ pageSize: 1 })).items[0]
     const projet = await projets.creer({
+      imageId: photo?.id ?? null,
       format: 'Série',
       avancement: 'en_preparation',
       categorieId: film?.id ?? null,
