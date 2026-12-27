@@ -16,6 +16,8 @@ import { EPISODES } from './content'
 export interface Destination {
   slug: string
   nom: string
+  /** Numéro du film tourné à cette étape, affiché sur la carte. */
+  numero?: string
   /** Latitude nord, en degrés décimaux. */
   lat: number
   /** Longitude est, en degrés décimaux (négative à l'ouest). */
@@ -70,6 +72,7 @@ export const DESTINATIONS: Destination[] = [
   return {
     slug: episode?.slug ?? `destination-${lieu.toLowerCase()}`,
     nom,
+    numero: episode?.numero,
     lat: coordonnees?.lat ?? 0,
     lng: coordonnees?.lng ?? 0,
     episodeSlug: episode?.slug,

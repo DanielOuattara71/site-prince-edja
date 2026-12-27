@@ -27,6 +27,7 @@ import {
   type UniversPublic,
 } from './adaptateurs'
 import { CHEMINS } from './projets'
+import { parOrdre } from './ordre'
 import { lireFamille, SOURCE_API, surDonnees } from './source'
 
 export { AUDIENCE_PROFILS } from '@/data/audience'
@@ -74,7 +75,7 @@ surDonnees(() => {
   MILESTONES = lireFamille<JalonPublic[]>('jalons').map(versJalon)
   DISTINCTIONS = lireFamille<DistinctionPublique[]>('distinctions').map(versDistinction)
   PARTENAIRES = lireFamille<PartenairePublic[]>('partenaires').map(versPartenaire)
-  OFFRES = lireFamille<OffrePublique[]>('offres').map(versOffre)
+  OFFRES = parOrdre(lireFamille<OffrePublique[]>('offres')).map(versOffre)
   UNIVERS = lireFamille<UniversPublic[]>('univers').map((u) => versUnivers(u, CHEMINS))
 
   // Un lien ne mène qu'à un épisode réellement publié ; sinon, à la page de la série.

@@ -44,6 +44,8 @@ type Traduction = Record<string, unknown> | null | undefined
 
 interface ContenuPublic {
   id: string
+  /** Rang réglé dans l'admin, pour les listes qui se réordonnent. */
+  ordre?: number | null
   slug?: string | null
   titre?: string
   traduction?: Traduction
@@ -401,7 +403,6 @@ export function versArchive(e: ArchivePublique): EntreeArchive {
 
 export interface UniversPublic extends ContenuPublic {
   numero: string
-  ordre?: number
   cible?: CibleInterne | null
 }
 
@@ -421,7 +422,6 @@ export interface GaleriePublique extends ContenuPublic {
   lienExterne?: string | null
   ratio: GalleryItem['ratio']
   parallaxe?: number | null
-  ordre?: number
 }
 
 /** Entrée de la galerie boutique (contrat 1.16.0 § 33), dans la forme du lookbook du site. */

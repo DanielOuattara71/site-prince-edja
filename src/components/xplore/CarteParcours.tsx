@@ -10,10 +10,10 @@ import { cn } from '@/lib/cn'
 type EtatCarte = 'chargement' | 'prete' | 'repli'
 
 /** Pastille numérotée, aux tokens de la maison plutôt qu'à l'épingle bleue par défaut. */
-function iconeEtape(L: typeof import('leaflet'), numero: number): L.DivIcon {
+function iconeEtape(L: typeof import('leaflet'), numero: string): L.DivIcon {
   return L.divIcon({
     className: 'marqueur-etape',
-    html: `<span class="marqueur-etape__pastille tnum">${String(numero).padStart(2, '0')}</span>`,
+    html: `<span class="marqueur-etape__pastille tnum">${numero}</span>`,
     iconSize: [42, 42],
     iconAnchor: [21, 21],
     popupAnchor: [0, -24],
@@ -69,10 +69,13 @@ export function CarteParcours({
     [etapesValides],
   )
 
-  // Dédoublonnage des noms pour les listes : deux étapes homonymes restent
-  // distinguables par leur numéro d'ordre.
+  // Le numéro est celui du film, comme dans l'album. Une étape sans film prend son rang.
   const ordre = useMemo(
-    () => etapesValides.map((etape, index) => ({ etape, numero: index + 1 })),
+    () =>
+      etapesValides.map((etape, index) => ({
+        etape,
+        numero: etape.numero ?? String(index + 1).padStart(2, '0'),
+      })),
     [etapesValides],
   )
 
@@ -195,7 +198,7 @@ export function CarteParcours({
             })
 
             marqueur.bindPopup(
-              `<p class="label-caps text-ink-500">${l({ fr: 'Étape', en: 'Stop' })} ${String(numero).padStart(2, '0')}</p>` +
+              `<p class="label-caps text-ink-500">${l({ fr: 'Étape', en: 'Stop' })} ${numero}</p>` +
                 `<p class="font-display text-heading-sm uppercase text-ink-900">${etape.nom}</p>` +
                 `<p class="text-caption text-ink-500">${l({ fr: 'Fiche dans la liste ci-dessous', en: 'Details in the list below' })}</p>`,
             )
@@ -271,7 +274,7 @@ export function CarteParcours({
               className="group flex w-full min-h-11 items-baseline gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-600"
             >
               <span aria-hidden className="label-caps shrink-0 text-clay-600">
-                {String(numero).padStart(2, '0')}
+                {numero}
               </span>
               <span className="font-display uppercase text-body text-ink-900 transition-colors duration-(--d-fast) group-hover:text-clay-600">
                 {etape.nom}

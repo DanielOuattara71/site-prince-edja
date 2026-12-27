@@ -27,6 +27,7 @@ import {
   type VillePublic,
 } from './adaptateurs'
 import type { Partenaire } from '@/data/collaborations'
+import { parNumero, parOrdre } from './ordre'
 import { lireFamille, SOURCE_API, surDonnees } from './source'
 
 export { FILTRES_PROJETS } from '@/data/projets'
@@ -53,6 +54,15 @@ let SLUGS_EPISODES = new Map<string, string>()
 const versProjetDuSite = (p: ProjetPublic) =>
   versProjet(p, CHEMINS, { routeParDefaut: `/projets/${p.slug}` })
 
+/** Étapes de la carte : chacune porte le numéro de son film, et la route suit cet ordre. */
+const etapes = (destinations: DestinationPublique[]): Destination[] =>
+  parNumero(
+    versDestinations(destinations, SLUGS_EPISODES).map((etape) => ({
+      ...etape,
+      numero: EPISODES.find((e) => e.slug === etape.episodeSlug)?.numero,
+    })),
+  )
+
 surDonnees(() => {
   if (!SOURCE_API) {
     EPISODES = EPISODES_XPLORE = EPISODES_DEPART
@@ -77,12 +87,13 @@ surDonnees(() => {
     projets: par(projets, '/projets/'),
   }
   SLUGS_EPISODES = new Map(episodes.map((e) => [e.id, versEpisode(e).slug]))
-  EPISODES = episodes.map(versEpisode)
+  // Le dernier film d'abord : l'accueil et X'PLORE le mettent en avant.
+  EPISODES = parNumero(episodes.map(versEpisode)).reverse()
   const xplore = projets.find((p) => p.slug === 'xplore-cote-divoire')
   EPISODES_XPLORE = xplore ? EPISODES.filter((e) => e.projetId === xplore.id) : []
-  PROJETS = projets.map(versProjetDuSite)
-  DESTINATIONS = versDestinations(destinations, SLUGS_EPISODES)
-  TRAVEL_CITIES = lireFamille<VillePublic[]>('villes').map(versVille)
+  PROJETS = parOrdre(projets).map(versProjetDuSite)
+  DESTINATIONS = etapes(destinations)
+  TRAVEL_CITIES = parOrdre(lireFamille<VillePublic[]>('villes')).map(versVille)
   ARCHIVE = lireFamille<ArchivePublique[]>('archive').map(versArchive)
   PAGES = lireFamille<Record<string, PageProjetPublique>>('pages-projets')
 })
@@ -112,12 +123,9 @@ export function pageProjet(slug: string): PageProjet | null {
   if (!page) return null
   return {
     projet: versProjetDuSite(page.projet),
-    // L'API trie par modification ; l'album d'une série se lit par numéro (E01, E02…).
-    episodes: page.episodes
-      .map(versEpisode)
-      .sort((a, b) => a.numero.localeCompare(b.numero, 'fr')),
-    destinations: versDestinations(page.destinations, SLUGS_EPISODES),
-    villes: page.villes.map(versVille),
+    episodes: parNumero(page.episodes.map(versEpisode)),
+    destinations: etapes(page.destinations),
+    villes: parOrdre(page.villes).map(versVille),
     entrees: page.entrees.map(versArchive),
     partenaires: page.partenaires.map(versPartenaire),
   }
