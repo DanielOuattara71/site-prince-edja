@@ -36,7 +36,10 @@ if (source === 'api') {
   for (const { chemin } of pages) {
     const page = await rendreRoute(chemin, ORIGINE_SITE)
     // Sans titre principal, la page est restée en chargement : on ne la livre pas.
-    if (!page || !/<h1[\s>]/.test(page.html)) throw new Error(`[pages] ${chemin} : page incomplète.`)
+    if (!page || !/<h1[\s>]/.test(page.html))
+      throw new Error(`[pages] ${chemin} : page incomplète.`)
+    // Un bloc révélé par un script en ligne resterait masqué : la politique de sécurité le refuse.
+    if (page.html.includes('<script>')) throw new Error(`[pages] ${chemin} : script en ligne.`)
     const cible = resolve(dist, chemin.slice(1), 'index.html')
     await mkdir(dirname(cible), { recursive: true })
     await writeFile(cible, assemblerPage(gabarit, page, ORIGINE_SITE))

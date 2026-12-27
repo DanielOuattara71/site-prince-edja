@@ -72,6 +72,9 @@ export async function rendreRoute(route: string, origine: string): Promise<PageR
     <FournisseurLangue>
       <App routeurStatique={location} />
     </FournisseurLangue>,
+    // La page part d'un bloc : sans cela, React masque les gros morceaux et les révèle par un
+    // script en ligne, que la politique de sécurité refuse.
+    { progressiveChunkSize: Number.MAX_SAFE_INTEGER },
   )
   const html = await new Response(prelude).text()
   const donneesStructurees = donneesStructureesRendues()

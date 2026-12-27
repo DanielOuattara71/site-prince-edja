@@ -149,7 +149,14 @@ async function serveurDePages(vider) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const dist = resolve('dist')
-  const regles = JSON.parse(await readFile(resolve('vercel.json'), 'utf8'))
+  // L'API locale sert aussi ses images : la politique de sécurité l'admet, dans cet aperçu seulement.
+  const locale = process.env.PUBLIC_API_URL
+  const texte = await readFile(resolve('vercel.json'), 'utf8')
+  const regles = JSON.parse(
+    locale
+      ? texte.replaceAll(/((?:img|connect)-src 'self')/g, `$1 ${new URL(locale).origin}`)
+      : texte,
+  )
   const port = Number(process.argv[2] ?? 4174)
   let cdn = null
   if (await stat(resolve('dist-ssr/gabarit.js')).catch(() => null)) {

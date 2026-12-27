@@ -12,7 +12,13 @@ const configSite = JSON.parse(
 export default defineConfig(({ isSsrBuild }) => {
   return {
     // Un seul fichier pour le serveur de pages : démarrage plus rapide, rien à chercher ailleurs.
-    ...(isSsrBuild ? { ssr: { noExternal: true as const }, build: { copyPublicDir: false } } : {}),
+    ...(isSsrBuild
+      ? {
+          ssr: { noExternal: true as const },
+          build: { copyPublicDir: false },
+          define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+        }
+      : {}),
     plugins: [react(), tailwindcss()],
     base: configSite.base,
     // `PUBLIC_*` est public par définition (LIAISON § C.2) : l'adresse de l'API doit atteindre le

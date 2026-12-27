@@ -6,6 +6,8 @@ import { article, image, instantane, produit } from './instantane-essai'
 vi.stubEnv('PUBLIC_DATA_SOURCE', 'api')
 const { creerServeurDuSite } = await import('./site')
 const { pagesDuSite, rendreRoute } = await import('@/entry-server')
+// Le premier rendu charge toutes les pages : fait ici, il ne compte dans la durée d'aucun essai.
+await rendreRoute('/', 'https://site.test')
 
 /** Le site sans reconstruction : ce que l'API publie est dans le HTML, tout de suite. */
 const GABARIT =
@@ -80,7 +82,11 @@ describe('pages', () => {
   })
 
   it('la photo du héros et le texte d’accueil viennent de l’API, l’image est prioritaire', async () => {
-    api.fr = instantane({ 'photos-fixes': [{ cle: 'accueil.heros', libelle: 'x', formatConseille: null, image: image('heros') }] })
+    api.fr = instantane({
+      'photos-fixes': [
+        { cle: 'accueil.heros', libelle: 'x', formatConseille: null, image: image('heros') },
+      ],
+    })
     const { html } = await lire(serveur(), '/')
     expect(html).toContain('Manifeste exemple')
     const entete = html.slice(0, html.indexOf('</head>'))
@@ -108,7 +114,9 @@ describe('pages', () => {
   })
 
   it('un texte de l’API ne peut pas sortir de sa balise', async () => {
-    api.fr = instantane({ produits: [produit('alpha', { nom: '</script><script>alert(1)</script>' })] })
+    api.fr = instantane({
+      produits: [produit('alpha', { nom: '</script><script>alert(1)</script>' })],
+    })
     const { html } = await lire(serveur(), '/boutique/alpha')
     expect(html).not.toContain('<script>alert(1)')
   })
@@ -163,7 +171,12 @@ describe('menu, pied de page et textes de l’admin', () => {
           lien('Lien mort', { type: 'contenu', ressource: 'articles', id: 'absent' }),
         ],
         ctaPrincipal: lien('Écrire', { type: 'page', cle: 'contact' }),
-        piedDePage: [{ titre: { fr: 'Bloc exemple' }, liens: [lien('CGV', { type: 'page-legale', cle: 'cgv' })] }],
+        piedDePage: [
+          {
+            titre: { fr: 'Bloc exemple' },
+            liens: [lien('CGV', { type: 'page-legale', cle: 'cgv' })],
+          },
+        ],
         entrees404: [],
       },
       textes: { 'hero.ctaHistoire': { fr: 'Bouton exemple' } },
