@@ -4,6 +4,8 @@ import { surCsrfInvalide } from '@/api/client'
 import { lireMoi, seConnecter, seDeconnecter } from '@/api/endpoints/auth'
 import { aLeCode } from '@/api/erreurs'
 import type { Moi } from '@/api/schemas/auth'
+import { EtatErreur } from '@/components/ui/Etats'
+import { t } from '@/i18n/fr'
 import { CLE_SESSION, ContexteSession, type ValeurSession } from '@/auth/contexte-session'
 
 /**
@@ -63,6 +65,14 @@ export function FournisseurSession({ children }: { children: ReactNode }) {
     return () => surCsrfInvalide(null)
   }, [client])
 
-  if (requete.isError) throw requete.error
+  // Serveur en panne, en réveil ou saturé : l'écran le dit et permet de réessayer. Une session déjà
+  // ouverte reste affichée. Lever l'erreur ici laissait une page blanche.
+  if (requete.isError && requete.data === undefined)
+    return (
+      <main className="mx-auto max-w-xl p-6">
+        <h1 className="sr-only">{t('app.nom')}</h1>
+        <EtatErreur erreur={requete.error} surReessai={() => void requete.refetch()} />
+      </main>
+    )
   return <ContexteSession.Provider value={valeur}>{children}</ContexteSession.Provider>
 }

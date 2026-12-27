@@ -368,9 +368,9 @@ function ApercuBijou({ valeurs, bijou }: { valeurs: ValeursBijou; bijou: Bijou |
             <ApercuSite libelle={`${t('article.apercu')} (${langue.toUpperCase()})`}>
               <header className="space-y-2">
                 <p className="label-caps text-ink-500">{valeurs.numero}</p>
-                <h1 className="font-display text-display-lg text-ink-900 uppercase">
+                <p className="font-display text-display-lg text-ink-900 uppercase">
                   {traduction.nom}
-                </h1>
+                </p>
                 {traduction.culture ? (
                   <p className="font-quote text-body-lg text-ink-700">{traduction.culture}</p>
                 ) : null}

@@ -287,7 +287,7 @@ function ApercuCreateur({ valeurs }: { valeurs: ValeursCreateur }) {
         contenu: (
           <ApercuSite libelle={`${t('article.apercu')} (${langue.toUpperCase()})`}>
             <header className="space-y-2">
-              <h1 className="font-display text-display-lg text-ink-900 uppercase">{valeurs.nom}</h1>
+              <p className="font-display text-display-lg text-ink-900 uppercase">{valeurs.nom}</p>
               {valeurs.traductions[langue].accroche ? (
                 <p className="font-quote text-body-lg text-ink-700">
                   {valeurs.traductions[langue].accroche}

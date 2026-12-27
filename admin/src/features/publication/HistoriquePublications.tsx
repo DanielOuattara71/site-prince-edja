@@ -81,7 +81,12 @@ export function HistoriquePublications() {
         <p className="text-body text-ink-700">{t('publication.vide')}</p>
       ) : (
         <>
-          <div className="overflow-x-auto">
+          <section
+            className="overflow-x-auto"
+            aria-label={t('publication.historique')}
+            // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- défile au clavier sur mobile
+            tabIndex={0}
+          >
             <table className="w-full text-body">
               <thead>
                 <tr className="border-b border-sand-200 text-left text-caption text-ink-700">
@@ -108,7 +113,7 @@ export function HistoriquePublications() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </section>
           <div className="flex items-center gap-3">
             <Bouton
               variante="discret"

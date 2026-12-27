@@ -24,7 +24,6 @@ export const DICTIONNAIRE = {
     // déjà sélectionnée et `required` ne peut jamais échouer.
 
     'recherche.declencheur': 'Rechercher',
-    'recherche.ouvrir': 'Ouvrir la recherche',
     'recherche.fermer': 'Fermer la recherche',
     'recherche.titre': 'Rechercher',
     'recherche.champ': 'Rechercher un article, un film, une destination, un objet',
@@ -180,7 +179,6 @@ export const DICTIONNAIRE = {
 
 
     'recherche.declencheur': 'Search',
-    'recherche.ouvrir': 'Open search',
     'recherche.fermer': 'Close search',
     'recherche.titre': 'Search',
     'recherche.champ': 'Search an article, a film, a destination, an object',

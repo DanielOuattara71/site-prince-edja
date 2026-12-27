@@ -150,10 +150,11 @@ function ElementOrdonnable({
     >
       <span
         ref={handleRef}
-        aria-hidden
+        // La poignée se prend aussi au clavier : elle porte donc un nom.
+        aria-label={`${t('ordre.glisser')} « ${nom} »`}
         className="inline-flex size-11 shrink-0 cursor-grab items-center justify-center text-ink-700"
       >
-        <GripVertical className="size-5" />
+        <GripVertical aria-hidden className="size-5" />
       </span>
       <span className="tnum w-6 shrink-0 text-caption text-ink-700">{index + 1}.</span>
       <div className="min-w-0 flex-1 text-body text-ink-900">{children}</div>

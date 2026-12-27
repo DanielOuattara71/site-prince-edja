@@ -137,10 +137,10 @@ export default function ObjetPage() {
           pose le décor. Plus de scène sombre — le texte devient l'image. */}
       <Section tone="light" padded={false} container={false} className="pt-28 pb-40">
         <div className="px-4">
-          <div className="grid gap-6 lg:grid-cols-16">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-16">
             {/* La galerie : le regard du visiteur. Mobile, rangée carrée qui
                 défile ; bureau, colonne portrait qui défile. */}
-            <div className="col-span-16 lg:col-span-9">
+            <div className="min-w-0 lg:col-span-9">
               <div className="scrollbar-hidden flex w-full gap-6 overflow-x-auto px-4 lg:flex-col lg:px-0">
                 {visuels.map((src, index) => (
                   <div key={src} className="relative w-[85vw] shrink-0 lg:w-full">
@@ -161,7 +161,7 @@ export default function ObjetPage() {
 
             {/* La colonne du récit : le récit d'abord, l'action ensuite — tout ce
                 qui sert la décision tient dans cette colonne. */}
-            <div className="col-span-16 lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <div className="lg:sticky lg:top-28">
                 <Link
                   to="/boutique"
@@ -392,7 +392,6 @@ export default function ObjetPage() {
                     <li key={piece.slug}>
                       <Link
                         to={`/boutique/${piece.slug}`}
-                        aria-label={`${l(libelle)} : pièce ${piece.numero}, ${nomBijou(piece, langue)}`}
                         className="group relative isolate flex flex-col gap-5 overflow-hidden rounded-xl border border-sand-200 bg-sand-50 px-6 py-8 transition-colors duration-(--d-base) hover:bg-sand-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600"
                       >
                         <AfricanPattern
@@ -414,7 +413,7 @@ export default function ObjetPage() {
                               <ArrowRight aria-hidden className="size-4 shrink-0" />
                             )}
                           </span>
-                          <span aria-hidden className="font-display text-display-lg text-sand-300">
+                          <span className="font-display text-display-lg text-ink-500">
                             {piece.numero}
                           </span>
                         </div>

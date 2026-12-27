@@ -97,7 +97,7 @@ Aucun pre-commit hook.
   - Navigateur : `src/api/rafraichissement.ts` relit `/donnees.json` au changement de page, au retour sur l'onglet et toutes les 30 s ; `src/api/commerceFrais.ts` relit prix et stock sur la fiche et au panier.
   - `src/acces/adaptateurs.ts` convertit la forme publique de l'API vers celle du site. Un champ que l'API ne fournit pas reste **vide**, jamais comblé.
 - **Médias** : `src/lib/images.ts` est le seul endroit qui construit une adresse Cloudinary (tailles, cadrage, vidéo, images du design). `<img>` d'un contenu = `ImageSite` ou `LazyImage` (espace réservé si le fichier manque).
-- **Achat** : `ACHAT_ACTIF` suit `reglages.achatOuvert` (réglage de l'admin **et** `VENTE_EN_LIGNE` du serveur). `boutiqueEnLigne` seul n'affiche que les prix. Le suivi d'une commande passe par `?jeton=`, jamais par l'e-mail (contrat § 46).
+- **Achat** : `ACHAT_ACTIF` suit `reglages.achatOuvert` (réglage de l'admin **et** `VENTE_EN_LIGNE` du serveur). `boutiqueEnLigne` seul n'affiche que les prix. Il faut aussi **une zone de livraison** (`ZONES_LIVRAISON`, saisie dans Réglages › Livraison) et des **CGV publiées** ; les frais sont calculés par le serveur (contrat 1.28.0 § 47). Plusieurs variantes : la fiche fait choisir, `prixVariante` donne le prix de chacune. Le suivi d'une commande passe par `?jeton=`, jamais par l'e-mail (contrat § 46).
 
 ## Gotchas
 - **Photos provisoires** : `src/acces/photos-provisoires.ts` liste les photos de banque d'images à ne jamais montrer comme des pièces. À supprimer quand les vraies photos sont dans l'admin.

@@ -299,7 +299,7 @@ type CibleInterne =
   | { type: 'page-legale'; cle: ClePageLegale }                      // page légale, § 9.16 (v1.1.0)
   | { type: 'contenu'; ressource: RessourceLiable; id: string }      // contenu publié
   | { type: 'ancre'; cle: ClePage; ancre: string }                   // section d'une page fixe
-type ClePageLegale = 'mentions-legales' | 'confidentialite' | 'cookies' | 'cgv' | 'retours'
+type ClePageLegale = 'mentions-legales' | 'confidentialite' | 'cookies' | 'cgv' | 'retours' | 'cgu'
 type RessourceLiable = 'articles' | 'episodes' | 'projets' | 'destinations' | 'bijoux' | 'archive'
 
 /** Élément de liste renvoyé par GET /{ressource} (le détail renvoie l'objet complet). */
@@ -2190,3 +2190,4 @@ Extension additive ; aucune réponse publique existante n’est retirée ni reno
 5. Admin : `GET /commandes` ajoute `expedition` et accepte le filtre `expedition` ; `GET /commandes/:numero` ajoute les champs de livraison. `POST /commandes/:numero/expedier` `{ suivi? }` (commande `payee`, à préparer) prévient le client par e-mail ; `POST /commandes/:numero/livrer` (commande expédiée). Sinon `422 TRANSITION_INTERDITE`. `GET /commandes-compteurs` ajoute `commandesAPreparer`.
 6. Un remboursement après expédition ne remet pas la pièce en stock : l'équipe corrige le stock au retour.
 7. Catalogue public : les prix ne sortent que si `boutiqueEnLigne` est vrai (§ 45), et `disponible` est faux quand le stock suivi tombe à 0.
+8. Instantané (§ 42) : `etiquettes` est une liste `{ code, libelle }[]`, comme les autres familles.

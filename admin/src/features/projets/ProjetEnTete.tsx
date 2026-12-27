@@ -64,9 +64,9 @@ export default function ProjetEnTete({ contenu }: { contenu: ProjetFicheContenu 
         </div>
         <div className="flex flex-col gap-2 self-end sm:self-center">
           <p className="label-caps text-cream-100/70">{t('menu.projets')}</p>
-          <h1 className="font-display text-heading-md uppercase leading-tight text-cream-100">
+          <p className="font-display text-heading-md uppercase leading-tight text-cream-100">
             {typeof apercuTitre === 'string' && apercuTitre.trim() ? apercuTitre : '—'}
-          </h1>
+          </p>
           {typeof apercuAccroche === 'string' && apercuAccroche.trim() ? (
             <p className="max-w-2xl text-body text-cream-100/85">{apercuAccroche}</p>
           ) : null}

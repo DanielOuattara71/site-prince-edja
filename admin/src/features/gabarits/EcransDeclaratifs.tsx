@@ -317,9 +317,9 @@ function ApercuDeclaratif({ spec, valeurs }: { spec: SpecRessource; valeurs: Val
             <ApercuSite libelle={`${t('article.apercu')} (${langue.toUpperCase()})`}>
               <header className="space-y-2">
                 {numero ? <p className="label-caps text-ink-500">{numero}</p> : null}
-                <h1 className="font-display text-display-lg text-ink-900 uppercase">
+                <p className="font-display text-display-lg text-ink-900 uppercase">
                   {traduction[spec.champTitre] || t('declaratif.sansTitre')}
-                </h1>
+                </p>
               </header>
               {image.data ? (
                 <img

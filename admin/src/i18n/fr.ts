@@ -389,6 +389,7 @@ export const fr = {
   'tableau.triCroissant': '(trier par ordre croissant)',
   'tableau.triDecroissant': '(trier par ordre décroissant)',
 
+  'ordre.glisser': 'Déplacer',
   'ordre.monter': 'Monter',
   'ordre.descendre': 'Descendre',
   'ordre.enPosition': 'est maintenant en position',
@@ -1008,11 +1009,6 @@ export const fr = {
   'profil.aucuneConnexion': 'Jamais connecté',
   'profil.motDePasse': 'Changer mon mot de passe',
   'profil.motDePasseAide': 'Modifiez votre mot de passe personnel avant votre prochaine connexion.',
-  'profil.langue': 'Langue de l’interface',
-  'profil.langueFrancais': 'Français',
-  'profil.langueAnglais': 'Anglais — à venir',
-  'profil.langueNote':
-    'Les libellés anglais ne sont pas disponibles dans cette version ; le dictionnaire est prêt pour une activation ultérieure.',
 
   'comptes.actif': 'Actif',
   'comptes.inactif': 'Inactif',
@@ -1332,7 +1328,6 @@ export const fr = {
   'commandes.chiffre': 'Chiffre d’affaires',
   'commandes.vide': 'Aucune commande pour le moment.',
   'commandes.aucunResultat': 'Aucune commande ne correspond à ces filtres.',
-  'commandes.ouvrir': 'Ouvrir la commande',
   'commandes.precedente': 'Précédente',
   'commandes.suivante': 'Suivante',
   'commandes.page': 'Page',

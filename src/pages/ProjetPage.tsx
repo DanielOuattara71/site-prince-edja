@@ -134,7 +134,7 @@ export default function ProjetPage() {
         <Section tone="light">
           <Container className="max-w-3xl space-y-3">
             <h2 className="font-display uppercase text-heading-md">
-              {l({ fr: 'Bientôt disponible', en: 'Coming soon' })}
+              {l({ fr: 'Projet en préparation', en: 'Project in preparation' })}
             </h2>
             <p className="max-w-2xl text-body text-ink-700">
               {l({
@@ -142,6 +142,9 @@ export default function ProjetPage() {
                 en: 'This project’s content is being prepared. It will be published here once the house has validated it.',
               })}
             </p>
+            <Button to="/contact" variant="dark">
+              {l({ fr: 'Écrire à la maison sur ce projet', en: 'Write to us about this project' })}
+            </Button>
           </Container>
         </Section>
       ) : null}

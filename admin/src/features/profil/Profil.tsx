@@ -51,25 +51,6 @@ export default function Profil() {
           <ChevronRight aria-hidden className="size-5" />
         </Link>
       </div>
-
-      <fieldset className="rounded-md border border-sand-200 p-5">
-        <legend className="px-2 font-semibold text-ink-900">{t('profil.langue')}</legend>
-        <label className="flex min-h-11 cursor-default items-center gap-3 px-2 text-body text-ink-900">
-          <input
-            type="radio"
-            name="langue-interface"
-            checked
-            readOnly
-            className="size-5 accent-clay-600"
-          />
-          {t('profil.langueFrancais')}
-        </label>
-        <label className="flex min-h-11 cursor-not-allowed items-center gap-3 px-2 text-body text-ink-500">
-          <input type="radio" name="langue-interface" disabled className="size-5" />
-          {t('profil.langueAnglais')}
-        </label>
-        <p className="mt-2 text-caption text-ink-700">{t('profil.langueNote')}</p>
-      </fieldset>
     </section>
   )
 }

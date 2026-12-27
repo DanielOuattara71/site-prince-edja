@@ -87,7 +87,7 @@ export function EnteteArticle({
 }) {
   return (
     <header className="space-y-4">
-      <h1 className="font-display text-display-lg text-balance uppercase">{titre}</h1>
+      <p className="font-display text-display-lg text-balance uppercase">{titre}</p>
       {extrait ? <p className="text-body-lg text-ink-500">{extrait}</p> : null}
       {meta ? <p className="text-caption text-ink-500">{meta}</p> : null}
     </header>

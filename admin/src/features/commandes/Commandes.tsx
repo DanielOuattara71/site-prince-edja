@@ -27,6 +27,7 @@ import { messageErreur } from '@/lib/message-erreur'
 
 const PAR_PAGE = 20
 const quand = (date: string | null) => (date ? new Date(date).toLocaleString('fr-FR') : '—')
+const jour = (date: string) => new Date(date).toLocaleDateString('fr-FR')
 const libellePaiement = (statut: string) => {
   const cle = `commandes.paiement.${statut}`
   return t(cle in fr ? (cle as CleTraduction) : 'commandes.paiement.autre')
@@ -340,14 +341,14 @@ export default function Commandes() {
               <li key={c.id}>
                 <button
                   type="button"
-                  aria-label={`${t('commandes.ouvrir')} ${c.numero}, ${c.nom}, ${etiquette(c)}`}
+                  aria-label={`${c.numero} ${c.nom} · ${jour(c.creeLe)} ${formatFCFA(Number(c.total))} ${etiquette(c)}`}
                   onClick={() => setOuvert(c.numero)}
                   className="flex w-full flex-wrap items-center justify-between gap-3 p-4 text-left hover:bg-sand-100"
                 >
                   <span>
                     <span className="block font-semibold text-ink-900">{c.numero}</span>
                     <span className="block text-caption text-ink-700">
-                      {c.nom} · {new Date(c.creeLe).toLocaleDateString('fr-FR')}
+                      {c.nom} · {jour(c.creeLe)}
                     </span>
                   </span>
                   <span className="flex items-center gap-3 text-caption">

@@ -82,7 +82,14 @@ surDonnees(() => {
     .filter((g) => g.emplacement === 'accueil')
     .sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0))
     .map((g) => versGalerie(g, CHEMINS))
-  GALLERY = galerie.length > 0 ? galerie : GALLERY_DEPART
+  // Leurs liens ne mènent qu'à des épisodes réellement publiés.
+  const publies = new Set(lireFamille<{ slug: string }[]>('episodes').map((e) => `/xplore/${e.slug}`))
+  GALLERY =
+    galerie.length > 0
+      ? galerie
+      : GALLERY_DEPART.map((g) =>
+          g.to.startsWith('/xplore/') && !publies.has(g.to) ? { ...g, to: '/xplore' } : g,
+        )
 
   AUDIENCE =
     lireFamille<AudiencePublique[] | null>('audience')?.map(({ dateValidation, ...ligne }) => ({

@@ -40,7 +40,6 @@ export function RechercheGlobale({ tone = 'sombre', className }: RechercheGlobal
       <button
         type="button"
         onClick={() => setOuvert(true)}
-        aria-label={t('recherche.ouvrir')}
         aria-haspopup="dialog"
         className={cn(
           'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-caption font-semibold transition-colors duration-(--d-fast)',
@@ -51,7 +50,7 @@ export function RechercheGlobale({ tone = 'sombre', className }: RechercheGlobal
         )}
       >
         <Search aria-hidden className="size-4" />
-        <span className="hidden lg:inline">{t('recherche.declencheur')}</span>
+        <span className="sr-only lg:not-sr-only">{t('recherche.declencheur')}</span>
         <kbd aria-hidden className="hidden text-caption opacity-60 xl:inline">
           ⌘K
         </kbd>
