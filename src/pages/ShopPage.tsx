@@ -21,15 +21,16 @@ function Couverture() {
   const { src, srcSet, sizes } = couvertureBoutique()
   // En bandeau large, la photo de l'accueil se cadre sur le visage et les mains, pas au milieu.
   const accueil = src.endsWith('/accueil-heros')
-  const [presente, setPresente] = useState(false)
+  const [absente, setAbsente] = useState(false)
   const imgRef = useRef<HTMLImageElement>(null)
 
-  // Si l'image est déjà en cache au moment de l'hydration (SSR pré-rendu), onLoad
-  // ne tirera jamais : on vérifie `complete` au montage.
+  // L'image est visible dès le HTML : l'attendre retardait la page de deux secondes sur mobile.
+  // Son échec peut précéder l'arrivée du JavaScript, on le vérifie donc aussi au montage.
   useEffect(() => {
-    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) setPresente(true)
+    if (imgRef.current?.complete && imgRef.current.naturalWidth === 0) setAbsente(true)
   }, [])
 
+  if (absente) return null
   return (
     <>
       <img
@@ -39,21 +40,15 @@ function Couverture() {
         sizes={sizes}
         alt=""
         fetchPriority="high"
-        onLoad={() => setPresente(true)}
-        onError={() => setPresente(false)}
+        onError={() => setAbsente(true)}
         className={cn(
           'absolute inset-0 h-full w-full object-cover',
-          !presente && 'invisible',
           accueil && 'object-[31%_50%] md:object-[31%_10%]',
         )}
         style={accueil ? undefined : cadrageDe(src)}
       />
-      {presente && (
-        <>
-          <div aria-hidden className="overlay-hero-scrim-forest absolute inset-0 opacity-70" />
-          <div aria-hidden className="overlay-cinema-forest absolute inset-0 opacity-30" />
-        </>
-      )}
+      <div aria-hidden className="overlay-hero-scrim-forest absolute inset-0 opacity-70" />
+      <div aria-hidden className="overlay-cinema-forest absolute inset-0 opacity-30" />
     </>
   )
 }
@@ -71,18 +66,21 @@ export default function ShopPage() {
     if (!piste) return
     const premiere = piste.firstElementChild
     // 35 % : deux cartes presque entières visibles + une entamée (typographie légère).
-    const largeur = premiere
-      ? premiere.getBoundingClientRect().width
-      : piste.clientWidth * 0.35
+    const largeur = premiere ? premiere.getBoundingClientRect().width : piste.clientWidth * 0.35
     piste.scrollBy({ left: sens * largeur, behavior: 'smooth' })
   }
 
   const { t, l } = useLangue()
   const { page } = usePagination()
   useSeo({
-    title: page > 1 ? `${t('boutique.page')} ${page}` : l({ fr: 'Edja Shop · Bijoux et livres', en: 'Edja Shop · Jewellery and books' }),
-    description:
-      l({ fr: 'Des objets qui parlent, des symboles qui relient : les bijoux et les livres d’Edja Shop, la boutique de Prince Edja.', en: 'Objects that speak, symbols that connect: the jewellery and books of Edja Shop, Prince Edja’s shop.' }),
+    title:
+      page > 1
+        ? `${t('boutique.page')} ${page}`
+        : l({ fr: 'Edja Shop · Bijoux et livres', en: 'Edja Shop · Jewellery and books' }),
+    description: l({
+      fr: 'Des objets qui parlent, des symboles qui relient : les bijoux et les livres d’Edja Shop, la boutique de Prince Edja.',
+      en: 'Objects that speak, symbols that connect: the jewellery and books of Edja Shop, Prince Edja’s shop.',
+    }),
     requete: page > 1 ? `?page=${page}` : '',
   })
 
@@ -116,7 +114,10 @@ export default function ShopPage() {
 
       <div className="marge-large grid gap-x-5 gap-y-4 bg-sand-50 pt-6 lg:grid-cols-12">
         <p className="text-body font-semibold text-ink-900 lg:col-span-5">
-          {l({ fr: 'Collection TRIBE — édition limitée', en: 'TRIBE collection — limited edition' })}
+          {l({
+            fr: 'Collection TRIBE — édition limitée',
+            en: 'TRIBE collection — limited edition',
+          })}
         </p>
         <p className="max-w-xl text-body text-ink-700 lg:col-span-5 lg:col-start-7">
           {l({
@@ -140,10 +141,7 @@ export default function ShopPage() {
 
       {/* Sélection : rail horizontal (scroll-snap) des 4 premières pièces, avec ses flèches. La
           quatrième dépasse de l'écran : on voit que la rangée défile. */}
-      <section
-        aria-labelledby="boutique-selection"
-        className="bg-sand-50 pt-12 pb-24 lg:pb-40"
-      >
+      <section aria-labelledby="boutique-selection" className="bg-sand-50 pt-12 pb-24 lg:pb-40">
         <div className="w-full">
           <div className="marge-large mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -155,7 +153,9 @@ export default function ShopPage() {
                 className="mt-2 font-display uppercase text-heading-md text-ink-900"
               >
                 {l({ fr: 'Sélection', en: 'Selection' })}
-                <span aria-hidden className="text-clay-600">.</span>
+                <span aria-hidden className="text-clay-600">
+                  .
+                </span>
               </h2>
               <p className="mt-2 max-w-sm text-body text-ink-700">
                 {l({
@@ -224,7 +224,11 @@ export default function ShopPage() {
       <div aria-hidden className="h-20 bg-sand-50 sm:h-24" />
 
       {GALERIE_SHOP.length > 0 ? (
-        <GalerieLightbox images={GALERIE_SHOP} index={galerieIndex} onChangeIndex={setGalerieIndex} />
+        <GalerieLightbox
+          images={GALERIE_SHOP}
+          index={galerieIndex}
+          onChangeIndex={setGalerieIndex}
+        />
       ) : null}
     </>
   )
