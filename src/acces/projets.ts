@@ -111,7 +111,10 @@ surDonnees(() => {
   PROJETS = parOrdre(projets).map(versProjetDuSite)
   DESTINATIONS = etapes(destinations)
   TRAVEL_CITIES = parOrdre(lireFamille<VillePublic[]>('villes')).map(versVille)
-  ARCHIVE = lireFamille<ArchivePublique[]>('archive').map(versArchive)
+  // Une entrée d'archive n'a pas d'ordre dans l'admin : l'alphabet, comme une bibliothèque.
+  ARCHIVE = lireFamille<ArchivePublique[]>('archive')
+    .map(versArchive)
+    .sort((a, b) => a.titre.localeCompare(b.titre, 'fr'))
   PAGES = lireFamille<Record<string, PageProjetPublique>>('pages-projets')
 })
 

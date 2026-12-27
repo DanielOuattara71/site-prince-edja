@@ -402,6 +402,7 @@ export function versArchive(e: ArchivePublique): EntreeArchive {
     slug: slugDe(e),
     titre: titreDe(e),
     categorie: e.categorie,
+    image: imageDuSujet(url(e.image)),
     texte: texte(e.traduction, 'texte'),
     sources: (e.sources ?? []).flatMap((s) => (s.libelle ? [s.libelle] : [])),
     fiabilite: e.fiabilite ? FIABILITE[e.fiabilite] : undefined,

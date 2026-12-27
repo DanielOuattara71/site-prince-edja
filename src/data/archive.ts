@@ -16,6 +16,8 @@ export interface EntreeArchive {
   categorie: string
   /** Ce que l'entrée raconte. Vide tant que le contenu n'est pas fourni. */
   texte: string
+  /** Photo de l'entrée, envoyée dans l'admin. */
+  image?: string
   /** Sources citées. Une entrée sans source reste non publiable. */
   sources: string[]
   fiabilite?: Fiabilite

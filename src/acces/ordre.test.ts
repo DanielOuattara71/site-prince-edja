@@ -51,6 +51,7 @@ appliquerInstantane(
     presse: [classe('deux', 2), classe('un', 1)],
     jalons: [classe('deux', 2), classe('un', 1)],
     distinctions: [classe('deux', 2), classe('un', 1)],
+    archive: [classe('Zaouli', null), classe('Événement', null), classe('Cacao', null)],
     'pages-projets': {
       p: { projet: classe('p', 1), episodes, destinations, villes, entrees: [], partenaires: [] },
     },
@@ -69,6 +70,10 @@ describe('ordre des listes', () => {
     expect(preuves.PRESS.map((p) => p.titre)).toEqual(['un', 'deux'])
     expect(preuves.MILESTONES.map((m) => m.titre)).toEqual(['un', 'deux'])
     expect(preuves.DISTINCTIONS.map((d) => d.titre)).toEqual(['un', 'deux'])
+  })
+
+  it('l’archive, sans ordre dans l’admin, suit l’alphabet', () => {
+    expect(projets.ARCHIVE.map((e) => e.titre)).toEqual(['Cacao', 'Événement', 'Zaouli'])
   })
 
   it('les étapes de la carte portent le numéro de leur film, dans cet ordre', () => {
