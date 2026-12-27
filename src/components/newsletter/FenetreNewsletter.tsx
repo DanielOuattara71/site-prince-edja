@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { X } from 'lucide-react'
+import { useLocation } from 'react-router'
 import { PROMESSE_NEWSLETTER } from '@/acces/site'
 import { Button } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -21,7 +22,8 @@ import { DUR, EASE_EXPO } from '@/lib/motion'
  * Fenêtre d'inscription à la lettre du Griot.
  *
  * Seul point de collecte de la lettre : les blocs intégrés aux pages ont été retirés.
- * Déclenchée une fois par session de navigation, après environ 20 s, sur toutes les pages.
+ * Déclenchée une fois par session de navigation, après une minute de visite. Jamais pendant une
+ * commande (`/commande…`), ni par-dessus une autre fenêtre ou une saisie en cours.
  * Le marqueur de session vit dans `sessionStorage` : fermer la fenêtre l'épuise pour l'onglet
  * en cours, mais rouvrir le site dans un nouvel onglet relance une sollicitation. Un marqueur
  * d'inscription existant reste définitif : jamais de seconde sollicitation après acceptation.
@@ -33,12 +35,20 @@ import { DUR, EASE_EXPO } from '@/lib/motion'
  */
 
 const CLE_MODALE_SESSION = 'pe_newsletter_modale_session'
-const DUR_MODALE_PRESENCE = 20
+const PRESENCE = 60_000
+const NOUVEL_ESSAI = 5_000
+
+/** Le visiteur écrit, ou une autre fenêtre (recherche, menu, demande) est ouverte. */
+const occupe = () =>
+  document.activeElement?.matches('input, textarea, select') ||
+  document.querySelector('[role="dialog"]') !== null
 
 type Statut = 'idle' | 'erreur' | 'invalide' | 'existe' | 'succes' | 'consentement'
 
 export function FenetreNewsletter() {
   const { t, langue } = useLangue()
+  const { pathname } = useLocation()
+  const enCommande = /^\/commande(\/|$)/.test(pathname)
   const [ouverte, setOuverte] = useState(false)
   const [email, setEmail] = useState('')
   const [prenom, setPrenom] = useState('')
@@ -58,10 +68,10 @@ export function FenetreNewsletter() {
     }
   }, [])
 
-  // Une sollicitation par session de navigation : après 20 s, sauf abonné connu ou
-  // fenêtre déjà fermée dans cet onglet. Plus de liste de pages ni de bloc concurrent
-  // à surveiller — la modale est le seul formulaire d'inscription du site.
+  // Une sollicitation par session de navigation, sauf abonné connu ou fenêtre déjà fermée dans cet
+  // onglet. Sortir d'une commande remet le compte à zéro : le visiteur garde une minute au calme.
   useEffect(() => {
+    if (enCommande) return
     let dejaFermee: string | null = null
     let marque: string | null = null
     try {
@@ -73,9 +83,14 @@ export function FenetreNewsletter() {
       /* Stockage indisponible : on retombe sur une fenêtre possible. */
     }
     if (dejaFermee || marque) return
-    const minute = window.setTimeout(() => setOuverte(true), DUR_MODALE_PRESENCE * 1000)
-    return () => window.clearTimeout(minute)
-  }, [])
+    let minuteur = 0
+    const ouvrir = () => {
+      if (occupe()) minuteur = window.setTimeout(ouvrir, NOUVEL_ESSAI)
+      else setOuverte(true)
+    }
+    minuteur = window.setTimeout(ouvrir, PRESENCE)
+    return () => window.clearTimeout(minuteur)
+  }, [enCommande])
 
   // Fermeture au clavier. Le verrou de focus et le verrou de scroll sont posés par
   // les hooks dédiés ; celui-ci ne fait que l'Échap.
