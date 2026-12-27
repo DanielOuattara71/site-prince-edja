@@ -20,7 +20,7 @@ import { Input } from '@/components/ui/Field'
  * n'est demandé ici — la redirection vers Wave intervient après création de la commande.
  */
 export default function CommandePage() {
-  const { t, l } = useLangue()
+  const { t, l, langue } = useLangue()
   const { lignes, nombre, totalIndicatif, retirer, changerQuantite, vider, actualiserPrix } = usePanier()
   const naviguer = useNavigate()
   const [nom, setNom] = useState('')
@@ -55,13 +55,13 @@ export default function CommandePage() {
       cleIdempotence.current = `commande-${crypto.randomUUID()}`
     }
     try {
-      const commande: CommandeCreee = await creerCommande(lignes, { nom, email }, 'fr', cleIdempotence.current)
+      const commande: CommandeCreee = await creerCommande(lignes, { nom, email }, langue, cleIdempotence.current)
       vider()
       cleIdempotence.current = ''
       // En simulation, aucun prestataire externe n'est contacté : on ouvre le suivi public.
       // En production, c'est Wave qui fournit l'URL de paiement à ouvrir par le navigateur.
       if (commande.fournisseur === 'simulation') {
-        naviguer(`/commande/${commande.numero}?email=${encodeURIComponent(email)}`)
+        naviguer(`/commande/${commande.numero}?jeton=${encodeURIComponent(commande.jeton)}`)
       } else {
         window.location.href = commande.waveLaunchUrl
       }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createContext, useContext } from 'react'
+import { useHydrate } from '@/hooks/useHydrate'
 import type { Bijou } from '@/types'
 
 /**
@@ -12,6 +13,7 @@ import type { Bijou } from '@/types'
  */
 
 const CLE_STOCKAGE = 'pe_demande_pieces'
+const VIDE: Bijou[] = []
 
 interface ContexteDemande {
   pieces: Bijou[]
@@ -25,7 +27,7 @@ interface ContexteDemande {
 const Contexte = createContext<ContexteDemande | null>(null)
 
 export function FournisseurDemande({ children }: { children: React.ReactNode }) {
-  const [pieces, setPieces] = useState<Bijou[]>(() => {
+  const [enregistrees, setPieces] = useState<Bijou[]>(() => {
     try {
       const brutes = window.localStorage.getItem(CLE_STOCKAGE)
       return brutes ? (JSON.parse(brutes) as Bijou[]) : []
@@ -36,11 +38,14 @@ export function FournisseurDemande({ children }: { children: React.ReactNode }) 
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(CLE_STOCKAGE, JSON.stringify(pieces))
+      window.localStorage.setItem(CLE_STOCKAGE, JSON.stringify(enregistrees))
     } catch {
       /* Stockage indisponible : la sélection reste valable le temps de la session. */
     }
-  }, [pieces])
+  }, [enregistrees])
+
+  const hydrate = useHydrate()
+  const pieces = hydrate ? enregistrees : VIDE
 
   const basculer = useCallback((bijou: Bijou) => {
     setPieces((actuelles) =>

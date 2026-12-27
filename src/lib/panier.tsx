@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useHydrate } from '@/hooks/useHydrate'
 import type { ContextePanier, LignePanier } from './panier-contexte'
 import { ContextePanierReact } from './panier-contexte'
 
 /** Fournisseur du panier d'achat — voir `panier-contexte.ts` pour le contrat. */
 
 const CLE_STOCKAGE = 'pe_panier_achat'
+const VIDE: LignePanier[] = []
 
 export function FournisseurPanier({ children }: { children: React.ReactNode }) {
-  const [lignes, setLignes] = useState<LignePanier[]>(() => {
+  const [enregistrees, setLignes] = useState<LignePanier[]>(() => {
     if (typeof window === 'undefined') return []
     try {
       const brut = window.localStorage.getItem(CLE_STOCKAGE)
@@ -20,11 +22,14 @@ export function FournisseurPanier({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (typeof window === 'undefined') return
     try {
-      window.localStorage.setItem(CLE_STOCKAGE, JSON.stringify(lignes))
+      window.localStorage.setItem(CLE_STOCKAGE, JSON.stringify(enregistrees))
     } catch {
       // Stockage indisponible (navigation privée) : le panier vit en mémoire pour la session.
     }
-  }, [lignes])
+  }, [enregistrees])
+
+  const hydrate = useHydrate()
+  const lignes = hydrate ? enregistrees : VIDE
 
   const valeur = useMemo<ContextePanier>(
     () => ({

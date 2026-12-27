@@ -11,7 +11,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 
 /**
- * Suivi d'une commande (contrat 1.14.0 § 31.4). Le numéro et l'e-mail sont nécessaires :
+ * Suivi d'une commande (contrat 1.14.0 § 31.4). Le numéro et le jeton du lien sont nécessaires :
  * l'API ne renvoie la commande que si les deux correspondent. Aucune donnée n'est inventée
  * ici — le statut affiché est exactement celui renvoyé par le serveur.
  */
@@ -27,7 +27,7 @@ const ETIQUETTES: Record<string, { fr: string; en: string }> = {
 export default function SuiviCommandePage() {
   const { numero } = useParams()
   const [parametres] = useSearchParams()
-  const email = parametres.get('email') ?? ''
+  const jeton = parametres.get('jeton') ?? ''
   const { l } = useLangue()
   const [commande, setCommande] = useState<CommandePublique | null>(null)
   const [erreur, setErreur] = useState('')
@@ -38,7 +38,7 @@ export default function SuiviCommandePage() {
 
   // Une autre commande ouverte dans le même onglet réinitialise l'état pendant le rendu
   // (plutôt qu'un effet de reset, qui déclencherait un rendu visible).
-  const identifiant = `${numero ?? ''}|${email}`
+  const identifiant = `${numero ?? ''}|${jeton}`
   const [cleChargee, setCleChargee] = useState(identifiant)
   if (cleChargee !== identifiant) {
     setCleChargee(identifiant)
@@ -57,7 +57,7 @@ export default function SuiviCommandePage() {
 
   useEffect(() => {
     let actif = true
-    lireCommande(numero ?? '', email)
+    lireCommande(numero ?? '', jeton)
       .then((donnees) => {
         if (actif) setCommande(donnees)
       })
@@ -70,15 +70,28 @@ export default function SuiviCommandePage() {
     return () => {
       actif = false
     }
-  }, [numero, email])
+  }, [numero, jeton])
+
+  // La confirmation vient de Wave, pas du retour du visiteur : relue tant qu'elle est attendue.
+  const enAttente = commande?.statut === 'en_attente'
+  useEffect(() => {
+    if (!enAttente) return
+    const minuterie = setInterval(() => {
+      if (document.visibilityState !== 'visible') return
+      lireCommande(numero ?? '', jeton)
+        .then(setCommande)
+        .catch(() => {}) // panne passagère : l'état connu reste affiché
+    }, 5000)
+    return () => clearInterval(minuterie)
+  }, [enAttente, numero, jeton])
 
   async function annuler() {
     if (!numero) return
     setAnnulationEnCours(true)
     setErreurAnnulation('')
     try {
-      await annulerCommande(numero, email)
-      setCommande(await lireCommande(numero, email))
+      await annulerCommande(numero, jeton)
+      setCommande(await lireCommande(numero, jeton))
       setConfirmer(false)
     } catch (e) {
       setErreurAnnulation(e instanceof Error ? e.message : 'Une erreur est survenue.')

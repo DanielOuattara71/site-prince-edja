@@ -1,6 +1,6 @@
 # CONTRAT-API — Prince EDJA
 
-> **Version 1.26.0 · 27/12/2026 · ARRÊTÉE.**
+> **Version 1.27.0 · 27/12/2026 · ARRÊTÉE.**
 > Contrat de la face d'administration (`/admin/api/v1`) entre l'interface d'admin (`admin/`) et
 > le back end (`prince-edja-api`). Depuis la 1.13.0, la **face publique (§ 18) est normative** pour
 > le site comme pour le back end : elle n'est plus une annexe de référence.
@@ -1252,6 +1252,7 @@ développement : la valeur par défaut est sûre et modifiable sans rupture.
 | 1.24.0 | 27/12/2026 | § 41 (demandé par le client le 27/12) **arrêtée** : vente en ligne fermée côté serveur par défaut en production (`VENTE_EN_LIGNE`, `503 VENTE_FERMEE`) ; commandes, compteurs et remboursements réservés aux admins. | Responsable technique (admin et back end) |
 | 1.25.0 | 27/12/2026 | § 42 et § 43 (demandés par le client le 27/12) **arrêtées** : instantané public en un appel, menu, textes et audience publics, dimensions des photos fixes, vidage du cache du site à la publication, anciens fichiers conservés. Extension additive. | Responsable technique (admin et back end) |
 | 1.26.0 | 27/12/2026 | § 44 et § 45 (demandés par le client le 27/12) **arrêtées** : point de cadrage, vidéo du héros, dossiers de rangement des médias, affichage des prix séparé de l'ouverture de l'achat. Extension additive. | Responsable technique (admin et back end) |
+| 1.27.0 | 27/12/2026 | § 46 : paiements sûrs (jeton de suivi, expiration, remboursement réel, e-mails de commande) | Client |
 
 ---
 
@@ -2163,3 +2164,16 @@ Extension additive ; aucune réponse publique existante n’est retirée ni reno
 
 1. `PATCH /parametres` accepte `boutiqueEnLigne: true` (super-administrateur, avec `confirmationEmail`). Amende le § 13.3. Les prix et les stocks deviennent publics, et le § 10 exige alors un prix et un stock pour publier.
 2. `GET /public/api/v1/reglages` et l'instantané ajoutent `achatOuvert: boolean` : vrai seulement si `boutiqueEnLigne` est vrai **et** si le serveur autorise la vente (`VENTE_EN_LIGNE`, § 41). Le site n'affiche le panier et le paiement que si `achatOuvert` est vrai.
+
+## 46. Version 1.27.0 — paiements sûrs (ARRÊTÉE)
+
+> Statut : **arrêtée le 27/12/2026**. Demandée par le client. N'ouvre pas la vente (§ 41).
+
+1. `POST /public/api/v1/commandes` répond aussi `jeton` (`string`) : preuve de suivi de la commande. `GET /commandes/:numero` accepte `?jeton=` **ou** `?email=` ; `POST /commandes/:numero/annuler` accepte `{ jeton }` **ou** `{ email }`. Ni l'un ni l'autre : `422`. Preuve fausse : `404`. Les adresses de retour de Wave et les e-mails portent le jeton, jamais l'e-mail du client.
+2. La commande est enregistrée et le stock réservé **avant** l'appel à Wave. Si la session ne s'ouvre pas : commande `echouee`, stock rendu, `502` avec un message pour le client ; la même clé d'idempotence peut être réessayée.
+3. Une pièce dont `prixConfirme` est faux ne se commande pas (`422`).
+4. Webhook : un champ exigé au § 39.6 et **absent** vaut refus, comme un champ faux. `payment_failed` ferme aussi la session Wave.
+5. Un paiement reçu sur une commande déjà `expiree` ou `echouee` est enregistré ; la commande ne change pas d'état et l'équipe est alertée. Elle peut alors être remboursée (complète la transition du § 31.3 : `expiree` | `echouee` → `rembourse`).
+6. Une commande `en_attente` depuis 45 minutes expire seule. Sa session est d'abord fermée chez Wave ; si elle a été payée entre-temps, la commande passe à `payee`. L'annulation par le client suit la même règle (`422` si le paiement vient d'être confirmé, `502` si Wave ne répond pas, sans aucun changement).
+7. `POST /admin/api/v1/commandes/:numero/rembourser` rend réellement l'argent par Wave, en totalité, **avant** de passer la commande à `rembourse`. Échec : `502`, commande inchangée, nouvel essai possible. Le stock revient si la pièce n'est pas partie. `motif` est conservé.
+8. E-mails, par la file de tâches : au client (payée, échouée, remboursée), à l'équipe (commande payée, paiement à vérifier). Ils remplacent la table `outbox` du § 39.8, qui reste en base sans être utilisée.

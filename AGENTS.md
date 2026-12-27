@@ -87,7 +87,7 @@ Aucun pre-commit hook.
 
 ## Administration et back end
 - **Une seule surface d'admin** : `admin/`, projet npm autonome (React, Vite, TanStack Query, MSW en développement), port 5180. Les trois anciennes surfaces (`/admin` intégré, Decap CMS, `admin-custom/`) sont supprimées. Décisions : `admin/docs/DECISIONS.md`.
-- **`docs/CONTRAT-API.md` fait foi** entre l'admin et le back end (`prince-edja-api`, dépôt séparé : il existe en local — `/home/ouattara_nadin/projets/prince-edja-api` — mais n'est pas en ligne ; l'agent y travaille sur autorisation du client du 07/11/2026). **Version 1.26.0 arrêtée** ; sa copie dans `prince-edja-api/docs/contrat/` doit rester identique (test du back end). Aucun code ne précède la version du contrat qui le décrit.
+- **`docs/CONTRAT-API.md` fait foi** entre l'admin et le back end (`prince-edja-api`, dépôt séparé : il existe en local — `/home/ouattara_nadin/projets/prince-edja-api` — mais n'est pas en ligne ; l'agent y travaille sur autorisation du client du 07/11/2026). **Version 1.27.0 arrêtée** ; sa copie dans `prince-edja-api/docs/contrat/` doit rester identique (test du back end). Aucun code ne précède la version du contrat qui le décrit.
 - **Test de contrat de l'admin** : `admin/src/api/contrat-reel.test.ts` lance le client de l'admin contre l'API de développement (`API_REELLE=1`, `VITE_API_URL`, `ADMIN_EMAIL`, `ADMIN_MOT_DE_PASSE` dans l'environnement). Ignoré sinon. 39 sur 39 au 07/11/2026.
 - Sources (analyse conceptuelle, plan, actions de l'admin, workflow) : `docs/SOURCES-DE-REFERENCE.md` — elles vivent **hors du dépôt**. Ordre de développement : `docs/PLAN-DE-LANCEMENT.md`.
 - **Publier sans reconstruire (27/12/2026, contrat §§ 42 à 45)**. Trajet d'une publication : l'API écrit en base, puis appelle `POST /vider-cache` (5 essais, journal) ; la page suivante est rendue avec les nouvelles données.
@@ -97,7 +97,7 @@ Aucun pre-commit hook.
   - Navigateur : `src/api/rafraichissement.ts` relit `/donnees.json` au changement de page, au retour sur l'onglet et toutes les 30 s ; `src/api/commerceFrais.ts` relit prix et stock sur la fiche et au panier.
   - `src/acces/adaptateurs.ts` convertit la forme publique de l'API vers celle du site. Un champ que l'API ne fournit pas reste **vide**, jamais comblé.
 - **Médias** : `src/lib/images.ts` est le seul endroit qui construit une adresse Cloudinary (tailles, cadrage, vidéo, images du design). `<img>` d'un contenu = `ImageSite` ou `LazyImage` (espace réservé si le fichier manque).
-- **Achat** : `ACHAT_ACTIF` suit `reglages.achatOuvert` (réglage de l'admin **et** `VENTE_EN_LIGNE` du serveur). `boutiqueEnLigne` seul n'affiche que les prix.
+- **Achat** : `ACHAT_ACTIF` suit `reglages.achatOuvert` (réglage de l'admin **et** `VENTE_EN_LIGNE` du serveur). `boutiqueEnLigne` seul n'affiche que les prix. Le suivi d'une commande passe par `?jeton=`, jamais par l'e-mail (contrat § 46).
 
 ## Gotchas
 - **Photos provisoires** : `src/acces/photos-provisoires.ts` liste les photos de banque d'images à ne jamais montrer comme des pièces. À supprimer quand les vraies photos sont dans l'admin.

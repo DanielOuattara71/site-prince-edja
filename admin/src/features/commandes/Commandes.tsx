@@ -105,7 +105,8 @@ function DetailCommande({ numero, surFermer }: { numero: string; surFermer: () =
           </>
         ) : null}
 
-        {c.statut === 'payee' ? (
+        {/* Une commande fermée a pu être payée trop tard : elle se rembourse aussi (1.27.0 § 46). */}
+        {c.statut !== 'rembourse' && c.paiements.some((p) => p.statut === 'succeeded') ? (
           <div className="mt-6 flex justify-end">
             <Bouton variante="secondaire" onClick={() => setConfirmer(true)}>
               Rembourser
@@ -119,7 +120,7 @@ function DetailCommande({ numero, surFermer }: { numero: string; surFermer: () =
           ouverte
           titre="Rembourser cette commande ?"
           objet={c.numero}
-          consequence="Le montant sera reversé au client. Cette action est enregistrée dans l’historique."
+          consequence="Wave rend tout le montant au client. Cette action est enregistrée dans l’historique."
           libelleConfirmer="Rembourser"
           surConfirmer={() => void rembourser.mutate()}
           surAnnuler={() => setConfirmer(false)}

@@ -14,6 +14,8 @@ export interface CommandeCreee {
   fournisseur: string
   sessionId: string
   waveLaunchUrl: string
+  /** Preuve de suivi : remplace l’e-mail dans les adresses. */
+  jeton: string
 }
 
 export interface CommandePublique {
@@ -48,21 +50,21 @@ export async function creerCommande(
 }
 
 /** Annulation d'une commande encore en attente (contrat 1.14.0 § 31.4). */
-export async function annulerCommande(numero: string, email: string): Promise<void> {
+export async function annulerCommande(numero: string, jeton: string): Promise<void> {
   const base = adresseApi()
   if (!base) throw new Error('Annulation indisponible : API non configurée.')
   const reponse = await fetch(`${base}/public/api/v1/commandes/${encodeURIComponent(numero)}/annuler`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({ jeton }),
   })
   if (!reponse.ok) throw new Error(await messageErreur(reponse))
 }
 
-export async function lireCommande(numero: string, email: string): Promise<CommandePublique> {
+export async function lireCommande(numero: string, jeton: string): Promise<CommandePublique> {
   const base = adresseApi()
   if (!base) throw new Error('Suivi indisponible : API non configurée.')
-  const url = `${base}/public/api/v1/commandes/${encodeURIComponent(numero)}?email=${encodeURIComponent(email)}`
+  const url = `${base}/public/api/v1/commandes/${encodeURIComponent(numero)}?jeton=${encodeURIComponent(jeton)}`
   const reponse = await fetch(url)
   if (!reponse.ok) throw new Error(await messageErreur(reponse))
   return reponse.json() as Promise<CommandePublique>
