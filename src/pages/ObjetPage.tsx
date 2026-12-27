@@ -13,6 +13,7 @@ import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
+import { MentionPhoto } from '@/components/shop/MentionPhoto'
 import { LazyImage } from '@/components/media/LazyImage'
 import { AfricanPattern } from '@/components/motifs/AfricanPattern'
 import { Reveal } from '@/components/motion/Reveal'
@@ -53,7 +54,8 @@ export default function ObjetPage() {
 
   // Une pièce connue du build s'affiche sans attendre l'API, qui peut mettre plusieurs dizaines
   // de secondes à se réveiller ; seule une pièce créée depuis le build patiente (P1).
-  const enAttente = !objet && catalogueLive.etat === 'chargement' && catalogueLive.source === 'build'
+  const enAttente =
+    !objet && catalogueLive.etat === 'chargement' && catalogueLive.source === 'build'
 
   useSeo({
     title: objet
@@ -130,16 +132,18 @@ export default function ObjetPage() {
             <div className="col-span-16 lg:col-span-9">
               <div className="scrollbar-hidden flex w-full gap-6 overflow-x-auto px-4 lg:flex-col lg:px-0">
                 {visuels.map((src, index) => (
-                  <LazyImage
-                    key={src}
-                    src={src}
-                    alt={
-                      index === 0
-                        ? `${nomBijou(objet, langue)}, pièce d’Edja Shop`
-                        : `${nomBijou(objet, langue)}, visuel supplémentaire`
-                    }
-                    className="w-[85vw] shrink-0 aspect-square lg:w-full lg:aspect-[9/12]"
-                  />
+                  <div key={src} className="relative w-[85vw] shrink-0 lg:w-full">
+                    <LazyImage
+                      src={src}
+                      alt={
+                        index === 0
+                          ? `${nomBijou(objet, langue)}, pièce d’Edja Shop`
+                          : `${nomBijou(objet, langue)}, visuel supplémentaire`
+                      }
+                      className="aspect-square w-full lg:aspect-[9/12]"
+                    />
+                    <MentionPhoto image={src} />
+                  </div>
                 ))}
               </div>
             </div>

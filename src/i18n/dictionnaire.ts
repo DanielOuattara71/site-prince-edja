@@ -113,6 +113,7 @@ export const DICTIONNAIRE = {
     'achat.panierBientot': 'Panier bientôt disponible',
     'achat.indisponible': 'La vente en ligne arrive. En attendant, ajoutez les pièces qui vous intéressent à votre sélection : la maison vous répondra avec les disponibilités et les prix.',
 
+    'boutique.photoAVenir': 'Photo à venir',
     'demande.titre': 'Votre demande',
     'demande.fermer': 'Fermer la demande',
     'demande.vide': 'Aucune pièce sélectionnée pour l’instant.',
@@ -285,6 +286,7 @@ export const DICTIONNAIRE = {
     'achat.panierBientot': 'Basket coming soon',
     'achat.indisponible': 'Online shopping is coming. In the meantime, add the pieces you like to your selection: the house will reply with availability and prices.',
 
+    'boutique.photoAVenir': 'Photo coming soon',
     'demande.titre': 'Your request',
     'demande.fermer': 'Close the request',
     'demande.vide': 'No piece selected yet.',

@@ -7,6 +7,7 @@ import { useLangue } from '@/i18n/contexteLangue'
 import { cultureBijou, nomBijou } from '@/acces/boutique'
 import { useDemande } from '@/lib/demande'
 import { cn } from '@/lib/cn'
+import { MentionPhoto } from '@/components/shop/MentionPhoto'
 
 interface BijouCardProps {
   bijou: Bijou
@@ -58,6 +59,7 @@ export function BijouCard({ bijou, image, imageAlt }: BijouCardProps) {
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-(--d-reveal) ease-expo group-hover:scale-[1.03]"
           />
+          <MentionPhoto image={image ?? bijou.image} />
         </div>
 
         {/* Nom et prix sur une même ligne, alignés au bord exact de l'image : pas de

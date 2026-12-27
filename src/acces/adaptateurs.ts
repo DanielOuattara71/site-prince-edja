@@ -7,6 +7,7 @@
  * Les étiquettes (`pays`, `theme`) n'arrivent qu'en identifiants (`tagIds`) : elles restent vides
  * tant que le contrat ne les résout pas (docs/QUESTIONS.md).
  */
+import { estMediaProvisoire, TUILE_BOUTIQUE, visuelAVenir } from './photos-provisoires'
 import type { CategorieSite, FamilleCategorie } from '@/data/categories'
 import type { Partenaire } from '@/data/collaborations'
 import type { Destination } from '@/data/destinations'
@@ -440,8 +441,9 @@ export function versGalerieBoutique(g: GaleriePublique): {
 export function versGalerie(g: GaleriePublique, chemins: CheminsContenus = {}): GalleryItem {
   const href = cheminDeCible(g.cible, chemins) ?? g.lienExterne ?? ''
   return {
-    src: url(g.image),
-    alt: g.image?.alt ?? '',
+    ...(estMediaProvisoire(url(g.image))
+      ? TUILE_BOUTIQUE
+      : { src: url(g.image), alt: g.image?.alt ?? '' }),
     to: href,
     ratio: g.ratio,
     speed: g.parallaxe ?? 0,
@@ -501,7 +503,7 @@ export function versProduit(p: ProduitPublic): Bijou {
     culture: p.culture ?? '',
     nom: p.nom,
     histoire: p.histoire ?? '',
-    image: url(p.image),
+    image: estMediaProvisoire(url(p.image)) ? visuelAVenir(p.slug) : url(p.image),
     tags: { format: 'objet', projet: 'TRIBE' },
     commerce: {
       reference: p.reference,

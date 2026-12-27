@@ -6,7 +6,6 @@ import { useLockBodyScroll } from '@/hooks/useLockBodyScroll'
 import { usePiegeFocus } from '@/hooks/usePiegeFocus'
 import { DUR, EASE_EXPO } from '@/lib/motion'
 import { formatChapitre } from '@/lib/format'
-import { visuelPiece } from '@/lib/visuels'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useLangue } from '@/i18n/contexteLangue'
 import { cultureBijou, nomBijou } from '@/acces/boutique'
@@ -99,7 +98,7 @@ export function BijouLightbox({ pieces, index, onChangeIndex }: Props) {
                 className="relative min-h-0 flex-1 cursor-zoom-in overflow-hidden"
               >
                 <motion.img
-                  src={visuelPiece(piece.slug)}
+                  src={piece.image}
                   alt={`Bijou ${nomBijou(piece, langue)}, inspiré de la culture ${cultureBijou(piece, langue)}`}
                   animate={{ scale: zoome ? 1.6 : 1 }}
                   transition={{ duration: DUR.base, ease: EASE_EXPO }}

@@ -19,8 +19,8 @@ export const GALLERY: GalleryItem[] = [
     label: 'Taï',
   },
   {
-    src: img(`images/boutique/agadez.jpg`),
-    alt: 'Bijou Agadez d’Edja Shop',
+    src: img(`images/boutique/portes/oba.jpg`),
+    alt: 'Prince Edja portant des bagues dorées',
     to: '/boutique',
     ratio: '4/3',
     speed: 4,
