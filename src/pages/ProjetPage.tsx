@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { useParams } from 'react-router'
-import { pageProjet, visuelDuProjet } from '@/acces/projets'
+import { PROJETS, pageProjet, visuelDuProjet } from '@/acces/projets'
 import { useVerificationAbsence } from '@/api/rafraichissement'
 import { FicheSquelette } from '@/components/shop/EtatsBoutique'
 import { useSeo } from '@/hooks/useSeo'
@@ -11,6 +11,8 @@ import { Container } from '@/components/layout/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/motion/Reveal'
+import { FondMotif } from '@/components/motifs/FondMotif'
+import { TitrePlein } from '@/components/motion/TitrePlein'
 import { Stagger } from '@/components/motion/Stagger'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
 import { AlbumScroll } from '@/components/sections/xplore/AlbumScroll'
@@ -66,8 +68,7 @@ export default function ProjetPage() {
   const bandeau =
     projet.bandeau || (projet.template === 'film' ? visuelDuProjet(projet) : projet.image)
   const guides = episodes.filter((e) => e.guide)
-  const sansContenu =
-    episodes.length === 0 && entrees.length === 0 && villes.length === 0
+  const sansContenu = episodes.length === 0 && entrees.length === 0 && villes.length === 0
   // Pastille du bandeau : un chiffre calculé sur les contenus du projet, jamais une mention
   // éditoriale inventée (X'PLORE affiche « Saison 1 · Six épisodes de 26 minutes »).
   const leBandeau =
@@ -90,23 +91,32 @@ export default function ProjetPage() {
     <>
       {/* Même grammaire que X'PLORE : l'introduction se lit d'abord, le grand bandeau
           panoramique arrive juste après, avec son dégradé vers le bas de la section. */}
-      <Section tone="dark" container={false} padded={false} className="pt-32 pb-20 lg:pt-44 lg:pb-28">
-        <Container className="max-w-3xl space-y-6">
-          <Eyebrow tone="dark">{projet.categorie || projet.format}</Eyebrow>
-          <h1 className="font-display uppercase text-display-lg text-cream-100">{titre}</h1>
-          {projet.citation ? (
-            <Reveal delay={0.1}>
-              <blockquote className="border-l-2 border-gold-400 pl-6 font-quote italic leading-snug text-heading-sm text-cream-100 sm:text-heading-md">
-                « {projet.citation} »
-              </blockquote>
-            </Reveal>
-          ) : null}
-          {projet.accroche ? (
-            <Reveal delay={0.18}>
-              <p className="max-w-2xl text-body-lg text-cream-100/70">{accroche}</p>
-            </Reveal>
-          ) : null}
-        </Container>
+      <Section tone="dark" container={false} padded={false} className="pt-28 lg:pt-36">
+        <div className="marge-large">
+          <Eyebrow tone="dark" className="mb-3">
+            {projet.categorie || projet.format}
+          </Eyebrow>
+          <TitrePlein
+            texte={titre ?? projet.titre}
+            uneLigne="ordinateur"
+            point
+            className="text-cream-100 [--corps-max:5.5rem] lg:[--corps-max:38svh]"
+          />
+          <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-5">
+            {projet.citation ? (
+              <Reveal delay={0.1} className="lg:col-span-6">
+                <blockquote className="border-l-2 border-gold-400 pl-6 font-quote italic leading-snug text-heading-sm text-cream-100 sm:text-heading-md">
+                  « {projet.citation} »
+                </blockquote>
+              </Reveal>
+            ) : null}
+            {projet.accroche ? (
+              <Reveal delay={0.18} className="lg:col-span-5 lg:col-start-8">
+                <p className="max-w-2xl text-body-lg text-cream-100/80">{accroche}</p>
+              </Reveal>
+            ) : null}
+          </div>
+        </div>
 
         {bandeau ? (
           <div className="relative mt-12">
@@ -120,7 +130,10 @@ export default function ProjetPage() {
               // Assez de débord pour que le parallaxe ne laisse jamais de vide dans le cadre.
               imgClassName="scale-[1.25]"
             />
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-night-900/90 to-transparent" />
+            <div
+              aria-hidden
+              className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-night-900/90 to-transparent"
+            />
             {episodes.length + villes.length + entrees.length > 0 ? (
               <span className="label-caps absolute bottom-5 left-5 z-10 flex items-center gap-2 rounded-full bg-night-900/85 px-4 py-2 text-cream-100 backdrop-blur-sm lg:bottom-8 lg:left-10">
                 <span aria-hidden className="size-1.5 rounded-full bg-gold-400" />
@@ -128,7 +141,11 @@ export default function ProjetPage() {
               </span>
             ) : null}
           </div>
-        ) : null}
+        ) : (
+          <div className="relative mt-12 h-[52svh]">
+            <FondMotif numero={String(PROJETS.findIndex((p) => p.slug === projet.slug))} />
+          </div>
+        )}
       </Section>
 
       {sansContenu ? (
@@ -281,7 +298,9 @@ export default function ProjetPage() {
               </Stagger>
             ) : null}
             <div className="rounded-xl border border-sand-200 bg-sand-100 p-8">
-              <h2 className="font-display uppercase text-heading-md">{l({ fr: 'Rigueur éditoriale', en: 'Editorial rigour' })}</h2>
+              <h2 className="font-display uppercase text-heading-md">
+                {l({ fr: 'Rigueur éditoriale', en: 'Editorial rigour' })}
+              </h2>
               <p className="mt-3 max-w-2xl text-body text-ink-700">
                 {l({
                   fr: 'Chaque entrée cite ses sources et distingue l’histoire documentée, la mémoire orale et l’interprétation.',

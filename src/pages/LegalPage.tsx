@@ -3,6 +3,7 @@ import { useSeo } from '@/hooks/useSeo'
 import { useLangue } from '@/i18n/contexteLangue'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
+import { TitreAjuste } from '@/components/ui/TitreAjuste'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
@@ -36,39 +37,47 @@ export default function LegalPage() {
   }
 
   return (
-    <Section tone="light" padded={false} className="pt-32 pb-20 lg:pt-44 lg:pb-28">
-      <Container className="max-w-3xl space-y-8">
-        <Breadcrumb />
+    <Section
+      tone="light"
+      container={false}
+      padded={false}
+      className="marge-large pt-32 pb-20 lg:pt-40 lg:pb-28"
+    >
+      <Breadcrumb titreFinal={l(page.titre)} />
 
-        <div className="space-y-5">
+      {/* Le titre reste à gauche pendant la lecture d'un long texte. */}
+      <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-start lg:gap-5">
+        <div className="space-y-5 lg:sticky lg:top-28 lg:col-span-6">
           <Eyebrow>{page.famille}</Eyebrow>
-          <h1 className="font-display uppercase text-display-lg">{l(page.titre)}</h1>
-          <p className="text-body-lg text-ink-500">{l(page.resume)}</p>
+          <TitreAjuste texte={l(page.titre)} niveau={1} />
+          <p className="max-w-md text-body-lg text-ink-500">{l(page.resume)}</p>
         </div>
 
-        {page.corps ? (
-          <article className="space-y-6">
-            <CorpsRiche corps={page.corps} />
-          </article>
-        ) : (
-          <div className="space-y-3 rounded-xl border border-sand-200 bg-sand-100 p-6 lg:p-8">
-            <p className="label-caps text-clay-600">{t('legal.enPreparation')}</p>
-            <p className="text-body text-ink-700">
-              {t('legal.enPreparationTexte')}{' '}
-              <a
-                href={`mailto:${SITE.email}`}
-                className="font-semibold text-clay-600 underline underline-offset-4"
-              >
-                {SITE.email}
-              </a>
-            </p>
-          </div>
-        )}
+        <div className="max-w-3xl space-y-8 lg:col-span-5 lg:col-start-8">
+          {page.corps ? (
+            <article className="space-y-6">
+              <CorpsRiche corps={page.corps} />
+            </article>
+          ) : (
+            <div className="space-y-3 rounded-xl border border-sand-200 bg-sand-100 p-6 lg:p-8">
+              <p className="label-caps text-clay-600">{t('legal.enPreparation')}</p>
+              <p className="text-body text-ink-700">
+                {t('legal.enPreparationTexte')}{' '}
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="font-semibold text-clay-600 underline underline-offset-4"
+                >
+                  {SITE.email}
+                </a>
+              </p>
+            </div>
+          )}
 
-        <Button to="/contact" variant="dark">
-          {t('legal.contactLien')}
-        </Button>
-      </Container>
+          <Button to="/contact" variant="dark">
+            {t('legal.contactLien')}
+          </Button>
+        </div>
+      </div>
     </Section>
   )
 }
