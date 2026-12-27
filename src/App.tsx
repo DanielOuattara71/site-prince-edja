@@ -24,6 +24,7 @@ import { useRafraichissement } from '@/api/rafraichissement'
 import { FournisseurDemande } from '@/lib/demande'
 import { FournisseurPanier } from '@/lib/panier'
 import { BoutonDemande } from '@/components/shop/BoutonDemande'
+import { useArriveePage, useMemoirePosition } from '@/hooks/useArriveePage'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 const AboutPage = lazy(() => import('@/pages/AboutPage'))
@@ -46,12 +47,19 @@ const CommandePage = lazy(() => import('@/pages/CommandePage'))
 const SuiviCommandePage = lazy(() => import('@/pages/SuiviCommandePage'))
 const ProjetPage = lazy(() => import('@/pages/ProjetPage'))
 
+/** Rendu dans la page : son arrivée est connue quand elle est montée, pas quand l'adresse change. */
+function Arrivee({ premiereCle }: { premiereCle: string }) {
+  useArriveePage(premiereCle)
+  return null
+}
+
 export function AnimatedOutlet() {
   // La page figée dans son élément : avec `{page}`, la sortante affichait déjà la suivante,
   // montée deux fois, et une saisie rapide était perdue au second montage.
   const page = useOutlet()
   const location = useLocation()
   const reducedMotion = useReducedMotion()
+  const premiereCle = useMemoirePosition()
   useCompteurVue()
 
   return (
@@ -79,6 +87,7 @@ export function AnimatedOutlet() {
         }}
       >
         {page}
+        <Arrivee premiereCle={premiereCle} />
       </motion.main>
     </AnimatePresence>
   )
