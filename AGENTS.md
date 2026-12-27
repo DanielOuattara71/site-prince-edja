@@ -6,25 +6,24 @@ Vite 8 + React 19 + TypeScript ~6.0 (strict) + Tailwind CSS v4 (`@tailwindcss/vi
 ## Commands
 ```bash
 npm run dev          # vite dev server
-npm run build        # tsc -b && contraste && vite build  (typecheck is part of build) + prérendu SSR des 48 routes (vite --ssr + scripts/prerender.mjs)
+npm run build        # tsc -b && contraste && vite build  (typecheck is part of build) + serveur de pages (vite --ssr) ; sans API : pages prérendues (scripts/prerender.mjs)
 npm run preview      # preview dist/
 npm run lint         # oxlint (not eslint)
 npm run typecheck    # tsc -b (project references) — retour rapide
 npm run contraste    # ratios WCAG des couples palette (échoue le build si sous le seuil)
 npm run images       # convertit les PNG lourds d'un dossier en JPEG/WebP + maj des refs
 npm run test         # vitest run — tests de la logique pure (routage)
-npm run charger      # PUBLIC_API_URL=… → écrit src/data/generated/*.json (validation Zod, contrat § 18.1)
 ```
 Ordre de vérification : `npm run typecheck && npm run lint && npm run test && npm run build`.
-Construction en mode API : `PUBLIC_API_URL=… npm run charger` puis `PUBLIC_DATA_SOURCE=api npm run build`.
-Aperçu local fidèle à Vercel (redirections, réécritures, vraie 404) : `node scripts/servir-vercel.mjs` (pas `vite preview`, dont la coquille SPA sert l'accueil partout).
-Aucun test, aucun pre-commit hook.
+Construction en mode API (celle de Vercel) : `PUBLIC_API_URL=… PUBLIC_DATA_SOURCE=api npm run build`. Elle ne contient aucune donnée.
+Aperçu local fidèle à Vercel (redirections, réécritures, vraie 404) : `PUBLIC_API_URL=… SITE_PURGE_SECRET=… ORIGINE=http://127.0.0.1:4174 node scripts/servir-vercel.mjs` (pas `vite preview`) : il imite aussi le CDN (durées, étiquettes, copies périmées).
+Aucun pre-commit hook.
 
 ## CI & branches
 - **Un seul workflow**, `.github/workflows/deploy.yml` : push sur **`recent`** uniquement (+ `workflow_dispatch`) → lint, types, tests, puis **Vercel, seul hébergement public**. GitHub Pages n'est plus déployé.
 - `recent` et `new` pointent aujourd'hui au même commit (`aa1cb2c`), 1 devant `origin/recent`. **Un push sur `new` ne déploie rien.** Vérifier `git rev-list --left-right --count origin/recent...HEAD` avant de conclure qu'une poussée déploie.
-- **Domaine et chemin de base : `site.config.json`, seul endroit à modifier** (lu par `vite.config.ts`, `src/lib/origine.ts`, `scripts/prerender.mjs`). `sitemap.xml` et `robots.txt` sont écrits au build, ne pas les recréer dans `public/`.
-- `vercel.json` : une adresse inconnue répond **404**. Toute nouvelle route sans HTML prérendu doit y recevoir une réécriture vers `/coquille.html` (`scripts/servir-vercel.test.ts`).
+- **Domaine et chemin de base : `site.config.json`, seul endroit à modifier** (lu par `vite.config.ts`, `src/lib/origine.ts`). `sitemap.xml` vient du serveur de pages, `robots.txt` du build : ne pas les recréer dans `public/`.
+- `vercel.json` : `/admin/api/*` va à l'API, `/admin/*` à l'admin, tout le reste à la fonction `api/site.js`. Une nouvelle route de `src/App.tsx` n'y demande rien. Un fichier de `dist/` passe avant la fonction : **jamais de `dist/index.html` en mode API**. La politique de sécurité (CSP) refuse tout script en ligne ; un nouveau service externe s'y ajoute.
 
 ## TypeScript
 - `tsconfig.json` est référence seule → `tsconfig.app.json` (`src/`) + `tsconfig.node.json` (`vite.config.ts`).
@@ -38,7 +37,7 @@ Aucun test, aucun pre-commit hook.
 - **La navigation a une source unique** : `src/data/navigation.ts`. Header, overlay, footer, recherche et fil d'Ariane lisent tous ce fichier. Ajouter une entrée la fait apparaître partout. Ne jamais écrire un lien de nav en dur dans un composant.
 - **i18n** : `src/i18n/contexteLangue.ts` (contexte + `useLangue`), `src/i18n/FournisseurLangue.tsx` (provider), `src/i18n/dictionnaire.ts` (FR/EN, chrome uniquement). Les libellés bilingues sont des objets `{ fr, en }` résolus par `l()`. **Le contenu éditorial n'est pas traduit** — pas de pendant anglais à ce jour. Séparer le contexte du fournisseur : export autre chose qu'un composant dans un `.tsx` déclenche `react/only-export-components` et casse le fast refresh.
 - **Recherche** : `src/lib/recherche.ts` (index maison, sans dépendance) + `src/components/layout/RechercheGlobale.tsx` (déclencheur + Cmd/Ctrl+K) qui charge en `lazy` `PanneauRecherche.tsx` (combobox accessible). `rechercher(requete, index)` prend l'index en paramètre : c'est le point de remplacement par un backend.
-- `useSeo` (`src/hooks/useSeo.ts`) est le seul point d'écriture des balises (`title`, `description`, `og:*` absolus, canonical sans ancre, `robots` via `indexable`). `useJsonLd` est séparé : cycle de vie différent.
+- `useSeo` (`src/hooks/useSeo.ts`) est le seul point d'écriture des balises côté navigateur ; `src/serveur/entete.ts` les écrit dans le HTML (`title`, `description`, `og:*` absolus, canonical sans ancre, `robots` via `indexable`). `useJsonLd` est séparé : cycle de vie différent.
 - Aides : `src/lib/cn.ts` (clsx + tailwind-merge), `src/lib/format.ts` (`formatFCFA` est **le** seul endroit qui formate un montant), `src/lib/motion.ts` (`DUR`, `EASE_EXPO`, `EASE_QUART`, `fadeUp`, `staggerContainer`).
 - **Thème de la barre** : `Section tone="dark"` pose `data-theme-bare` ; `useThemeBare` (`src/hooks/useThemeBare.ts`) observe ce qui passe sous l'en-tête. `isDarkTop` ne sert plus que d'amorce à la première frame. Un nouvel héros sombre se déclare donc tout seul — ne jamais revenir à une liste de routes tenue à la main.
 - **Curseur Gye Nyame opt-in** : l'effet (et `cursor: none`) ne se lève que dans une zone `data-curseur` (galeries, lookbook, lightbox). Pas de `data-curseur` ailleurs : le curseur natif doit rester seul.
@@ -83,16 +82,22 @@ Aucun test, aucun pre-commit hook.
 ## Env & assets
 - `VITE_WEB3FORMS_ACCESS_KEY` (formulaire de contact, en attendant `POST /public/api/v1/contact`). Plus aucune variable `VITE_ADMIN_*` : l'ancien admin est supprimé.
 - `.env` / `.env.local` sont gitignorés.
-- Images de remplacement dans `public/images/`, générées par `scripts/placeholders.mjs`. **`sharp` est une devDependency** depuis l'optimisation (88 Mo → 6,6 Mo) : les photos livrées en PNG de plusieurs Mo doivent passer par `npm run images <dossier>`.
+- Images de remplacement dans `public/images/`, générées par `scripts/placeholders.mjs`. Les médias de contenu sont dans Cloudinary. **`sharp` est une devDependency** depuis l'optimisation (88 Mo → 6,6 Mo) : les photos livrées en PNG de plusieurs Mo doivent passer par `npm run images <dossier>`.
 - Les PNG ne servent plus qu'à ce qui a besoin de transparence (logo, curseur) ; le contenu est en JPEG, avec deux largeurs pour le hero (`SITE.heroSrcSet`).
 
 ## Administration et back end
 - **Une seule surface d'admin** : `admin/`, projet npm autonome (React, Vite, TanStack Query, MSW en développement), port 5180. Les trois anciennes surfaces (`/admin` intégré, Decap CMS, `admin-custom/`) sont supprimées. Décisions : `admin/docs/DECISIONS.md`.
-- **`docs/CONTRAT-API.md` fait foi** entre l'admin et le back end (`prince-edja-api`, dépôt séparé : il existe en local — `/home/ouattara_nadin/projets/prince-edja-api` — mais n'est pas en ligne ; l'agent y travaille sur autorisation du client du 07/11/2026). **Version 1.5.0 arrêtée** ; sa copie dans `prince-edja-api/docs/contrat/` doit rester identique (test du back end). Aucun code ne précède la version du contrat qui le décrit.
+- **`docs/CONTRAT-API.md` fait foi** entre l'admin et le back end (`prince-edja-api`, dépôt séparé : il existe en local — `/home/ouattara_nadin/projets/prince-edja-api` — mais n'est pas en ligne ; l'agent y travaille sur autorisation du client du 07/11/2026). **Version 1.26.0 arrêtée** ; sa copie dans `prince-edja-api/docs/contrat/` doit rester identique (test du back end). Aucun code ne précède la version du contrat qui le décrit.
 - **Test de contrat de l'admin** : `admin/src/api/contrat-reel.test.ts` lance le client de l'admin contre l'API de développement (`API_REELLE=1`, `VITE_API_URL`, `ADMIN_EMAIL`, `ADMIN_MOT_DE_PASSE` dans l'environnement). Ignoré sinon. 39 sur 39 au 07/11/2026.
 - Sources (analyse conceptuelle, plan, actions de l'admin, workflow) : `docs/SOURCES-DE-REFERENCE.md` — elles vivent **hors du dépôt**. Ordre de développement : `docs/PLAN-DE-LANCEMENT.md`.
-- **Couche d'accès (S1, porte G1, 07/11/2026)** : le site lit ses données **uniquement** par `src/acces/` (`site`, `journal`, `projets`, `boutique`, `categories`, `preuves`). Une règle oxlint (`no-restricted-imports`) refuse tout `@/data/*` hors de `src/acces/` et `src/data/`. Modules synchrones, pas de hooks : LIAISON § C.2 charge l'API **à la construction** (JSON dans `src/data/generated/`), rien n'est lu au moment de l'affichage.
-- **Source et adaptateurs (S2, première moitié, 08/11/2026)** : `src/acces/source.ts` choisit la source selon `PUBLIC_DATA_SOURCE=api` — les JSON de `src/data/generated/` écrits par `npm run charger` (validés Zod à l'écriture), sinon les données de départ de `src/data/`. `vite.config.ts` refuse de construire en mode API si les JSON manquent. `src/acces/adaptateurs.ts` convertit la **forme publique de l'API** (contrat 1.5.0 § 18.1 : aucun champ interne, images en objets `{ url, alt, largeur, hauteur, declinaisons }`, une langue (`traduction`), `mediasCorps` pour les corps riches) vers la forme du site ; fonctions pures testées par `adaptateurs.test.ts`. Un champ que l'API ne fournit pas reste **vide**, jamais comblé. Restent à charger depuis l'API (B2 du `docs/PROMPT-SUITE-PRINCE-EDJA.md`) : villes et programme Taste & Travel, archive, univers, audience, motifs de contact, galeries, `/site`, `/reglages`…
+- **Publier sans reconstruire (27/12/2026, contrat §§ 42 à 45)**. Trajet d'une publication : l'API écrit en base, puis appelle `POST /vider-cache` (5 essais, journal) ; la page suivante est rendue avec les nouvelles données.
+  - **Une seule source** : `GET /public/api/v1/instantane`, appliqué par `src/acces/source.ts` (`appliquerInstantane`). Sans `PUBLIC_DATA_SOURCE=api` : données de départ de `src/data/`.
+  - `src/acces/*` exporte des **valeurs vivantes** (`export let` recalculées par `surDonnees`). Les lire **pendant le rendu**, jamais dans une constante de module : elle resterait figée. Aucun hook de données dans les pages. Une règle oxlint refuse tout `@/data/*` hors de `src/acces/` et `src/data/`.
+  - `src/serveur/site.ts` : le serveur de pages (cache étiqueté, vraie 404, redirections 308, plan du site, dernière version connue si l'API tombe). `api/site.js` ne fait que le brancher sur Vercel. Panier, commande et newsletter ne sont jamais mis en cache.
+  - Navigateur : `src/api/rafraichissement.ts` relit `/donnees.json` au changement de page, au retour sur l'onglet et toutes les 30 s ; `src/api/commerceFrais.ts` relit prix et stock sur la fiche et au panier.
+  - `src/acces/adaptateurs.ts` convertit la forme publique de l'API vers celle du site. Un champ que l'API ne fournit pas reste **vide**, jamais comblé.
+- **Médias** : `src/lib/images.ts` est le seul endroit qui construit une adresse Cloudinary (tailles, cadrage, vidéo, images du design). `<img>` d'un contenu = `ImageSite` ou `LazyImage` (espace réservé si le fichier manque).
+- **Achat** : `ACHAT_ACTIF` suit `reglages.achatOuvert` (réglage de l'admin **et** `VENTE_EN_LIGNE` du serveur). `boutiqueEnLigne` seul n'affiche que les prix.
 
 ## Gotchas
 - **Photos provisoires** : `src/acces/photos-provisoires.ts` liste les photos de banque d'images à ne jamais montrer comme des pièces. À supprimer quand les vraies photos sont dans l'admin.

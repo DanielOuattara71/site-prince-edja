@@ -52,9 +52,9 @@ Admin (navigateur)
    ▼
 API admin  ──►  PostgreSQL (clé de fichier seule)  ──►  Cloudinary (binaire)
    │
-   │  publication → webhook (DEPLOY_HOOK_URL)
+   │  publication → POST SITE_PURGE_URL (vide le cache du site, aucune reconstruction)
    ▼
-CI / Vercel  ──►  npm run charger (API publique)  ──►  build PUBLIC_DATA_SOURCE=api
+Fonction Vercel api/site.js  ──►  relit l'API publique  ──►  HTML complet, mis en cache
    ▼
 Site public  ──►  URL Cloudinary dans les <img>
 ```
@@ -124,11 +124,8 @@ CLOUDINARY_API_SECRET=…
 BREVO_API_KEY=…
 MAIL_FROM=…@domaine vérifié
 MAIL_TEAM_TO=…@domaine
-DEPLOY_HOOK_URL=https://<hook de reconstruction du site>
-DEPLOY_HOOK_FORMAT=generique                   # ou github
-DEPLOY_HOOK_TOKEN=…                            # si requis
-DEPLOY_HOOK_REF=recent                         # si format github
-BUILD_CALLBACK_SECRET=<≥32 caractères>
+SITE_PURGE_URL=https://<site>/vider-cache
+SITE_PURGE_SECRET=<≥32 caractères, le même que sur Vercel>
 DOCS_ACTIVES=false
 BOOTSTRAP_SUPERADMIN_EMAIL=…                   # une seule fois, puis retirer
 BOOTSTRAP_SUPERADMIN_NOM=…
@@ -168,9 +165,8 @@ BOOTSTRAP_SUPERADMIN_EMAIL=vous@exemple.test npm run start:bootstrap
 
 **Processus déclenché par un push sur `recent`** :
 1. *Barrière de qualité* : `npm run lint` → `npm run typecheck` → `npm run test` ;
-2. *Build* : `npm run charger` (si `PUBLIC_API_URL` renseigné) puis `npm run build` avec
-   `PUBLIC_DATA_SOURCE=api` ;
-3. *Deploy* : upload `dist/` → GitHub Pages.
+2. *Build* : `npm run build:vercel` (site, serveur de pages et admin ; aucune donnée dedans) ;
+3. *Deploy* : Vercel.
 
 ### Option B — Vercel
 
@@ -179,36 +175,22 @@ cd test
 vercel git connect          # déploiement automatique à chaque push
 vercel deploy --prod        # déploiement manuel immédiat
 ```
-Variables à poser dans le projet Vercel : `PUBLIC_API_URL`, `PUBLIC_SITE_ORIGIN`,
-`PUBLIC_IMAGES_BASE_URL`. Le `vercel.json` corrigé (à committer) doit rester :
+Variables à poser dans le projet Vercel : `PUBLIC_API_URL` et `SITE_PURGE_SECRET` (le même que sur
+Render). Le domaine vient de `site.config.json`. `vercel.json` décrit la construction, la fonction
+`api/site.js`, les en-têtes de sécurité et les réécritures : ne rien régler à la main.
 
-```json
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
-    { "source": "/site-prince-edja/:path*", "destination": "/:path*" },
-    { "source": "/((?!assets/|images/|favicon\\.svg|robots\\.txt).*)", "destination": "/index.html" }
-  ]
-}
-```
-
-⚠️ **Piège Vercel** : l'ancienne règle réécrivait *tous* les `.js`/`.css` en `index.html`
-(`text/html`) → page sans styles ni JS. La règle ci-dessus corrige cela.
-⚠️ Vérifier l'option *Deployment Protection* (`vercel_authentication`) si le client doit
-accéder sans compte Vercel.
+**Ordre d'une mise en ligne** : 1. migrations de la base, 2. API, 3. site.
 
 ### Contrôle local avant poussée
 
 ```bash
 cd test
 npm run typecheck && npm run lint && npm run test
-PUBLIC_API_URL=https://<api> npm run charger
-PUBLIC_DATA_SOURCE=api npm run build
-node scripts/servir-vercel.mjs        # aperçu fidèle (pas `vite preview`)
+PUBLIC_API_URL=https://<api> PUBLIC_DATA_SOURCE=api npm run build
+PUBLIC_API_URL=https://<api> node scripts/servir-vercel.mjs   # aperçu fidèle (pas `vite preview`)
 ```
 
-`src/data/generated/` est **gitignoré** : la CI/Vercel doit toujours exécuter `npm run charger`
-avant le build en mode API.
+La construction ne lit pas l'API : elle réussit même si l'API est arrêtée.
 
 ---
 
@@ -286,7 +268,7 @@ cd admin && API_REELLE=1 VITE_API_URL=https://<api>/admin/api/v1 \
 | Piège | Solution |
 |---|---|
 | `vercel.json` réécrit les assets en HTML (site sans style ni JS) | rewrites corrigés au § 6 option B |
-| Build API sans `src/data/generated/` → erreur | toujours `npm run charger` avant |
+| Une publication n'apparaît pas | l'admin dit pourquoi ; vérifier `SITE_PURGE_URL` et le secret (sinon : 5 minutes au plus) |
 | `PUBLIC_API_URL` vide dans la CI → build statique (images CMS invisibles) | renseigner la variable |
 | Contrat modifié sans mettre à jour empreinte/version | `docs/CONTRAT-API.md` + copie API **byte-identique** + SHA dans `tests/unitaires/contrat.test.ts` |
 | `sitemap.xml` / `robots.txt` avec la mauvaise origine | voir § 8 |
@@ -301,9 +283,8 @@ cd admin && API_REELLE=1 VITE_API_URL=https://<api>/admin/api/v1 \
 cd test && npm run typecheck && npm run lint && npm run test && npm run build
 
 # Mode API local
-PUBLIC_API_URL=http://127.0.0.1:3000 npm run charger
-PUBLIC_DATA_SOURCE=api npm run build
-node scripts/servir-vercel.mjs
+export PUBLIC_API_URL=http://localhost:3000 PUBLIC_DATA_SOURCE=api
+npm run build && node scripts/servir-vercel.mjs
 
 # Contrôles admin
 cd test/admin && npm run typecheck && npm run lint && npm run test && npm run build

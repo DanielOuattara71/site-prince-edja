@@ -31,7 +31,7 @@ export function PanneauUsages({
       aria-label={t('usages.titre')}
       className="space-y-3 rounded-md border border-sand-300 bg-sand-50 p-4"
     >
-      <h3 className="label-caps text-ink-700">{t('usages.titre')}</h3>
+      <h2 className="label-caps text-ink-700">{t('usages.titre')}</h2>
       {proprietaire ? (
         <p className="text-body text-ink-700">
           {t('usages.proprietaire')} <strong className="text-ink-900">{proprietaire}</strong>

@@ -84,7 +84,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build (API + admin, exactement comme en production)
+      # Contrôle avant l'envoi : Vercel reconstruit de son côté (`vercel.json`). Les données ne sont
+      # pas dans la construction : elles viennent de l'API à chaque publication.
+      - name: Build (site + admin, exactement comme en production)
         run: npm run build:vercel
         env:
           PUBLIC_API_URL: ${{ secrets.PUBLIC_API_URL }}

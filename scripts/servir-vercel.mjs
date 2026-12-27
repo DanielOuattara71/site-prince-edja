@@ -117,7 +117,7 @@ export async function resoudre(dist, regles, chemin) {
     if (trouve) break
     const cible = appliquerRegle(regle, courant)
     if (cible === null) continue
-    if (/^https?:/.test(cible)) return { statut: 502 }
+    if (/^https?:/.test(cible)) return { statut: 502, api: new URL(cible).pathname }
     if (cible === '/api/site') return { serveur: true }
     courant = cible
     trouve = await fichier(courant)
@@ -154,7 +154,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const texte = await readFile(resolve('vercel.json'), 'utf8')
   const regles = JSON.parse(
     locale
-      ? texte.replaceAll(/((?:img|connect)-src 'self')/g, `$1 ${new URL(locale).origin}`)
+      ? texte.replaceAll(/((?:img|media|connect)-src 'self')/g, `$1 ${new URL(locale).origin}`)
       : texte,
   )
   const port = Number(process.argv[2] ?? 4174)
@@ -169,9 +169,23 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
       const r = await resoudre(dist, regles, decodeURIComponent(pathname))
       const entetes = entetesDe(regles, pathname)
       if (r.cible) return reponse.writeHead(r.statut, { Location: r.cible + search }).end()
+      const corps = []
+      for await (const morceau of requete) corps.push(morceau)
+      // Vers l'API : celle de `PUBLIC_API_URL`, jamais l'API en ligne écrite dans `vercel.json`.
+      if (r.api && locale) {
+        const { host: _, connection: __, ...recus } = requete.headers
+        const lu = await fetch(new URL(r.api + search, locale), {
+          method: requete.method,
+          headers: recus,
+          ...(corps.length > 0 ? { body: Buffer.concat(corps) } : {}),
+        })
+        const { 'content-encoding': ___, 'content-length': ____, ...rendus } = Object.fromEntries(
+          lu.headers,
+        )
+        reponse.writeHead(lu.status, { ...rendus, 'set-cookie': lu.headers.getSetCookie() })
+        return reponse.end(Buffer.from(await lu.arrayBuffer()))
+      }
       if (r.serveur && cdn) {
-        const corps = []
-        for await (const morceau of requete) corps.push(morceau)
         const lu = await cdn.servir(
           new Request(`http://127.0.0.1:${port}${requete.url}`, {
             method: requete.method,

@@ -56,14 +56,15 @@ npm run dev:api          # admin branché sur l'API locale (pas de faux serveur)
 
 ```bash
 cd ~/projets/test
-PUBLIC_API_URL=http://127.0.0.1:3000 npm run charger   # télécharge les contenus publiés
-PUBLIC_DATA_SOURCE=api npm run dev                     # site avec les données de l'API
+export PUBLIC_API_URL=http://localhost:3000 PUBLIC_DATA_SOURCE=api
+export SITE_PURGE_SECRET=<le même que dans prince-edja-api/.env>
+export ORIGINE=http://localhost:4174
+npm run build && node scripts/servir-vercel.mjs
 ```
 
-Ouvre http://localhost:5173/site-prince-edja/.
-
-Le site lit l'API **au chargement seulement**, jamais pendant l'affichage (LIAISON § C.2). Après
-chaque publication dans l'admin : `Ctrl+C`, puis relance les deux commandes.
+Ouvre http://localhost:4174/. Dans `prince-edja-api/.env`, mets
+`SITE_PURGE_URL=http://localhost:4174/vider-cache` : chaque publication de l'admin apparaît alors en
+quelques secondes, sans relancer la construction.
 
 Sans `PUBLIC_DATA_SOURCE=api`, le site affiche ses données de départ (`src/data/`), comme sur GitHub
 Pages aujourd'hui.
@@ -87,16 +88,9 @@ vérifié de bout en bout (`docs/PROMPT-SUITE-PRINCE-EDJA.md`, B3).
 La lettre d'information et la demande de pièces d'Edja Shop ne passent pas encore par l'API : elles
 préparent un e-mail.
 
-## 5. Le site tel qu'il sera en ligne (version construite)
+## 5. Le site tel qu'il sera en ligne
 
-```bash
-cd ~/projets/test
-PUBLIC_API_URL=http://127.0.0.1:3000 npm run charger
-PUBLIC_DATA_SOURCE=api npm run build
-npm run preview          # http://localhost:4173/site-prince-edja/
-```
-
-En mode API, la construction **s'arrête** si les données n'ont pas été chargées : c'est voulu.
+C'est la commande de l'étape 3 : `servir-vercel.mjs` imite Vercel (cache, redirections, vraie 404).
 
 ## 6. Tests automatiques
 
@@ -162,10 +156,8 @@ npm run typecheck && npm run lint && npm test && npm run build
 
 | Symptôme | Cause et remède |
 |---|---|
-| « PUBLIC_DATA_SOURCE=api : aucune donnée chargée » | Lancer `npm run charger` (API démarrée) avant `dev` ou `build` |
-| `npm run charger` échoue sur une réponse « hors contrat » | L'API ne renvoie pas la forme du contrat § 18.1 : l'API a changé, ou n'a pas redémarré après une modification |
 | Port déjà pris | `lsof -i :3000` (ou `:5180`, `:5173`, `:4173`), puis arrêter le processus |
 | L'admin refuse la connexion | API arrêtée, ou admin lancé avec `dev` au lieu de `dev:api` |
 | Erreur CORS sur le formulaire de contact | Ajouter l'adresse du site à `ALLOWED_ORIGINS` (`prince-edja-api/.env`) |
 | Commandes ou VS Code figés | Pont Windows ↔ WSL tombé : ouvrir le projet avec « WSL: Open Folder in WSL » |
-| Un contenu publié n'apparaît pas sur le site | Relancer `npm run charger` puis le site : rien n'est lu en direct |
+| Un contenu publié n'apparaît pas sur le site | Vérifier `SITE_PURGE_URL` et `SITE_PURGE_SECRET` (identiques des deux côtés) ; l'admin affiche l'erreur |
