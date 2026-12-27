@@ -58,6 +58,7 @@ export function LoaderIntro() {
     <AnimatePresence>
       <motion.div
         key="loader"
+        data-chargement
         role="status"
         aria-label="Chargement du site Prince Edja"
         tabIndex={-1}

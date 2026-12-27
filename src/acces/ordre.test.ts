@@ -47,6 +47,10 @@ appliquerInstantane(
     destinations,
     projets: [classe('b', 2), { ...classe('xplore-cote-divoire', 1), id: 'xplore' }],
     offres: [classe('offre-2', 2), classe('offre-1', 1)],
+    univers: [classe('deux', 2), classe('un', 1)],
+    presse: [classe('deux', 2), classe('un', 1)],
+    jalons: [classe('deux', 2), classe('un', 1)],
+    distinctions: [classe('deux', 2), classe('un', 1)],
     'pages-projets': {
       p: { projet: classe('p', 1), episodes, destinations, villes, entrees: [], partenaires: [] },
     },
@@ -58,6 +62,13 @@ describe('ordre des listes', () => {
     expect(projets.PROJETS.map((p) => p.slug)).toEqual(['xplore-cote-divoire', 'b'])
     expect(preuves.OFFRES.map((o) => o.titre)).toEqual(['offre-1', 'offre-2'])
     expect(projets.TRAVEL_CITIES.map((v) => v.nom)).toEqual(['premiere', 'troisieme', 'sans-ordre'])
+  })
+
+  it('piliers de l’accueil, presse, parcours et distinctions suivent aussi l’ordre de l’admin', () => {
+    expect(preuves.UNIVERS.map((u) => u.nom)).toEqual(['un', 'deux'])
+    expect(preuves.PRESS.map((p) => p.titre)).toEqual(['un', 'deux'])
+    expect(preuves.MILESTONES.map((m) => m.titre)).toEqual(['un', 'deux'])
+    expect(preuves.DISTINCTIONS.map((d) => d.titre)).toEqual(['un', 'deux'])
   })
 
   it('les étapes de la carte portent le numéro de leur film, dans cet ordre', () => {

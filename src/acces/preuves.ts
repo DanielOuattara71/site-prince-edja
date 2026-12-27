@@ -71,12 +71,12 @@ surDonnees(() => {
     UNIVERS = UNIVERS_DEPART
     return
   }
-  PRESS = lireFamille<PressePublique[]>('presse').map(versPresse)
-  MILESTONES = lireFamille<JalonPublic[]>('jalons').map(versJalon)
-  DISTINCTIONS = lireFamille<DistinctionPublique[]>('distinctions').map(versDistinction)
+  PRESS = parOrdre(lireFamille<PressePublique[]>('presse')).map(versPresse)
+  MILESTONES = parOrdre(lireFamille<JalonPublic[]>('jalons')).map(versJalon)
+  DISTINCTIONS = parOrdre(lireFamille<DistinctionPublique[]>('distinctions')).map(versDistinction)
   PARTENAIRES = lireFamille<PartenairePublic[]>('partenaires').map(versPartenaire)
   OFFRES = parOrdre(lireFamille<OffrePublique[]>('offres')).map(versOffre)
-  UNIVERS = lireFamille<UniversPublic[]>('univers').map((u) => versUnivers(u, CHEMINS))
+  UNIVERS = parOrdre(lireFamille<UniversPublic[]>('univers')).map((u) => versUnivers(u, CHEMINS))
 
   // Un lien ne mène qu'à un épisode réellement publié ; sinon, à la page de la série.
   const publies = new Set(lireFamille<{ slug: string }[]>('episodes').map((e) => `/xplore/${e.slug}`))
