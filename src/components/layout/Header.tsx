@@ -5,7 +5,6 @@ import { cn } from '@/lib/cn'
 import { usePanier } from '@/lib/panier-contexte'
 import { ACHAT_ACTIF, isDarkTop, NAV_PRINCIPALE, SITE } from '@/acces/site'
 import type { EntreeNav } from '@/acces/site'
-import { replayIntro } from '@/lib/motion'
 import { useScrollDirection } from '@/hooks/useScrollDirection'
 import { useThemeBare } from '@/hooks/useThemeBare'
 import { useHasFinePointer } from '@/hooks/useMediaQuery'
@@ -120,7 +119,7 @@ export function Header() {
           <Link
             to="/"
             aria-label="Prince Edja · Accueil"
-            onClick={() => replayIntro()}
+            onClick={() => pathname === '/' && window.scrollTo({ top: 0 })}
             className="flex shrink-0 items-baseline gap-1.5 whitespace-nowrap py-2.5 font-display uppercase tracking-wide text-heading-sm"
           >
             {SITE.name}

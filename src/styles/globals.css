@@ -367,6 +367,20 @@
   }
 }
 
+/* Nom de la maison sur le rideau. Le masque coupe en haut et en bas seulement : l'accent d'une
+   capitale (« Ê ») dépasse sur les côtés. */
+.rideau-marque {
+  font-size: clamp(3.5rem, 13vw, 12rem);
+  line-height: 1.1;
+}
+.rideau-lettre {
+  display: inline-block;
+  clip-path: inset(0 -0.25em);
+  padding-top: 0.2em;
+  margin-top: -0.2em;
+  vertical-align: top;
+}
+
 @keyframes pe-progress {
   from {
     transform: scaleX(0);
@@ -387,6 +401,15 @@
 body.curseur-on,
 body.curseur-on * {
   cursor: none !important;
+}
+
+/* Rideau entre les pages : pas de symbole par-dessus, le pointeur normal revient. */
+body.rideau-la,
+body.rideau-la * {
+  cursor: auto !important;
+}
+body.rideau-la :is(.curseur, .perle) {
+  opacity: 0 !important;
 }
 
 /* Le symbole est opt-in : il ne se révèle que dans une zone `data-curseur` (galeries,

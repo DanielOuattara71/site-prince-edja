@@ -1,11 +1,13 @@
 import { useCompteurVue } from '@/hooks/useCompteurVue'
-import { Suspense, lazy } from 'react'
+import { Suspense, useEffect } from 'react'
 import {
   BrowserRouter,
   StaticRouter,
   Navigate,
   Route,
   Routes,
+  matchPath,
+  useHref,
   useLocation,
   useOutlet,
 } from 'react-router'
@@ -16,40 +18,71 @@ import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { ScrollToTop } from '@/components/layout/ScrollToTop'
 import { LoaderIntro } from '@/components/motion/LoaderIntro'
+import { Rideau } from '@/components/motion/Rideau'
+import { useRideau } from '@/components/motion/rideau-contexte'
 import { CurseurGyeNyame } from '@/components/motion/CurseurGyeNyame'
 import { FenetreNewsletter } from '@/components/newsletter/FenetreNewsletter'
 import { PAGES_LEGALES } from '@/acces/site'
 import { useLangue } from '@/i18n/contexteLangue'
 import { useRafraichissement } from '@/api/rafraichissement'
 import { FournisseurDemande } from '@/lib/demande'
+import { pageALaDemande } from '@/lib/page-a-la-demande'
 import { FournisseurPanier } from '@/lib/panier'
 import { BoutonDemande } from '@/components/shop/BoutonDemande'
 import { useArriveePage, useMemoirePosition } from '@/hooks/useArriveePage'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
-const AboutPage = lazy(() => import('@/pages/AboutPage'))
-const HistoiresPage = lazy(() => import('@/pages/HistoiresPage'))
-const ContactPage = lazy(() => import('@/pages/ContactPage'))
-const ArticlePage = lazy(() => import('@/pages/ArticlePage'))
-const NewsletterPage = lazy(() => import('@/pages/NewsletterPage'))
-const DestinationPage = lazy(() => import('@/pages/DestinationPage'))
-const ArchivePage = lazy(() => import('@/pages/ArchivePage'))
-const ObjetPage = lazy(() => import('@/pages/ObjetPage'))
-const LegalPage = lazy(() => import('@/pages/LegalPage'))
-const XplorePage = lazy(() => import('@/pages/XplorePage'))
-const EpisodeDetailPage = lazy(() => import('@/pages/EpisodeDetailPage'))
-const TasteTravelPage = lazy(() => import('@/pages/TasteTravelPage'))
-const ShopPage = lazy(() => import('@/pages/ShopPage'))
-const JournalPage = lazy(() => import('@/pages/JournalPage'))
-const PressPage = lazy(() => import('@/pages/PressPage'))
-const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
-const CommandePage = lazy(() => import('@/pages/CommandePage'))
-const SuiviCommandePage = lazy(() => import('@/pages/SuiviCommandePage'))
-const ProjetPage = lazy(() => import('@/pages/ProjetPage'))
+const AboutPage = pageALaDemande(() => import('@/pages/AboutPage'))
+const HistoiresPage = pageALaDemande(() => import('@/pages/HistoiresPage'))
+const XplorePage = pageALaDemande(() => import('@/pages/XplorePage'))
+const EpisodeDetailPage = pageALaDemande(() => import('@/pages/EpisodeDetailPage'))
+const TasteTravelPage = pageALaDemande(() => import('@/pages/TasteTravelPage'))
+const ProjetPage = pageALaDemande(() => import('@/pages/ProjetPage'))
+const ShopPage = pageALaDemande(() => import('@/pages/ShopPage'))
+const ObjetPage = pageALaDemande(() => import('@/pages/ObjetPage'))
+const CommandePage = pageALaDemande(() => import('@/pages/CommandePage'))
+const SuiviCommandePage = pageALaDemande(() => import('@/pages/SuiviCommandePage'))
+const JournalPage = pageALaDemande(() => import('@/pages/JournalPage'))
+const ArticlePage = pageALaDemande(() => import('@/pages/ArticlePage'))
+const PressPage = pageALaDemande(() => import('@/pages/PressPage'))
+const ContactPage = pageALaDemande(() => import('@/pages/ContactPage'))
+const DestinationPage = pageALaDemande(() => import('@/pages/DestinationPage'))
+const ArchivePage = pageALaDemande(() => import('@/pages/ArchivePage'))
+const NewsletterPage = pageALaDemande(() => import('@/pages/NewsletterPage'))
+const LegalPage = pageALaDemande(() => import('@/pages/LegalPage'))
+const NotFoundPage = pageALaDemande(() => import('@/pages/NotFoundPage'))
+
+/** Le code de la page est demandé dès le clic : il arrive pendant que le rideau monte. */
+const PAGES = Object.entries({
+  '/a-propos': AboutPage,
+  '/histoires': HistoiresPage,
+  '/xplore': XplorePage,
+  '/xplore/:slug': EpisodeDetailPage,
+  '/taste-and-travel': TasteTravelPage,
+  '/projets/:slug': ProjetPage,
+  '/boutique': ShopPage,
+  '/boutique/:objet': ObjetPage,
+  '/commande': CommandePage,
+  '/commande/:numero': SuiviCommandePage,
+  '/journal': JournalPage,
+  '/journal/:slug': ArticlePage,
+  '/presse': PressPage,
+  '/contact': ContactPage,
+  '/destinations/:slug': DestinationPage,
+  '/archive-afrique': ArchivePage,
+  '/:legale': LegalPage,
+})
+const precharger = (chemin: string) =>
+  PAGES.find(([adresse]) => matchPath(adresse, chemin))?.[1].precharger()
 
 /** Rendu dans la page : son arrivée est connue quand elle est montée, pas quand l'adresse change. */
-function Arrivee({ premiereCle }: { premiereCle: string }) {
+function Arrivee({ premiereCle, adresse }: { premiereCle: string; adresse: string }) {
+  const { annoncerPage } = useRideau()
   useArriveePage(premiereCle)
+  useEffect(() => {
+    // Une page qui redirige a déjà changé l'adresse : c'est la suivante qui ouvrira le rideau.
+    if (window.location.pathname === adresse) annoncerPage()
+  }, [adresse, annoncerPage])
   return null
 }
 
@@ -59,6 +92,8 @@ export function AnimatedOutlet() {
   const page = useOutlet()
   const location = useLocation()
   const reducedMotion = useReducedMotion()
+  const { couvert } = useRideau()
+  const adresse = useHref(location.pathname)
   const premiereCle = useMemoirePosition()
   useCompteurVue()
 
@@ -67,7 +102,8 @@ export function AnimatedOutlet() {
       <motion.main
         id="contenu"
         key={location.pathname}
-        initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+        /* Derrière le rideau, la page change d'un coup ; ailleurs, le fondu reste. */
+        initial={reducedMotion || couvert ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         exit={
           reducedMotion
@@ -76,7 +112,7 @@ export function AnimatedOutlet() {
                 opacity: 0,
                 y: -16,
                 transition: {
-                  duration: 0.28,
+                  duration: couvert ? 0 : 0.28,
                   ease: EASE_QUART,
                 },
               }
@@ -87,7 +123,7 @@ export function AnimatedOutlet() {
         }}
       >
         {page}
-        <Arrivee premiereCle={premiereCle} />
+        <Arrivee premiereCle={premiereCle} adresse={adresse} />
       </motion.main>
     </AnimatePresence>
   )
@@ -99,7 +135,7 @@ function SiteLayout() {
 
   return (
     <FournisseurPanier>
-      <>
+      <Rideau precharger={precharger}>
         <a
           href="#contenu"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:rounded-full focus:bg-clay-500 focus:px-5 focus:py-3 focus:text-caption focus:font-semibold focus:text-cream-100"
@@ -130,7 +166,7 @@ function SiteLayout() {
       {/* Fenêtre d'inscription à la lettre du Griot : déclenchée une fois (~20 s
           sur les pages de contenu), fermable, jamais avec une autre fenêtre. */}
         <FenetreNewsletter />
-      </>
+      </Rideau>
     </FournisseurPanier>
   )
 }

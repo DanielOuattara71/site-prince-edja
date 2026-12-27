@@ -1,18 +1,21 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import {
   EASE_EXPO,
   EASE_QUART,
   introAlreadyPlayed,
   markIntroDone,
-  REPLAY_INTRO_EVENT,
+  RIDEAU,
+  rythmeRideau,
 } from '@/lib/motion'
 import { SITE } from '@/acces/site'
 import { MaskEmblem } from '@/components/motion/MaskEmblem'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 // Contenu visible à ~2,5 s (décision du client, 07/11/2026 ; audit AUD-020 : ~3,4 s avant).
-// Trois mots × 400 ms, le nom 550 ms, sortie 0,5 s. `introDelay` (lib/motion) suit ce total.
+// Trois mots × 400 ms, le nom 550 ms, sortie ~0,5 s. `introDelay` (lib/motion) suit ce total.
+// Sortie combinée au rideau (27/12/2026) : l'écran part par le haut avec le même mouvement,
+// suivi d'un pan ocre qui dévoile la page. Premier chargement seulement ; ensuite, `Rideau`.
 const WORD_MS = 400
 const BRAND_MS = 550
 const dureeTotale = () => SITE.tagline.length * WORD_MS + BRAND_MS + 80
@@ -26,6 +29,9 @@ export function LoaderIntro() {
   const [done, setDone] = useState(false)
   const [phase, setPhase] = useState<Phase>('words')
   const [index, setIndex] = useState(0)
+  const [sort, setSort] = useState(false)
+  const ecran = useRef<HTMLDivElement>(null)
+  const pan = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     // Même rendu à l'hydratation ; la lecture de localStorage (intro déjà jouée) et
@@ -43,7 +49,7 @@ export function LoaderIntro() {
         setTimeout(() => setPhase('brand'), SITE.tagline.length * WORD_MS),
         setTimeout(() => {
           markIntroDone()
-          setDone(true)
+          setSort(true)
         }, dureeTotale()),
       )
     })
@@ -51,32 +57,47 @@ export function LoaderIntro() {
       cancelAnimationFrame(frame)
       minuter.actifs.forEach(clearTimeout)
     }
-  }, [done, reducedMotion])
+  }, [reducedMotion])
 
   useEffect(() => {
-    const onReplay = () => {
-      setPhase('words')
-      setIndex(0)
-      setDone(false)
+    if (!sort) return
+    const rythme = rythmeRideau()
+    // L'arrondi du bas (12vh) dépasse de l'écran : il doit sortir avec lui.
+    const sorties = [
+      { element: ecran.current, vers: 'translateY(calc(-100% - 12vh))' },
+      { element: pan.current, vers: 'translateY(-100%)' },
+    ].map(({ element, vers }, rang) =>
+      element?.animate?.([{ transform: 'none' }, { transform: vers }], {
+        duration: RIDEAU.passage * rythme,
+        delay: rang * RIDEAU.retardPage * rythme,
+        easing: RIDEAU.courbe,
+        fill: 'forwards',
+      }),
+    )
+    let vivant = true
+    Promise.all(sorties.map((sortie) => sortie?.finished))
+      .then(() => vivant && setDone(true))
+      .catch(() => {})
+    return () => {
+      vivant = false
     }
-    window.addEventListener(REPLAY_INTRO_EVENT, onReplay)
-    return () => window.removeEventListener(REPLAY_INTRO_EVENT, onReplay)
-  }, [])
+  }, [sort])
 
   if (done) return null
 
   return (
-    <AnimatePresence>
-      <motion.div
-        key="loader"
+    <>
+      {sort ? (
+        <div ref={pan} data-pan-ocre aria-hidden className="fixed inset-0 z-[70] bg-clay-500" />
+      ) : null}
+      <div
+        ref={ecran}
         role="status"
         aria-label="Chargement du site Prince Edja"
         tabIndex={-1}
         onKeyDown={(event) => {
           if (event.key === 'Tab') event.preventDefault()
         }}
-        exit={{ y: '-100%' }}
-        transition={{ duration: 0.5, ease: EASE_QUART }}
         className="grain fixed inset-0 z-[70] flex flex-col items-center justify-center gap-6 bg-night-900 text-cream-100 sm:gap-10"
       >
         <motion.div
@@ -137,7 +158,7 @@ export function LoaderIntro() {
           className="absolute inset-x-0 top-full h-[12vh]"
           style={{ borderRadius: '0 0 100% 100%', background: 'var(--color-night-900)' }}
         />
-      </motion.div>
-    </AnimatePresence>
+      </div>
+    </>
   )
 }

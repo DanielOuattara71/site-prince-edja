@@ -8,6 +8,7 @@ import { Container } from '@/components/layout/Container'
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll'
 import { usePiegeFocus } from '@/hooks/usePiegeFocus'
 import { EASE_QUART } from '@/lib/motion'
+import { useRideau } from '@/components/motion/rideau-contexte'
 import { useLangue } from '@/i18n/contexteLangue'
 import { LangueSwitcher } from '@/components/layout/LangueSwitcher'
 import { CtaTravailler } from '@/components/layout/CtaTravailler'
@@ -37,6 +38,7 @@ export function NavOverlay({ open, onClose }: NavOverlayProps) {
   const surface = usePiegeFocus<HTMLDivElement>(open)
   const onCloseRef = useRef(onClose)
   const { pathname } = useLocation()
+  const { couvert } = useRideau()
   const { t, l } = useLangue()
 
   const idPanneau = useId()
@@ -80,7 +82,8 @@ export function NavOverlay({ open, onClose }: NavOverlayProps) {
           aria-label={t('nav.ouvrirMenu')}
           initial={{ y: '-100%' }}
           animate={{ y: 0 }}
-          exit={{ y: '-100%' }}
+          /* Derrière le rideau, il s'efface d'un coup : sinon il finit de monter après lui. */
+          exit={{ y: '-100%', ...(couvert && { transition: { duration: 0 } }) }}
           transition={{ duration: 0.65, ease: EASE_QUART }}
           className="grain fixed inset-0 z-40 bg-night-900 text-cream-100"
         >
