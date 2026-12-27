@@ -4,7 +4,7 @@ import { largeurTitre } from '@/lib/titre-plein'
 
 interface TitreAjusteProps {
   texte: string
-  niveau?: 2 | 3
+  niveau?: 1 | 2 | 3
   point?: boolean
   className?: string
 }

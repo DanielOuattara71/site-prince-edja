@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { apres } from '@/acces/ordre'
 import { image, instantane } from '@/serveur/instantane-essai'
 
 /**
@@ -95,5 +96,18 @@ describe('ordre des listes', () => {
     expect(page.episodes.map((e) => e.numero)).toEqual(['01', '02', '10'])
     expect(page.destinations.map((d) => d.numero)).toEqual(['01', '02', '10', undefined])
     expect(page.villes.map((v) => v.nom)).toEqual(['premiere', 'troisieme', 'sans-ordre'])
+  })
+})
+
+describe('apres', () => {
+  const liste = [{ slug: 'a' }, { slug: 'b' }, { slug: 'c' }]
+  it('donne le contenu suivant, et revient au premier après le dernier', () => {
+    expect(apres(liste, 'a')?.slug).toBe('b')
+    expect(apres(liste, 'c')?.slug).toBe('a')
+  })
+  it('ne propose rien quand le contenu est seul, inconnu ou sans adresse', () => {
+    expect(apres([{ slug: 'a' }], 'a')).toBeUndefined()
+    expect(apres(liste, 'z')).toBeUndefined()
+    expect(apres(liste)).toBeUndefined()
   })
 })

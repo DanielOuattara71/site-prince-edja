@@ -14,3 +14,9 @@ export const parNumero = <T extends { numero?: string }>(liste: T[]): T[] =>
       ? a.numero.localeCompare(b.numero, 'fr', { numeric: true })
       : Number(!a.numero) - Number(!b.numero),
   )
+
+/** Le contenu qui suit celui de l'adresse, en boucle ; rien s'il est seul ou absent de la liste. */
+export function apres<T extends { slug: string }>(liste: T[], slug?: string): T | undefined {
+  const rang = liste.findIndex((contenu) => contenu.slug === slug)
+  return rang === -1 || liste.length < 2 ? undefined : liste[(rang + 1) % liste.length]
+}

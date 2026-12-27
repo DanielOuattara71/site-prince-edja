@@ -72,7 +72,7 @@ describe('Histoires', () => {
     const pages = {
       '/histoires': 'Un documentaire en préparation.',
       '/projets/route-du-masa': 'Ils seront publiés ici.',
-      '/xplore/la-foret-debout': 'La carte interactive de Côte d’Ivoire',
+      '/xplore/la-foret-debout': 'Programmer le film',
     }
     const donnees = {
       projets,

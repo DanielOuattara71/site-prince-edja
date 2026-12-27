@@ -76,6 +76,7 @@ export function CarteParcours({
   const zoomer = useRef<(sens: 1 | -1, vers: Destination) => void>(null)
   const [etat, setEtat] = useState<EtatCarte>('chargement')
   const [vue, setVue] = useState(false)
+  const [proche, setProche] = useState(false)
 
   // Mémoïsé : un nouveau tableau à chaque rendu relancerait la carte en boucle.
   const ordre = useMemo(
@@ -122,6 +123,8 @@ export function CarteParcours({
         zoomDelta: 0.5,
       })
       carte = map
+      // Avant tout ajout : sans vue, Leaflet attend pour créer les repères et leur élément.
+      map.fitBounds(CADRE_PAYS, { animate: false })
       L.control.scale({ imperial: false, position: 'bottomleft', maxWidth: 110 }).addTo(map)
       map.attributionControl.setPrefix('')
       map.attributionControl.addAttribution(
@@ -279,20 +282,25 @@ export function CarteParcours({
     }
   }, [active, etat])
 
-  // La route se trace quand la carte est à l'écran, une seule fois.
+  // La photo de la fiche se charge à l'approche de la carte : plus tôt, elle ralentit la grande
+  // photo du haut de la page. La route, elle, se trace quand la carte est à l'écran.
   useEffect(() => {
     const conteneur = cadre.current
     if (!conteneur) return
-    const guet = new IntersectionObserver(
-      ([entree]) => {
+    const guetter = (faire: () => void, options: IntersectionObserverInit) => {
+      const guet = new IntersectionObserver(([entree]) => {
         if (!entree?.isIntersecting) return
-        setVue(true)
+        faire()
         guet.disconnect()
-      },
-      { threshold: 0.35 },
-    )
-    guet.observe(conteneur)
-    return () => guet.disconnect()
+      }, options)
+      guet.observe(conteneur)
+      return () => guet.disconnect()
+    }
+    const oublier = [
+      guetter(() => setProche(true), { rootMargin: '300px' }),
+      guetter(() => setVue(true), { threshold: 0.35 }),
+    ]
+    return () => oublier.forEach((fin) => fin())
   }, [])
 
   if (!active) return null
@@ -361,7 +369,7 @@ export function CarteParcours({
           className="group relative isolate flex min-h-72 grow flex-col justify-end overflow-hidden rounded-md bg-night-900 p-6 text-cream-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600"
         >
           <span key={active.etape.slug} className="fiche-etape absolute inset-0 -z-10 block">
-            {film?.image ? (
+            {film?.image && proche ? (
               <LazyImage
                 src={film.image}
                 alt=""
@@ -369,7 +377,7 @@ export function CarteParcours({
                 className="h-full w-full bg-night-900"
                 imgClassName="group-hover:scale-[1.03]"
               />
-            ) : (
+            ) : film?.image ? null : (
               <FondMotif numero={active.numero} />
             )}
             <span className="absolute inset-0 bg-gradient-to-t from-night-900/90 via-night-900/45 to-transparent" />

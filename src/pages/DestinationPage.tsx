@@ -9,9 +9,12 @@ import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
-import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import { useLangue } from '@/i18n/contexteLangue'
-import { FondFilm } from '@/components/xplore/FondFilm'
+import { apres } from '@/acces/ordre'
+import { txt } from '@/lib/texteLangue'
+import { HerosFilm } from '@/components/xplore/HerosFilm'
+import { Suivant } from '@/components/xplore/Suivant'
+import { Territoire } from '@/components/xplore/Territoire'
 import { nomBijou } from '@/acces/boutique'
 import { LazyImage } from '@/components/media/LazyImage'
 import { depuisCarte } from '@/lib/trajets-rideau'
@@ -54,6 +57,13 @@ export default function DestinationPage() {
     )
   }
 
+  // Une étape sans film n'a pas de fiche : elle n'est jamais proposée.
+  const suivante = apres(
+    DESTINATIONS.filter((etape) => EPISODES.some((e) => e.slug === etape.episodeSlug)),
+    destination.slug,
+  )
+  const filmSuivant = EPISODES.find((e) => e.slug === suivante?.episodeSlug)
+
   /** Passerelle vers le Shop : les pièces dont le thème rejoint celui de l'épisode. */
   const produitsLies = BIJOUX.filter(
     (bijou) =>
@@ -63,46 +73,39 @@ export default function DestinationPage() {
 
   return (
     <>
-      <Section
-        tone="dark"
-        padded={false}
-        container={false}
-        className="relative pt-32 pb-20 lg:pt-44 lg:pb-28"
+      <HerosFilm
+        image={episode.image}
+        numero={episode.numero}
+        surtitre={`${l({ fr: 'Étape', en: 'Stop' })} ${destination.nom}`}
+        titre={destination.nom}
       >
-        <FondFilm image={episode.image} numero={episode.numero} />
-        <Container className="relative space-y-6">
-          <Breadcrumb
-            titreFinal={destination.nom}
-            className="text-cream-100 [&_a]:text-cream-100/90 [&_a:hover]:text-cream-100 [&_span]:text-cream-100"
-          />
-          <Eyebrow num={episode.numero} tone="dark" className="text-cream-100/90">
-            {l({ fr: 'Étape', en: 'Stop' })} {destination.nom}
-          </Eyebrow>
-          <h1 className="font-display uppercase text-display-lg text-cream-100">
-            {destination.nom}
-          </h1>
-          <p className="max-w-2xl text-body-lg text-cream-100">
-            {langue === 'en' && episode.pitchEn ? episode.pitchEn : episode.pitch}
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Button to={`/xplore/${episode.slug}`} variant="primary">
-              {l({ fr: 'Voir le film', en: 'View the film' })}
+        <p className="max-w-2xl text-body-lg text-cream-100 lg:col-span-6">
+          {txt(episode, 'pitch', langue)}
+        </p>
+        <div className="flex flex-wrap gap-3 lg:col-span-5 lg:col-start-8 lg:justify-end">
+          <Button to={`/xplore/${episode.slug}`} variant="primary">
+            {l({ fr: 'Voir le film', en: 'View the film' })}
+          </Button>
+          {destination.guide && (
+            <Button href={destination.guide} external variant="ghost-light">
+              {l({ fr: 'Télécharger le guide', en: 'Download the guide' })}
             </Button>
-            {destination.guide && (
-              <Button href={destination.guide} external variant="ghost-light">
-                {l({ fr: 'Télécharger le guide', en: 'Download the guide' })}
-              </Button>
-            )}
-          </div>
-        </Container>
-      </Section>
+          )}
+        </div>
+      </HerosFilm>
+
+      <Territoire
+        surtitre={`Film ${episode.numero}`}
+        titre={txt(episode, 'titre', langue)}
+        etape={destination}
+      />
 
       {/* Section « Le lieu » (photos, histoire du lieu, personnages, carnet de route,
           bonnes adresses) : retirée tant qu'aucune n'a de contenu. Une liste de cadres
           « à fournir » était un texte d'atelier (audit V2-03, décision § 8.5). */}
 
       {produitsLies.length > 0 && (
-        <Section tone="light" className="bg-sand-150">
+        <Section tone="light">
           <Container className="space-y-10">
             <div className="space-y-2">
               <Eyebrow>{l({ fr: 'Passerelle', en: 'Related objects' })}</Eyebrow>
@@ -138,6 +141,15 @@ export default function DestinationPage() {
         </Section>
       )}
 
+      {suivante && filmSuivant ? (
+        <Suivant
+          to={`/destinations/${suivante.slug}`}
+          surtitre={l({ fr: 'Étape suivante', en: 'Next stop' })}
+          titre={suivante.nom}
+          image={filmSuivant.image}
+          numero={filmSuivant.numero}
+        />
+      ) : null}
     </>
   )
 }

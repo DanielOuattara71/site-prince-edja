@@ -106,4 +106,35 @@ describe('X’PLORE', () => {
       expect(html).not.toContain('overlay-cinema')
     }
   })
+
+  it('chaque fiche situe son étape et mène à la suivante, en boucle', async () => {
+    const film = await page('/xplore/film-3')
+    expect(film).toContain('aria-label="Lieu 3, en Côte d’Ivoire"')
+    expect(film).toContain('href="/xplore#carte"')
+    expect(film).toMatch(/href="\/xplore\/film-4"[^]*Film suivant/)
+    expect(await page('/xplore/film-7')).toMatch(/href="\/xplore\/film-1"[^]*Film suivant/)
+    expect(await page('/destinations/film-3')).toMatch(
+      /href="\/destinations\/film-4"[^]*Étape suivante/,
+    )
+  })
+
+  it('une étape sans film n’a pas de fiche : elle n’est jamais proposée comme suivante', async () => {
+    const orpheline = { ...etape(4), episodeId: null }
+    const donnees = { ...saison, destinations: [etape(3), orpheline, etape(5)] }
+    const html = await page('/destinations/film-3', donnees)
+    expect(html).toContain('href="/destinations/film-5"')
+    expect(html).not.toContain('href="/destinations/film-4"')
+  })
+
+  it('un film seul, sans étape sur la carte, garde une fiche complète', async () => {
+    const html = await page('/xplore/film-2', {
+      ...saison,
+      episodes: [episode(2)],
+      destinations: [],
+    })
+    expect(html).toContain('Lieu 2')
+    expect(html).not.toContain('Film suivant')
+    expect(html).not.toContain('role="img"')
+    expect(html).not.toContain('Voir la carte des étapes')
+  })
 })

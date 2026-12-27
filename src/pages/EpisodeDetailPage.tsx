@@ -2,16 +2,18 @@ import { useVerificationAbsence } from '@/api/rafraichissement'
 import { FicheSquelette } from '@/components/shop/EtatsBoutique'
 import { Link, useParams } from 'react-router'
 import { useSeo, useJsonLd } from '@/hooks/useSeo'
-import { DESTINATIONS, EPISODES } from '@/acces/projets'
+import { DESTINATIONS, EPISODES, EPISODES_XPLORE } from '@/acces/projets'
 import { libelleTag } from '@/acces/tags'
 import { useLangue } from '@/i18n/contexteLangue'
-import { compter } from '@/lib/compter'
-import { FondFilm } from '@/components/xplore/FondFilm'
+import { apres, parNumero } from '@/acces/ordre'
+import { txt } from '@/lib/texteLangue'
+import { HerosFilm } from '@/components/xplore/HerosFilm'
+import { Suivant } from '@/components/xplore/Suivant'
+import { Territoire } from '@/components/xplore/Territoire'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
-import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import { LazyImage } from '@/components/media/LazyImage'
 import { Reveal } from '@/components/motion/Reveal'
 
@@ -59,6 +61,8 @@ export default function EpisodeDetailPage() {
       : null,
   )
 
+  const suivant = apres(parNumero(EPISODES_XPLORE), episode?.slug)
+
   if (enVerification) return <FicheSquelette />
 
   if (!episode) {
@@ -78,35 +82,23 @@ export default function EpisodeDetailPage() {
 
   return (
     <>
-      <Section
-        tone="dark"
-        padded={false}
-        container={false}
-        className="relative pt-32 pb-20 lg:pt-44 lg:pb-28"
+      <HerosFilm
+        image={episode.image}
+        numero={episode.numero}
+        surtitre={`Film · ${episode.lieu}`}
+        titre={titre ?? episode.titre}
       >
-        <FondFilm image={episode.image} numero={episode.numero} />
-
-        <Container className="relative space-y-6">
-          <Breadcrumb
-            titreFinal={titre ?? episode.titre}
-            className="text-cream-100 [&_a]:text-cream-100/90 [&_a:hover]:text-cream-100 [&_span]:text-cream-100"
-          />
-          <Eyebrow num={episode.numero} tone="dark" className="text-cream-100/90">
-            Film · {episode.lieu}
-          </Eyebrow>
-          <h1 className="font-display uppercase text-display-lg text-cream-100">{titre}</h1>
-          <p className="max-w-2xl text-body-lg text-cream-100">{pitch}</p>
-          <p className="label-caps text-cream-100/90">
-            {[
-              l({ fr: 'Documentaire', en: 'Documentary' }),
-              episode.tags.annee,
-              libelleTag(episode.tags.pays?.[0]),
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-          </p>
-        </Container>
-      </Section>
+        <p className="max-w-2xl text-body-lg text-cream-100 lg:col-span-6">{pitch}</p>
+        <p className="label-caps text-cream-100/90 lg:col-span-4 lg:col-start-9 lg:text-right">
+          {[
+            l({ fr: 'Documentaire', en: 'Documentary' }),
+            episode.tags.annee,
+            libelleTag(episode.tags.pays?.[0]),
+          ]
+            .filter(Boolean)
+            .join(' · ')}
+        </p>
+      </HerosFilm>
 
       {/* Photos d'illustration (1.6.0 § 23.2) : la fiche ne s'affiche qu'avec des images. */}
       {episode.illustrations && episode.illustrations.length > 0 ? (
@@ -138,24 +130,15 @@ export default function EpisodeDetailPage() {
       ) : null}
 
       {/* Territoire : la carte dit où le film a été tourné. */}
-      <Section tone="light">
-        <Container className="space-y-8">
-          <div className="space-y-2">
-            <Eyebrow>{l({ fr: 'Territoire', en: 'Territory' })}</Eyebrow>
-            <h2 className="font-display uppercase text-display-lg">
-              {episode.lieu}
-              <span aria-hidden className="text-clay-500">
-                .
-              </span>
-            </h2>
-          </div>
-          <TerritoireEpisode />
-        </Container>
-      </Section>
+      <Territoire
+        surtitre={l({ fr: 'Territoire', en: 'Territory' })}
+        titre={episode.lieu}
+        etape={DESTINATIONS.find((etape) => etape.episodeSlug === episode.slug)}
+      />
 
       {/* Le guide reste le seul document téléchargeable existant. */}
       {episode.guide && (
-        <Section tone="light" className="bg-sand-150">
+        <Section tone="light">
           <Container>
             <Reveal>
               <div className="flex flex-col items-start justify-between gap-6 rounded-xl border border-sand-200 bg-sand-50 p-8 sm:flex-row sm:items-center">
@@ -174,11 +157,11 @@ export default function EpisodeDetailPage() {
         </Section>
       )}
 
-      <Section tone="light">
-        <Container className="space-y-8">
-          <div className="space-y-2">
+      <Section tone="light" container={false} className="marge-large">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-5">
+          <div className="space-y-2 lg:col-span-7">
             <Eyebrow>{l({ fr: 'Ce projet', en: 'This project' })}</Eyebrow>
-            <h2 className="font-display uppercase text-display-lg">
+            <h2 className="font-display uppercase text-balance text-display-lg">
               {l({
                 fr: 'Le voir, le programmer, le soutenir',
                 en: 'Watch it, schedule it, support it',
@@ -189,7 +172,7 @@ export default function EpisodeDetailPage() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 lg:col-span-4 lg:col-start-9">
             <Button to="/contact" variant="primary">
               {l({ fr: 'Programmer le film', en: 'Schedule the film' })}
             </Button>
@@ -207,8 +190,18 @@ export default function EpisodeDetailPage() {
               {l({ fr: 'Être informé', en: 'Stay informed' })}
             </Button>
           </div>
-        </Container>
+        </div>
       </Section>
+
+      {suivant ? (
+        <Suivant
+          to={`/xplore/${suivant.slug}`}
+          surtitre={l({ fr: 'Film suivant', en: 'Next film' })}
+          titre={txt(suivant, 'titre', langue)}
+          image={suivant.image}
+          numero={suivant.numero}
+        />
+      ) : null}
 
       {episode.guide && (
         <p className="sr-only">
@@ -216,28 +209,5 @@ export default function EpisodeDetailPage() {
         </p>
       )}
     </>
-  )
-}
-
-/** Carte miniature du lieu de l'épisode. La carte complète est sur la page X'PLORE. */
-function TerritoireEpisode() {
-  const { l } = useLangue()
-  const etapes = DESTINATIONS.length
-
-  return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-center">
-      <p className="max-w-2xl text-body-lg text-ink-700">
-        {l({
-          fr: `La carte interactive de Côte d’Ivoire regroupe les ${compter(etapes, 'fr', 'étapes', 'étapes')} de la saison.`,
-          en: `The interactive map of Côte d'Ivoire gathers the ${compter(etapes, 'en', 'stops', 'stops')} of the season.`,
-        })}
-      </p>
-      <Link
-        to="/xplore"
-        className="group inline-flex min-h-11 items-center gap-2 text-button font-semibold text-clay-600"
-      >
-        {l({ fr: 'Voir la carte des étapes', en: 'View the map of stops' })}
-      </Link>
-    </div>
   )
 }
