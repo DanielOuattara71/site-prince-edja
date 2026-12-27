@@ -198,7 +198,7 @@ export default function ShopPage() {
             className="flex snap-x snap-mandatory gap-[3px] overflow-x-auto scroll-pl-4 px-4 [scrollbar-width:none] pb-1 sm:scroll-pl-6 sm:px-6 sm:pb-2 [&::-webkit-scrollbar]:hidden"
             aria-label={l({ fr: 'Sélection de pièces Edja Shop', en: 'Edja Shop selection' })}
           >
-            {catalogueLive.etat === 'chargement' && catalogueLive.source === 'build' ? (
+            {selection.length === 0 && catalogueLive.etat === 'chargement' ? (
               <CatalogueSquelette />
             ) : selection.map((bijou) => (
               <Reveal key={bijou.slug} className="w-[calc(50vw-1px)] shrink-0 snap-start md:w-[30vw] xl:w-[calc(25vw-2px)]">

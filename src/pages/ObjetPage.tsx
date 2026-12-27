@@ -51,12 +51,21 @@ export default function ObjetPage() {
   const diminuer = () => setQuantite((actuelle) => Math.max(1, actuelle - 1))
   const augmenter = () => setQuantite((actuelle) => Math.min(9, actuelle + 1))
 
+  // Une pièce connue du build s'affiche sans attendre l'API, qui peut mettre plusieurs dizaines
+  // de secondes à se réveiller ; seule une pièce créée depuis le build patiente (P1).
+  const enAttente = !objet && catalogueLive.etat === 'chargement' && catalogueLive.source === 'build'
+
   useSeo({
-    title: objet ? `${nomBijou(objet, langue)} · Edja Shop` : 'Objet introuvable · Edja Shop',
+    title: objet
+      ? `${nomBijou(objet, langue)} · Edja Shop`
+      : enAttente
+        ? 'Edja Shop'
+        : 'Objet introuvable · Edja Shop',
     description: objet ? descriptionObjet(objet) : undefined,
+    indexable: Boolean(objet),
   })
 
-  if (catalogueLive.etat === 'chargement' && catalogueLive.source === 'build') {
+  if (enAttente) {
     return (
       <Section tone="light" padded={false}>
         <Container>

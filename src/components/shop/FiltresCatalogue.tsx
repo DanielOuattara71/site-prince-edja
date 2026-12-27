@@ -276,7 +276,8 @@ export function FiltresCatalogue() {
           {annonce}
         </p>
 
-        {catalogueLive.etat === 'chargement' && catalogueLive.source === 'build' ? (
+        {catalogueLive.etat === 'chargement' &&
+        catalogueLive.PIECES.length + catalogueLive.LIVRES.length === 0 ? (
           <CatalogueSquelette />
         ) : resultat.total === 0 ? (
           <div role="status" className="space-y-4 py-10">

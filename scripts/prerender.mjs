@@ -86,6 +86,11 @@ for (const route of routes) {
   // les hisse dans `<head>` côté client — la différence vaudrait un #418 à chaque chargement.
   // On les retire ici ; le client les ré-émet lui-même.
   const html = page.html.replace(/<link rel="preload"[^>]*\/?>/g, '')
+  // Sans titre principal, la page est restée sur son squelette d'attente : vide pour un moteur
+  // de recherche (P1). La construction s'arrête plutôt que de la publier.
+  if (!/<h1[\s>]/.test(html)) {
+    throw new Error(`[prérendu] ${route} : page sans <h1>, probablement restée en chargement.`)
+  }
   let head = rendreHead(template, page)
   head = head.replace('<div id="root"></div>', `<div id="root">${html}</div>`)
   if (route === '/') {
