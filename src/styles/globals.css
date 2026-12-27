@@ -404,6 +404,14 @@
   line-height: 1.16;
   text-wrap: balance;
 }
+.titre-ajuste--geant > * {
+  font-size: min(var(--text-display-xl), calc(100cqw / var(--largeur) * 0.98));
+}
+
+/* Titre qui porte un « Ç » : la cédille descend de 0,28 em et touchait la ligne du dessous. */
+.titre-cedille {
+  line-height: 1.28;
+}
 
 /* Taste & Travel : l'écran de cinéma s'ouvre au défilement (`EcranCinema`). `--ouverture` va de 0
    (format 2,39:1) à 1 (toute la fenêtre). */
