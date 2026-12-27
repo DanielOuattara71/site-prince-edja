@@ -54,11 +54,12 @@ export function FournisseurPanier({ children }: { children: React.ReactNode }) {
           ]
         })
       },
-      retirer: (slug) => setLignes((actuelles) => actuelles.filter((l) => l.slug !== slug)),
-      changerQuantite: (slug, quantite) =>
+      retirer: (varianteId) =>
+        setLignes((actuelles) => actuelles.filter((l) => l.varianteId !== varianteId)),
+      changerQuantite: (varianteId, quantite) =>
         setLignes((actuelles) =>
           actuelles.map((l) =>
-            l.slug === slug ? { ...l, quantite: Math.min(99, Math.max(1, quantite)) } : l,
+            l.varianteId === varianteId ? { ...l, quantite: Math.min(99, Math.max(1, quantite)) } : l,
           ),
         ),
       vider: () => setLignes([]),

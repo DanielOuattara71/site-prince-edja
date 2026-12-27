@@ -121,7 +121,7 @@ export default function CommandePage() {
                         type="button"
                         aria-label="Diminuer la quantité"
                         disabled={ligne.quantite <= 1}
-                        onClick={() => changerQuantite(ligne.slug, ligne.quantite - 1)}
+                        onClick={() => changerQuantite(ligne.varianteId, ligne.quantite - 1)}
                         className="inline-flex min-h-11 items-center px-2 disabled:opacity-40"
                       >
                         <Minus aria-hidden className="size-4" />
@@ -130,7 +130,7 @@ export default function CommandePage() {
                       <button
                         type="button"
                         aria-label="Augmenter la quantité"
-                        onClick={() => changerQuantite(ligne.slug, ligne.quantite + 1)}
+                        onClick={() => changerQuantite(ligne.varianteId, ligne.quantite + 1)}
                         className="inline-flex min-h-11 items-center px-2"
                       >
                         <Plus aria-hidden className="size-4" />
@@ -139,7 +139,7 @@ export default function CommandePage() {
                     <button
                       type="button"
                       aria-label={`Retirer ${ligne.nom}`}
-                      onClick={() => retirer(ligne.slug)}
+                      onClick={() => retirer(ligne.varianteId)}
                       className="inline-flex min-h-11 items-center text-clay-700"
                     >
                       <Trash2 aria-hidden className="size-4" />

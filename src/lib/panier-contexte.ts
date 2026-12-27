@@ -26,8 +26,9 @@ export interface ContextePanier {
   nombre: number
   totalIndicatif: number
   ajouter: (bijou: Bijou, quantite: number, varianteId?: string) => void
-  retirer: (slug: string) => void
-  changerQuantite: (slug: string, quantite: number) => void
+  /** Une ligne est identifiée par sa variante : deux tailles d'une pièce sont deux lignes. */
+  retirer: (varianteId: string) => void
+  changerQuantite: (varianteId: string, quantite: number) => void
   vider: () => void
 }
 
