@@ -7,7 +7,7 @@ import {
   Route,
   Routes,
   useLocation,
-  Outlet,
+  useOutlet,
 } from 'react-router'
 import {AnimatePresence, motion} from 'motion/react'
 import { DUR, EASE_EXPO, EASE_QUART } from '@/lib/motion'
@@ -46,7 +46,10 @@ const CommandePage = lazy(() => import('@/pages/CommandePage'))
 const SuiviCommandePage = lazy(() => import('@/pages/SuiviCommandePage'))
 const ProjetPage = lazy(() => import('@/pages/ProjetPage'))
 
-function AnimatedOutlet() {
+export function AnimatedOutlet() {
+  // La page figée dans son élément : avec `{page}`, la sortante affichait déjà la suivante,
+  // montée deux fois, et une saisie rapide était perdue au second montage.
+  const page = useOutlet()
   const location = useLocation()
   const reducedMotion = useReducedMotion()
   useCompteurVue()
@@ -75,7 +78,7 @@ function AnimatedOutlet() {
           ease: EASE_EXPO,
         }}
       >
-        <Outlet />
+        {page}
       </motion.main>
     </AnimatePresence>
   )
