@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
-import { FOOTER_NAV, SITE } from '@/acces/site'
+import { FOOTER_NAV, PAGES_LEGALES, SITE } from '@/acces/site'
 import { useLocalTime } from '@/hooks/useLocalTime'
 import { Container } from '@/components/layout/Container'
 import { Button } from '@/components/ui/Button'
@@ -16,6 +16,11 @@ export function Footer() {
     return () => cancelAnimationFrame(premiere)
   }, [])
   const { l } = useLangue()
+  // Une page légale pas encore écrite n'est pas proposée ; elle revient d'elle-même dès que son
+  // texte est publié dans l'admin. Les mentions légales, obligatoires, restent toujours accessibles.
+  const nonEcrites = new Set<string>(
+    PAGES_LEGALES.filter((p) => !p.corps && p.chemin !== '/mentions-legales').map((p) => p.chemin),
+  )
 
   return (
     <>
@@ -43,7 +48,7 @@ export function Footer() {
               <nav key={bloc.titre.fr} aria-label={l(bloc.titre)} className="space-y-3">
                 <p className="label-caps text-cream-100/60">{l(bloc.titre)}</p>
                 <ul className="space-y-2">
-                  {bloc.liens.map((lien) => (
+                  {bloc.liens.filter((lien) => !nonEcrites.has(lien.to)).map((lien) => (
                     <li key={`${bloc.titre.fr}-${lien.to}`}>
                       <Link
                         to={lien.to}

@@ -187,6 +187,37 @@ describe('menu, pied de page et textes de l’admin', () => {
     expect(html).toContain('Bouton exemple')
     expect(html).not.toContain('>Lien mort')
   })
+
+  it('une page légale pas encore écrite reste polie, et quitte le pied de page', async () => {
+    // Ancien texte resté dans la base : il annonçait aux visiteurs un travail interne.
+    const textes = { 'legal.aFournir': { fr: 'Contenu à fournir' } }
+    api.fr = instantane({ textes })
+    // Ce que voit le visiteur : la page sans les données brutes qui la suivent.
+    const affiche = async () =>
+      (await lire(serveur(), '/cgv')).html.split('id="donnees-du-site"')[0] ?? ''
+    const vide = await affiche()
+    expect(vide).toContain('Page en préparation')
+    expect(vide.includes('Contenu à fournir')).toBe(false)
+    expect(vide).toContain('noindex')
+    expect(vide).toContain('href="/mentions-legales"')
+    expect(vide.includes('href="/cgv"')).toBe(false)
+
+    api.fr = instantane({
+      textes,
+      'pages-legales': [
+        {
+          id: 'l1',
+          cle: 'cgv',
+          traduction: { titre: 'CGV', resume: '', corps: article('x').traduction.corps },
+        },
+      ],
+    })
+    partage.clear() // nouvelle publication : la mémoire commune est vidée
+    const ecrite = await affiche()
+    expect(ecrite).toContain('Corps de x')
+    expect(ecrite.includes('Page en préparation')).toBe(false)
+    expect(ecrite).toContain('href="/cgv"')
+  })
 })
 
 describe('publication', () => {

@@ -155,9 +155,9 @@ export const DICTIONNAIRE = {
       'Votre messagerie s’ouvre avec le message prêt à partir. Rien ne s’est ouvert ? Écrivez à',
 
 
-    'legal.aFournir': 'En cours de rédaction',
-    'legal.aFournirTexte':
-      "Le texte de cette page est en cours de rédaction et sera publié après validation. Il couvrira les points ci-dessous. D'ici là, la maison répond à toute question.",
+    'legal.enPreparation': 'Page en préparation',
+    'legal.enPreparationTexte':
+      'Ce texte sera publié ici dès sa validation. Une question sur le site, une commande ou vos données ? Écrivez-nous, nous vous répondons :',
     'legal.contactLien': 'Contacter la maison',
 
     'p404.titre': 'Cette page a pris la mer',
@@ -309,9 +309,9 @@ export const DICTIONNAIRE = {
       'Your mail app opens with the message ready to send. Nothing opened? Write to',
 
 
-    'legal.aFournir': 'Being drafted',
-    'legal.aFournirTexte':
-      'The text of this page is being drafted and will be published once approved. It will cover the points below. In the meantime, the house answers any question.',
+    'legal.enPreparation': 'Page in preparation',
+    'legal.enPreparationTexte':
+      'This text will be published here once approved. A question about the site, an order or your data? Write to us and we will reply:',
     'legal.contactLien': 'Contact the house',
 
     'p404.titre': 'This page has gone to sea',

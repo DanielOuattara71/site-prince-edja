@@ -7,7 +7,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import { CorpsRiche } from '@/lib/corpsRiche'
-import { PAGES_LEGALES } from '@/acces/site'
+import { PAGES_LEGALES, SITE } from '@/acces/site'
 
 export default function LegalPage() {
   const { t, l } = useLangue()
@@ -52,16 +52,16 @@ export default function LegalPage() {
           </article>
         ) : (
           <div className="space-y-3 rounded-xl border border-sand-200 bg-sand-100 p-6 lg:p-8">
-            <p className="label-caps text-clay-600">{t('legal.aFournir')}</p>
-            <p className="text-body text-ink-700">{t('legal.aFournirTexte')}</p>
-            <ul className="space-y-2 pt-2">
-              {page.sections.map((section) => (
-                <li key={section} className="flex items-baseline gap-3 text-body text-ink-500">
-                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-gold-400" />
-                  {section}
-                </li>
-              ))}
-            </ul>
+            <p className="label-caps text-clay-600">{t('legal.enPreparation')}</p>
+            <p className="text-body text-ink-700">
+              {t('legal.enPreparationTexte')}{' '}
+              <a
+                href={`mailto:${SITE.email}`}
+                className="font-semibold text-clay-600 underline underline-offset-4"
+              >
+                {SITE.email}
+              </a>
+            </p>
           </div>
         )}
 
