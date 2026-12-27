@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
 import { LazyImage } from '@/components/media/LazyImage'
 import { AfricanPattern } from '@/components/motifs/AfricanPattern'
-import { img } from '@/lib/images'
+import { img, srcsetContenu } from '@/lib/images'
 
 /**
  * Citation encadrée, avec visuel carré.
@@ -61,7 +61,11 @@ export function CitationEncadree() {
           <div className="overflow-hidden rounded-xl bg-sand-200">
             <LazyImage
               src={img(`images/a-propos/portrait-edja.jpg`)}
-              alt={l({ fr: 'Prince Edja, lunettes et bijoux or', en: 'Prince Edja, glasses and gold jewellery' })}
+              srcSet={srcsetContenu(img(`images/a-propos/portrait-edja.jpg`))}
+              alt={l({
+                fr: 'Prince Edja, lunettes et bijoux or',
+                en: 'Prince Edja, glasses and gold jewellery',
+              })}
               ratio="1/1"
             />
           </div>
@@ -84,6 +88,7 @@ export function BandeParallaxe() {
     <div className="relative h-[26svh] overflow-hidden">
       <ParallaxImage
         src={img(`images/a-propos/portrait-edja.jpg`)}
+        srcSet={srcsetContenu(img(`images/a-propos/portrait-edja.jpg`))}
         alt=""
         priority={false}
         range={6}
@@ -123,7 +128,9 @@ export function BlocSuivant() {
 
         <Container className="relative flex h-full flex-col justify-end pb-10 lg:pb-14">
           <div className="space-y-4">
-            <p className="label-caps text-gold-400">{l({ fr: 'Suivant · La série', en: 'Next · The series' })}</p>
+            <p className="label-caps text-gold-400">
+              {l({ fr: 'Suivant · La série', en: 'Next · The series' })}
+            </p>
             <h2 className="max-w-2xl font-display uppercase text-display-lg">
               X'PLORE
               <span aria-hidden className="text-clay-500">
@@ -131,7 +138,10 @@ export function BlocSuivant() {
               </span>
             </h2>
             <p className="max-w-xl text-body-lg text-cream-100/75">
-              {l({ fr: "Six routes, six histoires, une Côte d'Ivoire filmée à hauteur d'homme. Les objets d’Edja Shop viennent de ces mêmes territoires.", en: 'Six roads, six stories, a Côte d’Ivoire filmed at eye level. The pieces in Edja Shop come from these same lands.' })}
+              {l({
+                fr: "Six routes, six histoires, une Côte d'Ivoire filmée à hauteur d'homme. Les objets d’Edja Shop viennent de ces mêmes territoires.",
+                en: 'Six roads, six stories, a Côte d’Ivoire filmed at eye level. The pieces in Edja Shop come from these same lands.',
+              })}
             </p>
             <div className="pt-2">
               {/* `to` et pas `href` : un lien interne rechargé ferait repartir la SPA

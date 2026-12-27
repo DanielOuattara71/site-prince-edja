@@ -6,7 +6,7 @@
  */
 import { lireFamille, SOURCE_API, surDonnees } from './source'
 import type { ImagePublique } from './adaptateurs'
-import { srcSetDe } from '@/lib/images'
+import { srcsetContenu, srcSetDe } from '@/lib/images'
 
 export interface PhotoFixe {
   cle: string
@@ -27,6 +27,6 @@ export const photoFixe = (cle: string): ImagePublique | null => PHOTOS.get(cle)?
 /** Résolution complète d'un emplacement, avec repli sur un chemin du dépôt. */
 export function photoOuRepli(cle: string, repli: string): { src: string; srcSet?: string } {
   const image = photoFixe(cle)
-  if (!image) return { src: repli }
+  if (!image) return { src: repli, srcSet: srcsetContenu(repli) }
   return { src: image.url, srcSet: srcSetDe(image.url) }
 }

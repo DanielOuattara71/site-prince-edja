@@ -22,3 +22,17 @@ describe('srcsetContenu', () => {
     expect(srcsetContenu('/images/logo.png')).toBeUndefined()
   })
 })
+
+it('chaque photo de repli a sa version 640 px : sinon le téléphone demande un fichier absent', () => {
+  const pages = import.meta.glob(['/src/pages/*.tsx', '/src/components/**/*.tsx'], {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  }) as Record<string, string>
+  const petites = Object.keys(import.meta.glob('/public/images/**/*-640.jpg'))
+  const replis = Object.values(pages).flatMap((code) =>
+    [...code.matchAll(/photoOuRepli\([^`]*`(images\/[^`]+)\.jpg`/g)].map((m) => m[1]),
+  )
+  expect(replis.length).toBeGreaterThan(2)
+  expect(replis.filter((r) => !petites.includes(`/public/${r}-640.jpg`))).toEqual([])
+})

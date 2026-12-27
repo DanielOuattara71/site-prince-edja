@@ -15,23 +15,7 @@ import { img, srcSetDe } from '@/lib/images'
 
 import { SITE } from '@/acces/site'
 
-/**
- * Sources alternatives d'une image de contenu.
- *
- * Les visuels statiques du dépôt font jusqu'à 554 Ko : les servir tels quels à un téléphone de
- * 390 px est un gaspillage de plusieurs centaines de kilooctets. Chacun possède une déclinaison
- * à 640 px (`<nom>-640.jpg`, générée par `npm run images`), et ce helper construit le `srcset` à
- * partir du chemin — il n'y a donc rien à dupliquer dans les données.
- *
- * Les médias servis par l'API sont des URL absolues : en leur appliquant `-640.jpg`, on
- * fabriquerait une URL inexistante (404, image vide). Ceux de Cloudinary passent par
- * `srcSetDe` ; pour les autres, le navigateur utilise l'image source.
- */
-export const srcsetContenu = (src: string): string | undefined => {
-  if (/^https?:\/\//.test(src)) return srcSetDe(src)
-  if (!src.endsWith('.jpg')) return undefined
-  return `${src.replace(/\.jpg$/, '-640.jpg')} 640w, ${src} 1600w`
-}
+export { srcsetContenu } from '@/lib/images'
 
 /** `sizes` d'une carte de contenu : pleine largeur sur mobile, colonne de grille au-delà. */
 export const SIZES_CARTE = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 352px'
@@ -40,12 +24,10 @@ export const SIZES_CARTE = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 3
 export const SIZES_LARGE = '(max-width: 1024px) 100vw, 1024px'
 
 /** Visuel de la pièce, sur fond neutre. */
-export const visuelPiece = (slug: string): string =>
-  img(`images/boutique/${slug}.jpg`)
+export const visuelPiece = (slug: string): string => img(`images/boutique/${slug}.jpg`)
 
 /** Emplacement réservé à la photographie de porté. */
-export const visuelPorte = (slug: string): string =>
-  img(`images/boutique/portes/${slug}.jpg`)
+export const visuelPorte = (slug: string): string => img(`images/boutique/portes/${slug}.jpg`)
 
 /**
  * Visuel de test unique des cartes produit.

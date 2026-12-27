@@ -15,8 +15,9 @@ export function Marquee({ children, duration = 36, reverse = false, className }:
 
   if (reducedMotion) {
     return (
-      <div className={cn('overflow-x-auto', className)}>
-        <div className="flex w-max items-center">{children}</div>
+      // Sans défilement, tout passe à la ligne : rien n'est caché, rien à faire glisser.
+      <div className={className}>
+        <div className="flex flex-wrap items-center gap-y-4">{children}</div>
       </div>
     )
   }

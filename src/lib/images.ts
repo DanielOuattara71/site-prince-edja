@@ -71,9 +71,7 @@ export function srcSetDe(url: string): string | undefined {
     const attente = parties.reste.startsWith('so_0/')
     const id = attente ? parties.reste.slice('so_0/'.length) : parties.reste
     const options = attente ? 'so_0,q_auto' : 'f_auto,q_auto'
-    return LARGEURS.map(
-      (l) => `${parties.debut}${options},c_limit,w_${l}/${id} ${l}w`,
-    ).join(', ')
+    return LARGEURS.map((l) => `${parties.debut}${options},c_limit,w_${l}/${id} ${l}w`).join(', ')
   }
   const declinaisons = medias.get(url)?.declinaisons ?? []
   return declinaisons.map((d) => `${d.url} ${d.largeur}w`).join(', ') || undefined
@@ -93,4 +91,22 @@ export function videoDe(url: string, largeurEcran: number): string | null {
   if (!parties) return video
   const largeur = largeurEcran < 768 ? 720 : 1600
   return `${parties.debut}f_auto:video,q_auto,ac_none,du_20,c_limit,w_${largeur}/${parties.reste}`
+}
+
+/**
+ * Sources alternatives d'une image de contenu.
+ *
+ * Les visuels statiques du dépôt font jusqu'à 554 Ko : les servir tels quels à un téléphone de
+ * 390 px est un gaspillage de plusieurs centaines de kilooctets. Chacun possède une déclinaison
+ * à 640 px (`<nom>-640.jpg`, générée par `npm run images`), et ce helper construit le `srcset` à
+ * partir du chemin — il n'y a donc rien à dupliquer dans les données.
+ *
+ * Les médias servis par l'API sont des URL absolues : en leur appliquant `-640.jpg`, on
+ * fabriquerait une URL inexistante (404, image vide). Ceux de Cloudinary passent par
+ * `srcSetDe` ; pour les autres, le navigateur utilise l'image source.
+ */
+export const srcsetContenu = (src: string): string | undefined => {
+  if (/^https?:\/\//.test(src)) return srcSetDe(src)
+  if (!src.endsWith('.jpg')) return undefined
+  return `${src.replace(/\.jpg$/, '-640.jpg')} 640w, ${src} 1600w`
 }
