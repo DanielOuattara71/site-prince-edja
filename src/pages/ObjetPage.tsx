@@ -167,7 +167,7 @@ export default function ObjetPage() {
                   Edja Shop · {cultureBijou(objet, langue)}
                 </Eyebrow>
 
-                <h1 className="mb-5 font-display uppercase text-display-lg leading-[0.92] text-ink-900">
+                <h1 className="mt-4 mb-5 font-display uppercase text-display-lg leading-[0.92] text-ink-900">
                   {nomBijou(objet, langue)}
                   <span aria-hidden className="text-clay-500">
                     .

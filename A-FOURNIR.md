@@ -4,6 +4,40 @@
 > renvoyer le fichier. Tout ce qui n'est pas fourni reste affiché comme « À fournir »
 > sur le site : aucune valeur ne sera inventée à votre place.
 
+
+---
+
+## 0. Priorités avant l'ouverture (état vérifié en ligne le 27/12/2026)
+
+### Bloquant pour ouvrir avec les demandes de devis
+| À fournir | Pourquoi | État |
+|---|---|---|
+| **Mentions légales** : raison sociale, statut, adresse, responsable de publication | Obligation légale | Page « en cours de rédaction » |
+| **Politique de confidentialité** validée | Les formulaires enregistrent noms et e-mails | Page « en cours de rédaction » |
+| **Photos réelles des 10 pièces** (voir ci-dessous) | Aucune vraie photo de pièce n'existe | « Photo à venir » affiché |
+| **Adresse e-mail de la maison** à confirmer | `contact@ohenetour.com` est affichée partout | À confirmer |
+| **Nom de domaine** | L'adresse actuelle est une adresse d'essai | À choisir |
+
+### Bloquant pour ouvrir la vente (lot 2)
+- Prix confirmés (0 sur 10), stocks, matières, tailles et poids par pièce (section 6).
+- CGV, retours, livraison : zones, délais, frais. Compte Wave Business.
+
+### Photos provisoires
+| Emplacement | Ce qui est en place | À fournir |
+|---|---|---|
+| Kôwê, Okoro, Agadez, Baoulé, Déanglé, Nka, Baobabé, Oba, Mambo, Akuaba | Photo **Unsplash** dans l'admin, masquée par le site | 1 photo de face minimum, 5 à 8 idéalement |
+| Galerie d'accueil, tuile « Edja Shop » | Photo **Unsplash** dans l'admin, remplacée par un portrait | 1 photo de la collection |
+| Lookbook de la boutique (4 images) | Images du journal | Photos de la collection portée |
+| Bandeau de la boutique | Même image que l'accueil | 1 photo large de la collection |
+
+Envoyer chaque photo dans l'admin sur la fiche de la pièce : elle remplace « Photo à venir »
+d'elle-même. Ajouter une description courte : les 10 pièces et les 7 articles n'en ont aucune.
+
+### Autres manques constatés
+- Les 7 articles du journal sont publiés **sans texte**, avec seulement titre et résumé.
+- Chiffres clés, partenaires et biographie : vides en ligne (sections 1, 3 et 4).
+- Aucun livre dans la boutique.
+
 ---
 
 ## 1. Chiffres clés (bloc « Preuves », accueil)

@@ -7,6 +7,11 @@
 >
 > **Règle d'or** : aucun secret dans le dépôt. Les secrets ne vivent que dans l'hébergeur / la CI.
 
+
+> **Mise à jour du 27/12/2026.** Vercel est le seul hébergement public ; l'option GitHub Pages et
+> `PUBLIC_SITE_ORIGIN` ci-dessous sont périmées. Le domaine se change dans `site.config.json`
+> (voir `README.md`).
+
 ---
 
 ## 0. État actuel — ce qui est réellement en ligne
@@ -199,7 +204,7 @@ cd test
 npm run typecheck && npm run lint && npm run test
 PUBLIC_API_URL=https://<api> npm run charger
 PUBLIC_DATA_SOURCE=api npm run build
-node scripts/servir-dist.mjs        # aperçu fidèle (pas `vite preview`)
+node scripts/servir-vercel.mjs        # aperçu fidèle (pas `vite preview`)
 ```
 
 `src/data/generated/` est **gitignoré** : la CI/Vercel doit toujours exécuter `npm run charger`
@@ -298,7 +303,7 @@ cd test && npm run typecheck && npm run lint && npm run test && npm run build
 # Mode API local
 PUBLIC_API_URL=http://127.0.0.1:3000 npm run charger
 PUBLIC_DATA_SOURCE=api npm run build
-node scripts/servir-dist.mjs
+node scripts/servir-vercel.mjs
 
 # Contrôles admin
 cd test/admin && npm run typecheck && npm run lint && npm run test && npm run build

@@ -17,14 +17,14 @@ npm run charger      # PUBLIC_API_URL=… → écrit src/data/generated/*.json (
 ```
 Ordre de vérification : `npm run typecheck && npm run lint && npm run test && npm run build`.
 Construction en mode API : `PUBLIC_API_URL=… npm run charger` puis `PUBLIC_DATA_SOURCE=api npm run build`.
-Aperçu local fidèle à l'hébergement GitHub Pages : `node scripts/servir-dist.mjs` (pas `vite preview`, dont la coquille SPA sert l'accueil partout — utile en dev, faux pour une vérification).
+Aperçu local fidèle à Vercel (redirections, réécritures, vraie 404) : `node scripts/servir-vercel.mjs` (pas `vite preview`, dont la coquille SPA sert l'accueil partout).
 Aucun test, aucun pre-commit hook.
 
 ## CI & branches
-- **Un seul workflow**, `.github/workflows/deploy.yml` : push sur **`recent`** uniquement (+ `workflow_dispatch`) → **GitHub Pages**. Il n'enchaîne que `npm install` puis `npm run build` : ni `lint`, ni `typecheck`, ni contrôle de sitemap. Un `oxlint` qui gémit ne casse rien.
+- **Un seul workflow**, `.github/workflows/deploy.yml` : push sur **`recent`** uniquement (+ `workflow_dispatch`) → lint, types, tests, puis **Vercel, seul hébergement public**. GitHub Pages n'est plus déployé.
 - `recent` et `new` pointent aujourd'hui au même commit (`aa1cb2c`), 1 devant `origin/recent`. **Un push sur `new` ne déploie rien.** Vérifier `git rev-list --left-right --count origin/recent...HEAD` avant de conclure qu'une poussée déploie.
-- ⚠️ `README.md` annonce un déploiement Vercel ; la source exécutable est la CI → GitHub Pages.
-- ⚠️ `public/sitemap.xml` et `public/robots.txt` pointent vers `https://prince-edja.vercel.app`, **sans** le préfixe de base `/site-prince-edja/`. Ils sont donc faux au regard du déploiement réel, et aucun script ni étape CI ne le signale. `npm run seo` / `seo:check` **n'existent pas sur cette branche** (ils viennent de `aa1cb2c`). À trancher : domaine de production, puis sitemap cohérent.
+- **Domaine et chemin de base : `site.config.json`, seul endroit à modifier** (lu par `vite.config.ts`, `src/lib/origine.ts`, `scripts/prerender.mjs`). `sitemap.xml` et `robots.txt` sont écrits au build, ne pas les recréer dans `public/`.
+- `vercel.json` : une adresse inconnue répond **404**. Toute nouvelle route sans HTML prérendu doit y recevoir une réécriture vers `/coquille.html` (`scripts/servir-vercel.test.ts`).
 
 ## TypeScript
 - `tsconfig.json` est référence seule → `tsconfig.app.json` (`src/`) + `tsconfig.node.json` (`vite.config.ts`).
@@ -33,7 +33,7 @@ Aucun test, aucun pre-commit hook.
 - ⚠️ `npx tsc --noEmit` ne vérifie **rien** ici : `tsconfig.json` est en `files: []` (mode project references). Utiliser `npm run typecheck`.
 
 ## Architecture
-- Entrée : `src/main.tsx` → `src/App.tsx`. `BrowserRouter basename="/site-prince-edja"`. Home eager, tout le reste `lazy()`.
+- Entrée : `src/main.tsx` → `src/App.tsx`. `BrowserRouter basename={import.meta.env.BASE_URL}`. Home eager, tout le reste `lazy()`.
 - **Routes publiques** (`src/App.tsx:105-198`) : `/`, `/a-propos`, `/a-propos/influence`, `/histoires`, `/xplore`, `/xplore/:slug`, `/taste-and-travel`, `/boutique`, `/boutique/:objet`, `/journal`, `/journal/:slug`, `/presse`, `/contact`, `/travailler-ensemble`, 5 pages légales, `*`. Les routes `/admin` sont hors `SiteLayout`.
 - **La navigation a une source unique** : `src/data/navigation.ts`. Header, overlay, footer, recherche et fil d'Ariane lisent tous ce fichier. Ajouter une entrée la fait apparaître partout. Ne jamais écrire un lien de nav en dur dans un composant.
 - **i18n** : `src/i18n/contexteLangue.ts` (contexte + `useLangue`), `src/i18n/FournisseurLangue.tsx` (provider), `src/i18n/dictionnaire.ts` (FR/EN, chrome uniquement). Les libellés bilingues sont des objets `{ fr, en }` résolus par `l()`. **Le contenu éditorial n'est pas traduit** — pas de pendant anglais à ce jour. Séparer le contexte du fournisseur : export autre chose qu'un composant dans un `.tsx` déclenche `react/only-export-components` et casse le fast refresh.
@@ -43,7 +43,7 @@ Aucun test, aucun pre-commit hook.
 - **Thème de la barre** : `Section tone="dark"` pose `data-theme-bare` ; `useThemeBare` (`src/hooks/useThemeBare.ts`) observe ce qui passe sous l'en-tête. `isDarkTop` ne sert plus que d'amorce à la première frame. Un nouvel héros sombre se déclare donc tout seul — ne jamais revenir à une liste de routes tenue à la main.
 - **Curseur Gye Nyame opt-in** : l'effet (et `cursor: none`) ne se lève que dans une zone `data-curseur` (galeries, lookbook, lightbox). Pas de `data-curseur` ailleurs : le curseur natif doit rester seul.
 - ⚠️ `cn()` étend `tailwind-merge` pour que les huit tokens de taille (`text-caption`, `text-heading-sm`…) restent du `font-size`. Sans cette extension, une taille écrasait la `text-{couleur}` présente dans le même `cn()`, et le héritage de couleur rendait le texte invisible.
-- Un fichier de `public/` s'écrit **toujours** `` `${import.meta.env.BASE_URL}chemin` `` : `base: '/site-prince-edja/'`. Aucun `/images/` en dur dans `src/`. Dans `index.html`, Vite préfixe seul — ne pas toucher.
+- Un fichier de `public/` s'écrit **toujours** `` `${import.meta.env.BASE_URL}chemin` `` : la base vient de `site.config.json`. Aucun `/images/` en dur dans `src/`. Dans `index.html`, Vite préfixe seul — ne pas toucher.
 - **Échelle z-index** (pas de valeurs à côté) : `0` filigranes · `10` pastilles sur image · `20` contrôles d'un module · `30` aperçu flottant · `40` overlay de navigation · `50` barre fixe · `60` bouton flottant de demande · `70` recherche et loader · `80` modales (lightbox, panneau de demande, lien d'évitement) · `9999` curseur. Deux surfaces au même niveau étaient départagées par l'ordre du DOM : c'est ce que cette échelle remplace.
 
 ## Contenu (data-driven)
@@ -95,6 +95,7 @@ Aucun test, aucun pre-commit hook.
 - **Source et adaptateurs (S2, première moitié, 08/11/2026)** : `src/acces/source.ts` choisit la source selon `PUBLIC_DATA_SOURCE=api` — les JSON de `src/data/generated/` écrits par `npm run charger` (validés Zod à l'écriture), sinon les données de départ de `src/data/`. `vite.config.ts` refuse de construire en mode API si les JSON manquent. `src/acces/adaptateurs.ts` convertit la **forme publique de l'API** (contrat 1.5.0 § 18.1 : aucun champ interne, images en objets `{ url, alt, largeur, hauteur, declinaisons }`, une langue (`traduction`), `mediasCorps` pour les corps riches) vers la forme du site ; fonctions pures testées par `adaptateurs.test.ts`. Un champ que l'API ne fournit pas reste **vide**, jamais comblé. Restent à charger depuis l'API (B2 du `docs/PROMPT-SUITE-PRINCE-EDJA.md`) : villes et programme Taste & Travel, archive, univers, audience, motifs de contact, galeries, `/site`, `/reglages`…
 
 ## Gotchas
+- **Photos provisoires** : `src/acces/photos-provisoires.ts` liste les photos de banque d'images à ne jamais montrer comme des pièces. À supprimer quand les vraies photos sont dans l'admin.
 - `Eyebrow` (`src/components/ui/Eyebrow.tsx`) est le marqueur de section de cette branche, avec `tone` et, pour un identifiant de contenu (épisode, objet), `num`. La numérotation des sections et son tiret ont été retirés.
 - `StatItem` (`src/components/ui/StatItem.tsx`) est **thémé clair** (`text-ink-900`) et prend `value`/`suffix`/`label` en props, pas un objet. Ne pas l'utiliser sur un fond `night-*`.
 - `ParallaxImage` n'a pas de prop `speed` : l'amplitude se règle par `range` (pourcentage). `priority` force le chargement immédiat.

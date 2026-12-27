@@ -33,11 +33,11 @@ d'OHENE Prod (AVIF/WebP recommandé, vidéos mp4 ≤ 3 Mo avec poster).
 
 ## Déploiement
 
-GitHub Pages, via `.github/workflows/deploy.yml` : un push sur la branche `recent`
-(ou un déclenchement manuel) installe les dépendances, build et publie `dist/`.
-Le site est servi sous la base `/site-prince-edja/` (`vite.config.ts`).
+**Vercel est le seul hébergement public.** Un push sur `recent` (ou un déclenchement manuel)
+contrôle, construit et publie le site et l'admin (`.github/workflows/deploy.yml`).
 
-`vercel.json` reste dans le dépôt mais n'est pas utilisé par la CI : à supprimer
-si Vercel n'est pas retenu. `public/sitemap.xml` et `public/robots.txt` pointent
-encore vers `prince-edja.vercel.app` sans le préfixe de base, à réaligner sur
-l'URL de production avant la prochaine mise en ligne.
+**Changer de domaine** : modifier `origine` dans `site.config.json`. Adresses canoniques,
+partages, `sitemap.xml` et `robots.txt` en découlent au build. Côté API (Render), mettre la même
+adresse dans `PUBLIC_SITE_URL`, `ADMIN_URL` et `ALLOWED_ORIGINS`.
+
+Aperçu local avec les règles de Vercel : `node scripts/servir-vercel.mjs` après un build.
