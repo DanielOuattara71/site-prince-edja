@@ -8,7 +8,9 @@
  * sera tranché (question 21), poser la variable et tout est cohérent d'un coup.
  *
  * Aucune dépendance : node uniquement. Il écrit aussi `dist/404.html` (coquille vide) pour
- * qu'une route inconnue rende le 404 stylé du site au lieu de la page 404 de l'hébergeur.
+ * qu'une route inconnue rende le 404 stylé du site au lieu de la page 404 de l'hébergeur, et
+ * `dist/coquille.html`, servie avec un statut 200 aux seules routes sans HTML propre
+ * (`/commande/*`, `/newsletter/*`, voir `vercel.json`). Les deux sont en `noindex`.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
@@ -104,7 +106,12 @@ for (const route of routes) {
 }
 
 // 404 : coquille vide (le routeur affiche le 404 stylé, sans mismatch d'hydratation).
-await writeFile(resolve(dist, '404.html'), template)
+const coquille = template.replace(
+  '</head>',
+  '  <meta name="robots" content="noindex, follow" />\n  </head>',
+)
+await writeFile(resolve(dist, '404.html'), coquille)
+await writeFile(resolve(dist, 'coquille.html'), coquille)
 
 console.log(`[prérendu] origine ${origine}`)
 console.log(`[prérendu] ${ecrites} page(s) sur ${routes.length}, ${manquants.length} ignorée(s)`)
