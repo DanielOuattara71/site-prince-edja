@@ -6,6 +6,7 @@
  */
 import { lireGenere, SOURCE_API } from './source'
 import type { ImagePublique } from './adaptateurs'
+import { srcsetCloudinary } from '@/lib/images'
 
 export interface PhotoFixe {
   cle: string
@@ -26,7 +27,7 @@ export const photoFixe = (cle: string): ImagePublique | null => PHOTOS.get(cle)?
 export const srcsetFixe = (image: ImagePublique): string =>
   image.declinaisons.length > 0
     ? image.declinaisons.map((d) => `${d.url} ${d.largeur}w`).join(', ')
-    : image.url
+    : (srcsetCloudinary(image.url) ?? image.url)
 
 /** Résolution complète d'un emplacement, avec repli sur un chemin du dépôt. */
 export function photoOuRepli(cle: string, repli: string): { src: string; srcSet?: string } {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
+import { srcsetCloudinary } from '@/lib/images'
 
 interface LazyImageProps {
   src: string
@@ -40,8 +41,8 @@ export function LazyImage({
       <img
         ref={imgRef}
         src={src}
-        srcSet={srcSet}
-        sizes={sizes}
+        srcSet={srcSet ?? srcsetCloudinary(src)}
+        sizes={sizes ?? (priority ? '100vw' : 'auto, 100vw')}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}

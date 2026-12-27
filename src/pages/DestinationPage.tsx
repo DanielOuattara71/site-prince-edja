@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { useProjets } from '@/api/useProjets'
+import { srcsetCloudinary } from '@/lib/images'
 import { useCatalogue } from '@/api/useCatalogue'
 import { useSeo } from '@/hooks/useSeo'
 
@@ -64,7 +65,13 @@ export default function DestinationPage() {
         className="relative pt-32 pb-20 lg:pt-44 lg:pb-28"
       >
         <div aria-hidden className="absolute inset-0">
-          <img src={episode.image} alt="" className="h-full w-full object-cover" />
+          <img
+            src={episode.image}
+            srcSet={srcsetCloudinary(episode.image)}
+            sizes="100vw"
+            alt=""
+            className="h-full w-full object-cover"
+          />
           <div className="overlay-cinema absolute inset-0" />
           <div className="overlay-hero-scrim absolute inset-0" />
         </div>

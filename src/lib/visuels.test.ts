@@ -9,13 +9,13 @@ describe('srcsetContenu', () => {
     )
   })
 
-  it('ne fabrique pas de déclinaison sur une image servie par l’API', () => {
+  it('ne fabrique pas de fichier « -640.jpg » sur une image servie par l’API', () => {
     expect(
       srcsetContenu('http://localhost:3000/medias-dev/medias/b1416403-4ffe-4dda-9601-aad576dc3021.jpg'),
     ).toBeUndefined()
     expect(
       srcsetContenu('https://res.cloudinary.com/demo/image/upload/prince-edja/medias/x.jpg'),
-    ).toBeUndefined()
+    ).not.toContain('-640.jpg')
   })
 
   it('laisse les autres formats sans srcset', () => {

@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
+import { srcsetCloudinary } from '@/lib/images'
 
 interface Props {
   /** Visuel de la carte. */
@@ -55,6 +56,8 @@ export function CarteSurvol({
         <div className="relative" style={{ aspectRatio: ratio }}>
           <img
             src={image}
+            srcSet={srcsetCloudinary(image)}
+            sizes="auto, (max-width: 640px) 100vw, 33vw"
             alt={alt}
             loading="lazy"
             decoding="async"

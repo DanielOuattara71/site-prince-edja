@@ -5,6 +5,7 @@ import {motion,
   useTransform} from 'motion/react'
 import { MoveRight } from 'lucide-react'
 import { useProjets } from '@/api/useProjets'
+import { srcsetCloudinary } from '@/lib/images'
 import type { Episode } from '@/types'
 import { cn } from '@/lib/cn'
 import { Button } from '@/components/ui/Button'
@@ -21,6 +22,8 @@ function Panel({ episode, index }: { episode: Episode; index: number }) {
     <article className="relative h-full w-screen shrink-0 overflow-hidden">
       <img
         src={episode.image}
+        srcSet={srcsetCloudinary(episode.image)}
+        sizes="100vw"
         alt=""
         loading={index === 0 ? 'eager' : 'lazy'}
         className="absolute inset-0 h-full w-full object-cover"

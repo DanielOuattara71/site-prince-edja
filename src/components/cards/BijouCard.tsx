@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { Check } from 'lucide-react'
 import type { Bijou } from '@/types'
+import { srcsetCloudinary } from '@/lib/images'
 import { formatFCFA } from '@/lib/format'
 import { useLangue } from '@/i18n/contexteLangue'
 import { cultureBijou, nomBijou } from '@/acces/boutique'
@@ -47,6 +48,8 @@ export function BijouCard({ bijou, image, imageAlt }: BijouCardProps) {
         <div className="relative aspect-4/5 overflow-hidden">
           <img
             src={image ?? bijou.image}
+            srcSet={srcsetCloudinary(image ?? bijou.image)}
+            sizes="auto, (max-width: 640px) 50vw, 33vw"
             alt={
               imageAlt ??
               `Bijou ${nomBijou(bijou, langue)}, inspiré de la culture ${cultureBijou(bijou, langue)}`

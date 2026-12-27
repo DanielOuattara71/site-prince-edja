@@ -20,7 +20,8 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
  * tête, de bras, ni le flottement de l’écharpe n’étant simulés — un asset animé serait
  * nécessaire pour animer le personnage lui-même).
  */
-const MASCOTTE_SRC = img(`images/mascotte/mascotte-exploratrice-en-paille.png`)
+const MASCOTTE_SRC = img(`images/mascotte/mascotte-exploratrice-en-paille.webp`)
+const MASCOTTE_MOBILE = img(`images/mascotte/mascotte-exploratrice-en-paille-640.webp`)
 
 /**
  * « Voulez-vous découvrir et voyager avec moi dans mon univers ? »
@@ -151,7 +152,13 @@ export function MascotteSection() {
             >
               <motion.img
                 src={MASCOTTE_SRC}
+                srcSet={`${MASCOTTE_MOBILE} 640w, ${MASCOTTE_SRC} 947w`}
+                sizes="(max-width: 1024px) 20rem, 32rem"
                 alt="Mascotte exploratrice en paille"
+                width={947}
+                height={1024}
+                loading="lazy"
+                decoding="async"
                 className="h-auto w-full"
                 animate={reducedMotion ? undefined : { y: [0, -8, 0] }}
                 transition={

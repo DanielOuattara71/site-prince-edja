@@ -15,3 +15,21 @@ const BASE_CLOUDINARY = import.meta.env.PUBLIC_IMAGES_BASE_URL?.trim().replace(/
 export const img = (chemin: `images/${string}`): string =>
   BASE_CLOUDINARY ? `${BASE_CLOUDINARY}/${chemin.slice('images/'.length)}` : `${import.meta.env.BASE_URL}${chemin}`
 
+const LARGEURS_CLOUDINARY = [480, 960, 1600]
+
+/**
+ * `srcSet` d'un média Cloudinary livré sans déclinaisons.
+ *
+ * Les photos envoyées depuis l'admin sont stockées en taille d'origine (jusqu'à 550 Ko) : c'est
+ * Cloudinary qui les réduit et choisit le format (`f_auto,q_auto`), sans nouveau fichier à
+ * envoyer. `undefined` pour toute autre adresse, ou si elle porte déjà une transformation.
+ */
+export function srcsetCloudinary(url: string): string | undefined {
+  const parties = /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(.+)$/.exec(url)
+  if (!parties) return undefined
+  const [, debut, reste] = parties
+  if (/^[a-z]{1,3}_[^/]+\//.test(reste)) return undefined
+  return LARGEURS_CLOUDINARY.map(
+    (l) => `${debut}f_auto,q_auto,c_limit,w_${l}/${reste} ${l}w`,
+  ).join(', ')
+}

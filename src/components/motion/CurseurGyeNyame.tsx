@@ -6,10 +6,11 @@ import { img } from '@/lib/images'
 /**
  * Symbole Gye Nyame servant de curseur.
  *
- * Le fichier vit dans `public/images/gyenyame.png`. Il n'est ni recoloré ni déformé :
+ * Le fichier vit dans `public/images/gyenyame.webp` (168 px, trois fois la taille affichée ;
+ * l'original est `gyenyame.png`). Il n'est ni recoloré ni déformé :
  * `object-fit: contain` et aucune teinte appliquée.
  */
-const SYMBOLE = img(`images/gyenyame.png`)
+const SYMBOLE = img(`images/gyenyame.webp`)
 
 /**
  * Rotation des couleurs de la traînée.

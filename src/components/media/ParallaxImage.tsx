@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import {motion, useScroll, useTransform} from 'motion/react'
 import { cn } from '@/lib/cn'
+import { srcsetCloudinary } from '@/lib/images'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 interface ParallaxImageProps {
@@ -48,8 +49,8 @@ export function ParallaxImage({
       >
         <motion.img
           src={src}
-          srcSet={srcSet}
-          sizes={sizes}
+          srcSet={srcSet ?? srcsetCloudinary(src)}
+          sizes={sizes ?? (priority ? '100vw' : 'auto, 100vw')}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}

@@ -11,7 +11,7 @@
  * aucun code ni aucune donnée à modifier.
  */
 import { photoFixe, srcsetFixe } from '@/acces/photos'
-import { img } from '@/lib/images'
+import { img, srcsetCloudinary } from '@/lib/images'
 
 import { SITE } from '@/acces/site'
 
@@ -23,12 +23,13 @@ import { SITE } from '@/acces/site'
  * à 640 px (`<nom>-640.jpg`, générée par `npm run images`), et ce helper construit le `srcset` à
  * partir du chemin — il n'y a donc rien à dupliquer dans les données.
  *
- * Les médias servis par l'API sont des URL absolues avec leurs propres déclinaisons WebP
- * (480/960/1600) : en leur appliquant `-640.jpg`, on fabriquerait une URL inexistante (404, image
- * vide). Pour eux, on ne renvoie rien et le navigateur utilise l'image source.
+ * Les médias servis par l'API sont des URL absolues : en leur appliquant `-640.jpg`, on
+ * fabriquerait une URL inexistante (404, image vide). Ceux de Cloudinary passent par
+ * `srcsetCloudinary` ; pour les autres, le navigateur utilise l'image source.
  */
 export const srcsetContenu = (src: string): string | undefined => {
-  if (!src.endsWith('.jpg') || /^https?:\/\//.test(src)) return undefined
+  if (/^https?:\/\//.test(src)) return srcsetCloudinary(src)
+  if (!src.endsWith('.jpg')) return undefined
   return `${src.replace(/\.jpg$/, '-640.jpg')} 640w, ${src} 1600w`
 }
 
