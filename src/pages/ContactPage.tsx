@@ -10,6 +10,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Input, Select, Textarea } from '@/components/ui/Field'
 import { emailContact, envoyerContact, estRobot, formulairesOuverts } from '@/lib/formulaire'
 import { useLangue } from '@/i18n/contexteLangue'
+import { compter, majuscule } from '@/lib/compter'
 import { Button } from '@/components/ui/Button'
 import { AvisFormulaireFerme } from '@/components/ui/AvisFormulaireFerme'
 
@@ -220,7 +221,7 @@ export default function ContactPage() {
           <div className="space-y-2">
             <Eyebrow>{l({ fr: 'Les univers', en: 'The worlds' })}</Eyebrow>
             <h2 className="font-display uppercase text-display-lg">
-              {l({ fr: 'Six maisons dans la maison', en: 'Six houses within the house' })}
+              {l({ fr: `${majuscule(compter(UNIVERS.length, 'fr', 'une maison', 'maisons'))} dans la maison`, en: `${majuscule(compter(UNIVERS.length, 'en', 'one house', 'houses'))} within the house` })}
               <span aria-hidden className="text-clay-500">
                 .
               </span>

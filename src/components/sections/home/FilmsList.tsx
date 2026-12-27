@@ -8,9 +8,11 @@ import { FilmRow } from '@/components/cards/FilmRow'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Button } from '@/components/ui/Button'
 import { useLangue } from '@/i18n/contexteLangue'
+import { compter, majuscule } from '@/lib/compter'
 
 export function FilmsList() {
   const { l, langue } = useLangue()
+  const n = EPISODES_XPLORE.length
   const [activeImage, setActiveImage] = useState<string | null>(null)
 
   return (
@@ -31,8 +33,8 @@ export function FilmsList() {
               </>
             }
             lead={l({
-              fr: 'Six épisodes X’PLORE, une caméra à hauteur d’homme : la Côte d’Ivoire révélée aux Ivoiriens et au monde.',
-              en: 'Six X’PLORE episodes, a camera at eye level: Côte d’Ivoire revealed to Ivoirians and to the world.',
+              fr: `${majuscule(compter(n, 'fr', 'un épisode', 'épisodes'))} X’PLORE, une caméra à hauteur d’homme : la Côte d’Ivoire révélée aux Ivoiriens et au monde.`,
+              en: `${majuscule(compter(n, 'en', 'one X’PLORE episode', 'X’PLORE episodes'))}, a camera at eye level: Côte d’Ivoire revealed to Ivoirians and to the world.`,
             })}
           />
         </div>

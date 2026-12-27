@@ -1,5 +1,6 @@
 import { OFFRES } from '@/acces/preuves'
 import { useLangue } from '@/i18n/contexteLangue'
+import { compter, majuscule } from '@/lib/compter'
 import { Section } from '@/components/layout/Section'
 import { Reveal } from '@/components/motion/Reveal'
 import { Eyebrow } from '@/components/ui/Eyebrow'
@@ -22,7 +23,10 @@ export function Offres() {
         <div className="space-y-2 lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
           <Eyebrow>{l({ fr: 'Les offres', en: 'The offers' })}</Eyebrow>
           <h2 className="titre-cedille font-display uppercase text-balance text-display-lg">
-            {l({ fr: 'Huit façons de collaborer', en: 'Eight ways to collaborate' })}
+            {l({
+              fr: `${majuscule(compter(OFFRES.length, 'fr', 'une façon', 'façons'))} de collaborer`,
+              en: `${majuscule(compter(OFFRES.length, 'en', 'one way', 'ways'))} to collaborate`,
+            })}
             <span aria-hidden className="text-clay-500">
               .
             </span>

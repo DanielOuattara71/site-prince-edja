@@ -1,5 +1,6 @@
 import { useSeo } from '@/hooks/useSeo'
 import { useLangue } from '@/i18n/contexteLangue'
+import { compter, majuscule } from '@/lib/compter'
 import { lazy, Suspense } from 'react'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
@@ -10,7 +11,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { AlbumScroll } from '@/components/sections/xplore/AlbumScroll'
 import { FeaturedFilm } from '@/components/sections/xplore/FeaturedFilm'
 import { GuidesGrid } from '@/components/sections/xplore/GuidesGrid'
-import { DESTINATIONS, PROJETS, visuelDuProjet } from '@/acces/projets'
+import { DESTINATIONS, EPISODES_XPLORE, PROJETS, visuelDuProjet } from '@/acces/projets'
 import { VISUEL_COUVERTURE_PROJET } from '@/lib/visuels'
 
 // Leaflet (~40 Ko + sa feuille de style) n'est chargé que sur cette page : la carte
@@ -19,6 +20,9 @@ const CarteParcours = lazy(() =>
   import('@/components/xplore/CarteParcours').then((m) => ({ default: m.CarteParcours })),
 )
 
+/** Majuscule et espace insécable : le titre plein écran ne coupe qu'entre deux phrases. */
+const enTitre = (texte: string) => majuscule(texte).replaceAll(' ', '\u00a0')
+
 export default function XplorePage() {
   const { l, langue } = useLangue()
   const PROJET_XPLORE = PROJETS.find((projet) => projet.slug === 'xplore-cote-divoire')
@@ -26,11 +30,14 @@ export default function XplorePage() {
     PROJET_XPLORE?.bandeau ||
     (PROJET_XPLORE && visuelDuProjet(PROJET_XPLORE)) ||
     VISUEL_COUVERTURE_PROJET
+  // Les nombres écrits suivent l'admin : un septième film ne rend pas la page fausse.
+  const films = EPISODES_XPLORE.length
+  const etapes = DESTINATIONS.length
   useSeo({
     title: "X'PLORE Côte d'Ivoire · Prince Edja",
     description: l({
-      fr: 'Série documentaire : six routes, six histoires, une caméra à hauteur d’homme pour révéler la Côte d’Ivoire aux Ivoiriens et au monde.',
-      en: 'Documentary series: six routes, six stories, a camera at eye level revealing Côte d’Ivoire to Ivoirians and to the world.',
+      fr: `Série documentaire : ${compter(films, 'fr', 'une route', 'routes')}, ${compter(films, 'fr', 'une histoire', 'histoires')}, une caméra à hauteur d’homme pour révéler la Côte d’Ivoire aux Ivoiriens et au monde.`,
+      en: `Documentary series: ${compter(films, 'en', 'one route', 'routes')}, ${compter(films, 'en', 'one story', 'stories')}, a camera at eye level revealing Côte d’Ivoire to Ivoirians and to the world.`,
     }),
   })
 
@@ -43,8 +50,8 @@ export default function XplorePage() {
           </Eyebrow>
           <TitrePlein
             texte={l({
-              fr: 'Six\u00a0routes. Six\u00a0histoires',
-              en: 'Six\u00a0routes. Six\u00a0stories',
+              fr: `${enTitre(compter(films, 'fr', 'une route', 'routes'))}. ${enTitre(compter(films, 'fr', 'une histoire', 'histoires'))}`,
+              en: `${enTitre(compter(films, 'en', 'one route', 'routes'))}. ${enTitre(compter(films, 'en', 'one story', 'stories'))}`,
             })}
             uneLigne="ordinateur"
             point
@@ -87,8 +94,8 @@ export default function XplorePage() {
           <span className="label-caps absolute bottom-5 left-5 z-10 flex items-center gap-2 rounded-full bg-night-900/85 px-4 py-2 text-cream-100 backdrop-blur-sm lg:bottom-8 lg:left-10">
             <span aria-hidden className="size-1.5 rounded-full bg-gold-400" />
             {l({
-              fr: 'Saison 1 · Six épisodes de 26 minutes',
-              en: 'Season 1 · Six 26-minute episodes',
+              fr: `Saison 1 · ${majuscule(compter(films, 'fr', 'un épisode', 'épisodes'))} de 26 minutes`,
+              en: `Season 1 · ${majuscule(compter(films, 'en', 'one 26-minute episode', '26-minute episodes'))}`,
             })}
           </span>
         </div>
@@ -99,15 +106,18 @@ export default function XplorePage() {
           <div className="space-y-2">
             <Eyebrow>{l({ fr: 'La carte', en: 'The map' })}</Eyebrow>
             <h2 className="font-display uppercase text-display-lg">
-              {l({ fr: 'Six étapes, une saison', en: 'Six stops, one season' })}
+              {l({
+                fr: `${majuscule(compter(etapes, 'fr', 'une étape', 'étapes'))}, une saison`,
+                en: `${majuscule(compter(etapes, 'en', 'one stop', 'stops'))}, one season`,
+              })}
               <span aria-hidden className="text-clay-500">
                 .
               </span>
             </h2>
             <p className="max-w-2xl text-body text-ink-500">
               {l({
-                fr: "Les six étapes de la saison, sur la carte de la Côte d'Ivoire. Cliquez sur une étape pour ouvrir sa fiche. Les saisons suivantes s'ajouteront au même réseau.",
-                en: "The six stops of the season, on the map of Côte d'Ivoire. Click a stop to open its page. Future seasons will join the same network.",
+                fr: `Les ${compter(etapes, 'fr', 'étapes', 'étapes')} de la saison, sur la carte de la Côte d'Ivoire. Cliquez sur une étape pour ouvrir sa fiche. Les saisons suivantes s'ajouteront au même réseau.`,
+                en: `The ${compter(etapes, 'en', 'stops', 'stops')} of the season, on the map of Côte d'Ivoire. Click a stop to open its page. Future seasons will join the same network.`,
               })}
             </p>
           </div>

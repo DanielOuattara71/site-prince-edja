@@ -1,4 +1,5 @@
 import { useLangue } from '@/i18n/contexteLangue'
+import { compter, majuscule } from '@/lib/compter'
 import { UNIVERS } from '@/acces/preuves'
 import { cn } from '@/lib/cn'
 import { Container } from '@/components/layout/Container'
@@ -12,13 +13,14 @@ const STACK_STEP = 14
 export function UniversStack() {
   const { l } = useLangue()
   if (UNIVERS.length === 0) return null
-  const lastIndex = UNIVERS.length - 1
+  const n = UNIVERS.length
+  const lastIndex = n - 1
 
   return (
     <Section tone="light">
       <Container>
         <SectionHeading
-          eyebrow={l({ fr: 'Les six piliers', en: 'The six pillars' })}
+          eyebrow={l({ fr: `Les ${compter(n, 'fr', 'piliers', 'piliers')}`, en: `The ${compter(n, 'en', 'pillars', 'pillars')}` })}
           title={
             <>
               Raconter. Explorer.
@@ -29,7 +31,7 @@ export function UniversStack() {
               </span>
             </>
           }
-          lead={l({ fr: 'Six manières de servir le récit africain, du terrain à la scène.', en: 'Six ways to serve the African story, from the field to the stage.' })}
+          lead={l({ fr: `${majuscule(compter(n, 'fr', 'une manière', 'manières'))} de servir le récit africain, du terrain à la scène.`, en: `${majuscule(compter(n, 'en', 'one way', 'ways'))} to serve the African story, from the field to the stage.` })}
         />
 
         <div className="mt-16">
