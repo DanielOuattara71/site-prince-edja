@@ -71,7 +71,7 @@ export default function JournalPage() {
           {!filtre && (
             <Reveal className="mt-20 border-t border-sand-200 pt-14">
               <p className="label-caps mb-8 text-clay-600">{en ? 'Featured' : 'À la une'}</p>
-              <ArticleCard article={featured} featured priority />
+              <ArticleCard article={featured} featured priority niveau={2} />
             </Reveal>
           )}
 
@@ -121,7 +121,7 @@ export default function JournalPage() {
               className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
             >
               {visibles.map((article) => (
-                <ArticleCard key={article.slug} article={article} />
+                <ArticleCard key={article.slug} article={article} niveau={2} />
               ))}
             </Stagger>
 

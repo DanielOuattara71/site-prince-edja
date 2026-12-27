@@ -232,7 +232,7 @@ export function Header() {
               </Link>
             ) : (
               <span
-                aria-disabled="true"
+                role="img"
                 aria-label={l({ fr: 'Panier bientôt disponible', en: 'Basket coming soon' })}
                 className={cn(
                   'relative inline-flex min-h-11 cursor-not-allowed items-center justify-center px-1 opacity-40',

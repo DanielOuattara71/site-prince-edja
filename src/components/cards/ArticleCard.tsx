@@ -14,9 +14,12 @@ interface ArticleCardProps {
    *  aussi le plus grand élément peint : en `lazy`, c'est elle que le visiteur paie
    *  en premier. */
   priority?: boolean
+  /** Niveau du titre : 2 quand la carte suit directement le titre de la page. */
+  niveau?: 2 | 3
 }
 
-export function ArticleCard({ article, featured = false, priority = false }: ArticleCardProps) {
+export function ArticleCard({ article, featured = false, priority = false, niveau = 3 }: ArticleCardProps) {
+  const Titre = `h${niveau}` as const
   const { langue, t } = useLangue()
   const titre = langue === 'en' && article.titreEn ? article.titreEn : article.titre
   const extrait = langue === 'en' && article.extraitEn ? article.extraitEn : article.extrait
@@ -57,7 +60,7 @@ export function ArticleCard({ article, featured = false, priority = false }: Art
               .join(' · ')}
           </p>
         )}
-        <h3
+        <Titre
           className={
             (featured
               ? 'font-display uppercase text-heading-md transition-colors duration-(--d-base) group-hover:text-leaf-600'
@@ -66,7 +69,7 @@ export function ArticleCard({ article, featured = false, priority = false }: Art
           }
         >
           {titre}
-        </h3>
+        </Titre>
         <p className="text-body text-ink-500">{extrait}</p>
       </div>
     </Link>

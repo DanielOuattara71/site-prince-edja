@@ -15,7 +15,8 @@ interface Props {
  *
  * Deux boutons avec `aria-pressed`, pas un `<select>` : deux options ne méritent pas
  * un menu déroulant, et l'état actif est annoncé d'un coup. Le libellé accessible dit
- * l'action (« Passer en English »), car c'est elle que la personne va effectuer.
+ * l'action (« EN, Passer en English ») et commence par le texte visible : une commande vocale
+ * « clique sur EN » doit trouver le bouton.
  */
 export function LangueSwitcher({ tone = 'sombre', className }: Props) {
   const { langue, definirLangue, t, afficherLangue } = useLangue()
@@ -45,7 +46,7 @@ export function LangueSwitcher({ tone = 'sombre', className }: Props) {
             type="button"
             lang={entree.code}
             aria-pressed={actif}
-            aria-label={afficherLangue(entree.libelle)}
+            aria-label={`${entree.court}, ${afficherLangue(entree.libelle)}`}
             onClick={() => definirLangue(entree.code)}
             className={cn(
               'min-h-11 rounded-full px-3 text-caption font-semibold tracking-wide transition-colors duration-(--d-fast)',
