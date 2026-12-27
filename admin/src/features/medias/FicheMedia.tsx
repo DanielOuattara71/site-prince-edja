@@ -203,7 +203,9 @@ function Fiche({ media }: { media: Media }) {
               aide={t('mediatheque.emplacementAide')}
               maxLength={120}
               value={saisie.emplacement}
-              onChange={(evenement) => setSaisie({ ...saisie, emplacement: evenement.target.value })}
+              onChange={(evenement) =>
+                setSaisie({ ...saisie, emplacement: evenement.target.value })
+              }
             />
           </fieldset>
           {modifiable ? (

@@ -66,11 +66,7 @@ export function ChoixTemplate({
       {propose && propose !== valeur ? (
         <p className="flex flex-wrap items-center gap-2 text-caption text-ink-700">
           {t('template.propose')} : <strong>{TEMPLATES[propose].titre}</strong>
-          <Bouton
-            variante="secondaire"
-            disabled={bloque}
-            onClick={() => surChange(propose)}
-          >
+          <Bouton variante="secondaire" disabled={bloque} onClick={() => surChange(propose)}>
             {t('template.utiliserPropose')}
           </Bouton>
         </p>

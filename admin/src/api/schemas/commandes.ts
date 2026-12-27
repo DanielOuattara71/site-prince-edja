@@ -5,13 +5,7 @@ import { idSchema, horodatageSchema, pageSchema } from './communs'
  * Commandes (contrat 1.14.0 § 31.5) : lecture et remboursement. Le total est une chaîne
  * décimale, comme dans le back end ; l'admin ne le modifie jamais.
  */
-export const etatCommandeSchema = z.enum([
-  'en_attente',
-  'payee',
-  'expiree',
-  'echouee',
-  'rembourse',
-])
+export const etatCommandeSchema = z.enum(['en_attente', 'payee', 'expiree', 'echouee', 'rembourse'])
 export type EtatCommande = z.infer<typeof etatCommandeSchema>
 
 export const commandeResumeSchema = z.object({

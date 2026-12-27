@@ -62,7 +62,9 @@ export function ApercuArticle({ valeurs, id }: { valeurs: ValeursArticle; id: st
         {valeurs.pdfId ? (
           <div className="flex items-center gap-3 rounded-md border border-sand-200 bg-sand-100 p-3">
             <FileText aria-hidden className="size-5 text-clay-600" />
-            <span className="text-caption text-ink-700">PDF de l’article — le site public offrira un téléchargement.</span>
+            <span className="text-caption text-ink-700">
+              PDF de l’article — le site public offrira un téléchargement.
+            </span>
           </div>
         ) : null}
         <RenduCorps corps={traduction.corps} langue={langue} />

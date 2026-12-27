@@ -41,13 +41,7 @@ describe('déclaration du menu', () => {
 
   it('aucune adresse retirée ne figure dans le menu', () => {
     const chemins = MENU.flatMap((e) => e.onglets.map((o) => o.chemin))
-    for (const retire of [
-      '/etudes-cas',
-      '/pages',
-      '/demo',
-      '/composants',
-      '/journal',
-    ])
+    for (const retire of ['/etudes-cas', '/pages', '/demo', '/composants', '/journal'])
       expect(chemins).not.toContain(retire)
   })
 })
@@ -83,9 +77,22 @@ describe('entrées et onglets visibles par rôle (peut)', () => {
       'Villes',
       'Archive d’Afrique',
     ])
-    expect(v['Boutique']).toEqual(['Bijoux', 'Livres', 'Catégories de produits', 'Créateurs', 'Commandes'])
+    expect(v['Boutique']).toEqual([
+      'Bijoux',
+      'Livres',
+      'Catégories de produits',
+      'Créateurs',
+      'Commandes',
+    ])
     expect(v['Technique']).toEqual(['Publication', 'Activité', 'Comptes'])
-    expect(v['Réglages']).toEqual(['Identité', 'Paramètres', 'Pages légales', 'Étiquettes', 'Navigation', 'Textes d’interface'])
+    expect(v['Réglages']).toEqual([
+      'Identité',
+      'Paramètres',
+      'Pages légales',
+      'Étiquettes',
+      'Navigation',
+      'Textes d’interface',
+    ])
   })
 
   it('super-admin : les dix entrées', () => {
@@ -134,9 +141,9 @@ describe('routes', () => {
       within(onglets).getByRole('link', { name: 'Articles' }).getAttribute('aria-current'),
     ).toBe('page')
     expect(
-      within(onglets).getByRole('link', { name: 'Catégories d’articles' }).getAttribute(
-        'aria-current',
-      ),
+      within(onglets)
+        .getByRole('link', { name: 'Catégories d’articles' })
+        .getAttribute('aria-current'),
     ).toBeNull()
   })
 

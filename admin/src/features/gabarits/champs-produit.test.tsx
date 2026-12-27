@@ -6,9 +6,9 @@ const saisiePanel = async () => {
 }
 const boutonPanel = (nom: string) => {
   const panneaux = document.querySelectorAll('div.w-full.rounded-md.border.border-sand-200')
-  const boutons = Array.from(panneaux[panneaux.length - 1]?.querySelectorAll('button') ?? []).filter(
-    (b) => b.textContent?.trim() === nom,
-  )
+  const boutons = Array.from(
+    panneaux[panneaux.length - 1]?.querySelectorAll('button') ?? [],
+  ).filter((b) => b.textContent?.trim() === nom)
   return boutons.at(-1) as HTMLElement
 }
 import { afterEach, describe, expect, it } from 'vitest'
@@ -68,7 +68,9 @@ describe('SelectuerCategorie (ex. : projet)', () => {
     expect((screen.getByRole('combobox', COMBO) as HTMLSelectElement).disabled).toBe(true)
     expect(screen.queryByRole('button', { name: 'Changer la catégorie' })).toBeNull()
     expect(
-      await screen.findByText('Verrouillé — la catégorie est assignée au projet et ne change plus.'),
+      await screen.findByText(
+        'Verrouillé — la catégorie est assignée au projet et ne change plus.',
+      ),
     ).toBeTruthy()
   }, 40_000)
 })

@@ -65,7 +65,11 @@ export default function ListeBijoux() {
   )
 
   const liste = useQuery({
-    queryKey: ['bijoux', 'liste', { page, pageSize, q: adresse.get('q'), statut, categorie, prixConfirme, visible, tri }],
+    queryKey: [
+      'bijoux',
+      'liste',
+      { page, pageSize, q: adresse.get('q'), statut, categorie, prixConfirme, visible, tri },
+    ],
     queryFn: () =>
       bijoux.lister(
         { page, pageSize, tri, ...(adresse.get('q') ? { q: adresse.get('q') ?? '' } : {}) },
@@ -317,9 +321,12 @@ export default function ListeBijoux() {
                     <IndicateurAFournir champs={bijou.champsAFournir} />
                   </div>
                   <p className="label-caps mt-auto flex items-center justify-between pt-2 text-ink-500">
-                    <span>{bijou.prixConfirme ? t('bijou.prixConfirme') : t('bijou.surDemande')}</span>
+                    <span>
+                      {bijou.prixConfirme ? t('bijou.prixConfirme') : t('bijou.surDemande')}
+                    </span>
                     <span className="tnum">
-                      {bijou.nombreVariantes} {bijou.nombreVariantes > 1 ? t('livre.variantes').toLowerCase() : 'variante'}
+                      {bijou.nombreVariantes}{' '}
+                      {bijou.nombreVariantes > 1 ? t('livre.variantes').toLowerCase() : 'variante'}
                     </span>
                   </p>
                   <div className="flex items-center justify-between border-t border-sand-200 pt-3">
@@ -347,9 +354,16 @@ export default function ListeBijoux() {
       )}
 
       {total > 0 ? (
-        <nav className="flex flex-wrap items-center justify-between gap-3" aria-label={t('tableau.pagination')}>
+        <nav
+          className="flex flex-wrap items-center justify-between gap-3"
+          aria-label={t('tableau.pagination')}
+        >
           <div className="flex items-center gap-2">
-            <Bouton variante="secondaire" disabled={page <= 1} onClick={() => changerPage(page - 1)}>
+            <Bouton
+              variante="secondaire"
+              disabled={page <= 1}
+              onClick={() => changerPage(page - 1)}
+            >
               {t('tableau.precedente')}
             </Bouton>
             <div className="flex items-center gap-1">
@@ -361,14 +375,20 @@ export default function ListeBijoux() {
                   onClick={() => changerPage(cible)}
                   className={cn(
                     'size-11 rounded-md text-caption font-semibold',
-                    cible === page ? 'bg-clay-600 text-cream-100' : 'text-ink-900 hover:bg-sand-200',
+                    cible === page
+                      ? 'bg-clay-600 text-cream-100'
+                      : 'text-ink-900 hover:bg-sand-200',
                   )}
                 >
                   {cible}
                 </button>
               ))}
             </div>
-            <Bouton variante="secondaire" disabled={page >= pages} onClick={() => changerPage(page + 1)}>
+            <Bouton
+              variante="secondaire"
+              disabled={page >= pages}
+              onClick={() => changerPage(page + 1)}
+            >
               {t('tableau.suivante')}
             </Bouton>
           </div>

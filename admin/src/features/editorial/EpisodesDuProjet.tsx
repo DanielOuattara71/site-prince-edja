@@ -94,7 +94,10 @@ export function EpisodesDuProjet({ contenu }: { contenu: ContenuDeclaratif | nul
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 id="episodes-du-projet" className="font-display text-heading-sm uppercase text-ink-900">
+          <h2
+            id="episodes-du-projet"
+            className="font-display text-heading-sm uppercase text-ink-900"
+          >
             {t('projet.episodesDuProjet')}
           </h2>
           {id ? (

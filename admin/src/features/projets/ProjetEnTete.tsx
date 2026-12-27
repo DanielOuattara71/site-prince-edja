@@ -27,11 +27,7 @@ export interface ProjetFicheContenu extends ContenuEditable {
  * En-tête de la fiche projet (contrat 1.8.0) : photo d'affiche, titre, accroche, catégorie,
  * état d'avancement, date de création. Réutilisé uniquement sur cette fiche.
  */
-export default function ProjetEnTete({
-  contenu,
-}: {
-  contenu: ProjetFicheContenu | null
-}) {
+export default function ProjetEnTete({ contenu }: { contenu: ProjetFicheContenu | null }) {
   const imageId = contenu?.imageId ?? null
   const image = useQuery({
     queryKey: cles.media(imageId ?? ''),
@@ -52,9 +48,7 @@ export default function ProjetEnTete({
   return (
     <div className="overflow-hidden rounded-xl border border-sand-200 bg-forest-950 text-cream-100">
       <div className="grid gap-6 p-4 sm:grid-cols-[10rem_1fr] sm:p-6">
-        <div
-          className="aspect-[4/5] w-full overflow-hidden rounded-lg border border-white/10 bg-night-800 max-sm:max-w-48"
-        >
+        <div className="aspect-[4/5] w-full overflow-hidden rounded-lg border border-white/10 bg-night-800 max-sm:max-w-48">
           {image.data ? (
             <img
               src={image.data.url}

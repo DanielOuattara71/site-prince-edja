@@ -71,8 +71,15 @@ export function SelecteurCategorie({
     onError: (erreurMutation) => notifier.erreur(messageErreur(erreurMutation)),
   })
   const renomer = useMutation({
-    mutationFn: ({ idCible, nomCible, version }: { idCible: string; nomCible: string; version: number }) =>
-      categories.modifier(idCible, { traductions: { fr: { nom: nomCible } }, version }),
+    mutationFn: ({
+      idCible,
+      nomCible,
+      version,
+    }: {
+      idCible: string
+      nomCible: string
+      version: number
+    }) => categories.modifier(idCible, { traductions: { fr: { nom: nomCible } }, version }),
     onSuccess: async () => {
       setEdition(null)
       notifier.succes(t('formulaire.enregistre'))
@@ -125,9 +132,7 @@ export function SelecteurCategorie({
           { valeur: '__creer', libelle: t('categorie.nouvelle') },
         ]}
       />
-      {verrou ? (
-        <p className="label-caps text-ink-700">{t('categorie.verrou')}</p>
-      ) : null}
+      {verrou ? <p className="label-caps text-ink-700">{t('categorie.verrou')}</p> : null}
       <div className="flex flex-wrap items-center gap-2">
         {modifiable && !editee && valeur && !verrou ? (
           <Bouton variante="secondaire" onClick={passeEdition}>

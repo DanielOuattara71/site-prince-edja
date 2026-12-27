@@ -1017,7 +1017,7 @@ Constat (A5 du PROMPT-SUITE) : `*:Zone.Identifier` (métadonnées Windows de zon
   retrait = relation supprimée, le média reste en médiathèque. Ordre des boutons/clavier via
   `ListeOrdonnable`.
 - L'API publique (`GET /contenus/episodes`, `/contenus/episodes/{slug}`) expose `illustrations:
-  ImagePublique[]` (vide par défaut, 1.6.0 § 23.3).
+ImagePublique[]` (vide par défaut, 1.6.0 § 23.3).
 - Le site respecte les projets (1.6.0 § 23.3) : `EPISODES_XPLORE` ne sert que les épisodes du
   projet `xplore-cote-divoire` (FilmsList, ALaUne, AlbumScroll, FeaturedFilm, GuidesGrid,
   BlocsEditoriaux) ; la page épisode affiche les illustrations si présentes, dans l'ordre ; les

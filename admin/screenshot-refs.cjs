@@ -1,7 +1,10 @@
 const { chromium } = require('playwright')
 const exe = process.env.HOME + '/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome'
 ;(async () => {
-  const browser = await chromium.launch({ executablePath: exe, args: ['--no-sandbox', '--disable-dev-shm-usage'] })
+  const browser = await chromium.launch({
+    executablePath: exe,
+    args: ['--no-sandbox', '--disable-dev-shm-usage'],
+  })
   for (const [nom, url] of [
     ['outfit', 'https://outfit.hellohello.is/'],
     ['slight-twist', 'https://www.slight-twist.co.nz/'],
@@ -15,4 +18,7 @@ const exe = process.env.HOME + '/.cache/ms-playwright/chromium-1248/chrome-linux
     await ctx.close()
   }
   await browser.close()
-})().catch((e) => { console.error('ECHEC', e); process.exit(1) })
+})().catch((e) => {
+  console.error('ECHEC', e)
+  process.exit(1)
+})

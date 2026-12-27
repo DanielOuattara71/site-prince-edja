@@ -329,7 +329,14 @@ export const SPEC_PROJETS: SpecRessource = {
       aide: t('projet.categorieAide'),
       famille: 'projet',
     },
-    { type: 'image', cle: 'imageId', libelle: t('projet.photoAffiche'), aide: t('projet.photoAfficheAide'), obligatoire: true, emplacementDefaut: 'Projets — photo d’affiche' },
+    {
+      type: 'image',
+      cle: 'imageId',
+      libelle: t('projet.photoAffiche'),
+      aide: t('projet.photoAfficheAide'),
+      obligatoire: true,
+      emplacementDefaut: 'Projets — photo d’affiche',
+    },
     {
       type: 'image',
       cle: 'bandeauId',

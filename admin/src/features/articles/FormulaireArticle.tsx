@@ -191,7 +191,10 @@ function EditeurArticle({ contenu: initial, surCree }: ProprietesEditeur<Article
         </SectionAvancee>
 
         {/* Visuel : l'image principale de la carte et le PDF de l'article. */}
-        <section aria-labelledby="Reglages-visuel" className="rounded-xl border border-sand-200 bg-sand-50 p-4">
+        <section
+          aria-labelledby="Reglages-visuel"
+          className="rounded-xl border border-sand-200 bg-sand-50 p-4"
+        >
           <h2 id="Reglages-visuel" className="label-caps text-ink-700">
             {t('reglages.visuel')}
           </h2>
@@ -222,7 +225,10 @@ function EditeurArticle({ contenu: initial, surCree }: ProprietesEditeur<Article
         </section>
 
         {/* Mise en avant : l'interrupteur à la une. */}
-        <section aria-labelledby="Reglages-avant" className="rounded-xl border border-sand-200 bg-sand-50 p-4">
+        <section
+          aria-labelledby="Reglages-avant"
+          className="rounded-xl border border-sand-200 bg-sand-50 p-4"
+        >
           <h2 id="Reglages-avant" className="label-caps text-ink-700">
             {t('reglages.avant')}
           </h2>
@@ -249,7 +255,10 @@ function EditeurArticle({ contenu: initial, surCree }: ProprietesEditeur<Article
           <legend className="sr-only">{t('article.reglages')}</legend>
 
           {/* Classement : la catégorie et les étiquettes, deux outils de tri complémentaires. */}
-          <section aria-labelledby="Reglages-classement" className="rounded-xl border border-sand-200 bg-sand-50 p-4">
+          <section
+            aria-labelledby="Reglages-classement"
+            className="rounded-xl border border-sand-200 bg-sand-50 p-4"
+          >
             <h2 id="Reglages-classement" className="label-caps text-ink-700">
               {t('reglages.classement')}
             </h2>

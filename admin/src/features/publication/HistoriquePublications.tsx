@@ -99,7 +99,9 @@ export function HistoriquePublications() {
                       {new Date(publication.declencheeLe).toLocaleString('fr-FR')}
                     </td>
                     <td className="py-2 pr-4">{publication.motif}</td>
-                    <td className="py-2 pr-4">{t(`publication.${publication.etat}` as 'publication.reussie')}</td>
+                    <td className="py-2 pr-4">
+                      {t(`publication.${publication.etat}` as 'publication.reussie')}
+                    </td>
                     <td className="py-2 pr-4">{publication.objet?.titre ?? '—'}</td>
                     <td className="py-2 pr-4">{publication.demandeePar?.nom ?? 'système'}</td>
                   </tr>

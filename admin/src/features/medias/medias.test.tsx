@@ -64,9 +64,7 @@ describe('grille', () => {
     })
     // Contrat 1.21.0 § 38 : l'envoi n'exige plus d'emplacement — absent = « non précisé ».
     const dialogue = await screen.findByRole('dialog', { name: /Envoyer des fichiers/ })
-    fireEvent.click(
-      within(dialogue).getByRole('button', { name: 'Envoyer des fichiers' }),
-    )
+    fireEvent.click(within(dialogue).getByRole('button', { name: 'Envoyer des fichiers' }))
     expect(await screen.findByText(/envoyé ; à décrire/)).toBeTruthy()
     expect(await screen.findByText(/refusé : Ce type de fichier n’est pas accepté/)).toBeTruthy()
     expect(envoyer.mock.calls.map(([fichier]) => fichier.name)).toEqual(['a.png', 'b.txt'])

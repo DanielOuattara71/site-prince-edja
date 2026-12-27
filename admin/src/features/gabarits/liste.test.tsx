@@ -79,7 +79,9 @@ describe('liste : pagination', () => {
     expect(within(pagination).getByText(new RegExp(`^1–12 sur ${total}`))).toBeTruthy()
     fireEvent.click(within(pagination).getByRole('button', { name: /Suivant/ }))
     await waitFor(() => expect(window.location.search).toBe('?page=2'))
-    expect(await within(pagination).findByText(new RegExp(`^13–${total} sur ${total}`))).toBeTruthy()
+    expect(
+      await within(pagination).findByText(new RegExp(`^13–${total} sur ${total}`)),
+    ).toBeTruthy()
     fireEvent.click(within(pagination).getByRole('button', { name: /Précédent/ }))
     await waitFor(() => expect(window.location.search).toBe(''))
     act(() => {

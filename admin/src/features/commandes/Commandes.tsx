@@ -16,13 +16,7 @@ import { t } from '@/i18n/fr'
 
 const ETATS: EtatCommande[] = ['en_attente', 'payee', 'expiree', 'echouee', 'rembourse']
 
-function DetailCommande({
-  numero,
-  surFermer,
-}: {
-  numero: string
-  surFermer: () => void
-}) {
+function DetailCommande({ numero, surFermer }: { numero: string; surFermer: () => void }) {
   const client = useQueryClient()
   const notifier = useNotifications()
   const [confirmer, setConfirmer] = useState(false)
@@ -43,22 +37,44 @@ function DetailCommande({
   const c = detail.data
 
   return (
-    <dialog open aria-label={`Commande ${c.numero}`} className="fixed inset-0 z-80 flex max-w-none items-center justify-center bg-ink-900/50 p-4">
+    <dialog
+      open
+      aria-label={`Commande ${c.numero}`}
+      className="fixed inset-0 z-80 flex max-w-none items-center justify-center bg-ink-900/50 p-4"
+    >
       <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-sand-50 p-6 shadow-xl">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="label-caps text-ink-500">Commande</p>
             <h2 className="font-display text-heading-sm text-ink-900">{c.numero}</h2>
-            <p className="text-caption text-ink-700">{c.nom} · {c.email}</p>
+            <p className="text-caption text-ink-700">
+              {c.nom} · {c.email}
+            </p>
           </div>
-          <Bouton variante="discret" onClick={surFermer}>Fermer</Bouton>
+          <Bouton variante="discret" onClick={surFermer}>
+            Fermer
+          </Bouton>
         </div>
 
         <dl className="mt-5 grid gap-3 rounded-md border border-sand-200 bg-sand-100 p-4 text-caption sm:grid-cols-2">
-          <div><dt className="text-ink-500">Statut</dt><dd className="font-semibold text-ink-900">{c.statut}</dd></div>
-          <div><dt className="text-ink-500">Total</dt><dd className="font-semibold text-ink-900">{formatFCFA(Number(c.total))}</dd></div>
-          <div><dt className="text-ink-500">Prestataire</dt><dd className="font-semibold text-ink-900">{c.fournisseur}</dd></div>
-          <div><dt className="text-ink-500">Payée le</dt><dd className="font-semibold text-ink-900">{c.payeeLe ? new Date(c.payeeLe).toLocaleString('fr-FR') : '—'}</dd></div>
+          <div>
+            <dt className="text-ink-500">Statut</dt>
+            <dd className="font-semibold text-ink-900">{c.statut}</dd>
+          </div>
+          <div>
+            <dt className="text-ink-500">Total</dt>
+            <dd className="font-semibold text-ink-900">{formatFCFA(Number(c.total))}</dd>
+          </div>
+          <div>
+            <dt className="text-ink-500">Prestataire</dt>
+            <dd className="font-semibold text-ink-900">{c.fournisseur}</dd>
+          </div>
+          <div>
+            <dt className="text-ink-500">Payée le</dt>
+            <dd className="font-semibold text-ink-900">
+              {c.payeeLe ? new Date(c.payeeLe).toLocaleString('fr-FR') : '—'}
+            </dd>
+          </div>
         </dl>
 
         <h3 className="mt-6 label-caps text-ink-700">Pièces commandées</h3>
@@ -66,7 +82,9 @@ function DetailCommande({
           {c.lignes.map((l) => (
             <li key={l.id} className="flex items-center justify-between gap-3 p-3 text-caption">
               <span className="text-ink-900">{l.libelle}</span>
-              <span className="text-ink-700">×{l.quantite} · {formatFCFA(Number(l.prixUnitaire))}</span>
+              <span className="text-ink-700">
+                ×{l.quantite} · {formatFCFA(Number(l.prixUnitaire))}
+              </span>
             </li>
           ))}
         </ul>
@@ -77,7 +95,9 @@ function DetailCommande({
             <ul className="mt-2 divide-y divide-sand-200 rounded-md border border-sand-200">
               {c.paiements.map((p) => (
                 <li key={p.id} className="flex items-center justify-between gap-3 p-3 text-caption">
-                  <span className="text-ink-900">{p.statut} · {formatFCFA(Number(p.montant))}</span>
+                  <span className="text-ink-900">
+                    {p.statut} · {formatFCFA(Number(p.montant))}
+                  </span>
                   <span className="text-ink-700">{p.prestataire}</span>
                 </li>
               ))}
@@ -87,7 +107,9 @@ function DetailCommande({
 
         {c.statut === 'payee' ? (
           <div className="mt-6 flex justify-end">
-            <Bouton variante="secondaire" onClick={() => setConfirmer(true)}>Rembourser</Bouton>
+            <Bouton variante="secondaire" onClick={() => setConfirmer(true)}>
+              Rembourser
+            </Bouton>
           </div>
         ) : null}
       </div>
@@ -116,7 +138,10 @@ export default function Commandes() {
     queryKey: cles.commandes({ page, statut }),
     queryFn: () => commandes.lister({ page, pageSize: 20, ...(statut ? { statut } : {}) }),
   })
-  const compteurs = useQuery({ queryKey: cles.compteursCommandes(), queryFn: () => commandes.compteurs() })
+  const compteurs = useQuery({
+    queryKey: cles.compteursCommandes(),
+    queryFn: () => commandes.compteurs(),
+  })
 
   return (
     <section className="space-y-6">
@@ -127,15 +152,21 @@ export default function Commandes() {
         <dl className="grid gap-3 sm:grid-cols-3">
           <div className="rounded-md border border-sand-200 bg-sand-100 p-4">
             <dt className="text-caption text-ink-500">En attente</dt>
-            <dd className="text-heading-sm font-semibold text-ink-900">{compteurs.data.commandesEnAttente}</dd>
+            <dd className="text-heading-sm font-semibold text-ink-900">
+              {compteurs.data.commandesEnAttente}
+            </dd>
           </div>
           <div className="rounded-md border border-sand-200 bg-sand-100 p-4">
             <dt className="text-caption text-ink-500">Payées</dt>
-            <dd className="text-heading-sm font-semibold text-ink-900">{compteurs.data.commandesPayees}</dd>
+            <dd className="text-heading-sm font-semibold text-ink-900">
+              {compteurs.data.commandesPayees}
+            </dd>
           </div>
           <div className="rounded-md border border-sand-200 bg-sand-100 p-4">
             <dt className="text-caption text-ink-500">Chiffre d’affaires</dt>
-            <dd className="text-heading-sm font-semibold text-ink-900">{formatFCFA(Number(compteurs.data.chiffreAffaires))}</dd>
+            <dd className="text-heading-sm font-semibold text-ink-900">
+              {formatFCFA(Number(compteurs.data.chiffreAffaires))}
+            </dd>
           </div>
         </dl>
       ) : null}
@@ -146,11 +177,18 @@ export default function Commandes() {
           <select
             id="statut-commandes"
             value={statut}
-            onChange={(e) => { setStatut(e.target.value as EtatCommande | ''); setPage(1) }}
+            onChange={(e) => {
+              setStatut(e.target.value as EtatCommande | '')
+              setPage(1)
+            }}
             className="block min-h-11 rounded-md border border-ink-500 bg-sand-50 px-3"
           >
             <option value="">Tous</option>
-            {ETATS.map((etat) => <option key={etat} value={etat}>{etat}</option>)}
+            {ETATS.map((etat) => (
+              <option key={etat} value={etat}>
+                {etat}
+              </option>
+            ))}
           </select>
         </label>
       </div>
@@ -168,20 +206,40 @@ export default function Commandes() {
                 >
                   <span>
                     <span className="block font-semibold text-ink-900">{c.numero}</span>
-                    <span className="block text-caption text-ink-700">{c.nom} · {new Date(c.creeLe).toLocaleDateString('fr-FR')}</span>
+                    <span className="block text-caption text-ink-700">
+                      {c.nom} · {new Date(c.creeLe).toLocaleDateString('fr-FR')}
+                    </span>
                   </span>
                   <span className="flex items-center gap-3 text-caption">
-                    <span className="font-semibold text-ink-900">{formatFCFA(Number(c.total))}</span>
-                    <span className="rounded-full border border-sand-300 px-2 text-ink-700">{c.statut}</span>
+                    <span className="font-semibold text-ink-900">
+                      {formatFCFA(Number(c.total))}
+                    </span>
+                    <span className="rounded-full border border-sand-300 px-2 text-ink-700">
+                      {c.statut}
+                    </span>
                   </span>
                 </button>
               </li>
             ))}
           </ul>
           <div className="flex items-center justify-between gap-3">
-            <Bouton variante="secondaire" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>Précédente</Bouton>
-            <span className="text-caption text-ink-700">Page {page} · {liste.data.total} commande(s)</span>
-            <Bouton variante="secondaire" disabled={page * 20 >= liste.data.total} onClick={() => setPage((p) => p + 1)}>Suivante</Bouton>
+            <Bouton
+              variante="secondaire"
+              disabled={page <= 1}
+              onClick={() => setPage((p) => p - 1)}
+            >
+              Précédente
+            </Bouton>
+            <span className="text-caption text-ink-700">
+              Page {page} · {liste.data.total} commande(s)
+            </span>
+            <Bouton
+              variante="secondaire"
+              disabled={page * 20 >= liste.data.total}
+              onClick={() => setPage((p) => p + 1)}
+            >
+              Suivante
+            </Bouton>
           </div>
         </>
       ) : (

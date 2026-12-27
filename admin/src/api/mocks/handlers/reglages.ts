@@ -31,8 +31,14 @@ const identiteSimulee: Record<string, unknown> = {
   stats: [],
   traductions: {
     fr: {
-      role: '', signature: '', manifeste: '', devise: null, mission: null,
-      tagline: [], bio: [], linkedinLabel: null,
+      role: '',
+      signature: '',
+      manifeste: '',
+      devise: null,
+      mission: null,
+      tagline: [],
+      bio: [],
+      linkedinLabel: null,
     },
   },
 }
@@ -234,9 +240,18 @@ export const handlersReglages = [
     if (perimee) return perimee
     const { version, confirmeModificationHero, ...changements } = corps.valeur
     void confirmeModificationHero
-    const fr = { ...(identiteSimulee['traductions'] as Record<string, Record<string, unknown>>)['fr'] }
+    const fr = {
+      ...(identiteSimulee['traductions'] as Record<string, Record<string, unknown>>)['fr'],
+    }
     for (const cle of [
-      'role', 'signature', 'manifeste', 'devise', 'mission', 'tagline', 'bio', 'linkedinLabel',
+      'role',
+      'signature',
+      'manifeste',
+      'devise',
+      'mission',
+      'tagline',
+      'bio',
+      'linkedinLabel',
     ]) {
       if (cle in changements) fr[cle] = (changements as Record<string, unknown>)[cle]
     }

@@ -42,7 +42,11 @@ export function PanneauImage({
     <fieldset className="space-y-3">
       <legend className="text-body font-semibold text-ink-900">
         {libelle}
-        {requis ? <span aria-hidden className="ml-1 text-clay-700">*</span> : null}
+        {requis ? (
+          <span aria-hidden className="ml-1 text-clay-700">
+            *
+          </span>
+        ) : null}
       </legend>
       {valeur && media.data ? (
         <figure className="space-y-2">

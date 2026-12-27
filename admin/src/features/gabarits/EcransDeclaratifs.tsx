@@ -277,10 +277,7 @@ function EditeurDeclaratif({
 }
 
 /** En-têtes spécifiques à une fiche (projets : photo d'affiche + métadonnées). */
-function ressourceAvant(
-  spec: SpecRessource,
-  contenu: unknown,
-): ReactNode | undefined {
+function ressourceAvant(spec: SpecRessource, contenu: unknown): ReactNode | undefined {
   if (spec.ressource !== 'projets') return undefined
   // Le contenu de l'écran déclaratif est son historique/valeur : le traductions et les champs
   // passent par lui. On le rend accepte structurellement (cf. ProjetEnTete).

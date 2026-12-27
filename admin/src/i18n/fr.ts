@@ -241,8 +241,7 @@ export const fr = {
   'statut.a_fournir': 'À compléter',
 
   'aFournir.ilManque': 'Il manque, pour publier (cliquez pour aller au champ) :',
-  'aFournir.intro':
-    'Attendus du client ; vides tant qu’ils ne sont pas reçus.',
+  'aFournir.intro': 'Attendus du client ; vides tant qu’ils ne sont pas reçus.',
 
   'interrupteur.active': 'Activé',
   'interrupteur.desactive': 'Désactivé',
@@ -420,8 +419,7 @@ export const fr = {
   'createur.filtre': 'Créateur',
   'createur.tous': 'Tous les créateurs',
 
-  'categorie.intro':
-    'Glissez une ligne pour changer l’ordre. Une catégorie vide reste masquée.',
+  'categorie.intro': 'Glissez une ligne pour changer l’ordre. Une catégorie vide reste masquée.',
   'categorie.ordre': 'Ordre des catégories',
   'categorie.nouvelle': 'Nouvelle catégorie',
   'categorie.changer': 'Changer la catégorie',
@@ -601,12 +599,10 @@ export const fr = {
   'episode.supprimer': 'Supprimer',
   'episode.supprime': 'Épisode supprimé.',
   'episode.supprimerTitre': 'Supprimer cet épisode ?',
-  'episode.supprimerTexte':
-    'L’épisode disparaîtra définitivement. Cette action est irréversible.',
+  'episode.supprimerTexte': 'L’épisode disparaîtra définitivement. Cette action est irréversible.',
   // Grille des projets et photo d'affiche (contrat 1.8.0)
   'projet.premier': 'Aucun projet n’est encore enregistré.',
-  'projet.premierIntro':
-    'Créez le premier projet de la maison : il paraîtra ici avec son affiche.',
+  'projet.premierIntro': 'Créez le premier projet de la maison : il paraîtra ici avec son affiche.',
   'projet.afficheManquante': 'Affiche manquante',
   'projet.afficheManquanteAjout': 'Ajouter une photo d’affiche',
   'projet.photoAffiche': 'Photo d’affiche du projet',
@@ -620,8 +616,7 @@ export const fr = {
   'projet.rg32VoirEpisodes': 'Voir les épisodes de ce projet',
   'projet.rg32Fermer': 'Compris',
   'projet.supprimerTitre': 'Supprimer ce projet ?',
-  'projet.supprimerTexte':
-    'Un projet ne peut pas être supprimé tant qu’il contient des épisodes.',
+  'projet.supprimerTexte': 'Un projet ne peut pas être supprimé tant qu’il contient des épisodes.',
   'projet.creeLe': 'Créé le',
   'projet.episodesCourts': 'épisode',
   'article.onglets': 'Sections de l’article',
@@ -695,8 +690,7 @@ export const fr = {
   'hub.projet': 'projet',
   'hub.projets': 'projets',
   'surLeSite.titre': 'Sur le site',
-  'surLeSite.intro':
-    'Photos fixes et galeries du site.',
+  'surLeSite.intro': 'Photos fixes et galeries du site.',
   'surLeSite.photosFixes': 'Photos fixes',
   'surLeSite.photosFixesAide':
     'Une place unique du site. La liste vient du site : on ne la modifie pas ici.',
@@ -713,8 +707,7 @@ export const fr = {
   'surLeSite.galerieAide': 'Glissez une ligne, ou utilisez les flèches, pour changer l’ordre.',
   'surLeSite.galerieVide': 'Aucune photo dans cette galerie pour le moment.',
   'surLeSite.ajouterPhoto': 'Ajouter une photo',
-  'guides.intro':
-    'Un PDF rattaché à une destination ou à un épisode.',
+  'guides.intro': 'Un PDF rattaché à une destination ou à un épisode.',
   'guides.nom': 'Fichier',
   'guides.sansNom': 'Guide PDF (sans légende)',
   'guides.utilisePar': 'Utilisé par',
@@ -1019,8 +1012,7 @@ export const fr = {
   'tableau.ouvrir': 'Ouvrir',
   'article.sansTitre': '(sans titre)',
   'article.supprimerTitre': 'Supprimer cet article ?',
-  'article.supprimerTexte':
-    'L’article disparaîtra définitivement. Cette action est irréversible.',
+  'article.supprimerTexte': 'L’article disparaîtra définitivement. Cette action est irréversible.',
   'article.modifier': 'Modifier',
   'article.publier': 'Publier',
   'article.depublier': 'Dépublier',
@@ -1069,11 +1061,12 @@ export const fr = {
     'Votre rôle ne permet pas de modifier ce contenu dans son statut actuel. Signalez une correction à un administrateur.',
   'article.refuse': 'Refusé lors de la relecture :',
   'article.pdf': 'PDF de l’article',
-  'article.pdfAide': 'Version imprimable de cet article, en PDF. Facultative si le corps est écrit.',
+  'article.pdfAide':
+    'Version imprimable de cet article, en PDF. Facultative si le corps est écrit.',
   'article.deposerPdf': 'Déposer un PDF',
   'article.changerPdf': 'Changer le PDF',
   'article.apercu': 'Aperçu',
-    'article.apercuVide': 'Saisissez un titre pour voir l’aperçu.',
+  'article.apercuVide': 'Saisissez un titre pour voir l’aperçu.',
   'article.lies': 'À lire aussi',
   'article.aucunLie': 'Aucun article publié ne partage une étiquette avec celui-ci.',
 
@@ -1137,8 +1130,7 @@ export const fr = {
   'barre.modifieLe': 'Modifiée le',
   'barre.publieLe': 'Publié le',
   'hub.projetsParPage': 'Projets par page',
-  'tags.intro':
-    'Réutilisez un code ou créez une étiquette.',
+  'tags.intro': 'Réutilisez un code ou créez une étiquette.',
   'tags.rechercher': 'Rechercher un code ou un libellé',
   'tags.type': 'Type d’étiquette',
   'tags.tousLesTypes': 'Tous les types',
@@ -1239,8 +1231,7 @@ export const fr = {
   'galerie.lienExterne': 'Lien externe',
 
   'motif.titre': 'Motifs de contact',
-  'motif.intro':
-    'Chaque motif est réutilisé, jamais réinventé.',
+  'motif.intro': 'Chaque motif est réutilisé, jamais réinventé.',
   'motif.nouveau': 'Nouveau motif',
   'motif.modifier': 'Modifier le motif',
   'motif.enregistrer': 'Enregistrer',
@@ -1304,8 +1295,7 @@ export const fr = {
   'identite.stats': 'Chiffres clés',
   'identite.confirmerHero': 'Confirmer la modification de la signature ou du manifeste',
   'parametres.titre': 'Réglages du site',
-  'parametres.intro':
-    'Langues, conservation, destinataires et publication.',
+  'parametres.intro': 'Langues, conservation, destinataires et publication.',
   'parametres.lectureSeule': 'Seul un administrateur consulte ces réglages.',
   'parametres.languesTitre': 'Langues',
   'parametres.languesAide': 'Les langues actives ; le français reste toujours proposé.',

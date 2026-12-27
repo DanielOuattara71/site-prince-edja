@@ -47,8 +47,7 @@ function depuis(donnees: Identite): Saisie {
   const traductions = (donnees['traductions'] ?? {}) as Record<string, Record<string, unknown>>
   const fr = traductions['fr'] ?? {}
   const chaine = (cle: string) => (typeof fr[cle] === 'string' ? (fr[cle] as string) : '')
-  const liste = (cle: string) =>
-    Array.isArray(fr[cle]) ? (fr[cle] as string[]).join('\n') : ''
+  const liste = (cle: string) => (Array.isArray(fr[cle]) ? (fr[cle] as string[]).join('\n') : '')
   const stats: Record<string, string> = {}
   for (const s of (donnees['stats'] ?? []) as StatPublique[])
     stats[s.cle] = s.valeur === null ? '' : String(s.valeur)
@@ -74,8 +73,7 @@ function Formulaire({ donnees }: { donnees: Identite }) {
   const notifier = useNotifications()
   const [saisie, setSaisie] = useState<Saisie>(() => depuis(donnees))
   const initiale = depuis(donnees)
-  const modifie =
-    JSON.stringify({ ...saisie, confirmer: false }) !== JSON.stringify(initiale)
+  const modifie = JSON.stringify({ ...saisie, confirmer: false }) !== JSON.stringify(initiale)
 
   const enregistrement = useMutation({
     mutationFn: () => {
@@ -94,8 +92,15 @@ function Formulaire({ donnees }: { donnees: Identite }) {
         manifeste: saisie.manifeste.trim() || undefined,
         devise: saisie.devise.trim() || null,
         mission: saisie.mission.trim() || null,
-        tagline: saisie.tagline.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 3),
-        bio: saisie.bio.split('\n').map((x) => x.trim()).filter(Boolean),
+        tagline: saisie.tagline
+          .split('\n')
+          .map((x) => x.trim())
+          .filter(Boolean)
+          .slice(0, 3),
+        bio: saisie.bio
+          .split('\n')
+          .map((x) => x.trim())
+          .filter(Boolean),
         stats: statsBrutes.map((s) => ({
           cle: s.cle,
           valeur: valeur(saisie.stats[s.cle] ?? ''),

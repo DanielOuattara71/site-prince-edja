@@ -59,8 +59,9 @@ export default function ListeProjets() {
 
   const page = Math.max(1, Number(adresse.get('page') ?? '1') || 1)
   const tailleCandidate = Number(adresse.get('taille'))
-  const pageSize =
-    TAILLES.includes(tailleCandidate as (typeof TAILLES)[number]) ? tailleCandidate : TAILLE_DEFAUT
+  const pageSize = TAILLES.includes(tailleCandidate as (typeof TAILLES)[number])
+    ? tailleCandidate
+    : TAILLE_DEFAUT
   const statut = (adresse.get('statut') as StatutsProjet | null) ?? null
   const categorie = adresse.get('categorie') ?? ''
   const avancement = adresse.get('avancement') ?? ''
@@ -68,7 +69,11 @@ export default function ListeProjets() {
   const tri = adresse.get('tri') ?? '-modifieLe'
 
   const liste = useQuery({
-    queryKey: ['projets', 'liste', { page, pageSize, q: adresse.get('q'), statut, categorie, avancement, template, tri }],
+    queryKey: [
+      'projets',
+      'liste',
+      { page, pageSize, q: adresse.get('q'), statut, categorie, avancement, template, tri },
+    ],
     queryFn: () =>
       projets.lister({
         page,
@@ -169,10 +174,15 @@ export default function ListeProjets() {
   const peutSupprimer = peut(moi?.compte, 'supprimer', 'projets')
   const creerVisible = peut(moi?.compte, 'creer', 'projets')
   const categoriesProjet = useCategories('projet')
-  const filtresActifs =
-    ['q', 'statut', 'categorie', 'avancement', 'format', 'template', 'tri'].some((cle) =>
-      adresse.has(cle),
-    )
+  const filtresActifs = [
+    'q',
+    'statut',
+    'categorie',
+    'avancement',
+    'format',
+    'template',
+    'tri',
+  ].some((cle) => adresse.has(cle))
 
   return (
     <section className="space-y-6">
@@ -192,14 +202,22 @@ export default function ListeProjets() {
             </Link>
           ) : null}
           {peut(moi?.compte, 'ordonner', 'projets') ? (
-            <Bouton variante="secondaire" aria-expanded={ordreOuvert} onClick={() => setOrdreOuvert((v) => !v)}>
+            <Bouton
+              variante="secondaire"
+              aria-expanded={ordreOuvert}
+              onClick={() => setOrdreOuvert((v) => !v)}
+            >
               <ArrowUpDown aria-hidden className="size-4" />
               {ordreOuvert ? t('ordre.fermer') : t('ordre.ouvrir')}
             </Bouton>
           ) : null}
           {creerVisible ? (
             <Link
-              to={template ? `/projets/nouveau?template=${encodeURIComponent(template)}` : '/projets/nouveau'}
+              to={
+                template
+                  ? `/projets/nouveau?template=${encodeURIComponent(template)}`
+                  : '/projets/nouveau'
+              }
               className="inline-flex min-h-11 items-center gap-2 rounded-md bg-clay-600 px-4 text-button font-semibold text-cream-100 hover:bg-clay-700"
             >
               {t('projet.nouveau')}
@@ -369,7 +387,11 @@ export default function ListeProjets() {
           action={
             !filtresActifs && creerVisible ? (
               <Link
-                to={template ? `/projets/nouveau?template=${encodeURIComponent(template)}` : '/projets/nouveau'}
+                to={
+                  template
+                    ? `/projets/nouveau?template=${encodeURIComponent(template)}`
+                    : '/projets/nouveau'
+                }
                 className="inline-flex min-h-11 items-center gap-2 rounded-md bg-clay-600 px-4 text-button font-semibold text-cream-100 hover:bg-clay-700"
               >
                 {t('projet.nouveau')}
@@ -428,7 +450,9 @@ export default function ListeProjets() {
                     {typeof projet.nombreEpisodes === 'number' ? (
                       <span>
                         {projet.nombreEpisodes}{' '}
-                        {projet.nombreEpisodes > 1 ? t('projet.episodesCourtsP') : t('projet.episodesCourts')}
+                        {projet.nombreEpisodes > 1
+                          ? t('projet.episodesCourtsP')
+                          : t('projet.episodesCourts')}
                       </span>
                     ) : null}
                   </div>
@@ -473,7 +497,11 @@ export default function ListeProjets() {
               {total > 1 ? t('hub.projets') : t('hub.projet')}
             </p>
             <div className="flex items-center gap-2">
-              <Bouton variante="secondaire" disabled={page <= 1} onClick={() => changerPage(page - 1)}>
+              <Bouton
+                variante="secondaire"
+                disabled={page <= 1}
+                onClick={() => changerPage(page - 1)}
+              >
                 {t('tableau.precedente')}
               </Bouton>
               <div className="flex items-center gap-1" aria-label={t('tableau.pagination')}>
@@ -485,14 +513,20 @@ export default function ListeProjets() {
                     onClick={() => changerPage(cible)}
                     className={cn(
                       'size-11 rounded-md text-caption font-semibold',
-                      cible === page ? 'bg-clay-600 text-cream-100' : 'text-ink-900 hover:bg-sand-200',
+                      cible === page
+                        ? 'bg-clay-600 text-cream-100'
+                        : 'text-ink-900 hover:bg-sand-200',
                     )}
                   >
                     {cible}
                   </button>
                 ))}
               </div>
-              <Bouton variante="secondaire" disabled={page >= pages} onClick={() => changerPage(page + 1)}>
+              <Bouton
+                variante="secondaire"
+                disabled={page >= pages}
+                onClick={() => changerPage(page + 1)}
+              >
                 {t('tableau.suivante')}
               </Bouton>
             </div>

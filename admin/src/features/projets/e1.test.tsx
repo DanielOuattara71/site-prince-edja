@@ -67,7 +67,9 @@ describe('templates de projet (PROPOSITION-TEMPLATES-PROJETS)', () => {
     if (!projet) throw new Error('Jeu d’exemple absent.')
     await ouvrir('admin', `/projets/${projet.id}`)
     // Le projet a un template assigné : le choix est bloqué et un message le dit.
-    expect(await screen.findByText(/Verrouillé — le template est assigné au projet et ne change plus./)).toBeTruthy()
+    expect(
+      await screen.findByText(/Verrouillé — le template est assigné au projet et ne change plus./),
+    ).toBeTruthy()
     const radios = screen.getAllByRole('radio', { name: /Template \w+/ }) as HTMLInputElement[]
     expect(radios.every((r) => r.disabled)).toBe(true)
   })
@@ -103,21 +105,26 @@ describe('projets et épisodes (ECRANS § 3.3, § 3.4)', () => {
   it.each([
     ['bibliotheque', 'Entrées de la bibliothèque', 'Nouvelle entrée d’archive', 'archive'],
     ['programme', 'Escales du programme', 'Villes', '/villes'],
-  ] as const)('un projet %s ne propose pas de créer un épisode', async (template, libelleBloc, lien, chemin) => {
-    const projet = magasin.projets[0]
-    if (!projet) throw new Error('Jeu d’exemple absent.')
-    const precedent = projet.template
-    projet.template = template
-    try {
-      await ouvrir('admin', `/projets/${projet.id}`)
-      const bloc = await screen.findByRole('region', { name: libelleBloc })
-      expect(within(bloc).getByRole('link', { name: lien }).getAttribute('href')).toContain(chemin)
-      expect(screen.queryByRole('region', { name: 'Épisodes du projet' })).toBeNull()
-      expect(screen.queryByRole('link', { name: /Ajouter un épisode/ })).toBeNull()
-    } finally {
-      projet.template = precedent
-    }
-  })
+  ] as const)(
+    'un projet %s ne propose pas de créer un épisode',
+    async (template, libelleBloc, lien, chemin) => {
+      const projet = magasin.projets[0]
+      if (!projet) throw new Error('Jeu d’exemple absent.')
+      const precedent = projet.template
+      projet.template = template
+      try {
+        await ouvrir('admin', `/projets/${projet.id}`)
+        const bloc = await screen.findByRole('region', { name: libelleBloc })
+        expect(within(bloc).getByRole('link', { name: lien }).getAttribute('href')).toContain(
+          chemin,
+        )
+        expect(screen.queryByRole('region', { name: 'Épisodes du projet' })).toBeNull()
+        expect(screen.queryByRole('link', { name: /Ajouter un épisode/ })).toBeNull()
+      } finally {
+        projet.template = precedent
+      }
+    },
+  )
 
   it('un épisode créé depuis la fiche d’un projet lui est rattaché', async () => {
     const projet = magasin.projets[0]

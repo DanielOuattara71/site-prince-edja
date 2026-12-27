@@ -177,7 +177,10 @@ export function mediasInitiaux(): Media[] {
     poids: 240_000,
     credit,
     decoratif: false,
-    emplacement: texteAlt === 'Exemple : paysage décrit pour les lecteurs d’écran' ? 'À propos — bandeau' : null,
+    emplacement:
+      texteAlt === 'Exemple : paysage décrit pour les lecteurs d’écran'
+        ? 'À propos — bandeau'
+        : null,
     createurId: ID_CREATEUR_PRINCIPAL,
     usages: 0,
     declinaisons: [480, 960, 1600].map((largeur) => ({

@@ -57,7 +57,10 @@ export function PageCategories({ famille }: { famille: FamilleCategorie }) {
   const config = PAR_FAMILLE[famille]
   const fil: { libelle: string; chemin?: string }[] = config.parent
     ? [
-        { libelle: t(config.parent.libelle), ...(config.parent.chemin ? { chemin: config.parent.chemin } : {}) },
+        {
+          libelle: t(config.parent.libelle),
+          ...(config.parent.chemin ? { chemin: config.parent.chemin } : {}),
+        },
         { libelle: t(config.cle) },
       ]
     : [{ libelle: t(config.cle) }]

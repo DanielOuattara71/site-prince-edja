@@ -47,13 +47,13 @@ describe('publication du site (étape 9)', () => {
   })
 
   it('un échec WEBHOOK_ABSENT affiche le message et le lien relance déclenche une reconstruction', async () => {
-    magasin.publications.unshift(
-      publication({ etat: 'echec', messageErreur: 'WEBHOOK_ABSENT' }),
-    )
+    magasin.publications.unshift(publication({ etat: 'echec', messageErreur: 'WEBHOOK_ABSENT' }))
     await ouvrir('admin', '/publication')
 
     expect(
-      await screen.findByText('Aucun service de reconstruction n’est configuré pour cet environnement.'),
+      await screen.findByText(
+        'Aucun service de reconstruction n’est configuré pour cet environnement.',
+      ),
     ).toBeTruthy()
     const boutons = screen.getAllByRole('button', { name: 'Relancer la mise à jour' })
     expect(boutons.length).toBeGreaterThanOrEqual(2) // un dans l'alerte, un sous le suivi
@@ -64,7 +64,10 @@ describe('publication du site (étape 9)', () => {
 
   it('affiche l’historique et filtre par motif', async () => {
     magasin.publications.unshift(
-      publication({ motif: 'publication', objet: { ressource: 'articles', id: crypto.randomUUID(), titre: 'Un article' } }),
+      publication({
+        motif: 'publication',
+        objet: { ressource: 'articles', id: crypto.randomUUID(), titre: 'Un article' },
+      }),
       publication({ motif: 'reglage' }),
     )
     await ouvrir('admin', '/publication')

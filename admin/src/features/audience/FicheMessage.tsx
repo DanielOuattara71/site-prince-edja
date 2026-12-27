@@ -39,9 +39,7 @@ export default function FicheMessage({
       messages.modifier(ouvert.id, { statut, version: ouvert.version }),
     onSuccess: (modifiee) => {
       setOuvert(modifiee)
-      void notifier.succes(
-        t(modifiee.statut === 'lu' ? 'message.marqueLu' : 'message.marqueNonLu'),
-      )
+      void notifier.succes(t(modifiee.statut === 'lu' ? 'message.marqueLu' : 'message.marqueNonLu'))
       // La liste passe derrière : statut et lectures se reflètent sans action du lecteur.
       void client.invalidateQueries({ queryKey: ['messages'] })
     },
@@ -86,7 +84,11 @@ export default function FicheMessage({
             </Bouton>
           ) : null}
           {peutModifier && ouvert.statut === 'lu' ? (
-            <Bouton variante="secondaire" onClick={() => modifier.mutate('non_lu')} disabled={modifier.isPending}>
+            <Bouton
+              variante="secondaire"
+              onClick={() => modifier.mutate('non_lu')}
+              disabled={modifier.isPending}
+            >
               <Mail aria-hidden className="size-4" />
               {modifier.isPending ? t('demande.actionEnCours') : t('message.marquerNonLu')}
             </Bouton>

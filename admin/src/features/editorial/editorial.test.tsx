@@ -144,7 +144,10 @@ describe('règles simulées', () => {
       vers: 'en_relecture',
       version: sansCible.version,
     })
-    expect(soumis.contenu).toMatchObject({ statut: 'en_relecture', imageId: IDS_EXEMPLE.mediaComplet })
+    expect(soumis.contenu).toMatchObject({
+      statut: 'en_relecture',
+      imageId: IDS_EXEMPLE.mediaComplet,
+    })
   })
 })
 

@@ -1,6 +1,7 @@
 # PROMPT DE CORRECTION — Admin et back end de Prince EDJA
 
 > **Mode d'emploi (pour Yann, ne fait pas partie du prompt).**
+>
 > 1. Donne à l'IA, dans cet ordre : ce fichier, puis `DOCUMENTATION-GUIDE-IA-PRINCE-EDJA.md`, `SCHEMAS-ENTITES-PRINCE-EDJA.md`, `ECRANS-ADMIN-PRINCE-EDJA.md` et `LIAISON-ET-GUIDE-DE-DEPOT-PRINCE-EDJA.md`, puis le dossier du projet (admin et back end). **En cas de contradiction : SCHEMAS (données) et ECRANS-ADMIN (écrans) l'emportent sur ce fichier.**
 > 2. Elle doit répondre **uniquement par l'étape C0** (état des lieux). Lis sa réponse, puis dis « continue » pour chaque étape suivante.
 > 3. À chaque étape, les tests doivent être verts avant de passer à la suivante.
@@ -50,16 +51,16 @@ Tu ne modifies ni la logique ni les tests de :
 
 ## 4. Vue d'ensemble des changements
 
-| # | Changement | Où |
-|---|---|---|
-| 1 | Menu de 33 entrées → 9 entrées, avec écrans regroupés en onglets | Admin |
-| 2 | Expérience utilisateur : 14 améliorations (section 6) | Admin |
-| 3 | Stockage R2 → Cloudinary (images et PDF) | Back end (et configuration) |
-| 4 | Nouveau : emplacements fixes de photos du site, et onglet « Sur le site » | Back end et admin |
-| 5 | Retrait de l'admin : Navigation, Textes d'interface, Motifs de contact, Univers, Jalons, Offres, Études de cas, Pages du site, page de démonstration | Admin (menu et routes), back end (routes d'écriture) |
-| 6 | Conservation : Audience, Partenaires, Pages légales, Identité et paramètres, Créateurs, Étiquettes | Admin |
-| 7 | Renommage : « Journal » (articles) et « Activité » (ancien « Journal » d'audit) | Admin |
-| 8 | Décision en attente : lettre d'information (voir section 9) | — |
+| #   | Changement                                                                                                                                           | Où                                                   |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 1   | Menu de 33 entrées → 9 entrées, avec écrans regroupés en onglets                                                                                     | Admin                                                |
+| 2   | Expérience utilisateur : 14 améliorations (section 6)                                                                                                | Admin                                                |
+| 3   | Stockage R2 → Cloudinary (images et PDF)                                                                                                             | Back end (et configuration)                          |
+| 4   | Nouveau : emplacements fixes de photos du site, et onglet « Sur le site »                                                                            | Back end et admin                                    |
+| 5   | Retrait de l'admin : Navigation, Textes d'interface, Motifs de contact, Univers, Jalons, Offres, Études de cas, Pages du site, page de démonstration | Admin (menu et routes), back end (routes d'écriture) |
+| 6   | Conservation : Audience, Partenaires, Pages légales, Identité et paramètres, Créateurs, Étiquettes                                                   | Admin                                                |
+| 7   | Renommage : « Journal » (articles) et « Activité » (ancien « Journal » d'audit)                                                                      | Admin                                                |
+| 8   | Décision en attente : lettre d'information (voir section 9)                                                                                          | —                                                    |
 
 ## 5. Admin — nouvelle organisation
 
@@ -71,17 +72,17 @@ Le menu reste déclaré à **un seul endroit** (`navigation.ts`), avec une struc
 
 ### 5.2 Les 9 entrées
 
-| Entrée | Onglets (route existante) | Notes |
-|---|---|---|
-| **Tableau de bord** | — (`/`) | Voir 6, U10. |
-| **Journal** | Articles (`/articles`) | Ancien « Journal » d'audit renommé en « Activité ». |
-| **Projets** | **Pas d'onglets** : l'entrée ouvre un **hub** (voir 5.6, conforme à la photo de référence). Depuis le hub : listes Projets (`/projets`), Épisodes (`/episodes`), Destinations (`/destinations`), Guides PDF, et — sous réserve de validation (ECRANS E1) — Villes (`/villes`), Archive (`/archive`) | Le champ « guide PDF » est déjà sur la destination et sur l'épisode. Archive d'Afrique : voir 5.4. |
-| **Boutique** | Bijoux (`/bijoux`), **Livres** (`/livres`, nouveau), Catégories (`/categories`, trois sections), Créateurs (`/createurs`) | Les créateurs sont **toujours visibles**. Les comptes vendeur restent conditionnés à `multiVendeurs`. |
-| **Médiathèque** | Tous les fichiers (`/medias`), Sur le site (`/galerie`, voir 5.3) | Un seul endroit pour les photos. |
-| **Preuves et presse** | Audience (`/audience`), Distinctions (`/distinctions`), Presse (`/presse`), Partenaires (`/partenaires`) | Alimente la section « Preuves » de l'accueil. |
-| **Boîte de réception** | Messages (`/messages`), Demandes (`/demandes`), Abonnés (`/abonnes`) | L'onglet Abonnés ne change pas (voir 9). |
-| **Réglages** | Identité et paramètres (`/parametres`), Pages légales (`/pages-legales`), Étiquettes (`/tags`) | Les interrupteurs `boutiqueEnLigne` et `multiVendeurs` restent réservés au super-admin. |
-| **Technique** | Publication (`/publication`), Activité (`/activite`), Comptes (`/comptes`) | Visible pour `admin` et `super_admin`. |
+| Entrée                 | Onglets (route existante)                                                                                                                                                                                                                                                                           | Notes                                                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Tableau de bord**    | — (`/`)                                                                                                                                                                                                                                                                                             | Voir 6, U10.                                                                                          |
+| **Journal**            | Articles (`/articles`)                                                                                                                                                                                                                                                                              | Ancien « Journal » d'audit renommé en « Activité ».                                                   |
+| **Projets**            | **Pas d'onglets** : l'entrée ouvre un **hub** (voir 5.6, conforme à la photo de référence). Depuis le hub : listes Projets (`/projets`), Épisodes (`/episodes`), Destinations (`/destinations`), Guides PDF, et — sous réserve de validation (ECRANS E1) — Villes (`/villes`), Archive (`/archive`) | Le champ « guide PDF » est déjà sur la destination et sur l'épisode. Archive d'Afrique : voir 5.4.    |
+| **Boutique**           | Bijoux (`/bijoux`), **Livres** (`/livres`, nouveau), Catégories (`/categories`, trois sections), Créateurs (`/createurs`)                                                                                                                                                                           | Les créateurs sont **toujours visibles**. Les comptes vendeur restent conditionnés à `multiVendeurs`. |
+| **Médiathèque**        | Tous les fichiers (`/medias`), Sur le site (`/galerie`, voir 5.3)                                                                                                                                                                                                                                   | Un seul endroit pour les photos.                                                                      |
+| **Preuves et presse**  | Audience (`/audience`), Distinctions (`/distinctions`), Presse (`/presse`), Partenaires (`/partenaires`)                                                                                                                                                                                            | Alimente la section « Preuves » de l'accueil.                                                         |
+| **Boîte de réception** | Messages (`/messages`), Demandes (`/demandes`), Abonnés (`/abonnes`)                                                                                                                                                                                                                                | L'onglet Abonnés ne change pas (voir 9).                                                              |
+| **Réglages**           | Identité et paramètres (`/parametres`), Pages légales (`/pages-legales`), Étiquettes (`/tags`)                                                                                                                                                                                                      | Les interrupteurs `boutiqueEnLigne` et `multiVendeurs` restent réservés au super-admin.               |
+| **Technique**          | Publication (`/publication`), Activité (`/activite`), Comptes (`/comptes`)                                                                                                                                                                                                                          | Visible pour `admin` et `super_admin`.                                                                |
 
 ### 5.3 « Sur le site » (onglet de la Médiathèque)
 
@@ -116,22 +117,22 @@ Retire du menu et des routes de l'admin (les écrans répondent « Introuvable �
 
 Chaque point est livré avec un test (composant ou parcours) qui prouve le comportement.
 
-| # | À faire | Critère d'acceptation |
-|---|---|---|
-| U1 | Menu à 9 entrées, une icône chacune, en quatre blocs : Contenus (Journal, Projets), Boutique, Public (Médiathèque, Preuves et presse, Boîte de réception), Réglages (Réglages, Technique). | Le menu tient dans une fenêtre de 900 px de haut sans défilement. |
-| U2 | **Un seul** sélecteur Français / Anglais en haut des formulaires bilingues. Un badge indique la langue incomplète. Le contenu de l'autre langue est conservé en changeant. | Un formulaire d'article n'a qu'un jeu d'onglets de langue. |
-| U3 | Le slug est **généré à partir du titre** et rangé dans une section repliée « Avancé » (avec les champs SEO). Il reste modifiable. | À la création, l'utilisateur ne voit pas le slug sauf en dépliant « Avancé ». |
-| U4 | Recherche **instantanée** dans les listes (délai de 300 ms), sans bouton « Chercher ». Trois filtres au maximum : statut, catégorie ou type, langue. Les autres filtres passent dans un menu « Plus de filtres ». | Taper dans la recherche filtre la liste sans clic. |
-| U5 | Vocabulaire : « À fournir » → « À compléter » ; « Traduction » → « Langues » ; « usage(s) » → « utilisé à N endroit(s) » ; « tags » → « étiquettes » ; « slug » → « adresse de la page ». Tous les textes passent par `i18n/fr.ts`. | Aucun de ces mots ne subsiste dans l'interface (test sur le dictionnaire). |
-| U6 | **Enregistrement automatique** des brouillons toutes les 30 secondes après une modification, message « Enregistré à 14 h 32 », avertissement avant de quitter avec des changements. L'enregistrement automatique n'écrit **que** des brouillons : jamais une publication. | Test : modifier, attendre, vérifier l'appel et le message ; quitter déclenche l'avertissement. |
-| U7 | **Liste de ce qui manque** avant publication (« Il manque : image principale, texte alternatif en anglais »), avec un lien qui place le curseur sur le champ. Le bouton « Publier » reste actif mais explique le blocage au lieu d'échouer. | Le message reprend exactement les règles RG-03. |
-| U8 | Chaque formulaire n'affiche que **les étiquettes qui le concernent**. Ex. : un bijou ne propose pas l'étiquette de format « Article ». | Test sur le formulaire bijou. Si le back end ne sait pas filtrer, ajouter un paramètre `contexte` à la lecture des étiquettes (section 8). |
-| U9 | Médiathèque : vignettes plus grandes, texte alternatif **saisi directement dans la grille**, envoi par glisser-déposer de plusieurs fichiers, suppression refusée avec la liste des endroits qui utilisent le fichier. | Envoi de 3 fichiers d'un coup, texte alternatif modifié sans ouvrir la fiche. |
-| U10 | Tableau de bord orienté action : cartes « 3 contenus à relire — Ouvrir », « Mes brouillons », messages et demandes non lus, état du site avec bouton « Mettre le site à jour », raccourcis « Écrire un article », « Ajouter un bijou », « Envoyer une photo ». Ce que l'éditeur voit se limite à ses permissions. | Chaque carte mène à la liste déjà filtrée. |
-| U11 | Mobile : barre inférieure de quatre raccourcis (Journal, Boutique, Boîte de réception, Plus) ; « Plus » ouvre le menu complet de 9 lignes. Cibles tactiles de 44 px minimum. | Test à 390 px de large : aucun défilement horizontal. |
-| U12 | Première connexion : message d'accueil en trois étapes que l'on peut fermer, et texte d'aide court sous chaque champ non évident. | L'accueil n'apparaît qu'une fois par compte. |
-| U13 | Messages d'état et d'erreur clairs, en français : ce qui s'est passé, puis quoi faire. Plus de codes techniques affichés. | Chaque code d'erreur de l'API a un message dans `i18n/fr.ts` (test de couverture). |
-| U14 | Actions destructrices : confirmation avec le **nom** de l'élément. Suppression « douce » récupérable : étape optionnelle C8, voir 7.5. | La boîte de confirmation cite l'élément. |
+| #   | À faire                                                                                                                                                                                                                                                                                                           | Critère d'acceptation                                                                                                                      |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| U1  | Menu à 9 entrées, une icône chacune, en quatre blocs : Contenus (Journal, Projets), Boutique, Public (Médiathèque, Preuves et presse, Boîte de réception), Réglages (Réglages, Technique).                                                                                                                        | Le menu tient dans une fenêtre de 900 px de haut sans défilement.                                                                          |
+| U2  | **Un seul** sélecteur Français / Anglais en haut des formulaires bilingues. Un badge indique la langue incomplète. Le contenu de l'autre langue est conservé en changeant.                                                                                                                                        | Un formulaire d'article n'a qu'un jeu d'onglets de langue.                                                                                 |
+| U3  | Le slug est **généré à partir du titre** et rangé dans une section repliée « Avancé » (avec les champs SEO). Il reste modifiable.                                                                                                                                                                                 | À la création, l'utilisateur ne voit pas le slug sauf en dépliant « Avancé ».                                                              |
+| U4  | Recherche **instantanée** dans les listes (délai de 300 ms), sans bouton « Chercher ». Trois filtres au maximum : statut, catégorie ou type, langue. Les autres filtres passent dans un menu « Plus de filtres ».                                                                                                 | Taper dans la recherche filtre la liste sans clic.                                                                                         |
+| U5  | Vocabulaire : « À fournir » → « À compléter » ; « Traduction » → « Langues » ; « usage(s) » → « utilisé à N endroit(s) » ; « tags » → « étiquettes » ; « slug » → « adresse de la page ». Tous les textes passent par `i18n/fr.ts`.                                                                               | Aucun de ces mots ne subsiste dans l'interface (test sur le dictionnaire).                                                                 |
+| U6  | **Enregistrement automatique** des brouillons toutes les 30 secondes après une modification, message « Enregistré à 14 h 32 », avertissement avant de quitter avec des changements. L'enregistrement automatique n'écrit **que** des brouillons : jamais une publication.                                         | Test : modifier, attendre, vérifier l'appel et le message ; quitter déclenche l'avertissement.                                             |
+| U7  | **Liste de ce qui manque** avant publication (« Il manque : image principale, texte alternatif en anglais »), avec un lien qui place le curseur sur le champ. Le bouton « Publier » reste actif mais explique le blocage au lieu d'échouer.                                                                       | Le message reprend exactement les règles RG-03.                                                                                            |
+| U8  | Chaque formulaire n'affiche que **les étiquettes qui le concernent**. Ex. : un bijou ne propose pas l'étiquette de format « Article ».                                                                                                                                                                            | Test sur le formulaire bijou. Si le back end ne sait pas filtrer, ajouter un paramètre `contexte` à la lecture des étiquettes (section 8). |
+| U9  | Médiathèque : vignettes plus grandes, texte alternatif **saisi directement dans la grille**, envoi par glisser-déposer de plusieurs fichiers, suppression refusée avec la liste des endroits qui utilisent le fichier.                                                                                            | Envoi de 3 fichiers d'un coup, texte alternatif modifié sans ouvrir la fiche.                                                              |
+| U10 | Tableau de bord orienté action : cartes « 3 contenus à relire — Ouvrir », « Mes brouillons », messages et demandes non lus, état du site avec bouton « Mettre le site à jour », raccourcis « Écrire un article », « Ajouter un bijou », « Envoyer une photo ». Ce que l'éditeur voit se limite à ses permissions. | Chaque carte mène à la liste déjà filtrée.                                                                                                 |
+| U11 | Mobile : barre inférieure de quatre raccourcis (Journal, Boutique, Boîte de réception, Plus) ; « Plus » ouvre le menu complet de 9 lignes. Cibles tactiles de 44 px minimum.                                                                                                                                      | Test à 390 px de large : aucun défilement horizontal.                                                                                      |
+| U12 | Première connexion : message d'accueil en trois étapes que l'on peut fermer, et texte d'aide court sous chaque champ non évident.                                                                                                                                                                                 | L'accueil n'apparaît qu'une fois par compte.                                                                                               |
+| U13 | Messages d'état et d'erreur clairs, en français : ce qui s'est passé, puis quoi faire. Plus de codes techniques affichés.                                                                                                                                                                                         | Chaque code d'erreur de l'API a un message dans `i18n/fr.ts` (test de couverture).                                                         |
+| U14 | Actions destructrices : confirmation avec le **nom** de l'élément. Suppression « douce » récupérable : étape optionnelle C8, voir 7.5.                                                                                                                                                                            | La boîte de confirmation cite l'élément.                                                                                                   |
 
 Les composants existants (`BoiteDialogue`, `Onglets`, `Alerte`, `Etats`…) sont réutilisés. N'en crée un nouveau que si aucun ne convient.
 
@@ -160,6 +161,7 @@ Les composants existants (`BoiteDialogue`, `Onglets`, `Alerte`, `Etats`…) sont
 7. **Sécurité** : les envois restent **uniquement côté serveur** (aucun préréglage d'envoi non signé, aucun envoi direct depuis le navigateur). Le secret n'apparaît ni dans les journaux, ni dans les erreurs, ni dans le code de l'admin.
 
 **Limites à vérifier dans le compte Cloudinary** (à consigner dans `docs/QUESTIONS.md` si tu ne peux pas les vérifier) :
+
 - La livraison des **PDF** peut être restreinte par défaut sur un compte récent : elle s'active dans les paramètres de sécurité du compte (« PDF and ZIP files delivery »).
 - Les **poids maximaux** des fichiers dépendent de l'offre. Sur l'offre gratuite, la limite est de l'ordre de 10 Mo pour une image et pour un fichier `raw`. La variable `MEDIA_POIDS_MAX_PDF_MO` vaut 25 par défaut : ramène-la à la limite réelle de l'offre choisie.
 - Le **quota** de l'offre (crédits mensuels de stockage et de bande passante) : chaque image est stockée en plusieurs largeurs, ce qui multiplie le stockage. Si le quota devient un problème, une étape ultérieure remplacera les déclinaisons par des transformations d'URL (`w_800,f_auto,q_auto`), sans changer le contrat d'API. **Ne le fais pas dans cette mission.**
@@ -175,14 +177,14 @@ Les composants existants (`BoiteDialogue`, `Onglets`, `Alerte`, `Etats`…) sont
 
 **Migration** `NNNN_emplacement_photo` (montée et descente) : table `emplacement_photo`
 
-| Colonne | Type | Notes |
-|---|---|---|
-| `cle` | texte, clé primaire | ex. `accueil.heros` |
-| `libelle` | texte | nom clair affiché dans l'admin |
-| `format_conseille` | texte | ex. « 2000 × 1200, paysage » |
-| `media_id` | uuid, nul | référence `media(id)`, `on delete restrict` |
-| `mis_a_jour_le` | horodatage | |
-| `mis_a_jour_par` | uuid, nul | référence au compte |
+| Colonne            | Type                | Notes                                       |
+| ------------------ | ------------------- | ------------------------------------------- |
+| `cle`              | texte, clé primaire | ex. `accueil.heros`                         |
+| `libelle`          | texte               | nom clair affiché dans l'admin              |
+| `format_conseille` | texte               | ex. « 2000 × 1200, paysage »                |
+| `media_id`         | uuid, nul           | référence `media(id)`, `on delete restrict` |
+| `mis_a_jour_le`    | horodatage          |                                             |
+| `mis_a_jour_par`   | uuid, nul           | référence au compte                         |
 
 Colonnes de contenu habituelles non nécessaires : cette table n'a ni statut ni traduction ; le texte alternatif vient du média.
 
@@ -191,6 +193,7 @@ Colonnes de contenu habituelles non nécessaires : cette table n'a ni statut ni 
 `accueil.heros`, `apropos.portrait`, `apropos.photo-1` … (autant que le site en utilise), `presse.portrait-hd`, `collaborations.photo`, `partage.og` (image de partage sur les réseaux), `remplacement.paysage`, `remplacement.foret`, `remplacement.fleuve`, `remplacement.carre`, `mascotte.visuel`.
 
 **API admin** (`/admin/api/v1/emplacements-photos`), dans le style des modules existants :
+
 - `GET` : liste des emplacements avec le média assigné (URL, texte alternatif, déclinaisons).
 - `PUT /:cle` : corps `{ mediaId: uuid | null }`. Règles : le média existe et est une image ; il a un texte alternatif pour **chaque langue active** (RG-08), sinon 422 avec le code d'erreur de validation habituel ; l'action est écrite au journal d'audit ; elle déclenche une reconstruction du site (RG-19).
 - Permissions : ressource `emplacements-photos` ; lecture pour `editeur`, `admin`, `super_admin` ; modification pour `admin` et `super_admin` (et `editeur` si le client le décide : note-le dans `docs/QUESTIONS.md`).
@@ -202,6 +205,7 @@ Colonnes de contenu habituelles non nécessaires : cette table n'a ni statut ni 
 ### 7.4 Retrait des écritures pour les entités sorties de l'admin
 
 Pour `univers`, `jalons`, `offres`, `etudes-cas`, `pages`, `navigation`, `textes-interface`, `motifs-contact` :
+
 - **Ne supprime pas** les tables, les schémas, les données d'amorçage ni les lectures publiques.
 - Désenregistre les routes d'**administration** (écriture et lecture) de ces ressources, ou protège-les derrière un réglage interne désactivé par défaut. Choisis la solution qui casse le moins de tests, et explique ton choix dans `docs/ELEMENTS-RETIRES.md`.
 - Les tests qui portent sur ces routes sont marqués `skip` avec la raison, **pas supprimés**.
@@ -217,20 +221,21 @@ Si la lecture des étiquettes ne sait pas filtrer, ajoute un paramètre optionne
 
 ## 8. Changements de contrat d'API (liste exhaustive)
 
-| Changement | Nature |
-|---|---|
-| `GET/PUT /admin/api/v1/emplacements-photos` | Ajout |
-| `GET /public/api/v1/site/photos` | Ajout |
-| Paramètre `contexte` de la lecture des étiquettes | Ajout facultatif |
-| Routes admin de univers, jalons, offres, etudes-cas, pages, navigation, textes-interface, motifs-contact | Retrait (écriture et lecture admin) |
-| Adresse admin de l'audit : `/admin/api/v1/journal` devient `/admin/api/v1/activite` | Renommage ; l'ancienne adresse répond 308 pendant une version |
-| Champs `url` des médias | **Même forme**, nouvelle origine (Cloudinary) |
+| Changement                                                                                               | Nature                                                        |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `GET/PUT /admin/api/v1/emplacements-photos`                                                              | Ajout                                                         |
+| `GET /public/api/v1/site/photos`                                                                         | Ajout                                                         |
+| Paramètre `contexte` de la lecture des étiquettes                                                        | Ajout facultatif                                              |
+| Routes admin de univers, jalons, offres, etudes-cas, pages, navigation, textes-interface, motifs-contact | Retrait (écriture et lecture admin)                           |
+| Adresse admin de l'audit : `/admin/api/v1/journal` devient `/admin/api/v1/activite`                      | Renommage ; l'ancienne adresse répond 308 pendant une version |
+| Champs `url` des médias                                                                                  | **Même forme**, nouvelle origine (Cloudinary)                 |
 
 Tout autre changement de contrat est interdit dans cette mission. Mets à jour le fichier OpenAPI généré et le contrat documenté.
 
 ## 9. Décision en attente : lettre d'information
 
 Yann n'a pas encore choisi entre :
+
 - **Option 1** : l'envoi de la lettre se fait dans Brevo (aucun développement) ;
 - **Option 2** : un onglet « Lettre » dans la Boîte de réception pour écrire, prévisualiser, tester et envoyer via l'API Brevo.
 
@@ -255,6 +260,7 @@ Yann n'a pas encore choisi entre :
 À chaque étape : liste des fichiers modifiés, commandes lancées avec leur résultat, et ce qui reste à faire. **Tu t'arrêtes à la fin de chaque étape** et tu attends « continue ».
 
 **C0 — État des lieux (première réponse, rien d'autre)**
+
 - Crée la branche et le tag (section 1).
 - Lance lint, types, tests et build de l'admin et du back end ; donne les résultats.
 - Dresse la liste réelle des écrans et des routes de l'admin, des tables et des routes du back end ; compare avec les sections 5 et 7 et signale tout écart.

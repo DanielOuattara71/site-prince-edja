@@ -1,13 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
-import {
-  ArrowRight,
-  CircleDashed,
-  Inbox,
-  Package,
-  PencilLine,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArrowRight, CircleDashed, Inbox, Package, PencilLine, type LucideIcon } from 'lucide-react'
 import { lireTableauDeBord } from '@/api/endpoints/contenus'
 import { useSession } from '@/auth/contexte-session'
 import { peut, type CompteDroits } from '@/auth/permissions'
@@ -54,10 +47,7 @@ function CarteAFaire({ chemin, valeur, libelle, Icone }: CarteFaire) {
 
 function RubanTitre({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2
-      id={id}
-      className="font-display text-heading-sm uppercase tracking-wide text-ink-900"
-    >
+    <h2 id={id} className="font-display text-heading-sm uppercase tracking-wide text-ink-900">
       {children}
     </h2>
   )
@@ -157,10 +147,7 @@ export default function TableauDeBord() {
               ) : null}
             </section>
 
-            <section
-              aria-labelledby="tdb-programme"
-              className={`${PANNEAU} p-5 lg:col-span-3`}
-            >
+            <section aria-labelledby="tdb-programme" className={`${PANNEAU} p-5 lg:col-span-3`}>
               <RubanTitre id="tdb-programme">{t('accueil.programme')}</RubanTitre>
               {(requete.data.programmes ?? []).length === 0 ? (
                 <p className="mt-3 text-body text-ink-700">{t('accueil.rienASignaler')}</p>
@@ -208,7 +195,10 @@ export default function TableauDeBord() {
               <p className="mt-3 text-body text-ink-700">{t('accueil.visitesSansApi')}</p>
             ) : (
               <div className="mt-4 flex flex-wrap items-stretch gap-y-4 sm:gap-y-0 sm:divide-x sm:divide-sand-200">
-                <MetricBloc valeur={requete.data.visitesTotales} libelle={t('accueil.visitesTotal')} />
+                <MetricBloc
+                  valeur={requete.data.visitesTotales}
+                  libelle={t('accueil.visitesTotal')}
+                />
                 <MetricBloc
                   valeur={requete.data.visitesAujourdhui ?? 0}
                   libelle="aujourd’hui"
@@ -265,9 +255,7 @@ export default function TableauDeBord() {
                       <>
                         <span className="min-w-0 truncate font-semibold text-ink-900">{titre}</span>
                         <span className="flex items-center">
-                          {m.statut ? (
-                            <PastilleStatut etat={etatAffiche(m.statut, null)} />
-                          ) : null}
+                          {m.statut ? <PastilleStatut etat={etatAffiche(m.statut, null)} /> : null}
                         </span>
                         <span className="tnum text-caption text-ink-700">
                           {formaterDateHeure(m.modifieLe)}
@@ -344,14 +332,28 @@ function PublicationCarte({
 
 function PublicationPastille({ etat }: { etat: string }) {
   const STYLES: Record<string, { classes: string; libelle: string }> = {
-    en_attente: { classes: 'bg-sand-200 text-ink-900 border-sand-200', libelle: t('publication.en_attente') },
-    en_cours: { classes: 'bg-gold-300/40 text-ink-900 border-gold-300', libelle: t('publication.en_cours') },
-    reussie: { classes: 'bg-sage-100 text-forest-900 border-sage-100', libelle: t('publication.reussie') },
-    echec: { classes: 'bg-transparent text-clay-700 border-clay-600', libelle: t('publication.echec') },
+    en_attente: {
+      classes: 'bg-sand-200 text-ink-900 border-sand-200',
+      libelle: t('publication.en_attente'),
+    },
+    en_cours: {
+      classes: 'bg-gold-300/40 text-ink-900 border-gold-300',
+      libelle: t('publication.en_cours'),
+    },
+    reussie: {
+      classes: 'bg-sage-100 text-forest-900 border-sage-100',
+      libelle: t('publication.reussie'),
+    },
+    echec: {
+      classes: 'bg-transparent text-clay-700 border-clay-600',
+      libelle: t('publication.echec'),
+    },
   }
   const style = STYLES[etat] ?? STYLES['echec']!
   return (
-    <span className={`inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 text-caption font-semibold ${style.classes}`}>
+    <span
+      className={`inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 text-caption font-semibold ${style.classes}`}
+    >
       <span aria-hidden className="size-1.5 rounded-full bg-current" />
       {style.libelle}
     </span>

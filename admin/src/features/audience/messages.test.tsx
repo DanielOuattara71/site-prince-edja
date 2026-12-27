@@ -62,9 +62,7 @@ describe('messages — fiche', () => {
     fireEvent.click(within(dialogue).getByRole('button', { name: 'Supprimer le message' }))
     const confirmation = await screen.findByRole('dialog', { name: 'Supprimer ce message ?' })
     fireEvent.click(within(confirmation).getByRole('button', { name: 'Supprimer le message' }))
-    await waitFor(() =>
-      expect(magasin.messages.find((m) => m.id.endsWith('0a01'))).toBeUndefined(),
-    )
+    await waitFor(() => expect(magasin.messages.find((m) => m.id.endsWith('0a01'))).toBeUndefined())
   })
 
   it('un message de collaboration affiche entreprise, pays et type de collaboration', async () => {

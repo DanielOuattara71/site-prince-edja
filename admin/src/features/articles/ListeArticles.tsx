@@ -45,8 +45,9 @@ export default function ListeArticles() {
   // Coupe la minuterie de recherche au démontage : un « q » tardif ne ressuscite pas une page vide.
   useEffect(() => () => window.clearTimeout(minuterie.current), [])
   const tailleCandidate = Number(adresse.get('taille'))
-  const pageSize =
-    TAILLES.includes(tailleCandidate as (typeof TAILLES)[number]) ? tailleCandidate : TAILLE_DEFAUT
+  const pageSize = TAILLES.includes(tailleCandidate as (typeof TAILLES)[number])
+    ? tailleCandidate
+    : TAILLE_DEFAUT
   const statut = (adresse.get('statut') as StatutsArticle | null) ?? null
   const categorieFiltre = adresse.get('categorie') ?? ''
   const tri = adresse.get('tri') ?? '-modifieLe'
@@ -59,7 +60,9 @@ export default function ListeArticles() {
     ...(tri ? { tri } : {}),
   }
   // Le filtre propre à la famille passe dans les filtres brutes, comme le gabarit de liste accepte.
-  const propres: Record<string, string | undefined> = categorieFiltre ? { categorie: categorieFiltre } : {}
+  const propres: Record<string, string | undefined> = categorieFiltre
+    ? { categorie: categorieFiltre }
+    : {}
 
   const liste = useQuery({
     queryKey: ['articles', 'liste', parametres],
@@ -312,7 +315,10 @@ export default function ListeArticles() {
                     {article.champsAFournir.length > 0 ? (
                       <span className="inline-flex items-center gap-1 rounded-full border border-clay-600/50 px-2 font-semibold text-clay-700">
                         <CircleAlert aria-hidden className="size-3.5" />
-                        {t('article.aCompleter').replace('{nombre}', String(article.champsAFournir.length))}
+                        {t('article.aCompleter').replace(
+                          '{nombre}',
+                          String(article.champsAFournir.length),
+                        )}
                       </span>
                     ) : null}
                     <span className="tnum ml-auto text-ink-500">
@@ -335,7 +341,9 @@ export default function ListeArticles() {
                         disabled={transitionner.isPending}
                         className="inline-flex min-h-11 items-center rounded-md border border-sand-300 bg-transparent px-3 text-caption font-semibold text-ink-900 hover:bg-sand-200 disabled:opacity-50"
                       >
-                        {article.statut === 'publie' ? t('article.depublier') : t('article.publier')}
+                        {article.statut === 'publie'
+                          ? t('article.depublier')
+                          : t('article.publier')}
                       </button>
                     ) : null}
                     {peutSupprimer ? (
@@ -365,7 +373,11 @@ export default function ListeArticles() {
               {total > 1 ? t('article.total') : t('article.total')}
             </p>
             <div className="flex items-center gap-2">
-              <Bouton variante="secondaire" disabled={page <= 1} onClick={() => changerPage(page - 1)}>
+              <Bouton
+                variante="secondaire"
+                disabled={page <= 1}
+                onClick={() => changerPage(page - 1)}
+              >
                 {t('tableau.precedente')}
               </Bouton>
               <div className="flex items-center gap-1" aria-label={t('tableau.pagination')}>
@@ -377,14 +389,20 @@ export default function ListeArticles() {
                     onClick={() => changerPage(cible)}
                     className={cn(
                       'size-11 rounded-md text-caption font-semibold',
-                      cible === page ? 'bg-clay-600 text-cream-100' : 'text-ink-900 hover:bg-sand-200',
+                      cible === page
+                        ? 'bg-clay-600 text-cream-100'
+                        : 'text-ink-900 hover:bg-sand-200',
                     )}
                   >
                     {cible}
                   </button>
                 ))}
               </div>
-              <Bouton variante="secondaire" disabled={page >= pages} onClick={() => changerPage(page + 1)}>
+              <Bouton
+                variante="secondaire"
+                disabled={page >= pages}
+                onClick={() => changerPage(page + 1)}
+              >
                 {t('tableau.suivante')}
               </Bouton>
             </div>

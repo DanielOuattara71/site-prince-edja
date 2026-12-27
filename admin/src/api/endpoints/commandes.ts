@@ -29,4 +29,3 @@ export const commandes = {
     return requete('/commandes-compteurs', { schema: compteursCommandesSchema })
   },
 }
-

@@ -85,7 +85,8 @@ export function SelecteurMedia({
   }
 
   const envoi = useMutation({
-    mutationFn: (fichier: File) => medias.envoyer(fichier, { emplacement: emplacementEnvoi.trim() || null }),
+    mutationFn: (fichier: File) =>
+      medias.envoyer(fichier, { emplacement: emplacementEnvoi.trim() || null }),
     onSuccess: (media) => {
       void client.invalidateQueries({ queryKey: ['medias'] })
       selectionner(media)
