@@ -4,6 +4,7 @@ import { API, erreur } from '@/api/mocks/reponses'
 import { handlersArticles } from '@/api/mocks/handlers/articles'
 import { handlersAuth } from '@/api/mocks/handlers/auth'
 import { handlersAudience } from '@/api/mocks/handlers/audience'
+import { handlersCommandes } from '@/api/mocks/handlers/commandes'
 import { handlersComptes } from '@/api/mocks/handlers/comptes'
 import { handlersBijoux } from '@/api/mocks/handlers/bijoux'
 import { handlersCategories } from '@/api/mocks/handlers/categories'
@@ -54,4 +55,5 @@ export const handlers = [
   ...handlersLivres,
   ...handlersEmplacements,
   ...handlersReglages,
+  ...handlersCommandes,
 ]

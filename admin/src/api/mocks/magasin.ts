@@ -1,3 +1,4 @@
+import type { CommandeDetail } from '@/api/schemas/commandes'
 import type { Article } from '@/api/schemas/articles'
 import type { Livre } from '@/api/schemas/livres'
 import type { Bijou, Categorie } from '@/api/schemas/boutique'
@@ -115,6 +116,8 @@ export interface Magasin {
   /** Boîtes de réception et newsletter (contrat § 12). */
   messages: Message[]
   demandes: Demande[]
+  /** Vide au départ : rien ne se vend dans l'aperçu tant qu'un test ou l'équipe n'en ajoute. */
+  commandes: CommandeDetail[]
   abonnes: Abonne[]
   /** Réglages du site (§ 13) : chiffres d'audience, motifs de contact, singletons. */
   chiffresAudience: ChiffreAudience[]
@@ -191,6 +194,7 @@ function etatInitial(): Magasin {
     pagesLegales: pagesLegalesInitiales(),
     messages: messagesInitiaux(),
     demandes: demandesInitiales(),
+    commandes: [],
     abonnes: abonnesInitiales(),
     chiffresAudience: chiffresAudienceInitiaux(),
     motifsContact: motifsContactInitiaux(),

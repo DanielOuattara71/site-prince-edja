@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useHydrate } from '@/hooks/useHydrate'
 import type { ContextePanier, LignePanier } from './panier-contexte'
-import { ContextePanierReact } from './panier-contexte'
+import { ContextePanierReact, nomVariante, prixVariante } from './panier-contexte'
 
 /** Fournisseur du panier d'achat — voir `panier-contexte.ts` pour le contrat. */
 
@@ -39,6 +39,9 @@ export function FournisseurPanier({ children }: { children: React.ReactNode }) {
       ajouter: (bijou, quantite, varianteId) => {
         const id = varianteId ?? bijou.commerce?.varianteIds[0]
         if (!id) return
+        const variantes = bijou.commerce?.variantes ?? []
+        const choisie = variantes.find((v) => v.id === id)
+        const option = variantes.length > 1 && choisie ? nomVariante(choisie) : ''
         setLignes((actuelles) => {
           const existante = actuelles.find((l) => l.varianteId === id)
           if (existante) {
@@ -53,7 +56,8 @@ export function FournisseurPanier({ children }: { children: React.ReactNode }) {
               varianteId: id,
               nom: bijou.nom,
               quantite: Math.min(99, Math.max(1, quantite)),
-              prixIndicatif: bijou.commerce?.prix ?? null,
+              prixIndicatif: prixVariante(bijou.commerce, id),
+              ...(option ? { option } : {}),
               image: bijou.image,
             },
           ]
@@ -68,12 +72,14 @@ export function FournisseurPanier({ children }: { children: React.ReactNode }) {
           ),
         ),
       vider: () => setLignes([]),
-      actualiserPrix: (slug, prix) =>
-        setLignes((actuelles) =>
-          actuelles.some((l) => l.slug === slug && l.prixIndicatif !== prix)
-            ? actuelles.map((l) => (l.slug === slug ? { ...l, prixIndicatif: prix } : l))
-            : actuelles,
-        ),
+      actualiserPrix: (slug, commerce) =>
+        setLignes((actuelles) => {
+          const nouvelles = actuelles.map((l) => {
+            const prix = l.slug === slug ? prixVariante(commerce, l.varianteId) : l.prixIndicatif
+            return prix === l.prixIndicatif ? l : { ...l, prixIndicatif: prix }
+          })
+          return nouvelles.some((l, rang) => l !== actuelles[rang]) ? nouvelles : actuelles
+        }),
     }),
     [lignes],
   )

@@ -896,6 +896,7 @@ export function parametresInitiaux(): Parametres {
     regroupementPublicationSecondes: 300,
     boutiqueEnLigne: false,
     multiVendeurs: false,
+    zonesLivraison: [],
     version: 1,
   }
 }

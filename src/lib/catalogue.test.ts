@@ -31,6 +31,7 @@ function catalogue(
         prix,
         prixConfirme: prix !== null,
         varianteIds: [],
+        variantes: [],
         matieres: [],
         tailles: [],
         edition: null,

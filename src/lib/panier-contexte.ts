@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { Bijou } from '@/types'
+import type { Bijou, CommerceBijou, VarianteBijou } from '@/types'
 
 /**
  * Panier d'achat (contrat 1.14.0) — distinct du système « demande » (devis) qui reste en place
@@ -15,6 +15,8 @@ export interface LignePanier {
   slug: string
   varianteId: string
   nom: string
+  /** Taille ou matière choisie ; vide quand la pièce n'a qu'une version. */
+  option?: string
   quantite: number
   /** Prix indicatif affiché ; l'API fait foi. */
   prixIndicatif: number | null
@@ -31,7 +33,19 @@ export interface ContextePanier {
   changerQuantite: (varianteId: string, quantite: number) => void
   vider: () => void
   /** Prix relu auprès de l'API ; `null` : la pièce n'est plus achetable. */
-  actualiserPrix: (slug: string, prix: number | null) => void
+  actualiserPrix: (slug: string, commerce: CommerceBijou | undefined) => void
+}
+
+/** « Laiton · M », ou le libellé de l'admin quand ni la matière ni la taille ne sont dites. */
+export const nomVariante = (v: VarianteBijou): string =>
+  [v.matiere, v.taille].filter(Boolean).join(' · ') || v.libelle || ''
+
+/** Prix d'une variante : le sien, sinon celui de la pièce ; `null` si elle ne s'achète plus. */
+export function prixVariante(commerce: CommerceBijou | undefined, id: string): number | null {
+  if (!commerce?.prixConfirme || !commerce.disponible) return null
+  if (commerce.variantes.length === 0) return commerce.prix
+  const variante = commerce.variantes.find((v) => v.id === id)
+  return variante?.disponible ? variante.prix : null
 }
 
 export const ContextePanierReact = createContext<ContextePanier | null>(null)

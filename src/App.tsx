@@ -174,7 +174,6 @@ function ArbreRoutes() {
         <Route path="/destinations/:slug" element={<DestinationPage />} />
         <Route path="/archive-afrique" element={<ArchivePage />} />
         <Route path="/newsletter/confirmation" element={<NewsletterPage vue="confirmation" />} />
-        <Route path="/newsletter/preferences" element={<NewsletterPage vue="preferences" />} />
         <Route
           path="/newsletter/desinscription"
           element={<NewsletterPage vue="desinscription" />}

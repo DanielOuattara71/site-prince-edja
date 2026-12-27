@@ -24,9 +24,9 @@ export async function lireProduitFrais(slug: string): Promise<Bijou | null | und
     )
     if (reponse.status === 404) return null
     if (!reponse.ok) return undefined
-    const { prixAffiche, prixConfirme, ancienPrix, disponible } =
+    const { prixAffiche, prixConfirme, ancienPrix, disponible, variantes } =
       (await reponse.json()) as ProduitPublic
-    return versProduit({ ...connu, prixAffiche, prixConfirme, ancienPrix, disponible })
+    return versProduit({ ...connu, prixAffiche, prixConfirme, ancienPrix, disponible, variantes })
   } catch {
     return undefined
   }

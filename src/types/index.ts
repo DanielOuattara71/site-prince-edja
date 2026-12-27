@@ -113,6 +113,17 @@ export interface Bijou {
   commerce?: CommerceBijou
 }
 
+export interface VarianteBijou {
+  id: string
+  libelle: string | null
+  matiere: string | null
+  taille: string | null
+  /** FCFA ; `null` = sur demande. */
+  prix: number | null
+  ancienPrix: number | null
+  disponible: boolean
+}
+
 /**
  * Données commerciales d'une pièce.
  *
@@ -130,6 +141,8 @@ export interface CommerceBijou {
   /** UUID des variantes publiées de la pièce (public depuis le contrat 1.10.0), dans l'ordre
    *  de la fiche. Vide pour les données de départ locales (aucun identifiant API). */
   varianteIds: string[]
+  /** Tailles ou matières au choix, chacune avec son prix. Vide : rien à choisir. */
+  variantes: VarianteBijou[]
   matieres: string[]
   tailles: string[]
   edition: { numero: number; total: number } | null

@@ -3,6 +3,7 @@ import { requete } from '@/api/client'
 import {
   compteursCommandesSchema,
   commandeDetailSchema,
+  expeditionSchema,
   listeCommandesSchema,
   type ParametresCommandes,
 } from '@/api/schemas/commandes'
@@ -23,6 +24,21 @@ export const commandes = {
       methode: 'POST',
       corps: motif ? { motif } : {},
       schema: z.object({ statut: z.string(), dejaFait: z.boolean() }),
+    })
+  },
+  /** Prévient le client par e-mail, avec le suivi du transporteur s'il est donné. */
+  expedier(numero: string, suivi?: string) {
+    return requete(`/commandes/${encodeURIComponent(numero)}/expedier`, {
+      methode: 'POST',
+      corps: suivi ? { suivi } : {},
+      schema: z.object({ expedition: expeditionSchema }),
+    })
+  },
+  livrer(numero: string) {
+    return requete(`/commandes/${encodeURIComponent(numero)}/livrer`, {
+      methode: 'POST',
+      corps: {},
+      schema: z.object({ expedition: expeditionSchema }),
     })
   },
   compteurs() {

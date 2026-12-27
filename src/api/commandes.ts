@@ -25,11 +25,25 @@ export interface CommandePublique {
   devise: string
   creeLe: string
   payeeLe: string | null
+  lignes: { libelle: string; quantite: number; prixUnitaire: string }[]
+  fraisLivraison: string
+  zoneLivraison: string | null
+  expedition: 'a_preparer' | 'expediee' | 'livree'
+  suiviLivraison: string | null
+  expedieeLe: string | null
+  livreeLe: string | null
+}
+
+/** Ce que le client saisit. Les frais n'y sont pas : le serveur les lit dans la zone. */
+export interface Coordonnees {
+  client: { nom: string; email: string; telephone: string }
+  livraison: { zoneId: string; adresse: string; ville: string; note: string }
+  cgvAcceptees: boolean
 }
 
 export async function creerCommande(
   lignes: LignePanier[],
-  client: { nom: string; email: string },
+  coordonnees: Coordonnees,
   langue: 'fr' | 'en',
   idempotencyKey?: string,
 ): Promise<CommandeCreee> {
@@ -40,7 +54,7 @@ export async function creerCommande(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       lignes: lignes.map((l) => ({ varianteId: l.varianteId, quantite: l.quantite })),
-      client,
+      ...coordonnees,
       langue,
       ...(idempotencyKey ? { idempotencyKey } : {}),
     }),

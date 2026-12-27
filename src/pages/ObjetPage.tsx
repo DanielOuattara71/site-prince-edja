@@ -9,7 +9,7 @@ import { descriptionObjet } from '@/lib/descriptions'
 import { rafraichir, useEtatDonnees, useVerificationAbsence } from '@/api/rafraichissement'
 import { ErreurBoutique, FicheSquelette } from '@/components/shop/EtatsBoutique'
 import { useDemande } from '@/lib/demande'
-import { achetable, usePanier } from '@/lib/panier-contexte'
+import { achetable, usePanier, nomVariante } from '@/lib/panier-contexte'
 import { useLangue } from '@/i18n/contexteLangue'
 import { LIVRES, PIECES, cultureBijou, histoireBijou, nomBijou } from '@/acces/boutique'
 import { Section } from '@/components/layout/Section'
@@ -52,6 +52,7 @@ export default function ObjetPage() {
 
   const [ajoute, setAjoute] = useState(false)
   const [quantite, setQuantite] = useState(1)
+  const [varianteId, setVarianteId] = useState('')
   const diminuer = () => setQuantite((actuelle) => Math.max(1, actuelle - 1))
   const augmenter = () => setQuantite((actuelle) => Math.min(9, actuelle + 1))
 
@@ -101,8 +102,12 @@ export default function ObjetPage() {
   }
 
   const aJour = { ...objet, commerce }
-  const prix = commerce?.prix ?? null
-  const ancienPrix = commerce?.ancienPrix ?? null
+  // Plusieurs tailles ou matières : chacune a son prix et son stock.
+  const variantes = (commerce?.variantes.length ?? 0) > 1 ? (commerce?.variantes ?? []) : []
+  const variante =
+    variantes.find((v) => v.id === varianteId) ?? variantes.find((v) => v.disponible)
+  const prix = variante ? variante.prix : (commerce?.prix ?? null)
+  const ancienPrix = variante ? variante.ancienPrix : (commerce?.ancienPrix ?? null)
   const promo = prix != null && ancienPrix != null && ancienPrix > prix
   const galerie = commerce?.galerie ?? []
 
@@ -199,6 +204,35 @@ export default function ObjetPage() {
                   {histoireBijou(objet, langue)}
                 </p>
 
+                {variantes.length > 0 ? (
+                  <fieldset className="mb-8 space-y-3">
+                    <legend className="label-caps text-ink-500">
+                      {l({ fr: 'Choisir une version', en: 'Choose a version' })}
+                    </legend>
+                    <div className="flex flex-wrap gap-3">
+                      {variantes.map((v) => (
+                        <label
+                          key={v.id}
+                          className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-sand-300 px-4 text-body text-ink-900 transition-colors has-checked:border-ink-900 has-checked:bg-ink-900 has-checked:text-cream-100 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-clay-600 has-disabled:cursor-not-allowed has-disabled:text-ink-500 has-disabled:line-through"
+                        >
+                          <input
+                            type="radio"
+                            name="variante"
+                            className="sr-only"
+                            checked={variante?.id === v.id}
+                            disabled={!v.disponible}
+                            onChange={() => {
+                              setVarianteId(v.id)
+                              setAjoute(false)
+                            }}
+                          />
+                          {nomVariante(v)}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                ) : null}
+
                 <div className="mb-8 flex items-center border-current py-4 md:border-b-2 text-2xl md:text-4xl text-ink-900">
                   <button
                     type="button"
@@ -263,33 +297,24 @@ export default function ObjetPage() {
                       {l({ fr: 'Rupture de stock', en: 'Sold out' })}
                     </p>
                   </div>
-                ) : achetable(aJour) ? (
+                ) : ACHAT_ACTIF && achetable(aJour) && prix != null ? (
                   <div className="space-y-3 md:mt-8">
                     <Button
                       variant="primary"
                       magnetic={false}
                       className="w-full"
-                      disabled={!ACHAT_ACTIF}
                       onClick={() => {
-                        ajouter(aJour, quantite)
+                        ajouter(aJour, quantite, variante?.id)
                         setAjoute(true)
                       }}
                     >
-                      {!ACHAT_ACTIF
-                        ? t('achat.bientot')
-                        : ajoute
-                          ? l({ fr: 'Ajouté au panier', en: 'Added to basket' })
-                          : l({ fr: 'Ajouter au panier', en: 'Add to basket' })}
+                      {ajoute
+                        ? l({ fr: 'Ajouté au panier', en: 'Added to basket' })
+                        : l({ fr: 'Ajouter au panier', en: 'Add to basket' })}
                     </Button>
-                    {ACHAT_ACTIF ? (
-                      <Button to="/commande" variant="dark" magnetic={false} className="w-full">
-                        {l({ fr: 'Voir le panier', en: 'View basket' })}
-                      </Button>
-                    ) : (
-                      <Button variant="dark" magnetic={false} className="w-full" disabled>
-                        {t('achat.panierBientot')}
-                      </Button>
-                    )}
+                    <Button to="/commande" variant="dark" magnetic={false} className="w-full">
+                      {l({ fr: 'Voir le panier', en: 'View basket' })}
+                    </Button>
                     <button
                       type="button"
                       onClick={() => basculer(objet)}

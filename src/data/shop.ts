@@ -50,6 +50,7 @@ const BASE = {
   // Les données de départ n'ont pas d'identifiants serveur : le bouton d'envoi
   // retombe sur la messagerie tant qu'aucune pièce ne porte de variante réelle.
   varianteIds: [],
+  variantes: [],
   matieres: [],
   tailles: [],
   edition: null,

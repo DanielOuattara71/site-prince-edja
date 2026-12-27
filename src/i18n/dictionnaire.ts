@@ -17,13 +17,11 @@ export const DICTIONNAIRE = {
     'nav.etiquette': 'Navigation principale',
     'nav.ouvrirMenu': 'Ouvrir le menu',
     'nav.fermerMenu': 'Fermer le menu',
-    'nav.groupePrince': 'Prince Edja · parcourir',
     'nav.ouvrirGroupe': 'Afficher les sous-rubriques',
     'nav.fermerGroupe': 'Masquer les sous-rubriques',
 
     // Formulaires : option neutre d'un select requis. Sans elle, la première valeur est
     // déjà sélectionnée et `required` ne peut jamais échouer.
-    'form.choisir': 'Choisissez…',
 
     'recherche.declencheur': 'Rechercher',
     'recherche.ouvrir': 'Ouvrir la recherche',
@@ -42,14 +40,10 @@ export const DICTIONNAIRE = {
     'type.destination': 'Destinations',
     'type.objet': 'Objets',
 
-    'fil.etiquette': "Fil d'Ariane",
-    'fil.pageCourante': 'Page courante',
 
     'langue.etiquette': 'Choisir la langue',
-    'langue.courante': 'Langue courante',
     'langue.changerPrefixe': 'Passer en',
 
-    'cta.travailler': 'Travailler avec Prince',
     'hero.ctaHistoire': 'Découvrir mon histoire',
     'hero.ctaTravailler': 'Travailler avec moi',
 
@@ -58,13 +52,10 @@ export const DICTIONNAIRE = {
 
     'preuves.etiquette': 'Chiffres clés',
     'mentions.etiquette': 'Mentions',
-    'preuves.aFournir': 'À fournir',
 
     'alaune.article': 'Dernier article',
     'alaune.film': 'Dernier film',
 
-    'collab.logoAFournir': 'Logo à fournir',
-    'collab.nomAFournir': 'Nom à fournir',
 
     'newsletter.titre': 'La lettre du griot',
     'newsletter.titreLongue': 'Recevoir la lettre',
@@ -77,17 +68,13 @@ export const DICTIONNAIRE = {
     'newsletter.cta': 'Je m’inscris',
     'newsletter.confirme':
       'Inscription enregistrée. L’e-mail de confirmation vous suivra dès que le service d’envoi sera prêt.',
-    'newsletter.metaPreferences': 'Choisissez ce que vous voulez recevoir de la lettre du griot.',
     'newsletter.metaDesinscription': 'Se désinscrire de la lettre du griot.',
-    'newsletter.confirmeCompact':
-      'Inscription enregistrée. L’e-mail de confirmation vous suivra dès que le service d’envoi sera prêt.',
     'newsletter.dejaInscrit': 'Cette adresse est déjà inscrite à la lettre du griot.',
     'newsletter.emailInvalide': 'Saisissez une adresse e-mail valide.',
     'newsletter.inscriptionEchoue':
       'L’inscription n’a pas abouti. Réessayez dans un instant ou écrivez à l’adresse de contact directement.',
     'newsletter.retourAccueil': 'Retour à l’accueil',
     'newsletter.pageTitre': 'La lettre du griot',
-    'newsletter.preferences': 'Préférences',
     'newsletter.desinscription': 'Me désinscrire',
     'newsletter.verification': 'Vérification en cours…',
     'newsletter.confirmationOk': 'Votre adresse est confirmée. Bienvenue dans la lettre du griot.',
@@ -109,9 +96,8 @@ export const DICTIONNAIRE = {
     'journal.aucunArticle': 'Aucun article dans cette catégorie pour l’instant.',
     'journal.minLecture': 'min de lecture',
 
-    'achat.bientot': 'Achat bientôt disponible',
-    'achat.panierBientot': 'Panier bientôt disponible',
-    'achat.indisponible': 'La vente en ligne arrive. En attendant, ajoutez les pièces qui vous intéressent à votre sélection : la maison vous répondra avec les disponibilités et les prix.',
+    'achat.bientot': 'La vente en ligne est fermée',
+    'achat.indisponible': 'Ajoutez les pièces qui vous intéressent à votre sélection : la maison vous répondra avec les disponibilités et les prix.',
 
     'boutique.photoAVenir': 'Photo à venir',
     'demande.titre': 'Votre demande',
@@ -140,8 +126,6 @@ export const DICTIONNAIRE = {
     'catalogue.recherche': 'Rechercher une pièce',
     'catalogue.categorie': 'Catégorie',
     'catalogue.toutesCategories': 'Toutes les catégories',
-    'catalogue.aucunResultat': 'Aucune pièce ne correspond à cette recherche.',
-    'catalogue.reinitialiser': 'Tout afficher',
     'catalogue.selectionActive': 'Votre sélection contient des pièces.',
     'catalogue.type': 'Type',
     'catalogue.tousTypes': 'Tous les produits',
@@ -152,7 +136,6 @@ export const DICTIONNAIRE = {
     'catalogue.tri.nom': 'Nom A→Z',
     'catalogue.tri.prix-croissant': 'Prix croissant',
     'catalogue.tri.prix-decroissant': 'Prix décroissant',
-    'catalogue.disponibles': 'Disponibles seulement',
     'catalogue.createur': 'Créateur',
     'catalogue.tousCreateurs': 'Tous les créateurs',
     'catalogue.produit': 'produit',
@@ -172,7 +155,6 @@ export const DICTIONNAIRE = {
     'formulaire.messagerie':
       'Votre messagerie s’ouvre avec le message prêt à partir. Rien ne s’est ouvert ? Écrivez à',
 
-    'curseur.voir': 'Voir',
 
     'legal.aFournir': 'En cours de rédaction',
     'legal.aFournirTexte':
@@ -193,11 +175,9 @@ export const DICTIONNAIRE = {
     'nav.etiquette': 'Main navigation',
     'nav.ouvrirMenu': 'Open menu',
     'nav.fermerMenu': 'Close menu',
-    'nav.groupePrince': 'Prince Edja · browse',
     'nav.ouvrirGroupe': 'Show sub-sections',
     'nav.fermerGroupe': 'Hide sub-sections',
 
-    'form.choisir': 'Choose…',
 
     'recherche.declencheur': 'Search',
     'recherche.ouvrir': 'Open search',
@@ -216,14 +196,10 @@ export const DICTIONNAIRE = {
     'type.destination': 'Destinations',
     'type.objet': 'Objects',
 
-    'fil.etiquette': 'Breadcrumb',
-    'fil.pageCourante': 'Current page',
 
     'langue.etiquette': 'Choose language',
-    'langue.courante': 'Current language',
     'langue.changerPrefixe': 'Switch to',
 
-    'cta.travailler': 'Work with Prince',
     'hero.ctaHistoire': 'Discover my story',
     'hero.ctaTravailler': 'Work with me',
 
@@ -232,13 +208,10 @@ export const DICTIONNAIRE = {
 
     'preuves.etiquette': 'Key figures',
     'mentions.etiquette': 'Mentions',
-    'preuves.aFournir': 'To be provided',
 
     'alaune.article': 'Latest article',
     'alaune.film': 'Latest film',
 
-    'collab.logoAFournir': 'Logo to be provided',
-    'collab.nomAFournir': 'Name to be provided',
 
     'newsletter.titre': 'The griot letter',
     'newsletter.titreLongue': 'Receive the letter',
@@ -251,17 +224,13 @@ export const DICTIONNAIRE = {
     'newsletter.cta': 'Subscribe',
     'newsletter.confirme':
       'Subscription recorded. The confirmation email will follow once the sending service is ready.',
-    'newsletter.metaPreferences': 'Choose what you want to receive from the griot letter.',
     'newsletter.metaDesinscription': 'Unsubscribe from the griot letter.',
-    'newsletter.confirmeCompact':
-      'Subscription recorded. The confirmation email will follow once the sending service is ready.',
     'newsletter.dejaInscrit': 'This address is already subscribed to the griot letter.',
     'newsletter.emailInvalide': 'Please enter a valid email address.',
     'newsletter.inscriptionEchoue':
       'The subscription did not go through. Please try again in a moment or write to the contact address directly.',
     'newsletter.retourAccueil': 'Back home',
     'newsletter.pageTitre': 'The griot letter',
-    'newsletter.preferences': 'Preferences',
     'newsletter.desinscription': 'Unsubscribe',
     'newsletter.verification': 'Checking…',
     'newsletter.confirmationOk': 'Your address is confirmed. Welcome to the griot letter.',
@@ -282,9 +251,8 @@ export const DICTIONNAIRE = {
     'journal.aucunArticle': 'No article in this category yet.',
     'journal.minLecture': 'min read',
 
-    'achat.bientot': 'Online purchase coming soon',
-    'achat.panierBientot': 'Basket coming soon',
-    'achat.indisponible': 'Online shopping is coming. In the meantime, add the pieces you like to your selection: the house will reply with availability and prices.',
+    'achat.bientot': 'Online sales are closed',
+    'achat.indisponible': 'Add the pieces you like to your selection: the house will reply with availability and prices.',
 
     'boutique.photoAVenir': 'Photo coming soon',
     'demande.titre': 'Your request',
@@ -313,8 +281,6 @@ export const DICTIONNAIRE = {
     'catalogue.recherche': 'Search a piece',
     'catalogue.categorie': 'Category',
     'catalogue.toutesCategories': 'All categories',
-    'catalogue.aucunResultat': 'No piece matches this search.',
-    'catalogue.reinitialiser': 'Show all',
     'catalogue.selectionActive': 'Your selection contains pieces.',
     'catalogue.type': 'Type',
     'catalogue.tousTypes': 'All products',
@@ -325,7 +291,6 @@ export const DICTIONNAIRE = {
     'catalogue.tri.nom': 'Name A–Z',
     'catalogue.tri.prix-croissant': 'Price, low to high',
     'catalogue.tri.prix-decroissant': 'Price, high to low',
-    'catalogue.disponibles': 'Available only',
     'catalogue.createur': 'Maker',
     'catalogue.tousCreateurs': 'All makers',
     'catalogue.produit': 'product',
@@ -345,7 +310,6 @@ export const DICTIONNAIRE = {
     'formulaire.messagerie':
       'Your mail app opens with the message ready to send. Nothing opened? Write to',
 
-    'curseur.voir': 'View',
 
     'legal.aFournir': 'Being drafted',
     'legal.aFournirTexte':

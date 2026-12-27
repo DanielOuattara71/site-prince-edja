@@ -1,6 +1,6 @@
 # CONTRAT-API — Prince EDJA
 
-> **Version 1.27.0 · 27/12/2026 · ARRÊTÉE.**
+> **Version 1.28.0 · 27/12/2026 · ARRÊTÉE.**
 > Contrat de la face d'administration (`/admin/api/v1`) entre l'interface d'admin (`admin/`) et
 > le back end (`prince-edja-api`). Depuis la 1.13.0, la **face publique (§ 18) est normative** pour
 > le site comme pour le back end : elle n'est plus une annexe de référence.
@@ -1253,6 +1253,7 @@ développement : la valeur par défaut est sûre et modifiable sans rupture.
 | 1.25.0 | 27/12/2026 | § 42 et § 43 (demandés par le client le 27/12) **arrêtées** : instantané public en un appel, menu, textes et audience publics, dimensions des photos fixes, vidage du cache du site à la publication, anciens fichiers conservés. Extension additive. | Responsable technique (admin et back end) |
 | 1.26.0 | 27/12/2026 | § 44 et § 45 (demandés par le client le 27/12) **arrêtées** : point de cadrage, vidéo du héros, dossiers de rangement des médias, affichage des prix séparé de l'ouverture de l'achat. Extension additive. | Responsable technique (admin et back end) |
 | 1.27.0 | 27/12/2026 | § 46 : paiements sûrs (jeton de suivi, expiration, remboursement réel, e-mails de commande) | Client |
+| 1.28.0 | 27/12/2026 | § 47 : livraison (zones et frais, coordonnées, CGV acceptées, expédition et suivi) | Client |
 
 ---
 
@@ -2177,3 +2178,15 @@ Extension additive ; aucune réponse publique existante n’est retirée ni reno
 6. Une commande `en_attente` depuis 45 minutes expire seule. Sa session est d'abord fermée chez Wave ; si elle a été payée entre-temps, la commande passe à `payee`. L'annulation par le client suit la même règle (`422` si le paiement vient d'être confirmé, `502` si Wave ne répond pas, sans aucun changement).
 7. `POST /admin/api/v1/commandes/:numero/rembourser` rend réellement l'argent par Wave, en totalité, **avant** de passer la commande à `rembourse`. Échec : `502`, commande inchangée, nouvel essai possible. Le stock revient si la pièce n'est pas partie. `motif` est conservé.
 8. E-mails, par la file de tâches : au client (payée, échouée, remboursée), à l'équipe (commande payée, paiement à vérifier). Ils remplacent la table `outbox` du § 39.8, qui reste en base sans être utilisée.
+
+## 47. Version 1.28.0 — livraison des commandes (ARRÊTÉE)
+
+> Statut : **arrêtée le 27/12/2026**. Demandée par le client (« aucune fonctionnalité inachevée »). N'ouvre pas la vente (§ 41).
+
+1. `parametres` porte `zonesLivraison` : `{ id, nom: { fr, en? }, frais, delai?: { fr, en? }, retrait }[]`, 20 au plus, `id` uniques, `frais` en FCFA entiers (0 permis). Vide au départ : l'équipe saisit ses zones et ses tarifs. Modifiable par `admin` et `super_admin`.
+2. `GET /public/api/v1/reglages` ajoute `zonesLivraison`. `achatOuvert` exige aussi **au moins une zone** et des **CGV publiées** ; sinon `POST /commandes` répond `503 VENTE_FERMEE`.
+3. `POST /public/api/v1/commandes` exige `client.telephone`, `livraison: { zoneId, adresse?, ville?, note? }` et `cgvAcceptees: true`. `adresse` et `ville` sont obligatoires sauf si la zone est un `retrait`. Zone inconnue : `422`. Les frais viennent du serveur ; `total` les comprend.
+4. `GET /commandes/:numero` ajoute `lignes: { libelle, quantite, prixUnitaire }[]`, `fraisLivraison`, `zoneLivraison`, `expedition` (`a_preparer` | `expediee` | `livree`), `suiviLivraison`, `expedieeLe`, `livreeLe`. Ni l'adresse ni le téléphone.
+5. Admin : `GET /commandes` ajoute `expedition` et accepte le filtre `expedition` ; `GET /commandes/:numero` ajoute les champs de livraison. `POST /commandes/:numero/expedier` `{ suivi? }` (commande `payee`, à préparer) prévient le client par e-mail ; `POST /commandes/:numero/livrer` (commande expédiée). Sinon `422 TRANSITION_INTERDITE`. `GET /commandes-compteurs` ajoute `commandesAPreparer`.
+6. Un remboursement après expédition ne remet pas la pièce en stock : l'équipe corrige le stock au retour.
+7. Catalogue public : les prix ne sortent que si `boutiqueEnLigne` est vrai (§ 45), et `disponible` est faux quand le stock suivi tombe à 0.

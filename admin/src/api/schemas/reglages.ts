@@ -58,6 +58,16 @@ export type ModificationChiffre = z.infer<typeof modificationChiffreSchema>
 
 // --- `parametres` (§ 13.3) ---
 
+/** Zone de livraison et son tarif en FCFA (contrat 1.28.0 § 47). */
+export const zoneLivraisonSchema = z.object({
+  id: z.string().min(1).max(60),
+  nom: z.object({ fr: z.string().trim().min(1).max(120), en: z.string().max(120).optional() }),
+  frais: z.number().int().min(0).max(1_000_000),
+  delai: z.object({ fr: z.string().max(200), en: z.string().max(200).optional() }).optional(),
+  retrait: z.boolean(),
+})
+export type ZoneLivraison = z.infer<typeof zoneLivraisonSchema>
+
 export const parametresSchema = z.object({
   languesActives: z.array(langueSchema).min(1),
   destinataires: z.object({
@@ -70,6 +80,7 @@ export const parametresSchema = z.object({
   regroupementPublicationSecondes: z.number().int(),
   boutiqueEnLigne: z.boolean(),
   multiVendeurs: z.boolean(),
+  zonesLivraison: z.array(zoneLivraisonSchema),
   version: versionSchema,
 })
 export type Parametres = z.infer<typeof parametresSchema>
@@ -134,6 +145,7 @@ export const modificationParametresSchema = z.strictObject({
   regroupementPublicationSecondes: z.number().int().min(0).max(3600).optional(),
   boutiqueEnLigne: z.boolean().optional(),
   multiVendeurs: z.boolean().optional(),
+  zonesLivraison: z.array(zoneLivraisonSchema).max(20).optional(),
   confirmationEmail: z.email().optional(),
   version: versionSchema,
 })

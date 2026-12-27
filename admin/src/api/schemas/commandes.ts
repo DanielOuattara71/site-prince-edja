@@ -8,6 +8,10 @@ import { idSchema, horodatageSchema, pageSchema } from './communs'
 export const etatCommandeSchema = z.enum(['en_attente', 'payee', 'expiree', 'echouee', 'rembourse'])
 export type EtatCommande = z.infer<typeof etatCommandeSchema>
 
+/** Où en est le colis (contrat 1.28.0 § 47). */
+export const expeditionSchema = z.enum(['a_preparer', 'expediee', 'livree'])
+export type Expedition = z.infer<typeof expeditionSchema>
+
 export const commandeResumeSchema = z.object({
   id: idSchema,
   numero: z.string(),
@@ -19,6 +23,7 @@ export const commandeResumeSchema = z.object({
   fournisseur: z.string(),
   creeLe: horodatageSchema,
   payeeLe: horodatageSchema.nullable(),
+  expedition: expeditionSchema,
 })
 export type CommandeResume = z.infer<typeof commandeResumeSchema>
 
@@ -46,6 +51,17 @@ export const paiementCommandeSchema = z.object({
 })
 
 export const commandeDetailSchema = commandeResumeSchema.extend({
+  telephone: z.string().nullable(),
+  adresse: z.string(),
+  ville: z.string().nullable(),
+  zoneLivraison: z.string().nullable(),
+  fraisLivraison: z.string(),
+  retrait: z.boolean(),
+  note: z.string(),
+  suiviLivraison: z.string().nullable(),
+  cgvAccepteesLe: horodatageSchema.nullable(),
+  expedieeLe: horodatageSchema.nullable(),
+  livreeLe: horodatageSchema.nullable(),
   lignes: z.array(ligneCommandeSchema),
   paiements: z.array(paiementCommandeSchema),
 })
@@ -56,6 +72,7 @@ export type ParametresCommandes = {
   page?: number
   pageSize?: number
   statut?: EtatCommande
+  expedition?: Expedition
   q?: string
   tri?: '-creeLe'
 }
@@ -63,6 +80,7 @@ export type ParametresCommandes = {
 export const compteursCommandesSchema = z.object({
   commandesEnAttente: z.number().int(),
   commandesPayees: z.number().int(),
+  commandesAPreparer: z.number().int(),
   chiffreAffaires: z.string(),
 })
 export type CompteursCommandes = z.infer<typeof compteursCommandesSchema>

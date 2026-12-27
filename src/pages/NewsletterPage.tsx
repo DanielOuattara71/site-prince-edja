@@ -10,16 +10,12 @@ import { Container } from '@/components/layout/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 
-export type VueNewsletter = 'confirmation' | 'preferences' | 'desinscription'
+export type VueNewsletter = 'confirmation' | 'desinscription'
 
 const VUES: Record<VueNewsletter, { titre: LibelleVue; description: CleTraduction }> = {
   confirmation: {
     titre: { fr: 'Inscription reçue', en: 'Subscription received' },
     description: 'newsletter.confirme',
-  },
-  preferences: {
-    titre: { fr: 'Préférences', en: 'Preferences' },
-    description: 'newsletter.metaPreferences',
   },
   desinscription: {
     titre: { fr: 'Désinscription', en: 'Unsubscribe' },
@@ -29,14 +25,7 @@ const VUES: Record<VueNewsletter, { titre: LibelleVue; description: CleTraductio
 
 type LibelleVue = { fr: string; en: string }
 
-/**
- * Les trois pages rattachées à la lettre.
- *
- * Le CDC demande confirmation, préférences et désinscription. Aucun prestataire
- * d'emailing n'est choisi : chaque page existe, fait ce qu'elle peut faire sans lui, et
- * annonce ce qui reste à brancher. La segmentation (T-152) est préparée dans les données
- * mais volontairement pas exposée ici.
- */
+/** Confirmation et désinscription de la lettre : les deux pages que ses e-mails ouvrent. */
 export default function NewsletterPage({ vue }: { vue: VueNewsletter }) {
   const { t, l } = useLangue()
   const [searchParams] = useSearchParams()
@@ -93,19 +82,6 @@ export default function NewsletterPage({ vue }: { vue: VueNewsletter }) {
             <Button to="/" variant="dark">
               {l({ fr: 'Revenir à l’accueil', en: 'Back home' })}
             </Button>
-          </div>
-        )}
-
-        {vue === 'preferences' && (
-          <div className="space-y-6">
-            <p className="text-body-lg text-ink-700">
-              {/* Texte public : l'ancienne version parlait de prestataire et de données,
-                  et finissait sur « À fournir » (texte d'atelier, décision § 8.5). */}
-              {l({
-                fr: 'Le choix de vos centres d’intérêt sera bientôt disponible ici.',
-                en: 'Choosing your interests will soon be available here.',
-              })}
-            </p>
           </div>
         )}
 

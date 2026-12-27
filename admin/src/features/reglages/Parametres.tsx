@@ -17,6 +17,7 @@ import { EtatErreur } from '@/components/ui/Etats'
 import { Interrupteur } from '@/components/ui/Interrupteur'
 import { Squelette } from '@/components/ui/Squelette'
 import { ZoneTexte } from '@/components/ui/ZoneTexte'
+import { ZonesLivraison } from '@/features/reglages/ZonesLivraison'
 import { t } from '@/i18n/fr'
 import { messageErreur } from '@/lib/message-erreur'
 
@@ -80,13 +81,7 @@ export default function Parametres() {
         <h2 className="text-heading-sm text-ink-900">{t('parametres.languesTitre')}</h2>
         <p className="text-caption text-ink-700">{t('parametres.languesAide')}</p>
         <div className="space-y-2">
-          <Interrupteur
-            libelle="Français"
-            actif
-            surChange={() => {
-              /* le français ne se retire jamais (languesActives garde au moins 'fr') */
-            }}
-          />
+          <Interrupteur libelle="Français" actif desactive surChange={() => undefined} />
           <Interrupteur
             libelle="English"
             actif={reglages.languesActives.includes('en')}
@@ -101,6 +96,7 @@ export default function Parametres() {
         </div>
       </div>
       <FormulaireReglages reglages={reglages} admin={admin} superAdmin={superAdmin} />
+      <ZonesLivraison key={reglages.version} reglages={reglages} admin={admin} />
       {/* Interrupteurs réservés au super-admin (§ 13.3, RG-16) : confirmation par e-mail retapé. */}
       <div className="space-y-3 rounded-md border border-sand-200 p-4">
         <h2 className="text-heading-sm text-ink-900">{t('parametres.boutiqueTitre')}</h2>

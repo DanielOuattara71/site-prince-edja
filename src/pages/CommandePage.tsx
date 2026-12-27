@@ -1,4 +1,4 @@
-import { ACHAT_ACTIF } from '@/acces/site'
+import { ACHAT_ACTIF, ZONES_LIVRAISON } from '@/acces/site'
 import { useEffect, useRef, useState } from 'react'
 import { lireProduitFrais } from '@/api/commerceFrais'
 import { Link, useNavigate } from 'react-router'
@@ -12,7 +12,7 @@ import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
-import { Input } from '@/components/ui/Field'
+import { Input, Textarea } from '@/components/ui/Field'
 
 /**
  * Panier et passage de commande (contrat 1.14.0). Le total affiché est indicatif :
@@ -27,7 +27,16 @@ export default function CommandePage() {
   const [email, setEmail] = useState('')
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState('')
-  const cleIdempotence = useRef('')
+  const [telephone, setTelephone] = useState('')
+  const [zoneId, setZoneId] = useState(ZONES_LIVRAISON.length === 1 ? ZONES_LIVRAISON[0].id : '')
+  const [adresse, setAdresse] = useState('')
+  const [ville, setVille] = useState('')
+  const [note, setNote] = useState('')
+  const [cgv, setCgv] = useState(false)
+  // Une même commande renvoyée après une coupure garde sa clé ; un contenu changé en prend une autre.
+  const envoiPrecedent = useRef({ cle: '', contenu: '' })
+  const zone = ZONES_LIVRAISON.find((z) => z.id === zoneId)
+  const indisponible = lignes.some((ligne) => ligne.prixIndicatif == null)
 
   useSeo({
     title: 'Votre panier · Edja Shop',
@@ -41,23 +50,32 @@ export default function CommandePage() {
     if (!ACHAT_ACTIF || !slugs) return
     for (const slug of slugs.split(','))
       void lireProduitFrais(slug).then((lu) => {
-        if (lu !== undefined) actualiserPrix(slug, lu?.commerce?.prix ?? null)
+        if (lu !== undefined) actualiserPrix(slug, lu?.commerce)
       })
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- une lecture par contenu du panier
   }, [slugs])
 
   async function soumettre(evenement: React.FormEvent) {
     evenement.preventDefault()
-    if (lignes.length === 0) return
+    if (lignes.length === 0 || indisponible) return
     setEnvoi(true)
     setErreur('')
-    if (!cleIdempotence.current) {
-      cleIdempotence.current = `commande-${crypto.randomUUID()}`
+    const coordonnees = {
+      client: { nom, email, telephone },
+      livraison: { zoneId, adresse, ville, note },
+      cgvAcceptees: cgv,
     }
+    const contenu = JSON.stringify([lignes, coordonnees])
+    if (envoiPrecedent.current.contenu !== contenu)
+      envoiPrecedent.current = { cle: `commande-${crypto.randomUUID()}`, contenu }
     try {
-      const commande: CommandeCreee = await creerCommande(lignes, { nom, email }, langue, cleIdempotence.current)
+      const commande: CommandeCreee = await creerCommande(
+        lignes,
+        coordonnees,
+        langue,
+        envoiPrecedent.current.cle,
+      )
       vider()
-      cleIdempotence.current = ''
       // En simulation, aucun prestataire externe n'est contacté : on ouvre le suivi public.
       // En production, c'est Wave qui fournit l'URL de paiement à ouvrir par le navigateur.
       if (commande.fournisseur === 'simulation') {
@@ -123,16 +141,19 @@ export default function CommandePage() {
                       >
                         {ligne.nom}
                       </Link>
+                      {ligne.option ? (
+                        <p className="text-caption text-ink-700">{ligne.option}</p>
+                      ) : null}
                       <p className="text-caption text-ink-500">
                         {ligne.prixIndicatif != null
                           ? formatFCFA(ligne.prixIndicatif)
-                          : 'Sur demande'}
+                          : l({ fr: 'N’est plus disponible', en: 'No longer available' })}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        aria-label="Diminuer la quantité"
+                        aria-label={`${l({ fr: 'Diminuer la quantité', en: 'Decrease quantity' })} : ${ligne.nom}`}
                         disabled={ligne.quantite <= 1}
                         onClick={() => changerQuantite(ligne.varianteId, ligne.quantite - 1)}
                         className="inline-flex min-h-11 items-center px-2 disabled:opacity-40"
@@ -142,7 +163,7 @@ export default function CommandePage() {
                       <span aria-live="polite" className="min-w-6 text-center">{ligne.quantite}</span>
                       <button
                         type="button"
-                        aria-label="Augmenter la quantité"
+                        aria-label={`${l({ fr: 'Augmenter la quantité', en: 'Increase quantity' })} : ${ligne.nom}`}
                         onClick={() => changerQuantite(ligne.varianteId, ligne.quantite + 1)}
                         className="inline-flex min-h-11 items-center px-2"
                       >
@@ -151,7 +172,7 @@ export default function CommandePage() {
                     </div>
                     <button
                       type="button"
-                      aria-label={`Retirer ${ligne.nom}`}
+                      aria-label={`${l({ fr: 'Retirer', en: 'Remove' })} ${ligne.nom}`}
                       onClick={() => retirer(ligne.varianteId)}
                       className="inline-flex min-h-11 items-center text-clay-700"
                     >
@@ -160,7 +181,9 @@ export default function CommandePage() {
                   </li>
                 ))}
               </ul>
-              <p className="text-caption text-ink-500">{nombre} article(s)</p>
+              <p className="text-caption text-ink-500">
+                {nombre} {l(nombre > 1 ? { fr: 'articles', en: 'items' } : { fr: 'article', en: 'item' })}
+              </p>
             </div>
 
             <form onSubmit={soumettre} className="space-y-5 rounded-xl border border-sand-200 bg-sand-100 p-6">
@@ -184,16 +207,136 @@ export default function CommandePage() {
                 required
                 autoComplete="email"
               />
-              <div className="flex items-center justify-between border-t border-sand-200 pt-4">
-                <span className="text-body text-ink-700">Total indicatif</span>
-                <span className="text-body font-semibold text-ink-900">{formatFCFA(totalIndicatif)}</span>
-              </div>
+              <Input
+                id="commande-telephone"
+                label={l({ fr: 'Votre téléphone', en: 'Your phone' })}
+                hint={l({ fr: 'Pour organiser la livraison.', en: 'To arrange delivery.' })}
+                type="tel"
+                value={telephone}
+                onChange={(e) => setTelephone(e.target.value)}
+                required
+                autoComplete="tel"
+              />
+
+              <fieldset className="space-y-3 border-t border-sand-200 pt-5">
+                <legend className="label-caps text-ink-700">
+                  {l({ fr: 'Livraison', en: 'Delivery' })}
+                </legend>
+                {ZONES_LIVRAISON.map((z) => (
+                  <label
+                    key={z.id}
+                    className="flex min-h-11 cursor-pointer items-start gap-3 text-body text-ink-900"
+                  >
+                    <input
+                      type="radio"
+                      name="zone"
+                      required
+                      checked={z.id === zoneId}
+                      onChange={() => setZoneId(z.id)}
+                      className="mt-1 size-5 shrink-0 accent-clay-600"
+                    />
+                    <span className="min-w-0 flex-1">
+                      {z.nom[langue] || z.nom.fr}
+                      {z.delai?.fr ? (
+                        <span className="block text-caption text-ink-500">
+                          {z.delai[langue] || z.delai.fr}
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="shrink-0 font-semibold">
+                      {z.frais === 0 ? l({ fr: 'Gratuit', en: 'Free' }) : formatFCFA(z.frais)}
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+              {zone && !zone.retrait ? (
+                <>
+                  <Input
+                    id="commande-adresse"
+                    label={l({ fr: 'Adresse', en: 'Address' })}
+                    hint={l({
+                      fr: 'Quartier, rue, repère utile au livreur.',
+                      en: 'District, street, any landmark for the courier.',
+                    })}
+                    value={adresse}
+                    onChange={(e) => setAdresse(e.target.value)}
+                    required
+                    minLength={5}
+                    maxLength={300}
+                    autoComplete="street-address"
+                  />
+                  <Input
+                    id="commande-ville"
+                    label={l({ fr: 'Ville', en: 'City' })}
+                    value={ville}
+                    onChange={(e) => setVille(e.target.value)}
+                    required
+                    minLength={2}
+                    maxLength={120}
+                    autoComplete="address-level2"
+                  />
+                </>
+              ) : null}
+              <Textarea
+                id="commande-note"
+                label={l({ fr: 'Une précision ? (facultatif)', en: 'Anything to add? (optional)' })}
+                rows={2}
+                maxLength={500}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+              />
+
+              <dl className="space-y-2 border-t border-sand-200 pt-4 text-body text-ink-700">
+                <div className="flex justify-between gap-4">
+                  <dt>{l({ fr: 'Pièces', en: 'Pieces' })}</dt>
+                  <dd>{formatFCFA(totalIndicatif)}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt>{l({ fr: 'Livraison', en: 'Delivery' })}</dt>
+                  <dd>{zone ? formatFCFA(zone.frais) : '—'}</dd>
+                </div>
+                <div className="flex justify-between gap-4 font-semibold text-ink-900">
+                  <dt>Total</dt>
+                  <dd>{formatFCFA(totalIndicatif + (zone?.frais ?? 0))}</dd>
+                </div>
+              </dl>
+              <label className="flex min-h-11 cursor-pointer items-start gap-3 text-caption text-ink-700">
+                <input
+                  type="checkbox"
+                  required
+                  checked={cgv}
+                  onChange={(e) => setCgv(e.target.checked)}
+                  className="mt-0.5 size-5 shrink-0 accent-clay-600"
+                />
+                <span>
+                  {l({ fr: 'J’accepte les ', en: 'I accept the ' })}
+                  <Link
+                    to="/cgv"
+                    target="_blank"
+                    className="font-semibold text-clay-600 underline underline-offset-4"
+                  >
+                    {l({ fr: 'conditions générales de vente', en: 'terms of sale' })}
+                  </Link>
+                  .
+                </span>
+              </label>
               <p className="text-caption text-ink-500">
-                Le montant définitif est calculé par la maison. Le paiement se fait ensuite auprès de Wave.
+                {l({
+                  fr: 'Le paiement se fait à l’étape suivante, chez Wave.',
+                  en: 'You pay at the next step, with Wave.',
+                })}
               </p>
+              {indisponible ? (
+                <p role="alert" className="text-caption font-semibold text-clay-700">
+                  {l({
+                    fr: 'Retirez les pièces qui ne sont plus disponibles pour continuer.',
+                    en: 'Remove the pieces that are no longer available to continue.',
+                  })}
+                </p>
+              ) : null}
               {erreur ? <p role="alert" className="text-caption font-semibold text-clay-700">{erreur}</p> : null}
-              <Button type="submit" variant="primary" className="w-full" disabled={envoi || !nom.trim() || !email.trim()}>
-                {envoi ? 'Envoi…' : l({ fr: 'Continuer vers le paiement', en: 'Continue to payment' })}
+              <Button type="submit" variant="primary" className="w-full" disabled={envoi || indisponible}>
+                {envoi ? l({ fr: 'Envoi…', en: 'Sending…' }) : l({ fr: 'Continuer vers le paiement', en: 'Continue to payment' })}
               </Button>
             </form>
           </div>

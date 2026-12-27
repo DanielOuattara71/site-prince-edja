@@ -17,7 +17,7 @@ import type { PageLegale } from '@/data/navigation'
 import type { Fiabilite, EntreeArchive } from '@/data/archive'
 import type {
   Article,
-  Bijou,
+  Bijou, VarianteBijou,
   Distinction,
   Episode,
   GalleryItem,
@@ -134,7 +134,7 @@ export interface ProduitPublic {
   histoire?: string | null
   culture?: string | null
   galerie?: ImagePublique[]
-  variantes?: { id: string; matiere: string | null; taille: string | null }[]
+  variantes?: VarianteBijou[]
   createur?: {
     nom: string
     pays: string | null
@@ -508,6 +508,7 @@ export function versProduit(p: ProduitPublic): Bijou {
       ancienPrix: p.prixConfirme ? p.ancienPrix : null,
       prixConfirme: p.prixConfirme,
       varianteIds: p.varianteIds ?? [],
+      variantes,
       matieres: uniques(variantes.map((v) => v.matiere)),
       tailles: uniques(variantes.map((v) => v.taille)),
       // Hors du contrat public 1.5.0 : vides plutôt que devinés.

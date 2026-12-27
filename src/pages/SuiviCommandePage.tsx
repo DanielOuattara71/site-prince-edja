@@ -24,11 +24,19 @@ const ETIQUETTES: Record<string, { fr: string; en: string }> = {
   rembourse: { fr: 'Remboursée', en: 'Refunded' },
 }
 
+const EXPEDITION = {
+  a_preparer: { fr: 'En préparation', en: 'Being prepared' },
+  expediee: { fr: 'Expédiée', en: 'Shipped' },
+  livree: { fr: 'Livrée', en: 'Delivered' },
+}
+
 export default function SuiviCommandePage() {
   const { numero } = useParams()
   const [parametres] = useSearchParams()
   const jeton = parametres.get('jeton') ?? ''
-  const { l } = useLangue()
+  const { l, langue } = useLangue()
+  const date = (iso: string) =>
+    new Date(iso).toLocaleDateString(langue === 'en' ? 'en-GB' : 'fr-FR')
   const [commande, setCommande] = useState<CommandePublique | null>(null)
   const [erreur, setErreur] = useState('')
   const [chargement, setChargement] = useState(true)
@@ -150,6 +158,9 @@ export default function SuiviCommandePage() {
                 <p className="text-heading-sm font-semibold text-ink-900">
                   {libelle ? l(libelle) : etat}
                 </p>
+                {etat === 'payee' ? (
+                  <p className="text-caption text-ink-700">{l(EXPEDITION[commande.expedition])}</p>
+                ) : null}
               </div>
             </div>
 
@@ -163,10 +174,52 @@ export default function SuiviCommandePage() {
               <div>
                 <dt className="text-ink-500">Date</dt>
                 <dd className="font-semibold text-ink-900">
-                  {new Date(commande.creeLe).toLocaleDateString('fr-FR')}
+                  {date(commande.creeLe)}
                 </dd>
               </div>
+              {commande.zoneLivraison ? (
+                <div>
+                  <dt className="text-ink-500">{l({ fr: 'Livraison', en: 'Delivery' })}</dt>
+                  <dd className="font-semibold text-ink-900">
+                    {commande.zoneLivraison} · {formatFCFA(Number(commande.fraisLivraison))}
+                  </dd>
+                </div>
+              ) : null}
+              {commande.suiviLivraison ? (
+                <div>
+                  <dt className="text-ink-500">
+                    {l({ fr: 'Suivi du colis', en: 'Parcel tracking' })}
+                  </dt>
+                  <dd className="font-semibold wrap-break-word text-ink-900">
+                    {/^https?:\/\//.test(commande.suiviLivraison) ? (
+                      <a
+                        href={commande.suiviLivraison}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-clay-600 underline underline-offset-4"
+                      >
+                        {commande.suiviLivraison}
+                      </a>
+                    ) : (
+                      commande.suiviLivraison
+                    )}
+                  </dd>
+                </div>
+              ) : null}
             </dl>
+
+            <ul className="divide-y divide-sand-200 border-t border-sand-200 text-caption">
+              {commande.lignes.map((ligne) => (
+                <li key={ligne.libelle} className="flex justify-between gap-4 py-3">
+                  <span className="text-ink-900">
+                    {ligne.quantite} × {ligne.libelle}
+                  </span>
+                  <span className="shrink-0 text-ink-700">
+                    {formatFCFA(Number(ligne.prixUnitaire) * ligne.quantite)}
+                  </span>
+                </li>
+              ))}
+            </ul>
 
             {etat === 'en_attente' ? (
               <div className="space-y-3 border-t border-sand-200 pt-5">

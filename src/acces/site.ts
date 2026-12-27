@@ -106,7 +106,19 @@ interface ReglagesPublics {
   /** Le serveur accepte les commandes (contrat 1.26.0 § 45). `boutiqueEnLigne` n'ouvre que les prix. */
   achatOuvert?: boolean
   languesActives: string[]
+  /** Zones et tarifs saisis dans l'admin (contrat 1.28.0 § 47). */
+  zonesLivraison?: ZoneLivraison[]
 }
+
+export interface ZoneLivraison {
+  id: string
+  nom: { fr: string; en?: string }
+  frais: number
+  delai?: { fr: string; en?: string }
+  /** Retrait sur place : aucune adresse demandée. */
+  retrait: boolean
+}
+export let ZONES_LIVRAISON: ZoneLivraison[] = []
 /** Langues actives : le réglage admin pilote le sélecteur ; le français reste toujours offert. */
 export let LANGUES_ACTIVES: typeof LANGUES = LANGUES
 /**
@@ -118,8 +130,7 @@ export let ACHAT_ACTIF = false
 
 export { filDariane, LANGUES }
 export type { Libelle, LienNav, EntreeNav, BlocFooter, FragmentFil } from '@/data/navigation'
-export { PROMESSE_NEWSLETTER, SEGMENTS_NEWSLETTER } from '@/data/newsletter'
-export type { SegmentNewsletter } from '@/data/newsletter'
+export { PROMESSE_NEWSLETTER } from '@/data/newsletter'
 
 /** Identité publique (contrat 1.20.0 § 37.2). */
 interface IdentitePublique {
@@ -194,9 +205,10 @@ surDonnees(() => {
   SITE = construireSite(lireFamille<IdentitePublique>('site'))
   PAGES_LEGALES = construirePagesLegales(lireFamille<PageLegalePublique[]>('pages-legales'))
   appliquerNavigation(lireFamille<NavigationPublique | null>('navigation'))
-  const { languesActives, achatOuvert } = lireFamille<ReglagesPublics>('reglages')
+  const { languesActives, achatOuvert, zonesLivraison } = lireFamille<ReglagesPublics>('reglages')
   const visibles = LANGUES.filter((l) => languesActives.includes(l.code))
   LANGUES_ACTIVES = visibles.length > 0 ? visibles : LANGUES.filter((l) => l.code === 'fr')
   ACHAT_ACTIF = achatOuvert ?? false
+  ZONES_LIVRAISON = zonesLivraison ?? []
 })
 export { isDarkTop }

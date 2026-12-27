@@ -222,6 +222,14 @@ describe('adaptateurs de la vue publique (S2)', () => {
   })
 
   it('produit : variantes en matières et tailles, prix seulement s’il est confirmé', () => {
+    const variante = {
+      libelle: null,
+      matiere: null,
+      taille: null,
+      prix: 25000,
+      ancienPrix: null,
+      disponible: true,
+    }
     const produit: ProduitPublic = {
       type: 'bijou',
       slug: 'exemple-pendentif',
@@ -238,8 +246,8 @@ describe('adaptateurs de la vue publique (S2)', () => {
       culture: null,
       galerie: [image],
       variantes: [
-        { id: 'v-1', matiere: 'Laiton', taille: null },
-        { id: 'v-2', matiere: 'Laiton', taille: 'M' },
+        { ...variante, id: 'v-1', matiere: 'Laiton' },
+        { ...variante, id: 'v-2', matiere: 'Laiton', taille: 'M' },
       ],
       createur: { nom: 'Exemple : atelier', pays: null, ville: null, bio: null },
     }

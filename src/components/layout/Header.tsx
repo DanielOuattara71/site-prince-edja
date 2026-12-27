@@ -228,18 +228,7 @@ export function Header() {
                   </span>
                 ) : null}
               </Link>
-            ) : (
-              <span
-                role="img"
-                aria-label={l({ fr: 'Panier bientôt disponible', en: 'Basket coming soon' })}
-                className={cn(
-                  'relative inline-flex min-h-11 cursor-not-allowed items-center justify-center px-1 opacity-40',
-                  lightText ? 'text-cream-100' : 'text-ink-900',
-                )}
-              >
-                <ShoppingBag aria-hidden className="size-5" />
-              </span>
-            )}
+            ) : null}
 
             {/* Le sélecteur suit la couleur du texte de la barre : crème sur hero
                 sombre, encre sur barre ivoire. Une palette fixe l'aurait rendu
