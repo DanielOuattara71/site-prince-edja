@@ -77,19 +77,16 @@ surDonnees(() => {
   OFFRES = lireFamille<OffrePublique[]>('offres').map(versOffre)
   UNIVERS = lireFamille<UniversPublic[]>('univers').map((u) => versUnivers(u, CHEMINS))
 
-  // Sans image publiée, les visuels de départ tiennent la place (images historiques de la maison).
+  // Un lien ne mène qu'à un épisode réellement publié ; sinon, à la page de la série.
+  const publies = new Set(lireFamille<{ slug: string }[]>('episodes').map((e) => `/xplore/${e.slug}`))
+  const lienSur = (g: GalleryItem): GalleryItem =>
+    g.to?.startsWith('/xplore/') && !publies.has(g.to) ? { ...g, to: '/xplore' } : g
   const galerie = lireFamille<GaleriePublique[]>('galerie')
     .filter((g) => g.emplacement === 'accueil')
     .sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0))
     .map((g) => versGalerie(g, CHEMINS))
-  // Leurs liens ne mènent qu'à des épisodes réellement publiés.
-  const publies = new Set(lireFamille<{ slug: string }[]>('episodes').map((e) => `/xplore/${e.slug}`))
-  GALLERY =
-    galerie.length > 0
-      ? galerie
-      : GALLERY_DEPART.map((g) =>
-          g.to.startsWith('/xplore/') && !publies.has(g.to) ? { ...g, to: '/xplore' } : g,
-        )
+  // Sans image publiée, les visuels de départ tiennent la place (images historiques de la maison).
+  GALLERY = (galerie.length > 0 ? galerie : GALLERY_DEPART).map(lienSur)
 
   AUDIENCE =
     lireFamille<AudiencePublique[] | null>('audience')?.map(({ dateValidation, ...ligne }) => ({

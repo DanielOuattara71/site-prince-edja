@@ -68,12 +68,15 @@ export function UniversStack() {
                     {univers.pitch}
                   </p>
                 </div>
+                {/* Sans page choisie dans l'admin, le pilier mène à la prise de contact. */}
                 <ArrowLink
-                  to={univers.to}
+                  to={univers.to ?? '/contact'}
                   tone={isLast ? 'light' : 'dark'}
                   className="justify-self-start sm:justify-self-end"
                 >
-                  {l({ fr: 'Découvrir', en: 'Discover' })}
+                  {univers.to
+                    ? l({ fr: 'Découvrir', en: 'Discover' })
+                    : l({ fr: 'En parler', en: 'Get in touch' })}
                 </ArrowLink>
               </article>
             )

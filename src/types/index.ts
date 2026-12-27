@@ -61,7 +61,8 @@ export interface Univers {
   pitch: string
   nomEn?: string | null
   pitchEn?: string | null
-  to: string
+  /** Absent quand la maison n’a pas choisi de page. */
+  to?: string
 }
 
 export interface ImagePublique {
@@ -222,7 +223,8 @@ export interface ContactMotif {
 export interface GalleryItem {
   src: string
   alt: string
-  to: string
+  /** Absent quand la photo ne mène nulle part : elle s’affiche alors sans lien. */
+  to?: string
   ratio: string
   speed: number
   label?: string

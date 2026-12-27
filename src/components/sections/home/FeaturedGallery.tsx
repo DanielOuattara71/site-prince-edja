@@ -12,8 +12,9 @@ import { AfricanPattern } from '@/components/motifs/AfricanPattern'
 import type { GalleryItem } from '@/types'
 
 function GalleryCard({ item, className }: { item: GalleryItem; className?: string }) {
-  return (
-    <Link to={item.to} className={cn('group relative block overflow-hidden rounded-md', className)}>
+  const classes = cn('group relative block overflow-hidden rounded-md', className)
+  const contenu = (
+    <>
       <ParallaxImage
         src={item.src}
         alt={item.alt}
@@ -28,6 +29,12 @@ function GalleryCard({ item, className }: { item: GalleryItem; className?: strin
           {item.label}
         </span>
       )}
+    </>
+  )
+  if (!item.to) return <div className={classes}>{contenu}</div>
+  return (
+    <Link to={item.to} className={classes}>
+      {contenu}
     </Link>
   )
 }

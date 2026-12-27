@@ -331,7 +331,25 @@ describe('villes, archive, univers, galerie, pages légales (S2, lot 2)', () => 
     expect(
       versUnivers({ id: 'u2', numero: '01', cible: null, traduction: { nom: 'Exemple : griot' } })
         .to,
-    ).toBe('#')
+    ).toBeUndefined()
+  })
+
+  it('galerie : sans destination, l’image n’est pas un lien (elle menait à l’accueil)', () => {
+    const photo = {
+      id: 'g2',
+      emplacement: 'accueil' as const,
+      image,
+      cible: null,
+      lienExterne: null,
+      ratio: '4/3' as const,
+    }
+    expect(versGalerie({ ...photo, traduction: { titre: 'Exemple' } }).to).toBeUndefined()
+    // Reprise du premier import : le chemin de la page avait été rangé dans la légende.
+    expect(versGalerie({ ...photo, traduction: { legende: '/xplore/le-dernier' } })).toMatchObject({
+      to: '/xplore/le-dernier',
+    })
+    for (const legende of ['Une vraie légende', '//exemple.test', '/a b', 'https://exemple.test'])
+      expect(versGalerie({ ...photo, traduction: { legende } }).to).toBeUndefined()
   })
 
   it('galerie : image publique, ratio relayée, lien externe marqué', () => {

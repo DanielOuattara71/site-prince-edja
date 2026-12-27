@@ -411,7 +411,7 @@ export function versUnivers(u: UniversPublic, chemins: CheminsContenus = {}): Un
     numero: u.numero,
     nom: titreDe(u, 'nom'),
     pitch: texte(u.traduction, 'pitch'),
-    to: cheminDeCible(u.cible, chemins) ?? '#',
+    to: cheminDeCible(u.cible, chemins),
   }
 }
 
@@ -440,14 +440,21 @@ export function versGalerieBoutique(g: GaleriePublique): {
   }
 }
 
+/**
+ * Chemin rangé dans la légende par le premier import des contenus (30/11/2026), à la place du champ
+ * « cible ». Seul un chemin du site, sans espace, est repris ; une vraie légende ne l'est jamais.
+ */
+const cheminImporte = (g: GaleriePublique): string | undefined =>
+  /^\/[a-z0-9][a-z0-9/-]*$/.exec(texte(g.traduction, 'legende'))?.[0]
+
 /** Galerie éditoriale de l'accueil (`GALLERY`) ou de la boutique (`GALERIE_SHOP`). */
 export function versGalerie(g: GaleriePublique, chemins: CheminsContenus = {}): GalleryItem {
-  const href = cheminDeCible(g.cible, chemins) ?? g.lienExterne ?? ''
   return {
     ...(estMediaProvisoire(url(g.image))
       ? TUILE_BOUTIQUE
       : { src: url(g.image), alt: g.image?.alt ?? '' }),
-    to: href,
+    // Sans destination, pas de lien : une adresse vide menait à l'accueil.
+    to: cheminDeCible(g.cible, chemins) ?? g.lienExterne ?? cheminImporte(g),
     ratio: g.ratio,
     speed: g.parallaxe ?? 0,
     label: texte(g.traduction, 'etiquette') || undefined,
