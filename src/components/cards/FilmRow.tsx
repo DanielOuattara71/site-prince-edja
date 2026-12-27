@@ -1,6 +1,6 @@
-import type { MouseEventHandler } from 'react'
 import { Link } from 'react-router'
 import { LazyImage } from '@/components/media/LazyImage'
+import { cn } from '@/lib/cn'
 import { srcsetContenu, SIZES_CARTE } from '@/lib/visuels'
 import { depuisCarte } from '@/lib/trajets-rideau'
 
@@ -11,25 +11,38 @@ interface FilmRowProps {
   pitch?: string
   image: string
   to: string
-  onEnter: MouseEventHandler<HTMLAnchorElement>
-  onLeave: MouseEventHandler<HTMLAnchorElement>
+  /** Film montré en grand à côté de la liste, sur ordinateur. */
+  actif: boolean
+  onChoisir: () => void
 }
 
-export function FilmRow({ numero, titre, lieu, pitch, image, to, onEnter, onLeave }: FilmRowProps) {
+/**
+ * Un film de la liste de l'accueil. Sur téléphone, il porte sa photo et son texte ; sur ordinateur,
+ * les deux passent dans la grande photo voisine (`FilmsList`) et le texte reste lu ici.
+ */
+export function FilmRow({ numero, titre, lieu, pitch, image, to, actif, onChoisir }: FilmRowProps) {
   return (
     <Link
       to={to}
       state={depuisCarte('episode')}
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
-      className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-4 gap-y-2 border-t border-cream-100/25 py-7 transition-colors duration-(--d-base) hover:border-clay-500/70 sm:py-9"
+      onMouseEnter={onChoisir}
+      onFocus={onChoisir}
+      className={cn(
+        'group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-4 gap-y-2 border-t border-cream-100/25 py-7 transition-colors duration-(--d-base) hover:border-clay-500/70 lg:py-3',
+        actif && 'lg:border-clay-500/70',
+      )}
     >
-      <span aria-hidden className="font-display text-heading-sm text-gold-400">
+      <span aria-hidden className="w-6 font-display text-heading-sm text-gold-400">
         {numero}
       </span>
 
       <div className="min-w-0">
-        <h3 className="font-display uppercase text-heading-md transition-colors duration-(--d-base) group-hover:text-clay-500 sm:text-display-lg sm:group-hover:text-clay-500">
+        <h3
+          className={cn(
+            'font-display uppercase text-heading-md transition-colors duration-(--d-base) group-hover:text-clay-500',
+            actif && 'lg:text-clay-500',
+          )}
+        >
           {titre}
         </h3>
         {image ? (
@@ -42,12 +55,12 @@ export function FilmRow({ numero, titre, lieu, pitch, image, to, onEnter, onLeav
             className="mt-4 rounded-md lg:hidden"
           />
         ) : null}
-        {pitch && <p className="mt-2 max-w-md text-caption text-cream-100/60">{pitch}</p>}
+        {pitch && (
+          <p className="mt-2 max-w-md text-caption text-cream-100/60 lg:sr-only">{pitch}</p>
+        )}
       </div>
 
-      <div className="flex flex-col items-end gap-2 self-center">
-        <span className="label-caps text-cream-100/60">{lieu}</span>
-      </div>
+      <span className="label-caps self-center text-cream-100/60">{lieu}</span>
     </Link>
   )
 }

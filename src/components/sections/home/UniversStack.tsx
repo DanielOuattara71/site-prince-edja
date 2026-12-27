@@ -6,6 +6,7 @@ import { Container } from '@/components/layout/Container'
 import { Section } from '@/components/layout/Section'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { ArrowLink } from '@/components/ui/ArrowLink'
+import { TitreAjuste } from '@/components/ui/TitreAjuste'
 
 const HEADER_OFFSET = 96
 const STACK_STEP = 14
@@ -42,7 +43,7 @@ export function UniversStack() {
                 key={univers.numero}
                 style={{ top: `${HEADER_OFFSET + index * STACK_STEP}px` }}
                 className={cn(
-                  'sticky mb-6 grid gap-4 rounded-xl border p-8 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-8 sm:p-10',
+                  'sticky mb-6 grid gap-2 rounded-xl border p-6 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-10 sm:px-10 sm:py-6',
                   isLast
                     ? 'grain overlay-forest border-forest-900 text-cream-100'
                     : 'border-sand-200 bg-sand-100 text-ink-900',
@@ -51,16 +52,15 @@ export function UniversStack() {
                 <span
                   aria-hidden
                   className={cn(
-                    'font-display text-heading-md',
+                    'font-display text-display-xl sm:w-[1em]',
                     isLast ? 'text-gold-400' : 'text-clay-500',
                   )}
                 >
                   {univers.numero}
                 </span>
-                <div>
-                  <h3 className="font-display uppercase text-heading-sm sm:text-heading-md">
-                    {univers.nom}
-                  </h3>
+                <div className="min-w-0">
+                  {/* Une ligne : une carte plus haute que les autres dépasserait de la pile. */}
+                  <TitreAjuste texte={univers.nom} niveau={3} uneLigne />
                   <p
                     className={cn(
                       'mt-2 max-w-xl text-body',

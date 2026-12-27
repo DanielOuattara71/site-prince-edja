@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { ARTICLES } from '@/acces/journal'
+import { articleALaUne } from '@/acces/accueil'
 import { EPISODES_XPLORE } from '@/acces/projets'
 import { useLangue } from '@/i18n/contexteLangue'
 import { Container } from '@/components/layout/Container'
@@ -20,7 +20,7 @@ import { depuisCarte } from '@/lib/trajets-rideau'
 export function ALaUne() {
   const { t, l } = useLangue()
 
-  const article = ARTICLES.find((entree) => entree.statut === 'publié')
+  const article = articleALaUne()
   const film = EPISODES_XPLORE[0]
 
   if (!article && !film) return null

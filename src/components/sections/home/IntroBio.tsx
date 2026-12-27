@@ -1,12 +1,11 @@
 import { useLangue } from '@/i18n/contexteLangue'
 import { SITE } from '@/acces/site'
-import { photoOuRepli } from '@/acces/photos'
+import { portraitAccueil } from '@/acces/accueil'
 import { Container } from '@/components/layout/Container'
 import { Section } from '@/components/layout/Section'
 import { Reveal } from '@/components/motion/Reveal'
 import { LazyImage } from '@/components/media/LazyImage'
 import { Eyebrow } from '@/components/ui/Eyebrow'
-import { img } from '@/lib/images'
 
 /**
  * Manifeste de la page d'accueil.
@@ -21,7 +20,7 @@ import { img } from '@/lib/images'
  */
 export function IntroBio() {
   const { l } = useLangue()
-  const portrait = photoOuRepli('accueil.portrait', img(`images/a-propos/portrait-edja.jpg`))
+  const portrait = portraitAccueil()
 
   return (
     <Section tone="light">

@@ -1,6 +1,7 @@
 import { useLangue } from '@/i18n/contexteLangue'
 import { Link } from 'react-router'
-import { GALLERY, GALLERY_QUOTE } from '@/acces/preuves'
+import { galerieAccueil } from '@/acces/accueil'
+import { GALLERY_QUOTE } from '@/acces/preuves'
 import { cn } from '@/lib/cn'
 import { Reveal } from '@/components/motion/Reveal'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
@@ -15,13 +16,16 @@ function GalleryCard({ item, className }: { item: GalleryItem; className?: strin
   const classes = cn('group relative block overflow-hidden rounded-md', className)
   const contenu = (
     <>
+      {/* Le format de l'admin donne la hauteur ; la plus haute photo d'une rangée décide, et sa
+          voisine la remplit : pas de trou dans la grille. */}
+      <div aria-hidden style={{ aspectRatio: item.ratio }} />
       <ParallaxImage
         src={item.src}
         alt={item.alt}
-        ratio={item.ratio}
         srcSet={item.srcSet}
         range={item.speed}
         zoomOnHover
+        className="absolute! inset-0"
       />
       {item.label && (
         <span className="label-caps absolute left-4 top-4 z-10 flex items-center gap-2 rounded-full bg-night-900/85 px-4 py-2 text-cream-100 backdrop-blur-sm">
@@ -51,7 +55,7 @@ const SPANS_GALERIE = [
 
 export function FeaturedGallery() {
   const { l } = useLangue()
-  const galerie = GALLERY
+  const galerie = galerieAccueil().slice(0, SPANS_GALERIE.length)
   return (
     <section aria-label="Galerie" data-curseur="galerie" className="section-y bg-sand-50">
       {/* La galerie est pleine largeur : elle sort du `Container` (max-w-7xl) pour
@@ -110,11 +114,16 @@ export function FeaturedGallery() {
           </div>
         </Reveal>
 
-        {galerie.slice(0, SPANS_GALERIE.length).map((item, index) => (
+        {galerie.map((item, index) => (
           <Reveal
             key={`${item.src}-${index}`}
             delay={index % 2 ? 0.08 : 0}
-            className={SPANS_GALERIE[index] ?? undefined}
+            className={
+              // Seule sur la dernière rangée, une photo prend toute la largeur.
+              index === galerie.length - 1 && galerie.length % 2 === 0
+                ? 'lg:col-span-12'
+                : SPANS_GALERIE[index]
+            }
           >
             <GalleryCard item={item} className="h-full" />
           </Reveal>
