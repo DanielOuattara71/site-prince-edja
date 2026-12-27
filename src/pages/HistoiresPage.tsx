@@ -149,6 +149,7 @@ export default function HistoiresPage() {
             <ProjetEnGrand
               projet={projet}
               rang={index + 1}
+              niveau={3}
               sens={index % 2 === 0 ? 'droite' : 'gauche'}
             />
           </div>

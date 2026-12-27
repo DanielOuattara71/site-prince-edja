@@ -25,7 +25,8 @@ function Visuel({ projet, rang, sizes }: { projet: Projet; rang: number; sizes: 
           src={image}
           alt={txt(projet, 'titre', langue)}
           sizes={sizes}
-          loading="lazy"
+          // Le projet à la une (rang 0) dépasse déjà sur le premier écran.
+          loading={rang === 0 ? 'eager' : 'lazy'}
           decoding="async"
           className={ZOOM}
         />
