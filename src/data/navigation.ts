@@ -188,6 +188,12 @@ export interface FragmentFil {
   to: string
 }
 
+/** Familles sans page de liste : leur nom, dans le fil, mène à la page qui les présente. */
+const PAGE_DE_FAMILLE: Record<string, string> = {
+  '/destinations': '/xplore#carte',
+  '/projets': '/histoires',
+}
+
 /**
  * Le fil d'Ariane d'un chemin. Retourné comme fragments déjà résolus par langue,
  * pour que le JSON-LD et le rendu visuel ne puissent pas diverger.
@@ -199,7 +205,10 @@ export function filDariane(chemin: string): FragmentFil[] {
 
   for (const morceau of morceaux) {
     accumule += `/${morceau}`
-    fil.push({ libelle: SEGMENTS[morceau] ?? { fr: morceau, en: morceau }, to: accumule })
+    fil.push({
+      libelle: SEGMENTS[morceau] ?? { fr: morceau, en: morceau },
+      to: PAGE_DE_FAMILLE[accumule] ?? accumule,
+    })
   }
 
   return fil
