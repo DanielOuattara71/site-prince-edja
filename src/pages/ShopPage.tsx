@@ -4,6 +4,7 @@ import { GALERIE_SHOP, PIECES } from '@/acces/boutique'
 import { useSeo } from '@/hooks/useSeo'
 import { usePagination } from '@/hooks/usePagination'
 import { useLangue } from '@/i18n/contexteLangue'
+import { cadrageDe } from '@/lib/images'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Reveal } from '@/components/motion/Reveal'
@@ -42,8 +43,9 @@ function HeroCouverture() {
         onLoad={() => setPresente(true)}
         onError={() => setPresente(false)}
         className={
-          presente ? 'absolute inset-0 h-full w-full object-cover object-center' : 'hidden'
+          presente ? 'absolute inset-0 h-full w-full object-cover' : 'hidden'
         }
+        style={cadrageDe(couverture.src)}
       />
       {presente && (
         <>

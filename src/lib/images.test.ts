@@ -57,3 +57,13 @@ it('utilise les tailles données par l’API hors de Cloudinary', () => {
   expect(srcSetDe('/m/a.jpg')).toBe('/m/a-480.webp 480w')
   expect(cadrageDe('/m/a.jpg')).toBeUndefined()
 })
+
+/** Portrait de l'accueil coupé et flou sur mobile (27/12/2026). */
+it('cadre les portraits livrés sur le visage, sauf si l’admin a choisi un autre point', () => {
+  const heros = 'https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/fixes/accueil-heros'
+  enregistrerMedias([{ url: heros, cadrage: { x: 50, y: 50 }, declinaisons: [] }])
+  expect(cadrageDe(heros)).toEqual({ objectPosition: '31% 50%' })
+  enregistrerMedias([{ url: heros, cadrage: { x: 70, y: 20 }, declinaisons: [] }])
+  expect(cadrageDe(heros)).toEqual({ objectPosition: '70% 20%' })
+  expect(cadrageDe('/images/autre.jpg')).toBeUndefined()
+})

@@ -77,10 +77,25 @@ export function srcSetDe(url: string): string | undefined {
   return declinaisons.map((d) => `${d.url} ${d.largeur}w`).join(', ') || undefined
 }
 
+/**
+ * Portraits livrés avec le site : le visage n'est pas au centre de la photo. Un point choisi dans
+ * l'admin passe avant ; une nouvelle photo a une autre adresse et n'est pas concernée.
+ */
+const VISAGES: [fin: string, x: number, y: number][] = [
+  ['fixes/accueil-heros', 31, 50],
+  ['images/hero/hero-prince-edja-2000.jpg', 31, 50],
+  ['images_journal_raconter-pour-exister', 31, 50],
+  ['images_a-propos_portrait-edja', 50, 24],
+  ['images/a-propos/portrait-edja.jpg', 50, 24],
+  ['images/boutique/portes/oba.jpg', 50, 12],
+]
+
 /** Position de l'image dans son cadre ; rien si le centre convient. */
 export function cadrageDe(url: string): { objectPosition: string } | undefined {
   const c = medias.get(url)?.cadrage
-  return c && (c.x !== 50 || c.y !== 50) ? { objectPosition: `${c.x}% ${c.y}%` } : undefined
+  if (c && (c.x !== 50 || c.y !== 50)) return { objectPosition: `${c.x}% ${c.y}%` }
+  const [, x, y] = VISAGES.find(([fin]) => url.endsWith(fin)) ?? []
+  return x === undefined ? undefined : { objectPosition: `${x}% ${y}%` }
 }
 
 /** Vidéo muette et courte d'un média (20 s au plus), adaptée à la largeur de l'écran. */

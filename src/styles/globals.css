@@ -517,6 +517,28 @@ body.curseur-on .perle {
   z-index: 0;
 }
 
+/* Héros de l'accueil. Sur téléphone, la photo occupe le haut de page au format 4/5 (jamais plus de
+   60 % de l'écran, pour que le nom et les boutons suivent) ; à partir de 768 px, tout l'écran. */
+.heros-photo {
+  height: min(125vw, 60svh);
+}
+.heros-texte {
+  padding-top: calc(min(125vw, 60svh) - 3.5rem);
+}
+@media (min-width: 48rem) {
+  .heros-photo {
+    height: 100%;
+  }
+  .heros-texte {
+    padding-top: 7rem;
+  }
+}
+@media (min-width: 64rem) {
+  .heros-texte {
+    padding-top: 8rem;
+  }
+}
+
 /* Les frontières sont dessinées en vecteur : la mer et le pays doivent se lire comme
    deux aplats distincts, pas comme un même fond. */
 .leaflet-container {

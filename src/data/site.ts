@@ -44,7 +44,9 @@ export const SITE: SiteInfo = {
   // référence et n'a pas été conservé dans les sources.
   heroImage: img(`images/hero/hero-prince-edja-2000.jpg`),
   heroSrcSet: `${img(`images/hero/hero-prince-edja-1200.jpg`)} 1200w, ${img(`images/hero/hero-prince-edja-2000.jpg`)} 2000w`,
-  heroSizes: '100vw',
+  // Sur téléphone, une photo en largeur remplit un cadre en hauteur : elle est donc rendue bien
+  // plus large que l'écran. Avec `100vw`, le navigateur en choisissait une trop petite, floue.
+  heroSizes: '(max-width: 767px) 222vw, 100vw',
   stats: [
     { value: 600, suffix: 'K+', label: 'Communauté' },
     { value: 30, suffix: '+', label: 'Pays parcourus' },

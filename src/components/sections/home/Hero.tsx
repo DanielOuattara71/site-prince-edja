@@ -26,8 +26,10 @@ export function Hero() {
       data-theme-bare="dark"
       className="grain relative flex min-h-svh flex-col justify-end overflow-hidden bg-night-900 text-cream-100 lg:min-h-[92svh]"
     >
-      {/* Photo plein écran - plus visible */}
-      <div aria-hidden className="absolute inset-0">
+      {/* Photo plein écran sur ordinateur. Sur téléphone, un écran en hauteur ne montrait qu'un
+          quart de cette photo en largeur, agrandi trois fois : elle garde sa hauteur utile en haut
+          de page et le texte vient dessous (`.heros-photo`, `globals.css`). */}
+      <div aria-hidden className="heros-photo absolute inset-x-0 top-0">
         <ParallaxImage
           src={SITE.heroImage}
           srcSet={SITE.heroSrcSet}
@@ -35,6 +37,7 @@ export function Hero() {
           alt=""
           priority
           className="h-full w-full"
+          imgClassName="max-md:scale-100 max-md:transform-none!"
         >
           <VideoHeros image={SITE.heroImage} />
         </ParallaxImage>
@@ -46,7 +49,8 @@ export function Hero() {
           du titre et de la citation.
         */}
         <div className="overlay-hero-warm absolute inset-0 opacity-25" />
-        <div className="overlay-hero-scrim absolute inset-0 opacity-90" />
+        <div className="overlay-hero-scrim absolute inset-0 opacity-90 max-md:hidden" />
+        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-night-900 to-transparent md:hidden" />
       </div>
 
       {/*
@@ -73,7 +77,7 @@ export function Hero() {
         </p>
       </div>
 
-      <Container className="relative z-10 pt-28 pb-10 sm:pb-16 lg:pt-32">
+      <Container className="heros-texte relative z-10 pb-10 sm:pb-16">
         <div className="max-w-3xl space-y-6">
           <TextRevealLines
             as="h1"
