@@ -92,8 +92,10 @@ jobs:
           PUBLIC_API_URL: ${{ secrets.PUBLIC_API_URL }}
 
       - name: Deploy to Vercel
-        run: npx --yes vercel@66.6.0 deploy --prod --yes --token "$VERCEL_TOKEN"
+        run: npx --yes vercel@66.6.0 deploy --prod --yes --token "$VERCEL_TOKEN" --env PUBLIC_API_URL="$PUBLIC_API_URL"
         env:
+          # Lue par `api/site.js` à chaque page : sans elle, tout le site répondrait 503.
+          PUBLIC_API_URL: ${{ secrets.PUBLIC_API_URL }}
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
