@@ -148,14 +148,15 @@ function ElementOrdonnable({
         isDragging && 'opacity-60 shadow-lg',
       )}
     >
-      <span
+      <button
         ref={handleRef}
-        // La poignée se prend aussi au clavier : elle porte donc un nom.
+        // La poignée se prend aussi au clavier : un vrai bouton nommé, dès le premier rendu
+        type="button"
         aria-label={`${t('ordre.glisser')} « ${nom} »`}
         className="inline-flex size-11 shrink-0 cursor-grab items-center justify-center text-ink-700"
       >
         <GripVertical aria-hidden className="size-5" />
-      </span>
+      </button>
       <span className="tnum w-6 shrink-0 text-caption text-ink-700">{index + 1}.</span>
       <div className="min-w-0 flex-1 text-body text-ink-900">{children}</div>
       <button
