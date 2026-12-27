@@ -6,6 +6,7 @@ import { formatDate } from '@/lib/format'
 import { srcsetContenu, SIZES_CARTE, SIZES_LARGE } from '@/lib/visuels'
 import type { Article } from '@/types'
 import { useLangue } from '@/i18n/contexteLangue'
+import { depuisCarte } from '@/lib/trajets-rideau'
 
 interface ArticleCardProps {
   article: Article
@@ -26,6 +27,7 @@ export function ArticleCard({ article, featured = false, priority = false, nivea
   return (
     <Link
       to={`/journal/${article.slug}`}
+      state={depuisCarte('article')}
       className={
         featured
           ? 'group grid gap-8 lg:grid-cols-2 lg:items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600'

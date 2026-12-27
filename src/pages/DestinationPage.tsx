@@ -14,6 +14,7 @@ import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import { useLangue } from '@/i18n/contexteLangue'
 import { nomBijou } from '@/acces/boutique'
 import { LazyImage } from '@/components/media/LazyImage'
+import { depuisCarte } from '@/lib/trajets-rideau'
 
 /** Ce que la page destination doit porter et que les données n'ont pas encore. */
 export default function DestinationPage() {
@@ -123,6 +124,7 @@ export default function DestinationPage() {
                 <li key={bijou.slug}>
                   <Link
                     to={`/boutique/${bijou.slug}`}
+                    state={depuisCarte('bijou')}
                     className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600"
                   >
                     <LazyImage

@@ -8,6 +8,7 @@ import { cultureBijou, nomBijou } from '@/acces/boutique'
 import { useDemande } from '@/lib/demande'
 import { cn } from '@/lib/cn'
 import { MentionPhoto } from '@/components/shop/MentionPhoto'
+import { depuisCarte } from '@/lib/trajets-rideau'
 
 interface BijouCardProps {
   bijou: Bijou
@@ -44,6 +45,7 @@ export function BijouCard({ bijou, image, imageAlt }: BijouCardProps) {
     <article className="group flex flex-col">
       <Link
         to={`/boutique/${bijou.slug}`}
+        state={depuisCarte('bijou')}
         className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600"
       >
         <div className="relative aspect-4/5 overflow-hidden">

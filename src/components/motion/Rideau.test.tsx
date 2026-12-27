@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router'
+import { BrowserRouter, Link, Route, Routes } from 'react-router'
 import { AnimatedOutlet } from '@/App'
 import { Rideau } from '@/components/motion/Rideau'
+import { avecRideau, depuisCarte } from '@/lib/trajets-rideau'
 
 /** Animations pilotées à la main : `finir()` termine celles qui sont en cours. */
 let encours: (() => void)[] = []
@@ -29,7 +30,9 @@ beforeEach(() => {
   Element.prototype.animate = function () {
     let fin!: () => void
     const finished = new Promise<void>((r) => (fin = r))
-    encours.push(fin)
+    // Le fondu des pages passe aussi par `animate` : seul le rideau est piloté à la main.
+    if (this.closest('[data-rideau]')) encours.push(fin)
+    else fin()
     return { finished, cancel() {} } as unknown as Animation
   }
 })
@@ -47,7 +50,11 @@ const ouvrir = () =>
             <Rideau>
               <Link to="/boutique">menu boutique</Link>
               <Link to="/commande">menu panier</Link>
-              <Link to="/ancien">menu ancien</Link>
+              <Link to="/boutique/kowe" state={depuisCarte('bijou')}>
+                carte bijou
+              </Link>
+              <Link to="/boutique/oba">bijou suivant</Link>
+              <Link to="/contact">menu contact</Link>
               <Link to="/?page=2">menu page 2</Link>
               <AnimatedOutlet />
             </Rideau>
@@ -56,7 +63,8 @@ const ouvrir = () =>
           <Route index element={<p>accueil</p>} />
           <Route path="/boutique" element={<p>boutique</p>} />
           <Route path="/commande" element={<p>panier</p>} />
-          <Route path="/ancien" element={<Navigate to="/boutique" replace />} />
+          <Route path="/contact" element={<p>contact</p>} />
+          <Route path="/boutique/:objet" element={<p>fiche</p>} />
         </Route>
       </Routes>
     </BrowserRouter>,
@@ -79,24 +87,29 @@ it('couvre l’écran, change de page derrière, puis s’ouvre', async () => {
   expect(rideau()).toBe('hidden')
 })
 
-it('suit une page redirigée jusqu’à sa vraie destination', async () => {
+it('se lève au clic sur une carte', async () => {
   ouvrir()
-  fireEvent.click(screen.getByText('menu ancien'))
+  fireEvent.click(screen.getByText('carte bijou'))
+  expect(rideau()).toBe('visible')
   await finir()
-  expect(await screen.findByText('boutique')).toBeTruthy()
+  expect(await screen.findByText('fiche')).toBeTruthy()
   await ouverture()
   expect(rideau()).toBe('hidden')
 })
 
-it('change de destination si le visiteur clique ailleurs pendant la montée', async () => {
+it('un clic ailleurs pendant la montée change la destination, ou annule le rideau', async () => {
   ouvrir()
-  fireEvent.click(screen.getByText('menu ancien'))
   fireEvent.click(screen.getByText('menu boutique'))
-  await finir()
-  expect(window.location.pathname).toBe('/boutique')
+  fireEvent.click(screen.getByText('carte bijou'))
+  expect(rideau()).toBe('visible')
+  fireEvent.click(screen.getByText('menu contact'))
+  expect(rideau()).toBe('hidden')
+  expect(window.location.pathname).toBe('/contact')
 })
 
 it.each([
+  ['une autre page du menu', 'menu contact', '/contact'],
+  ['le bijou suivant', 'bijou suivant', '/boutique/oba'],
   ['le panier', 'menu panier', '/commande'],
   ['une autre vue de la même page', 'menu page 2', '/'],
 ])('n’apparaît pas vers %s', async (_, lien, chemin) => {
@@ -104,6 +117,26 @@ it.each([
   fireEvent.click(screen.getByText(lien))
   expect(encours).toHaveLength(0)
   expect(window.location.pathname).toBe(chemin)
+})
+
+it('la liste d’autorisation : ces trajets, et aucun autre', () => {
+  expect(avecRideau('/', '/boutique')).toBe(true)
+  expect(avecRideau('/boutique', '/')).toBe(true)
+  expect(avecRideau('/xplore', '/xplore/le-fleuve', depuisCarte('episode'))).toBe(true)
+  expect(avecRideau('/journal/a', '/journal/b', depuisCarte('article'))).toBe(true)
+  expect(avecRideau('/', '/boutique/kowe', depuisCarte('bijou'))).toBe(true)
+  for (const [de, vers] of [
+    ['/', '/xplore'],
+    ['/journal', '/boutique'],
+    ['/journal', '/'],
+    ['/boutique/kowe', '/boutique'],
+    ['/boutique/kowe', '/boutique/oba'],
+    ['/boutique', '/commande'],
+    ['/', '/xplore/le-fleuve'],
+  ])
+    expect(avecRideau(de, vers), `${de} → ${vers}`).toBe(false)
+  // Une carte ne sert pas de passe-partout.
+  expect(avecRideau('/', '/contact', depuisCarte('bijou'))).toBe(false)
 })
 
 it('s’ouvre au bout de 2,5 s même si la page n’arrive pas', async () => {
@@ -123,13 +156,6 @@ it('s’ouvre au bout de 2,5 s même si la page n’arrive pas', async () => {
   expect(encours).toHaveLength(1)
   await finir()
   expect(rideau()).toBe('hidden')
-})
-
-it('n’apparaît pas en quittant le panier', async () => {
-  window.history.replaceState(null, '', '/commande')
-  ouvrir()
-  fireEvent.click(screen.getByText('menu boutique'))
-  expect(window.location.pathname).toBe('/boutique')
 })
 
 it('n’apparaît pas si les animations sont réduites', () => {
@@ -152,6 +178,7 @@ it('n’apparaît pas avec le bouton retour', async () => {
   ouvrir()
   fireEvent.click(screen.getByText('menu panier'))
   expect(window.location.pathname).toBe('/commande')
+  await attendre(100) // le fondu démarre : lui seul
   await reculer()
   expect(window.location.pathname).toBe('/')
   expect(encours).toHaveLength(0)

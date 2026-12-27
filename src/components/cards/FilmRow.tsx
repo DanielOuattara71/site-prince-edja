@@ -2,6 +2,7 @@ import type { MouseEventHandler } from 'react'
 import { Link } from 'react-router'
 import { LazyImage } from '@/components/media/LazyImage'
 import { srcsetContenu, SIZES_CARTE } from '@/lib/visuels'
+import { depuisCarte } from '@/lib/trajets-rideau'
 
 interface FilmRowProps {
   numero: string
@@ -18,6 +19,7 @@ export function FilmRow({ numero, titre, lieu, pitch, image, to, onEnter, onLeav
   return (
     <Link
       to={to}
+      state={depuisCarte('episode')}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
       className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-4 gap-y-2 border-t border-cream-100/25 py-7 transition-colors duration-(--d-base) hover:border-clay-500/70 sm:py-9"

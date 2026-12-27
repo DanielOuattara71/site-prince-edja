@@ -2,10 +2,9 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState, type Rea
 import { UNSAFE_NavigationContext, type Navigator } from 'react-router'
 import { SITE } from '@/acces/site'
 import { ContexteRideau } from '@/components/motion/rideau-contexte'
+import { cn } from '@/lib/cn'
 import { RIDEAU, rythmeRideau } from '@/lib/motion'
-
-/** Achat, suivi et inscription à la lettre : on y veut de la vitesse, pas d'effet. */
-const SANS_RIDEAU = /\/(commande|newsletter)(\/|$)/
+import { avecRideau } from '@/lib/trajets-rideau'
 
 const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
@@ -40,7 +39,7 @@ interface RideauProps {
 }
 
 /**
- * Rideau ocre entre deux pages, au clic seulement.
+ * Rideau entre deux pages, au clic, pour les seuls trajets de `trajets-rideau.ts`.
  *
  * Il intercepte `push`, par où passent tous les liens et la recherche : aucun lien n'est à modifier,
  * et le nouvel onglet, le clavier, `replace` et le bouton retour gardent leur comportement normal.
@@ -128,19 +127,18 @@ export function Rideau({ children, precharger }: RideauProps) {
       const ici = window.location.pathname
       partir.current = () => direct.push(vers, ...reste)
       code.current = chemin === ici ? undefined : precharger?.(chemin)
-      // Un second clic pendant la montée change seulement la destination.
-      if (phase.current === 'monte') return
-      const sansRideau =
-        phase.current !== 'repos' ||
-        chemin === ici ||
-        SANS_RIDEAU.test(chemin) ||
-        SANS_RIDEAU.test(ici) ||
-        !panneau.current?.animate ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (sansRideau) partir.current()
-      else void jouer()
+      const autorise =
+        phase.current !== 'ouvre' &&
+        avecRideau(ici, chemin, reste[0]) &&
+        panneau.current?.animate &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (!autorise) {
+        if (phase.current === 'monte') ranger()
+        partir.current()
+      } else if (phase.current === 'repos') void jouer()
+      // Sinon il monte déjà : ce second clic n'a changé que la destination.
     },
-    [direct, jouer, precharger],
+    [direct, jouer, precharger, ranger],
   )
 
   useEffect(() => {
@@ -167,14 +165,17 @@ export function Rideau({ children, precharger }: RideauProps) {
         data-rideau
         aria-hidden
         style={{ visibility: 'hidden' }}
-        className="fixed inset-0 z-[70] grid place-items-center bg-clay-500 text-sand-50"
+        className="fixed inset-0 z-[70] grid place-items-center bg-night-900 text-cream-100"
       >
         <span className="rideau-marque whitespace-nowrap font-display uppercase">
-          {[...SITE.name].map((lettre, i) =>
+          {[...SITE.name, '.'].map((lettre, i, { length }) =>
             lettre === ' ' ? (
               ' '
             ) : (
-              <span key={i} className="rideau-lettre">
+              <span
+                key={i}
+                className={cn('rideau-lettre', i === length - 1 && 'rideau-point text-clay-500')}
+              >
                 <span data-lettre className="inline-block">
                   {lettre}
                 </span>

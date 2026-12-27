@@ -59,7 +59,7 @@ function Panel({ episode, index }: { episode: Episode; index: number }) {
         </h3>
         <p className="text-body-lg text-cream-100/80">{pitch}</p>
         <div className={cn('pt-2', alignRight && 'lg:flex lg:justify-end')}>
-          <Button to={`/xplore/${episode.slug}`} variant="ghost-light">
+          <Button to={`/xplore/${episode.slug}`} carte="episode" variant="ghost-light">
             {l({ fr: 'Voir l’épisode', en: 'View the episode' })}
           </Button>
         </div>

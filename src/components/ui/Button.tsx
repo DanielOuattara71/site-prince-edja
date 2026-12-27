@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { MagneticButton } from '@/components/motion/MagneticButton'
+import { depuisCarte, type Carte } from '@/lib/trajets-rideau'
 
 type ButtonVariant = 'primary' | 'dark' | 'ghost-light' | 'ghost-dark'
 
@@ -32,6 +33,8 @@ interface ButtonProps {
   children: ReactNode
   variant?: ButtonVariant
   to?: string
+  /** Le bouton ouvre une carte de ce type : le rideau se lève (`trajets-rideau.ts`). */
+  carte?: Carte
   href?: string
   external?: boolean
   magnetic?: boolean
@@ -45,6 +48,7 @@ export function Button({
   children,
   variant = 'primary',
   to,
+  carte,
   href,
   external,
   magnetic = true,
@@ -85,7 +89,7 @@ export function Button({
   let element: ReactNode
   if (to) {
     element = (
-      <Link to={to} className={classes}>
+      <Link to={to} state={carte && depuisCarte(carte)} className={classes}>
         {inner}
       </Link>
     )

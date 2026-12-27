@@ -10,19 +10,18 @@ export const DUR = {
 } as const
 
 /**
- * Rideau entre les pages, réglage « ocre et vif » choisi par le client (27/12/2026), en ms.
- * `passage` : montée, puis sortie. `retardPage` : écart entre l'écran de chargement et le pan
- * ocre qui le suit. `mobile` : tout est plus court sur téléphone. `attenteMax` : le rideau
- * s'ouvre toujours, même si une image tarde.
+ * Rideau entre les pages, en ms : environ 1,1 s sur ordinateur et 0,9 s sur téléphone (choix du
+ * client, 27/12/2026). `passage` : montée, puis sortie. `pas` : écart entre deux lettres.
+ * `attenteMax` : le rideau s'ouvre toujours, même si une image tarde. Où il apparaît :
+ * `trajets-rideau.ts`.
  */
 export const RIDEAU = {
-  passage: 450,
-  lettre: 300,
-  pas: 24,
-  pause: 80,
-  retardPage: 110,
+  passage: 380,
+  lettre: 240,
+  pas: 14,
+  pause: 40,
   attenteMax: 2500,
-  mobile: 0.75,
+  mobile: 0.8,
   courbe: 'cubic-bezier(0.87, 0, 0.13, 1)',
   courbeLettres: `cubic-bezier(${EASE_EXPO.join()})`,
 } as const

@@ -7,6 +7,7 @@ import { Section } from '@/components/layout/Section'
 import { Reveal } from '@/components/motion/Reveal'
 import { LazyImage } from '@/components/media/LazyImage'
 import { Eyebrow } from '@/components/ui/Eyebrow'
+import { depuisCarte } from '@/lib/trajets-rideau'
 
 /**
  * À la une de la page d'accueil.
@@ -45,6 +46,7 @@ export function ALaUne() {
         <Reveal>
           <Link
             to={une.to}
+            state={depuisCarte(article ? 'article' : 'episode')}
             className="group grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600"
           >
             <div className="lg:col-span-7">
