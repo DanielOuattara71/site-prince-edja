@@ -20,6 +20,7 @@ import { CurseurGyeNyame } from '@/components/motion/CurseurGyeNyame'
 import { FenetreNewsletter } from '@/components/newsletter/FenetreNewsletter'
 import { PAGES_LEGALES } from '@/acces/site'
 import { useLangue } from '@/i18n/contexteLangue'
+import { useRafraichissement } from '@/api/rafraichissement'
 import { FournisseurDemande } from '@/lib/demande'
 import { FournisseurPanier } from '@/lib/panier'
 import { BoutonDemande } from '@/components/shop/BoutonDemande'
@@ -81,7 +82,8 @@ function AnimatedOutlet() {
 }
 
 function SiteLayout() {
-  const { t } = useLangue()
+  const { t, langue } = useLangue()
+  useRafraichissement(langue)
 
   return (
     <FournisseurPanier>

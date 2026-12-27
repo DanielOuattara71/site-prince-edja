@@ -8,7 +8,11 @@ export interface SeoOptions {
   indexable?: boolean
   /** Requête propre à la page (`?page=2`) : elle entre dans l'adresse canonique et `og:url`. */
   requete?: string
+  /** Image de partage de la page ; sinon celle du site. */
+  image?: string
 }
+
+const IMAGE_PARTAGE = '/images/og-prince-edja.jpg'
 
 /**
  * Prérendu (entry-server) : les pages n'ont pas d'effet à jouer côté serveur, donc pas de
@@ -20,15 +24,21 @@ export interface BalisePreRendue {
   description?: string
   indexable: boolean
   url: string
+  image?: string
 }
 const collecte: BalisePreRendue[] = []
+const collecteStructuree: Record<string, unknown>[] = []
 let basePreRendue: string | null = null
 
 /** Prérendu uniquement : pose la base `origine` et la route pour ce rendu. */
 export function preparerBalisesPreRendues(route: string, origine: string) {
   basePreRendue = `${origine.replace(/\/+$/, '')}${route}`
   collecte.length = 0
+  collecteStructuree.length = 0
 }
+
+/** Données structurées déposées par la page pendant ce rendu. */
+export const donneesStructureesRendues = () => [...collecteStructuree]
 
 /** Prérendu uniquement : récupère les balises déposées pour ce rendu. */
 export function balisesPreRendues(): BalisePreRendue[] {
@@ -56,7 +66,7 @@ function upsertMeta(attr: 'name' | 'property', cle: string, contenu: string) {
  * jamais celle d'un aperçu, suivie du chemin courant sans requête ni
  * ancre. Dire que `?utm_source=…` est une autre page créerait des doublons.
  */
-export function useSeo({ title, description, indexable = true, requete = '' }: SeoOptions) {
+export function useSeo({ title, description, indexable = true, requete = '', image }: SeoOptions) {
   // Prérendu : pas de `document`, les balises sont déposées dans la collecte (inerte sinon).
   if (import.meta.env.SSR && basePreRendue !== null) {
     collecte.push({
@@ -64,6 +74,7 @@ export function useSeo({ title, description, indexable = true, requete = '' }: S
       ...(description !== undefined ? { description } : {}),
       indexable,
       url: `${basePreRendue}${requete}`,
+      ...(image ? { image } : {}),
     })
   }
 
@@ -80,12 +91,7 @@ export function useSeo({ title, description, indexable = true, requete = '' }: S
     const url = ORIGINE_SITE + window.location.pathname + requete
     upsertMeta('property', 'og:url', url)
 
-    const ogImage = document.head
-      .querySelector<HTMLMetaElement>('meta[property="og:image"]')
-      ?.getAttribute('content')
-    if (ogImage) {
-      upsertMeta('property', 'og:image', new URL(ogImage, ORIGINE_SITE).href)
-    }
+    upsertMeta('property', 'og:image', new URL(image ?? IMAGE_PARTAGE, ORIGINE_SITE).href)
 
     let lien = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (!lien) {
@@ -94,7 +100,7 @@ export function useSeo({ title, description, indexable = true, requete = '' }: S
       document.head.appendChild(lien)
     }
     lien.href = url
-  }, [title, description, indexable, requete])
+  }, [title, description, indexable, requete, image])
 }
 
 /**
@@ -104,7 +110,11 @@ export function useSeo({ title, description, indexable = true, requete = '' }: S
  * disparaître dès qu'on quitte la page, une balise og globale reste.
  */
 export function useJsonLd(schema: Record<string, unknown> | null) {
+  if (import.meta.env.SSR && basePreRendue !== null && schema) collecteStructuree.push(schema)
+
   useEffect(() => {
+    // Le serveur a écrit les siennes dans l'en-tête : la page reprend la main, sans doublon.
+    for (const bloc of document.head.querySelectorAll('script[data-serveur]')) bloc.remove()
     if (!schema) return
     const script = document.createElement('script')
     script.type = 'application/ld+json'

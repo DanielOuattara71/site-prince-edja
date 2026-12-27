@@ -3,7 +3,9 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import '@/styles/globals.css'
 import App from '@/App'
 import { FournisseurLangue } from '@/i18n/FournisseurLangue'
-import { FournisseurDonneesApi } from '@/api/FournisseurDonneesApi'
+import { Donnees } from '@/api/Donnees'
+import { lireInstantane } from '@/api/rafraichissement'
+import { appliquerInstantane, instantaneCourant, SOURCE_API } from '@/acces/source'
 
 // `basename` attend le slash final ; une URL sans lui ferait rendre un routeur vide
 // (GitHub Pages redirige, ceinture de sécurité côté client pour les autres cas).
@@ -20,16 +22,15 @@ const racine = document.getElementById('root')!
 const app = (
   <StrictMode>
     <FournisseurLangue>
-      <FournisseurDonneesApi>
-        <App />
-      </FournisseurDonneesApi>
+      <Donnees rendu={() => <App />} />
     </FournisseurLangue>
   </StrictMode>
 )
-// Les routes prérendues arrivent avec leur HTML : on hydrate (react-dom/client). Les autres
-// (404 en navigation directe, etc.) partent d'un conteneur vide : création classique.
+// Page rendue par le serveur : on hydrate. Coquille (panier, suivi, lettre) : création classique.
 if (racine.hasChildNodes()) {
   hydrateRoot(racine, app)
 } else {
+  // Serveur de développement en mode API : la page n'apporte pas ses données, on les lit d'abord.
+  if (SOURCE_API && !instantaneCourant()) appliquerInstantane(await lireInstantane('fr'))
   createRoot(racine).render(app)
 }

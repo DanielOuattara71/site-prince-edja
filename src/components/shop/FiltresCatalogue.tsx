@@ -3,8 +3,9 @@ import { ChevronDown } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import { useDemande } from '@/lib/demande'
 import { useLangue } from '@/i18n/contexteLangue'
-import { useCatalogue } from '@/api/useCatalogue'
-import { CatalogueSquelette, ErreurBoutique } from '@/components/shop/EtatsBoutique'
+import { rafraichir, useEtatDonnees } from '@/api/rafraichissement'
+import { LIVRES, PIECES } from '@/acces/boutique'
+import { ErreurBoutique } from '@/components/shop/EtatsBoutique'
 import type { CleTraduction } from '@/i18n/dictionnaire'
 import { Pagination } from '@/components/ui/Pagination'
 import { BijouCard } from '@/components/cards/BijouCard'
@@ -73,8 +74,8 @@ function SelectPilule({
 }
 
 export function FiltresCatalogue() {
-  const { t } = useLangue()
-  const catalogueLive = useCatalogue()
+  const { t, langue } = useLangue()
+  const donnees = useEtatDonnees()
   const { present } = useDemande()
   const [params, setParams] = useSearchParams()
   const { page, recherchePage } = usePagination()
@@ -90,7 +91,7 @@ export function FiltresCatalogue() {
   const disponible = params.get('disponible') === '1'
   const q = params.get('q') ?? ''
 
-  const catalogue = construireCatalogue(catalogueLive.PIECES, catalogueLive.LIVRES)
+  const catalogue = construireCatalogue(PIECES, LIVRES)
   const resultat = obtenirProduits(
     {
       type,
@@ -257,8 +258,8 @@ export function FiltresCatalogue() {
         <p className="text-caption text-clay-600">{t('catalogue.selectionActive')}</p>
       )}
 
-      {catalogueLive.erreur ? (
-        <ErreurBoutique onReessayer={() => void catalogueLive.recharger()} />
+      {donnees.erreur ? (
+        <ErreurBoutique onReessayer={() => void rafraichir(langue)} />
       ) : null}
 
       <div className="space-y-4">
@@ -276,10 +277,7 @@ export function FiltresCatalogue() {
           {annonce}
         </p>
 
-        {catalogueLive.etat === 'chargement' &&
-        catalogueLive.PIECES.length + catalogueLive.LIVRES.length === 0 ? (
-          <CatalogueSquelette />
-        ) : resultat.total === 0 ? (
+        {resultat.total === 0 ? (
           <div role="status" className="space-y-4 py-10">
             <p className="text-body text-ink-700">{t('catalogue.aucunProduit')}</p>
             {filtreActif ? (

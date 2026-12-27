@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { useGalerieBoutique } from '@/api/useGaleries'
-import { usePhotoFixe } from '@/api/usePhotos'
-import { srcsetFixe } from '@/acces/photos'
-import { useCatalogue } from '@/api/useCatalogue'
-import { CatalogueSquelette } from '@/components/shop/EtatsBoutique'
+import { GALERIE_SHOP, PIECES } from '@/acces/boutique'
 import { useSeo } from '@/hooks/useSeo'
 import { usePagination } from '@/hooks/usePagination'
 import { useLangue } from '@/i18n/contexteLangue'
@@ -16,9 +12,7 @@ import { ColonneMots } from '@/components/shop/ColonneMots'
 import { GalerieLightbox } from '@/components/shop/GalerieLightbox'
 import { LookbookPleinEcran } from '@/components/shop/LookbookPleinEcran'
 import {
-  visuelCouverture,
-  visuelCouvertureSrcSet,
-  visuelCouvertureSizes,
+  couvertureBoutique,
 } from '@/lib/visuels'
 import { FiltresCatalogue } from '@/components/shop/FiltresCatalogue'
 import { SectionLivres } from '@/components/shop/SectionLivres'
@@ -27,9 +21,7 @@ import { SectionLivres } from '@/components/shop/SectionLivres'
  * Photographie de couverture, en fond de hero.
  */
 function HeroCouverture() {
-  const bandeau = usePhotoFixe('boutique.bandeau')
-  const srcCouverture = bandeau?.url ?? visuelCouverture
-  const srcSetCouverture = bandeau ? srcsetFixe(bandeau) : visuelCouvertureSrcSet
+  const couverture = couvertureBoutique()
   const [presente, setPresente] = useState(false)
   const imgRef = useRef<HTMLImageElement>(null)
 
@@ -43,9 +35,9 @@ function HeroCouverture() {
     <>
       <img
         ref={imgRef}
-        src={srcCouverture}
-        srcSet={srcSetCouverture}
-        sizes={visuelCouvertureSizes}
+        src={couverture.src}
+        srcSet={couverture.srcSet}
+        sizes={couverture.sizes}
         alt=""
         onLoad={() => setPresente(true)}
         onError={() => setPresente(false)}
@@ -86,8 +78,6 @@ export default function ShopPage() {
   }
 
   const { t, l } = useLangue()
-  const catalogueLive = useCatalogue()
-  const galerieShop = useGalerieBoutique()
   const { page } = usePagination()
   useSeo({
     title: page > 1 ? `${t('boutique.page')} ${page}` : 'Edja Shop · Bijoux et livres',
@@ -97,7 +87,7 @@ export default function ShopPage() {
   })
 
   // Sélection mise en avant — les 4 premières pièces, étiquetées « Tribal ».
-  const selection = catalogueLive.PIECES.slice(0, 4)
+  const selection = PIECES.slice(0, 4)
 
   return (
     <>
@@ -198,9 +188,7 @@ export default function ShopPage() {
             className="flex snap-x snap-mandatory gap-[3px] overflow-x-auto scroll-pl-4 px-4 [scrollbar-width:none] pb-1 sm:scroll-pl-6 sm:px-6 sm:pb-2 [&::-webkit-scrollbar]:hidden"
             aria-label={l({ fr: 'Sélection de pièces Edja Shop', en: 'Edja Shop selection' })}
           >
-            {selection.length === 0 && catalogueLive.etat === 'chargement' ? (
-              <CatalogueSquelette />
-            ) : selection.map((bijou) => (
+            {selection.map((bijou) => (
               <Reveal key={bijou.slug} className="w-[calc(50vw-1px)] shrink-0 snap-start md:w-[30vw] xl:w-[calc(25vw-2px)]">
                 <BijouCard bijou={bijou} />
               </Reveal>
@@ -220,10 +208,10 @@ export default function ShopPage() {
 
       {/* Mosaïque lookbook : plein écran sans cadre, à la façon Slight Twist.
           Contract 1.16.0 : aucune photo validée dans l'admin = aucun lookbook affiché. */}
-      {galerieShop.length > 0 ? (
+      {GALERIE_SHOP.length > 0 ? (
         <Section tone="light" className="bg-sand-100" padded={false} container={false}>
           <div id="galerie" className="scroll-mt-24">
-            <LookbookPleinEcran images={galerieShop} onOuvrir={setGalerieIndex} />
+            <LookbookPleinEcran images={GALERIE_SHOP} onOuvrir={setGalerieIndex} />
           </div>
         </Section>
       ) : null}
@@ -232,8 +220,8 @@ export default function ShopPage() {
 
       <div aria-hidden className="h-20 bg-sand-50 sm:h-24" />
 
-      {galerieShop.length > 0 ? (
-        <GalerieLightbox images={galerieShop} index={galerieIndex} onChangeIndex={setGalerieIndex} />
+      {GALERIE_SHOP.length > 0 ? (
+        <GalerieLightbox images={GALERIE_SHOP} index={galerieIndex} onChangeIndex={setGalerieIndex} />
       ) : null}
     </>
   )

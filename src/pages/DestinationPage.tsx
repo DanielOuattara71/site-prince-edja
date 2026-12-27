@@ -1,7 +1,9 @@
+import { useVerificationAbsence } from '@/api/rafraichissement'
+import { FicheSquelette } from '@/components/shop/EtatsBoutique'
 import { Link, useParams } from 'react-router'
-import { useProjets } from '@/api/useProjets'
+import { DESTINATIONS, EPISODES } from '@/acces/projets'
 import { srcsetCloudinary } from '@/lib/images'
-import { useCatalogue } from '@/api/useCatalogue'
+import { BIJOUX } from '@/acces/boutique'
 import { useSeo } from '@/hooks/useSeo'
 
 import { Section } from '@/components/layout/Section'
@@ -17,11 +19,11 @@ import { LazyImage } from '@/components/media/LazyImage'
 export default function DestinationPage() {
   const { slug } = useParams<{ slug: string }>()
   const { l, langue } = useLangue()
-  const { DESTINATIONS, EPISODES } = useProjets()
-  const catalogueLive = useCatalogue()
 
   const destination = DESTINATIONS.find((item) => item.slug === slug)
   const episode = EPISODES.find((item) => item.slug === destination?.episodeSlug)
+
+  const enVerification = useVerificationAbsence(!destination, langue)
 
   useSeo({
     title: destination ? `${destination.nom} · X'PLORE Côte d'Ivoire` : "Destination · X'PLORE",
@@ -33,6 +35,8 @@ export default function DestinationPage() {
         : undefined,
     indexable: Boolean(episode),
   })
+
+  if (enVerification) return <FicheSquelette />
 
   if (!destination || !episode) {
     return (
@@ -50,7 +54,7 @@ export default function DestinationPage() {
   }
 
   /** Passerelle vers le Shop : les pièces dont le thème rejoint celui de l'épisode. */
-  const produitsLies = catalogueLive.BIJOUX.filter(
+  const produitsLies = BIJOUX.filter(
     (bijou) =>
       episode.tags.theme?.some((theme) => bijou.culture.includes(theme)) ||
       bijou.tags.theme?.some((theme) => episode.tags.theme?.includes(theme)),

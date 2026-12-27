@@ -1,49 +1,73 @@
 /**
- * Source des données du site (PLAN-DE-LANCEMENT S2 ; LIAISON § C.2).
+ * Source unique des données du site.
  *
- * - `PUBLIC_DATA_SOURCE=api` : les JSON que `npm run charger` a écrits depuis l'API publique
- *   (`src/data/generated/`, contrat 1.5.0 § 18.1). `vite.config.ts` refuse de construire s'ils
- *   manquent : jamais un site à moitié vide.
- * - sinon (par défaut, et donc en CI aujourd'hui) : les données de départ de `src/data/`.
+ * - `PUBLIC_DATA_SOURCE=api` (en ligne) : l'instantané public de l'API (contrat 1.25.0 § 42). Le
+ *   serveur de pages l'applique avant chaque rendu et l'écrit dans le HTML ; le navigateur part de
+ *   ce même instantané, puis en applique un plus récent s'il y en a un. Aucune donnée qui change
+ *   n'est dans le code construit.
+ * - sinon (développement, tests) : les données de départ de `src/data/`.
  *
- * Tout est lu **à la construction** : aucun appel à l'API pendant l'affichage.
+ * Les modules de `src/acces/` exportent des valeurs vivantes (`export let`) recalculées par
+ * `surDonnees` à chaque instantané. Les composants les lisent pendant leur rendu, jamais au
+ * chargement d'un module.
  */
 export const SOURCE_API = import.meta.env.PUBLIC_DATA_SOURCE === 'api'
 
-// Hors mode API, rien n'est importé : un dossier `generated/` resté sur le disque ne pèse rien.
-const GENERES: Record<string, unknown> = SOURCE_API
-  ? import.meta.glob('../data/generated/*.json', { eager: true, import: 'default' })
-  : {}
-// Version anglaise (src/data/generated/en/*.json), si chargée ; repli FR au runtime sinon.
-const GENERES_EN: Record<string, unknown> = SOURCE_API
-  ? import.meta.glob('../data/generated/en/*.json', { eager: true, import: 'default' })
-  : {}
+/** Identifiant de la balise JSON qui porte les données dans le HTML. */
+export const ID_DONNEES = 'donnees-du-site'
 
-/**
- * Données injectées au moment de l'exécution par le serveur à la demande (contrat 1.13.0 § 30).
- * Elles ont la même forme que les JSON du chargeur et sont validées par lui avant injection.
- * Le tableau global est volontairement non typé ici : seul le serveur l'écrit, une fois par
- * rafraîchissement, avant de (ré)importer le paquet SSR.
- */
-const RUNTIME = globalThis as unknown as { __PRINCE_DONNEES__?: Record<string, unknown> }
-
-/** Contenu d'un fichier chargé (`articles`, `categories-produit`…), déjà validé par le chargeur. */
-export function lireGenere<T>(nom: string): T {
-  const injection = RUNTIME.__PRINCE_DONNEES__?.[nom]
-  if (injection !== undefined) return injection as T
-  const valeur = GENERES[`../data/generated/${nom}.json`]
-  if (valeur === undefined) {
-    throw new Error(
-      `Données « ${nom} » absentes : lancer \`npm run charger\` avant une construction en mode API.`,
-    )
-  }
-  return valeur as T
+export interface Instantane {
+  langue: string
+  genereLe: string
+  /** Empreinte des données, écrite par le serveur de pages : égale = rien n'a changé. */
+  empreinte?: string
+  donnees: Record<string, unknown>
 }
 
-/** Version anglaise d'une famille, ou `null` si non chargée (repli FR). */
-export function lireGenereEn<T>(nom: string): T | null {
-  const injection = RUNTIME.__PRINCE_DONNEES__?.[`en:${nom}`]
-  if (injection !== undefined) return injection as T
-  const valeur = GENERES_EN[`../data/generated/en/${nom}.json`]
-  return (valeur as T) ?? null
+/** L'instantané qui a servi à rendre cette page, écrit dans le HTML par le serveur. */
+function lireDansLaPage(): Instantane | null {
+  if (!SOURCE_API || typeof document === 'undefined') return null
+  const texte = document.getElementById(ID_DONNEES)?.textContent
+  return texte ? (JSON.parse(texte) as Instantane) : null
+}
+
+let courant: Instantane | null = lireDansLaPage()
+let version = 0
+const recalculs: (() => void)[] = []
+const ecouteurs = new Set<() => void>()
+
+/** Enregistre un calcul, joué tout de suite si les données sont là, puis à chaque instantané.
+ *  L'ordre d'enregistrement suit les imports : une valeur dérivée passe après sa source. */
+export function surDonnees(calcul: () => void): void {
+  recalculs.push(calcul)
+  if (!SOURCE_API || courant) calcul()
+}
+
+/** Remplace toutes les données d'un coup. Une donnée illisible remet la version précédente. */
+export function appliquerInstantane(suivant: Instantane): void {
+  const precedent = courant
+  courant = suivant
+  try {
+    for (const calcul of recalculs) calcul()
+  } catch (erreur) {
+    courant = precedent
+    if (precedent) for (const calcul of recalculs) calcul()
+    throw erreur
+  }
+  version += 1
+  for (const ecouteur of ecouteurs) ecouteur()
+}
+
+export const instantaneCourant = (): Instantane | null => courant
+export const versionDonnees = (): number => version
+export function abonnerDonnees(ecouteur: () => void): () => void {
+  ecouteurs.add(ecouteur)
+  return () => ecouteurs.delete(ecouteur)
+}
+
+/** Une famille de l'instantané (`articles`, `produits`…). */
+export function lireFamille<T>(nom: string): T {
+  const valeur = courant?.donnees[nom]
+  if (valeur === undefined) throw new Error(`Données « ${nom} » absentes de l’instantané.`)
+  return valeur as T
 }

@@ -1,6 +1,6 @@
 # CONTRAT-API — Prince EDJA
 
-> **Version 1.24.0 · 27/12/2026 · ARRÊTÉE.**
+> **Version 1.25.0 · 27/12/2026 · ARRÊTÉE.**
 > Contrat de la face d'administration (`/admin/api/v1`) entre l'interface d'admin (`admin/`) et
 > le back end (`prince-edja-api`). Depuis la 1.13.0, la **face publique (§ 18) est normative** pour
 > le site comme pour le back end : elle n'est plus une annexe de référence.
@@ -1250,6 +1250,7 @@ développement : la valeur par défaut est sûre et modifiable sans rupture.
 | 1.22.0 | 01/12/2026 | § 39 **arrêtée** : paiement idempotent et traçable — `Idempotency-Key`/`idempotencyKey`, `UNIQUE`, payload hash, rejeu, `IDEMPOTENCE_EN_COURS`, `IDEMPOTENCE_CONFLIT`, tables `paiement_tentative`, `evenement_paiement`, `remboursement`, `outbox`. Additif. | Responsable technique (admin et back end) |
 | 1.23.0 | 02/12/2026 | § 40 **arrêtée** : `DEPLOY_HOOK_URL` facultatif, publication no-rebuild sans `WEBHOOK_ABSENT`, `BUILD_CALLBACK_SECRET` si hook. Additif. | Responsable technique (admin et back end) |
 | 1.24.0 | 27/12/2026 | § 41 (demandé par le client le 27/12) **arrêtée** : vente en ligne fermée côté serveur par défaut en production (`VENTE_EN_LIGNE`, `503 VENTE_FERMEE`) ; commandes, compteurs et remboursements réservés aux admins. | Responsable technique (admin et back end) |
+| 1.25.0 | 27/12/2026 | § 42 et § 43 (demandés par le client le 27/12) **arrêtées** : instantané public en un appel, menu, textes et audience publics, dimensions des photos fixes, vidage du cache du site à la publication, anciens fichiers conservés. Extension additive. | Responsable technique (admin et back end) |
 
 ---
 
@@ -2122,3 +2123,25 @@ Extension additive ; aucune réponse publique existante n’est retirée ni reno
 3. Le suivi (`GET /commandes/:numero`) et l'annulation restent possibles : une commande déjà créée peut toujours libérer son stock.
 4. En production, `VENTE_EN_LIGNE=true` exige `WAVE_API_KEY` et `WAVE_WEBHOOK_SECRET` : l'API refuse de démarrer sinon.
 5. `GET /admin/api/v1/commandes`, `/commandes/:numero`, `/commandes-compteurs` et `POST /commandes/:numero/rembourser` sont réservés aux rôles `admin` et `super_admin`. Tout autre rôle reçoit `403 DROIT_INSUFFISANT`, que la commande existe ou non.
+
+## 42. Version 1.25.0 — instantané public du site (ARRÊTÉE)
+
+> Statut : **arrêtée le 27/12/2026**. Demandée par le client le même jour : une publication
+> apparaît sur le site sans reconstruction. Extension additive, aucune route existante ne change
+> de forme.
+
+1. `GET /public/api/v1/instantane?langue=fr|en` (`fr` par défaut) répond `{ langue, genereLe, donnees }`. `donnees` porte, sous leur nom : `articles` (corps compris), `episodes`, `projets`, `destinations`, `presse`, `distinctions`, `jalons`, `partenaires`, `offres`, `villes`, `archive`, `univers`, `galerie`, `pages-legales`, `pages-projets` (par slug, § 32.4), `categories-article`, `categories-projet`, `categories-produit`, `produits` (liste et fiche réunies), `photos-fixes`, `reglages`, `site`, `etiquettes`, `motif-contact`, `navigation`, `textes`, `audience`, `redirections`.
+2. Mêmes formes et mêmes règles de visibilité que les routes unitaires (§ 18) : aucun champ interne, aucun contenu non publié. Une liste vide reste vide.
+3. En `en`, un contenu sans traduction garde sa version française ; le `slug` reste celui du français.
+4. `navigation` : document du § 13.4 sans sa `version`, ou `null` tant que l'équipe ne l'a jamais modifié. `textes` : `{ [cle]: { fr?, en? } }`, limité aux textes différents des valeurs de départ (§ 13.5). `audience` : `{ plateforme, taille, portee, dateValidation }[]` sans la source (§ 13.2), ou `null` si aucun chiffre n'est saisi. `null` ou absent : le site garde sa valeur de design.
+5. `redirections` : `{ de, vers }[]`, chemins du site d'un contenu publié dont le slug a changé (historique des versions). Un contenu dépublié ou supprimé n'y figure pas : son adresse répond `404`.
+6. Réponse `Cache-Control: no-store` ; l'API la garde en mémoire 30 s au plus et l'oublie à chaque publication.
+7. `GET /photos-fixes` : chaque image porte aussi `largeur` et `hauteur` (`number | null`), comme toute image publique (§ 18.1).
+
+## 43. Version 1.25.0 — vidage du cache du site (ARRÊTÉE)
+
+1. Chaque publication (§ 14.1) planifie, dans la transaction de l'écriture, l'appel `POST SITE_PURGE_URL` avec `Authorization: Bearer <SITE_PURGE_SECRET>` et un corps `{}`. Cinq essais, puis `echec` avec `CACHE_NON_VIDE` et l'alerte par e-mail du § 14.1.
+2. Le site répond `2xx` une fois son cache vidé. La publication passe alors à `reussie`, sans reconstruction. Le délai de regroupement ne s'applique pas à ce vidage.
+3. `SITE_PURGE_URL` absente : aucun appel, le comportement du § 40 est inchangé. Présente, elle exige `SITE_PURGE_SECRET` (32 caractères au moins).
+4. Modifier un texte alternatif, un crédit ou le fichier d'un média **utilisé**, ou le libellé d'une étiquette, ouvre aussi une publication.
+5. `POST /medias/:id/remplacer` conserve l'ancien fichier en stockage (amende le § 36) : une page en cache peut encore l'afficher. Aucun effacement automatique.

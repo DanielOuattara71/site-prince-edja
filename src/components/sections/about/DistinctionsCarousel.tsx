@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import {motion} from 'motion/react'
 import type { Distinction } from '@/types'
-import { usePreuves } from '@/api/usePreuves'
+import { DISTINCTIONS } from '@/acces/preuves'
 import { DUR, EASE_EXPO } from '@/lib/motion'
 import { cn } from '@/lib/cn'
 import { Container } from '@/components/layout/Container'
@@ -197,7 +197,6 @@ interface Props {
 export function DistinctionsCarousel({ distinctions, titre, lead, className }: Props) {
   const reduced = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-  const { DISTINCTIONS } = usePreuves()
   const items = distinctions ?? DISTINCTIONS
   const [index, setIndex] = useState(0)
 

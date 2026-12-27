@@ -1,14 +1,14 @@
 import { txt } from '@/lib/texteLangue'
 import { useLangue } from '@/i18n/contexteLangue'
 import { SITE } from '@/acces/site'
-import { usePreuves } from '@/api/usePreuves'
+import { DISTINCTIONS, MILESTONES } from '@/acces/preuves'
 import { useSeo } from '@/hooks/useSeo'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Reveal } from '@/components/motion/Reveal'
 import { Stagger } from '@/components/motion/Stagger'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
-import { usePhotoOuRepli } from '@/api/usePhotos'
+import { photoOuRepli } from '@/acces/photos'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import { Audience } from '@/components/sections/about/Audience'
@@ -47,13 +47,12 @@ const SOMMAIRE = [
 
 export default function AboutPage() {
   const { langue } = useLangue()
-  const { DISTINCTIONS, MILESTONES } = usePreuves()
   useSeo({
     title: 'À propos · Prince Edja',
     description:
       'Parcours, mission, audience, offres et collaborations de Prince Edja : briser les clichés, préserver la mémoire et faire du tourisme un pont entre les peuples.',
   })
-  const portrait = usePhotoOuRepli(
+  const portrait = photoOuRepli(
     'apropos.portrait',
     img(`images/a-propos/portrait-edja.jpg`),
   )

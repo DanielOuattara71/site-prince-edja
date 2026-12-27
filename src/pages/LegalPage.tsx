@@ -7,13 +7,12 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import { CorpsRiche } from '@/lib/corpsRiche'
-import { usePagesLegales } from '@/api/usePagesLegales'
+import { PAGES_LEGALES } from '@/acces/site'
 
 export default function LegalPage() {
   const { t, l } = useLangue()
-  const pagesLegales = usePagesLegales()
   const { pathname } = useLocation()
-  const page = pagesLegales.find((entree) => entree.chemin === pathname)
+  const page = PAGES_LEGALES.find((entree) => entree.chemin === pathname)
 
   useSeo({
     title: page ? `${page.titre.fr} · Prince Edja` : 'Page introuvable · Prince Edja',

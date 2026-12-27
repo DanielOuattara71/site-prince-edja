@@ -7,6 +7,8 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { ArrowLink } from '@/components/ui/ArrowLink'
 
 export function JournalTeaser() {
+  if (ARTICLES.length === 0) return null
+
   return (
     <Section tone="light">
       <Container>

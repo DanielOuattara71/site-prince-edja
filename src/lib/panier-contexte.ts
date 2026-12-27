@@ -30,18 +30,11 @@ export interface ContextePanier {
   retirer: (varianteId: string) => void
   changerQuantite: (varianteId: string, quantite: number) => void
   vider: () => void
+  /** Prix relu auprès de l'API ; `null` : la pièce n'est plus achetable. */
+  actualiserPrix: (slug: string, prix: number | null) => void
 }
 
 export const ContextePanierReact = createContext<ContextePanier | null>(null)
-
-/**
- * Interrupteur du parcours d'achat. Le back end implémente déjà Wave (contrat 1.14.0 § 31) ;
- * tant que `ACHAT_ACTIF` reste `false`, les points d'entrée sont grisés et le bouton
- * « Voir ma sélection » (devis) reste la seule action de vente. Repasser à `true`, une fois
- * `WAVE_API_KEY` + `WAVE_WEBHOOK_SECRET` configurés côté API, réactive panier, commande et
- * suivi en un seul endroit — le code du parcours reste en place et testé.
- */
-export const ACHAT_ACTIF = false
 
 /** Une pièce est achetable quand elle a un prix confirmé et au moins une variante publiée. */
 export function achetable(bijou: Bijou): boolean {

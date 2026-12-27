@@ -1,26 +1,26 @@
 /**
- * Prérendu (B1, axe de lancement) : rendu **au moment de la construction** de chaque route
- * publique, pour que le HTML porte son contenu et ses balises — jamais de dépendance au
- * JavaScript pour l'essentiel d'une page (LIAISON § C.2).
+ * Rendu des pages côté serveur : même arbre React que le navigateur, avec un routeur statique.
  *
- *   vite build --ssr src/entry-server.tsx --outDir dist-ssr
- *   node scripts/prerender.mjs
- *
- * Le `BrowserRouter` du client est remplacé par un routeur en mémoire (`<App routeurStatique>`) ;
- * les pages ne changent pas. La langue reste `fr` (la seule publiée à ce jour).
+ * Construit par `vite build --ssr` ; lu par `src/serveur/site.ts` (rendu à la demande, en ligne)
+ * et par `scripts/prerender.mjs` (données de départ, sans API). La langue est toujours le
+ * français : l'anglais est un choix du visiteur, appliqué par le navigateur.
  */
 import { prerender } from 'react-dom/static'
 import { FournisseurLangue } from '@/i18n/FournisseurLangue'
-import { FournisseurDonneesApi } from '@/api/FournisseurDonneesApi'
 import { ARTICLES } from '@/acces/journal'
 import { BIJOUX, LIVRES } from '@/acces/boutique'
 import { DESTINATIONS, EPISODES, PROJETS } from '@/acces/projets'
 import { SOURCE_API } from '@/acces/source'
 import { PAGES_LEGALES } from '@/acces/site'
 import App from '@/App'
-import { balisesPreRendues, preparerBalisesPreRendues } from '@/hooks/useSeo'
+import {
+  balisesPreRendues,
+  donneesStructureesRendues,
+  preparerBalisesPreRendues,
+  type BalisePreRendue,
+} from '@/hooks/useSeo'
 
-const ROUTES_STATIQUES = [
+const PAGES_FIXES = [
   '/',
   '/a-propos',
   '/histoires',
@@ -31,60 +31,54 @@ const ROUTES_STATIQUES = [
   '/journal',
   '/presse',
   '/contact',
-] as const
+]
 
-/** Les routes prérendues. `/a-propos/influence` et `/travailler-ensemble` (redirections)
- *  et les pages `/newsletter/*` (noindex, dynamiques) sont exclues volontairement. */
-export function routesPubliques(): string[] {
+export interface PageDuSite {
+  chemin: string
+  /** Même règle que le `useSeo` de la page (vérifié par `site.test.ts`). */
+  indexable: boolean
+}
+
+/** Toutes les adresses qui existent, d'après les données courantes. Les autres répondent 404. */
+export function pagesDuSite(): PageDuSite[] {
+  const publiees = (prefixe: string, liste: { slug: string }[]) =>
+    liste.map((o) => ({ chemin: `${prefixe}${o.slug}`, indexable: true }))
   return [
-    ...ROUTES_STATIQUES,
-    ...PAGES_LEGALES.map((page) => page.chemin),
-    ...EPISODES.map((episode) => `/xplore/${episode.slug}`),
-    ...ARTICLES.map((article) => `/journal/${article.slug}`),
-    ...DESTINATIONS.map((destination) => `/destinations/${destination.slug}`),
-    ...BIJOUX.map((bijou) => `/boutique/${bijou.slug}`),
-    ...LIVRES.map((livre) => `/boutique/${livre.slug}`),
-    // Les pages de projet ne existent qu'en mode API (contrat 1.15.0 § 32.5) : la page
-    // assemblée est chargée depuis `GET /projets/{slug}/page`.
-    ...(SOURCE_API ? PROJETS.map((projet) => `/projets/${projet.slug}`) : []),
+    ...PAGES_FIXES.map((chemin) => ({ chemin, indexable: true })),
+    ...PAGES_LEGALES.map((p) => ({ chemin: p.chemin, indexable: Boolean(p.corps) })),
+    ...publiees('/xplore/', EPISODES),
+    ...ARTICLES.map((a) => ({ chemin: `/journal/${a.slug}`, indexable: a.statut === 'publié' })),
+    // Sans son épisode, la page d'une destination n'a rien à montrer : elle n'existe pas.
+    ...publiees(
+      '/destinations/',
+      DESTINATIONS.filter((d) => EPISODES.some((e) => e.slug === d.episodeSlug)),
+    ),
+    ...publiees('/boutique/', [...BIJOUX, ...LIVRES]),
+    // Les données de départ n'ont pas de page de projet (contrat 1.15.0 § 32.5).
+    ...(SOURCE_API ? publiees('/projets/', PROJETS) : []),
   ]
 }
 
-export interface PagePreRendue {
+export interface PageRendue extends BalisePreRendue {
   html: string
-  titre: string
-  description?: string
-  indexable: boolean
-  url: string
+  donneesStructurees: Record<string, unknown>[]
 }
 
-/** Rend une route et ramasse ses balises. `route` est **interne** (`/contact`) ; la location
- *  est construite avec la base, comme la fait le client (`/site-prince-edja/contact`), pour que
- *  le HTML prérendu soit identique au rendu navigateur (hydratation sans erreur). */
-export async function rendreRoute(route: string, origine: string): Promise<PagePreRendue | null> {
-  const base = import.meta.env.BASE_URL
-  const location = `${base.replace(/\/+$/, '')}${route === '/' ? '/' : route}`
-  preparerBalisesPreRendues(location, origine)
+/** Rend une adresse interne (`/contact`, `/boutique?page=2`) et ramasse ses balises. */
+export async function rendreRoute(route: string, origine: string): Promise<PageRendue | null> {
+  const location = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}${route}`
+  preparerBalisesPreRendues(location.split('?')[0] ?? location, origine)
   const { prelude } = await prerender(
     <FournisseurLangue>
-      <FournisseurDonneesApi>
-        <App routeurStatique={location} />
-      </FournisseurDonneesApi>
+      <App routeurStatique={location} />
     </FournisseurLangue>,
   )
   const html = await new Response(prelude).text()
-  const balises = balisesPreRendues()
-  const balise = balises.at(-1)
-  if (!balise) {
-    // Une page sans useSeo : elle reste en SPA (jamais dans routesPubliques en principe).
-    console.warn(`[prérendu] aucune balise SEO pour ${route}`)
-    return null
-  }
-  return {
-    html,
-    titre: balise.titre,
-    ...(balise.description !== undefined ? { description: balise.description } : {}),
-    indexable: balise.indexable,
-    url: balise.url,
-  }
+  const donneesStructurees = donneesStructureesRendues()
+  const balise = balisesPreRendues().at(-1)
+  return balise ? { ...balise, html, donneesStructurees } : null
 }
+
+export { creerServeurDuSite } from '@/serveur/site'
+export { assemblerCoquille, assemblerPage } from '@/serveur/entete'
+export { ORIGINE_SITE } from '@/lib/origine'

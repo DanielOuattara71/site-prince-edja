@@ -65,7 +65,15 @@ export const ALT_TEST_CARTE = 'Visuel de test : Prince Edja portant des bagues e
  * l'image depuis le CMS sans redéployer de fichier. Tant que le slot est vide, l'image du
  * hero d'accueil (« Accueil — héros ») reste rendue — elle est déjà au cache du navigateur.
  */
-const bandeaux = photoFixe('boutique.bandeau')
+export function couvertureBoutique(): { src: string; srcSet?: string; sizes?: string } {
+  const bandeau = photoFixe('boutique.bandeau')
+  return {
+    src: bandeau?.url ?? SITE.heroImage,
+    srcSet: bandeau ? srcsetFixe(bandeau) : SITE.heroSrcSet,
+    sizes: SITE.heroSizes,
+  }
+}
+
 /**
  * Couverture de template pour une page de projet sans image validée par la maison.
  * C'est le visuel générique du site — jamais une photo attribuée au projet.
@@ -81,6 +89,3 @@ export const VISUEL_COUVERTURE_PROJET = img(`images/hero/hero-prince-edja-2000.j
 export function couvertureProjet(projet: { bandeau?: string; image?: string } | undefined): string {
   return projet?.bandeau || projet?.image || VISUEL_COUVERTURE_PROJET
 }
-export const visuelCouverture = bandeaux?.url ?? SITE.heroImage
-export const visuelCouvertureSrcSet = bandeaux ? srcsetFixe(bandeaux) : SITE.heroSrcSet
-export const visuelCouvertureSizes = SITE.heroSizes

@@ -1,10 +1,10 @@
 /**
- * Photos fixes du site (contrat § 22.4) — le site les lit **à la construction** (LIAISON § C.2).
+ * Photos fixes du site (contrat § 22.4) — lues dans l'instantané de l'API.
  * Tant qu'une photo n'est pas assignée dans le CMS (Médiathèque › Sur le site), l'emplacement
  * rend `null` : chaque consommateur retombe sur son actif historique. Aucune image n'est
  * inventée ; un emplacement non rempli laisse la page telle quelle.
  */
-import { lireGenere, SOURCE_API } from './source'
+import { lireFamille, SOURCE_API, surDonnees } from './source'
 import type { ImagePublique } from './adaptateurs'
 import { srcsetCloudinary } from '@/lib/images'
 
@@ -16,9 +16,10 @@ export interface PhotoFixe {
   image: ImagePublique | null
 }
 
-const PHOTOS: ReadonlyMap<string, PhotoFixe> = new Map(
-  (SOURCE_API ? lireGenere<PhotoFixe[]>('photos-fixes') : []).map((p) => [p.cle, p]),
-)
+let PHOTOS: ReadonlyMap<string, PhotoFixe> = new Map()
+surDonnees(() => {
+  if (SOURCE_API) PHOTOS = new Map(lireFamille<PhotoFixe[]>('photos-fixes').map((p) => [p.cle, p]))
+})
 
 /** La photo d'un emplacement, ou `null` si jamais assignée. */
 export const photoFixe = (cle: string): ImagePublique | null => PHOTOS.get(cle)?.image ?? null

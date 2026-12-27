@@ -1,5 +1,7 @@
 import { useParams } from 'react-router'
-import { useArticles } from '@/api/useArticles'
+import { ARTICLES } from '@/acces/journal'
+import { useVerificationAbsence } from '@/api/rafraichissement'
+import { FicheSquelette } from '@/components/shop/EtatsBoutique'
 import { useLangue } from '@/i18n/contexteLangue'
 import { txt } from '@/lib/texteLangue'
 import { useSeo } from '@/hooks/useSeo'
@@ -17,8 +19,8 @@ import { CorpsRiche } from '@/lib/corpsRiche'
 export default function ArticlePage() {
   const { slug } = useParams<{ slug: string }>()
   const { langue } = useLangue()
-  const { articles } = useArticles()
-  const article = articles.find((item) => item.slug === slug)
+  const article = ARTICLES.find((item) => item.slug === slug)
+  const enVerification = useVerificationAbsence(!article, langue)
   const titre = article ? txt(article, 'titre', langue) : ''
   const extrait = article ? txt(article, 'extrait', langue) : ''
 
@@ -31,6 +33,7 @@ export default function ArticlePage() {
     // une lecture impossible. La page reste consultable et entrera dans l'index dès
     // que `statut` passera à « publié », sans changer une ligne ici.
     indexable: article?.statut === 'publié',
+    image: article?.image || undefined,
   })
 
   useJsonLd(
@@ -40,6 +43,7 @@ export default function ArticlePage() {
           '@type': 'Article',
           headline: titre,
           description: extrait,
+          ...(article.image ? { image: article.image } : {}),
           articleSection: article.categorie,
           datePublished: article.date,
           inLanguage: langue,
@@ -49,7 +53,7 @@ export default function ArticlePage() {
   )
 
   const lies = article
-    ? articles.filter(
+    ? ARTICLES.filter(
         (autre) =>
           autre.slug !== article.slug &&
           (autre.categorie === article.categorie ||
@@ -57,6 +61,8 @@ export default function ArticlePage() {
             autre.tags.projet === article.tags.projet),
       ).slice(0, 3)
     : []
+
+  if (enVerification) return <FicheSquelette />
 
   if (!article) {
     return (
@@ -108,7 +114,7 @@ export default function ArticlePage() {
                 Télécharger le PDF
               </Button>
             </div>
-          ) : (
+          ) : article.corps ? null : (
             <div className="space-y-2 rounded-xl border border-sand-200 bg-sand-100 p-6">
               <p className="label-caps text-ink-500">Rédaction en cours</p>
               <p className="text-body text-ink-700">

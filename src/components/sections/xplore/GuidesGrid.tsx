@@ -1,5 +1,4 @@
-import { EPISODES_XPLORE as EPISODES_BUILD } from '@/acces/projets'
-import { useProjets } from '@/api/useProjets'
+import { EPISODES_XPLORE } from '@/acces/projets'
 import type { Episode } from '@/types'
 import { Container } from '@/components/layout/Container'
 import { Reveal } from '@/components/motion/Reveal'
@@ -8,13 +7,6 @@ import { useLangue } from '@/i18n/contexteLangue'
 
 export function GuidesGrid() {
   // Les guides viennent de l'admin : sans aucun PDF livré, pas de titre au-dessus du vide.
-  // Le contrôle reste sur les données du build pour ne monter aucun hook inutile.
-  if (EPISODES_BUILD.every((episode) => !episode.guide)) return null
-  return <GuidesGridContenu />
-}
-
-function GuidesGridContenu() {
-  const { EPISODES_XPLORE } = useProjets()
   const guides = EPISODES_XPLORE.filter((episode) => episode.guide)
   if (guides.length === 0) return null
   return <GuidesGridCorps guides={guides} />

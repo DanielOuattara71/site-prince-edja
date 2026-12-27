@@ -1,24 +1,20 @@
 /**
- * Couche d'accès — identité, navigation, lettre d'information (PLAN-DE-LANCEMENT, S1).
- *
- * Seul point de lecture de `src/data/site.ts`, `navigation.ts` et `newsletter.ts` pour le reste
- * du site. Source aujourd'hui : les fichiers de `src/data/` ; au branchement (S2, LIAISON § C.2) :
- * `GET /public/api/v1/site` (identité, navigation, textes d'interface, langues actives).
- * Les pages légales restent servies par `src/data/navigation.ts` en données de départ ; en mode
- * API, la copie publiée sert de surcouche (titre, résumé, corps riche).
+ * Couche d'accès — identité, menu, pied de page, pages légales et réglages. Le menu du code sert
+ * tant que l'équipe n'a pas enregistré le sien dans l'admin (contrat 1.25.0 § 42).
  */
 import {
-  NAV_PRINCIPALE,
-  CTA_PRINCIPAL,
-  FOOTER_NAV,
+  NAV_PRINCIPALE as NAV_DEPART,
+  CTA_PRINCIPAL as CTA_DEPART,
+  FOOTER_NAV as FOOTER_DEPART,
   filDariane,
-  ENTREES_404,
+  ENTREES_404 as ENTREES_404_DEPART,
   LANGUES,
   PAGES_LEGALES as PAGES_LEGALES_DEPART,
 } from '@/data/navigation'
-import type { PageLegale } from '@/data/navigation'
-import { lireGenere, SOURCE_API } from './source'
-import { versPageLegale, type ImagePublique, type PageLegalePublique } from './adaptateurs'
+import type { BlocFooter, EntreeNav, LienNav, PageLegale } from '@/data/navigation'
+import { CHEMINS } from './projets'
+import { lireFamille, SOURCE_API, surDonnees } from './source'
+import { cheminDeCible, versPageLegale, type CibleInterne, type PageLegalePublique } from './adaptateurs'
 import type { CorpsPublie } from '@/lib/corpsRiche'
 
 /** Pages légales : le squelette parcours/résumé (`sections`) reste la référence hors mode API ;
@@ -42,9 +38,7 @@ function corpsVide(corps: CorpsPublie | null): boolean {
   return true
 }
 
-export function construirePagesLegales(apiOverride?: PageLegalePublique[]): PageLegaleAvecCorps[] {
-  if (!SOURCE_API && !apiOverride) return PAGES_LEGALES_DEPART.map((p) => ({ ...p, corps: null }))
-  const api = apiOverride ?? lireGenere<PageLegalePublique[]>('pages-legales')
+function construirePagesLegales(api: PageLegalePublique[]): PageLegaleAvecCorps[] {
   const parCle = new Map(api.map((p) => [p.cle, p]))
   return PAGES_LEGALES_DEPART.map((p) => {
     const trouvee = parCle.get(p.chemin.slice(1))
@@ -61,28 +55,72 @@ export function construirePagesLegales(apiOverride?: PageLegalePublique[]): Page
   })
 }
 
-export const PAGES_LEGALES: PageLegaleAvecCorps[] = construirePagesLegales()
+export let PAGES_LEGALES: PageLegaleAvecCorps[] = construirePagesLegales([])
 
-/** Langues actives : le réglage admin pilote le sélecteur ; le français reste toujours offert. */
-export interface ReglagesPublics {
+export let NAV_PRINCIPALE: EntreeNav[] = NAV_DEPART
+export let CTA_PRINCIPAL: LienNav = CTA_DEPART
+export let FOOTER_NAV: BlocFooter[] = FOOTER_DEPART
+export let ENTREES_404: LienNav[] = ENTREES_404_DEPART
+
+/** Libellé de l'admin : l'anglais est facultatif, le français le remplace. */
+interface LibellePublic {
+  fr: string
+  en?: string | null
+}
+interface LienPublic {
+  libelle: LibellePublic
+  degre?: LibellePublic | null
+  cible: CibleInterne
+}
+interface NavigationPublique {
+  principale: (LienPublic & { enfants?: LienPublic[] | null })[]
+  ctaPrincipal: LienPublic
+  piedDePage: { titre: LibellePublic; liens: LienPublic[] }[]
+  entrees404: LienPublic[]
+}
+
+const bilingue = (l: LibellePublic) => ({ fr: l.fr, en: l.en || l.fr })
+
+/** Un lien dont la cible n'est plus publiée disparaît du menu : jamais de lien mort. */
+function lien(l: LienPublic): LienNav[] {
+  const to = cheminDeCible(l.cible, CHEMINS)
+  if (!to) return []
+  return [{ libelle: bilingue(l.libelle), to, ...(l.degre ? { degre: bilingue(l.degre) } : {}) }]
+}
+
+function appliquerNavigation(n: NavigationPublique | null): void {
+  NAV_PRINCIPALE =
+    n?.principale.flatMap((entree) => {
+      const enfants = (entree.enfants ?? []).flatMap(lien)
+      return lien(entree).map((l) => ({ ...l, ...(enfants.length > 0 ? { enfants } : {}) }))
+    }) ?? NAV_DEPART
+  CTA_PRINCIPAL = (n ? lien(n.ctaPrincipal)[0] : undefined) ?? CTA_DEPART
+  FOOTER_NAV =
+    n?.piedDePage.map((b) => ({ titre: bilingue(b.titre), liens: b.liens.flatMap(lien) })) ??
+    FOOTER_DEPART
+  ENTREES_404 = n?.entrees404.flatMap(lien) ?? ENTREES_404_DEPART
+}
+
+interface ReglagesPublics {
   boutiqueEnLigne: boolean
-  multiVendeurs: boolean
   languesActives: string[]
 }
-export const LANGUES_ACTIVES: typeof LANGUES = (() => {
-  if (!SOURCE_API) return LANGUES
-  const actives = lireGenere<ReglagesPublics>('reglages').languesActives
-  const visibles = LANGUES.filter((l) => actives.includes(l.code))
-  return visibles.length ? visibles : LANGUES.filter((l) => l.code === 'fr')
-})()
+/** Langues actives : le réglage admin pilote le sélecteur ; le français reste toujours offert. */
+export let LANGUES_ACTIVES: typeof LANGUES = LANGUES
+/**
+ * Parcours d'achat visible (réglage « Boutique en ligne » de l'admin). Fermé, les points d'entrée
+ * sont grisés et la demande de devis reste la seule action. Le serveur a son propre verrou
+ * (contrat 1.24.0 § 41) : ce réglage ne suffit jamais à encaisser.
+ */
+export let ACHAT_ACTIF = false
 
-export { NAV_PRINCIPALE, CTA_PRINCIPAL, FOOTER_NAV, filDariane, ENTREES_404, LANGUES }
+export { filDariane, LANGUES }
 export type { Libelle, LienNav, EntreeNav, BlocFooter, FragmentFil } from '@/data/navigation'
 export { PROMESSE_NEWSLETTER, SEGMENTS_NEWSLETTER } from '@/data/newsletter'
 export type { SegmentNewsletter } from '@/data/newsletter'
 
 /** Identité publique (contrat 1.20.0 § 37.2). */
-export interface IdentitePublique {
+interface IdentitePublique {
   nom: string
   email: string
   linkedin: string | null
@@ -113,9 +151,8 @@ export interface IdentitePublique {
 
 /** La maison remplit l'identité depuis l'admin. Un champ vide laisse l'actif du dépôt en place :
  *  aucun texte n'est inventé pour combler ce que l'API ne fournit pas. */
-export function construireSite(force?: IdentitePublique | null, herosForce?: ImagePublique | null): SiteInfo {
-  const heros = herosForce !== undefined ? herosForce : photoFixe('accueil.heros')
-  const identite = force ?? (SOURCE_API ? lireGenere<IdentitePublique>('site') : null)
+function construireSite(identite: IdentitePublique | null): SiteInfo {
+  const heros = photoFixe('accueil.heros')
   const deLIdentite = identite?.heroImage
   const imageHero = heros
     ? { url: heros.url, srcSet: srcsetFixe(heros) }
@@ -161,5 +198,16 @@ export function construireSite(force?: IdentitePublique | null, herosForce?: Ima
   }
 }
 
-export const SITE: SiteInfo = construireSite()
+export let SITE: SiteInfo = SITE_DEPART
+
+surDonnees(() => {
+  if (!SOURCE_API) return
+  SITE = construireSite(lireFamille<IdentitePublique>('site'))
+  PAGES_LEGALES = construirePagesLegales(lireFamille<PageLegalePublique[]>('pages-legales'))
+  appliquerNavigation(lireFamille<NavigationPublique | null>('navigation'))
+  const { languesActives, boutiqueEnLigne } = lireFamille<ReglagesPublics>('reglages')
+  const visibles = LANGUES.filter((l) => languesActives.includes(l.code))
+  LANGUES_ACTIVES = visibles.length > 0 ? visibles : LANGUES.filter((l) => l.code === 'fr')
+  ACHAT_ACTIF = boutiqueEnLigne
+})
 export { isDarkTop }

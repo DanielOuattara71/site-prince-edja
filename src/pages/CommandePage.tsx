@@ -1,9 +1,11 @@
-import { useRef, useState } from 'react'
+import { ACHAT_ACTIF } from '@/acces/site'
+import { useEffect, useRef, useState } from 'react'
+import { lireProduitFrais } from '@/api/commerceFrais'
 import { Link, useNavigate } from 'react-router'
 import { Minus, Plus, Trash2 } from 'lucide-react'
 import { useSeo } from '@/hooks/useSeo'
 import { useLangue } from '@/i18n/contexteLangue'
-import { ACHAT_ACTIF, usePanier } from '@/lib/panier-contexte'
+import { usePanier } from '@/lib/panier-contexte'
 import { creerCommande, type CommandeCreee } from '@/api/commandes'
 import { formatFCFA } from '@/lib/format'
 import { Section } from '@/components/layout/Section'
@@ -19,7 +21,7 @@ import { Input } from '@/components/ui/Field'
  */
 export default function CommandePage() {
   const { t, l } = useLangue()
-  const { lignes, nombre, totalIndicatif, retirer, changerQuantite, vider } = usePanier()
+  const { lignes, nombre, totalIndicatif, retirer, changerQuantite, vider, actualiserPrix } = usePanier()
   const naviguer = useNavigate()
   const [nom, setNom] = useState('')
   const [email, setEmail] = useState('')
@@ -32,6 +34,17 @@ export default function CommandePage() {
     description: 'Finalisez votre commande d’objets Edja Shop.',
     indexable: false,
   })
+
+  // Les prix du panier datent de l'ajout : relus à l'ouverture de la page.
+  const slugs = [...new Set(lignes.map((l) => l.slug))].join(',')
+  useEffect(() => {
+    if (!ACHAT_ACTIF || !slugs) return
+    for (const slug of slugs.split(','))
+      void lireProduitFrais(slug).then((lu) => {
+        if (lu !== undefined) actualiserPrix(slug, lu?.commerce?.prix ?? null)
+      })
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- une lecture par contenu du panier
+  }, [slugs])
 
   async function soumettre(evenement: React.FormEvent) {
     evenement.preventDefault()

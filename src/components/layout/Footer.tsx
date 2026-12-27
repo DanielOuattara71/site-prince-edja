@@ -1,7 +1,6 @@
 import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
-import { FOOTER_NAV } from '@/acces/site'
-import { useSite } from '@/api/useSite'
+import { FOOTER_NAV, SITE } from '@/acces/site'
 import { useLocalTime } from '@/hooks/useLocalTime'
 import { Container } from '@/components/layout/Container'
 import { Button } from '@/components/ui/Button'
@@ -9,7 +8,6 @@ import { useLangue } from '@/i18n/contexteLangue'
 import { LangueSwitcher } from '@/components/layout/LangueSwitcher'
 
 export function Footer() {
-  const SITE = useSite()
   const time = useLocalTime()
   // Année affichée à la volée côté client ; le serveur n'en sait rien — même hydratation.
   const [year, setYear] = useState<number | null>(null)

@@ -14,11 +14,6 @@ function NonCommunique() {
   )
 }
 
-// N'apparaît que ce qui porte au moins un chiffre : une ligne ou un profil entièrement vide
-// affichait « À fournir », un texte d'atelier (audit V2-03, décision § 8.5).
-const LIGNES = AUDIENCE.filter((ligne) => ligne.taille !== null || ligne.portee !== null)
-const PROFILS = AUDIENCE_PROFILS.filter((profil) => profil.valeur !== null)
-
 /**
  * Audience de Prince Edja (CDC T-120).
  *
@@ -27,6 +22,11 @@ const PROFILS = AUDIENCE_PROFILS.filter((profil) => profil.valeur !== null)
  * s'affiche à côté d'eux.
  */
 export function Audience() {
+  // N'apparaît que ce qui porte au moins un chiffre : une ligne ou un profil entièrement vide
+  // affichait « À fournir », un texte d'atelier (audit V2-03, décision § 8.5).
+  const LIGNES = AUDIENCE.filter((ligne) => ligne.taille !== null || ligne.portee !== null)
+  const PROFILS = AUDIENCE_PROFILS.filter((profil) => profil.valeur !== null)
+
   return (
     <Section tone="light" className="scroll-mt-32" id="audience">
       <Container className="space-y-12">

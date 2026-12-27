@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { useArticles } from '@/api/useArticles'
+import { ARTICLES } from '@/acces/journal'
 import { EPISODES_XPLORE } from '@/acces/projets'
 import { useLangue } from '@/i18n/contexteLangue'
 import { Container } from '@/components/layout/Container'
@@ -17,9 +17,8 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
  */
 export function ALaUne() {
   const { t, l } = useLangue()
-  const { articles } = useArticles()
 
-  const article = articles.find((entree) => entree.statut === 'publié')
+  const article = ARTICLES.find((entree) => entree.statut === 'publié')
   const film = EPISODES_XPLORE[0]
 
   if (!article && !film) return null

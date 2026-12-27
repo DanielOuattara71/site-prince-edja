@@ -1,5 +1,5 @@
 import {motion} from 'motion/react'
-import { useSite } from '@/api/useSite'
+import { SITE } from '@/acces/site'
 import { useLangue } from '@/i18n/contexteLangue'
 import { introDelay, EASE_EXPO } from '@/lib/motion'
 import { Container } from '@/components/layout/Container'
@@ -11,7 +11,6 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 export function Hero() {
   const { t } = useLangue()
-  const SITE = useSite()
   const reducedMotion = useReducedMotion()
   const base = introDelay()
 

@@ -15,7 +15,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 // Trois mots × 400 ms, le nom 550 ms, sortie 0,5 s. `introDelay` (lib/motion) suit ce total.
 const WORD_MS = 400
 const BRAND_MS = 550
-const TOTAL_MS = SITE.tagline.length * WORD_MS + BRAND_MS + 80
+const dureeTotale = () => SITE.tagline.length * WORD_MS + BRAND_MS + 80
 
 type Phase = 'words' | 'brand'
 
@@ -44,7 +44,7 @@ export function LoaderIntro() {
         setTimeout(() => {
           markIntroDone()
           setDone(true)
-        }, TOTAL_MS),
+        }, dureeTotale()),
       )
     })
     return () => {
@@ -129,7 +129,7 @@ export function LoaderIntro() {
         <div
           aria-hidden
           className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-gold-400"
-          style={{ animation: `pe-progress ${TOTAL_MS}ms linear forwards` }}
+          style={{ animation: `pe-progress ${dureeTotale()}ms linear forwards` }}
         />
 
         <motion.div

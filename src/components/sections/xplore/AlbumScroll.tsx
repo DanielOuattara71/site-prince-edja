@@ -4,7 +4,7 @@ import {motion,
   useScroll,
   useTransform} from 'motion/react'
 import { MoveRight } from 'lucide-react'
-import { useProjets } from '@/api/useProjets'
+import { EPISODES_XPLORE } from '@/acces/projets'
 import { srcsetCloudinary } from '@/lib/images'
 import type { Episode } from '@/types'
 import { cn } from '@/lib/cn'
@@ -76,7 +76,6 @@ function Panel({ episode, index }: { episode: Episode; index: number }) {
  */
 export function AlbumScroll({ episodes }: { episodes?: Episode[] }) {
   const { l } = useLangue()
-  const { EPISODES_XPLORE } = useProjets()
   const liste = episodes ?? EPISODES_XPLORE
   const COUNT = liste.length
   const sectionRef = useRef<HTMLDivElement>(null)

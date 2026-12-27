@@ -1,8 +1,7 @@
 import { txt } from '@/lib/texteLangue'
 import { useEffect, useRef, useState } from 'react'
-import { usePreuves } from '@/api/usePreuves'
-import { useMotifsContact } from '@/api/useMotifsContact'
-import { useSite } from '@/api/useSite'
+import { CONTACT_MOTIFS, UNIVERS } from '@/acces/preuves'
+import { SITE } from '@/acces/site'
 import { useSeo } from '@/hooks/useSeo'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
@@ -14,7 +13,7 @@ import { useLangue } from '@/i18n/contexteLangue'
 import { Button } from '@/components/ui/Button'
 import { AvisFormulaireFerme } from '@/components/ui/AvisFormulaireFerme'
 
-const SUBJECT_OPTIONS = (motifs: ReturnType<typeof useMotifsContact>, langue: 'fr' | 'en') => [
+const SUBJECT_OPTIONS = (motifs: typeof CONTACT_MOTIFS, langue: 'fr' | 'en') => [
   ...motifs.map((motif) => txt(motif, 'titre', langue)),
   langue === 'en' ? 'Other request' : 'Autre demande',
 ]
@@ -23,8 +22,6 @@ type FormStatus = 'idle' | 'sending' | 'success' | 'error' | 'messagerie'
 
 function ContactForm() {
   const { t, langue } = useLangue()
-  const motifsContact = useMotifsContact()
-  const SITE = useSite()
   const formRef = useRef<HTMLFormElement>(null)
   const succesRef = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<FormStatus>('idle')
@@ -111,7 +108,7 @@ function ContactForm() {
       <Select
         label="Votre demande"
         id="demande"
-        options={SUBJECT_OPTIONS(motifsContact, langue)}
+        options={SUBJECT_OPTIONS(CONTACT_MOTIFS, langue)}
         optionVide="Choisissez votre demande"
         required
       />
@@ -149,9 +146,6 @@ function ContactForm() {
 
 export default function ContactPage() {
   const { langue } = useLangue()
-  const motifsContact = useMotifsContact()
-  const SITE = useSite()
-  const { UNIVERS } = usePreuves()
   useSeo({
     title: 'Contact · Prince Edja',
     description:
@@ -178,7 +172,7 @@ export default function ContactPage() {
 
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-12 lg:col-span-5">
-            {motifsContact.map((motif, index) => (
+            {CONTACT_MOTIFS.map((motif, index) => (
               <Reveal key={motif.numero} delay={index * 0.06}>
                 <div className="border-t border-sand-200 pt-6">
                   <p aria-hidden className="font-display text-heading-sm text-clay-600">

@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
-import { GALLERY_QUOTE } from '@/acces/preuves'
-import { useGalerieAccueil } from '@/api/useGaleries'
+import { GALLERY, GALLERY_QUOTE } from '@/acces/preuves'
 import { cn } from '@/lib/cn'
 import { Reveal } from '@/components/motion/Reveal'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
@@ -43,7 +42,7 @@ const SPANS_GALERIE = [
 ] as const
 
 export function FeaturedGallery() {
-  const galerie = useGalerieAccueil()
+  const galerie = GALLERY
   return (
     <section aria-label="Galerie" data-curseur="galerie" className="section-y bg-sand-50">
       {/* La galerie est pleine largeur : elle sort du `Container` (max-w-7xl) pour

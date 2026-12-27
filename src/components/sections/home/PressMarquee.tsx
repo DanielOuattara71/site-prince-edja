@@ -5,9 +5,10 @@ import { Marquee } from '@/components/motion/Marquee'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Reveal } from '@/components/motion/Reveal'
 
-const SOURCES = [...new Set(PRESS.map((item) => item.source))]
-
 export function PressMarquee() {
+  const SOURCES = [...new Set(PRESS.map((item) => item.source))]
+  if (SOURCES.length === 0) return null
+
   return (
     <section
       aria-label="Ils parlent de Prince Edja"

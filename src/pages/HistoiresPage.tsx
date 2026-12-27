@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
 import { type Projet } from '@/acces/projets'
-import { useProjets } from '@/api/useProjets'
+import { PROJETS } from '@/acces/projets'
 import { categoriesAffichees } from '@/lib/categories'
 import { useSeo } from '@/hooks/useSeo'
 import { useLangue } from '@/i18n/contexteLangue'
@@ -14,7 +14,7 @@ import { LazyImage } from '@/components/media/LazyImage'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
 import { cn } from '@/lib/cn'
 import { img } from '@/lib/images'
-import { usePhotoOuRepli } from '@/api/usePhotos'
+import { photoOuRepli } from '@/acces/photos'
 
 /**
  * Photo du hero : l'emplacement « Histoires — bandeau », assigné dans Médiathèque › Sur le site.
@@ -97,11 +97,10 @@ function CarteProjet({ projet }: { projet: Projet }) {
 
 export default function HistoiresPage() {
   const { t, l, langue } = useLangue()
-  const HERO_HISTOIRES = usePhotoOuRepli(
+  const HERO_HISTOIRES = photoOuRepli(
     'histoires.bandeau',
     img(`images/hero/contemplation-sur-la-vallee-doree.jpg`),
   )
-  const { PROJETS } = useProjets()
   const categoriesProjets = useMemo(
     () => categoriesAffichees('projet', PROJETS.map((projet) => projet.categorie)),
     [PROJETS],

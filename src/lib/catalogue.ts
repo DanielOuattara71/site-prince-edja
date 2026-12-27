@@ -1,4 +1,5 @@
 import { LIVRES, PIECES } from '@/acces/boutique'
+import { surDonnees } from '@/acces/source'
 import { categoriesAffichees, slugCategorie } from '@/lib/categories'
 import type { Bijou } from '@/types'
 
@@ -72,7 +73,10 @@ export function construireCatalogue(pieces: Bijou[], livres: Bijou[]): ProduitCa
   ].map((p, rang) => ({ ...p, id: p.produit.slug, rang }))
 }
 
-export const CATALOGUE: ProduitCatalogue[] = construireCatalogue(PIECES, LIVRES)
+export let CATALOGUE: ProduitCatalogue[] = []
+surDonnees(() => {
+  CATALOGUE = construireCatalogue(PIECES, LIVRES)
+})
 
 /** Prix affiché, ou `null` = « sur demande » (prix non confirmé ou absent). */
 export function prixAffiche(p: ProduitCatalogue): number | null {

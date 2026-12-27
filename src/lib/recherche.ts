@@ -1,7 +1,6 @@
 import { ARTICLES } from '@/acces/journal'
 import { cultureBijou, histoireBijou, nomBijou } from '@/acces/boutique'
 import type { Langue } from '@/i18n/dictionnaire'
-import { BIJOUX } from '@/acces/boutique'
 import { EPISODES, TRAVEL_CITIES } from '@/acces/projets'
 import { libelleTag } from '@/acces/tags'
 import type { Bijou, FormatContenu } from '@/types'
@@ -10,8 +9,8 @@ import type { Bijou, FormatContenu } from '@/types'
  * Index de recherche maison, sans dépendance.
  *
  * Le corpus est minuscule (26 entrées) : une bibliothèque de recherche serait plus
- * lourde que les données qu'elle indexe. Le découplage est fait autrement : `INDEX`
- * est une valeur exportée et `rechercher` la reçoit en paramètre. Le jour d'un
+ * lourde que les données qu'elle indexe. Le découplage est fait autrement :
+ * `rechercher` reçoit l'index en paramètre. Le jour d'un
  * backend, il suffit de remplacer l'index source ; la politique de score, le
  * groupement et l'affichage restent identiques.
  */
@@ -54,7 +53,7 @@ const TERMES_VILLE = (v: (typeof TRAVEL_CITIES)[number]) => [
   'destination',
 ]
 
-const TERMES_OBJET = (b: (typeof BIJOUX)[number], langue: Langue) => [
+const TERMES_OBJET = (b: Bijou, langue: Langue) => [
   nomBijou(b, langue),
   cultureBijou(b, langue),
   histoireBijou(b, langue),
@@ -112,8 +111,6 @@ export function construireIndex(bijoux: Bijou[], langue: Langue): Resultat[] {
   ]
 }
 
-export const INDEX: Resultat[] = construireIndex(BIJOUX, 'fr')
-
 /** Minuscules sans accents : « bénin » doit se trouver en tapant « benin ». */
 function normaliser(texte: string): string {
   return texte
@@ -167,7 +164,7 @@ function scorer(resultat: Resultat, mots: string[], cartes: IndexNormalise): num
  * d'abord la catégorie (« Films »), puis lit. Un tri global mélangerait les genres et
  * obligerait à relire chaque ligne pour savoir ce qu'elle est.
  */
-export function rechercher(requete: string, index: Resultat[] = INDEX): GroupeResultats[] {
+export function rechercher(requete: string, index: Resultat[]): GroupeResultats[] {
   const mots = normaliser(requete).split(' ').filter(Boolean)
   if (mots.length === 0) return []
 

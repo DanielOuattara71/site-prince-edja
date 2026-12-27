@@ -1,4 +1,4 @@
-import { useProjets } from '@/api/useProjets'
+import { EPISODES_XPLORE } from '@/acces/projets'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Reveal } from '@/components/motion/Reveal'
@@ -9,7 +9,6 @@ import { useLangue } from '@/i18n/contexteLangue'
 
 export function FeaturedFilm() {
   const { l, langue } = useLangue()
-  const { EPISODES_XPLORE } = useProjets()
   const featured = EPISODES_XPLORE[0]
   // Aucun épisode attaché : pas de bloc à afficher, mais jamais un crash.
   if (!featured) return null

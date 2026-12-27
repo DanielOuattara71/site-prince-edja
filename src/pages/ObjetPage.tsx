@@ -1,14 +1,17 @@
+import { ACHAT_ACTIF } from '@/acces/site'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight, Minus, Plus } from 'lucide-react'
-import { useSeo } from '@/hooks/useSeo'
+import { useJsonLd, useSeo } from '@/hooks/useSeo'
+import { useCommerceFrais } from '@/api/commerceFrais'
+import { schemaProduit } from '@/lib/schemaProduit'
 import { descriptionObjet } from '@/lib/descriptions'
-import { useCatalogue } from '@/api/useCatalogue'
+import { rafraichir, useEtatDonnees, useVerificationAbsence } from '@/api/rafraichissement'
 import { ErreurBoutique, FicheSquelette } from '@/components/shop/EtatsBoutique'
 import { useDemande } from '@/lib/demande'
-import { ACHAT_ACTIF, achetable, usePanier } from '@/lib/panier-contexte'
+import { achetable, usePanier } from '@/lib/panier-contexte'
 import { useLangue } from '@/i18n/contexteLangue'
-import { cultureBijou, histoireBijou, nomBijou } from '@/acces/boutique'
+import { LIVRES, PIECES, cultureBijou, histoireBijou, nomBijou } from '@/acces/boutique'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
@@ -36,11 +39,11 @@ import { formatFCFA } from '@/lib/format'
  */
 export default function ObjetPage() {
   const { objet: slug } = useParams<{ objet: string }>()
-  const catalogueLive = useCatalogue()
+  const donnees = useEtatDonnees()
   // Les livres sont des produits d'Edja Shop comme les bijoux : leur carte mène ici aussi.
-  const collection = catalogueLive.PIECES.some((item) => item.slug === slug)
-    ? catalogueLive.PIECES
-    : catalogueLive.LIVRES
+  const collection = PIECES.some((item) => item.slug === slug)
+    ? PIECES
+    : LIVRES
   const objet = collection.find((item) => item.slug === slug)
   const { t, l, langue } = useLangue()
   const { present, basculer } = useDemande()
@@ -52,10 +55,8 @@ export default function ObjetPage() {
   const diminuer = () => setQuantite((actuelle) => Math.max(1, actuelle - 1))
   const augmenter = () => setQuantite((actuelle) => Math.min(9, actuelle + 1))
 
-  // Une pièce connue du build s'affiche sans attendre l'API, qui peut mettre plusieurs dizaines
-  // de secondes à se réveiller ; seule une pièce créée depuis le build patiente (P1).
-  const enAttente =
-    !objet && catalogueLive.etat === 'chargement' && catalogueLive.source === 'build'
+  // Une pièce publiée depuis l'ouverture de l'onglet : on la cherche avant de dire « introuvable ».
+  const enAttente = useVerificationAbsence(!objet, langue)
 
   useSeo({
     title: objet
@@ -65,7 +66,12 @@ export default function ObjetPage() {
         : 'Objet introuvable · Edja Shop',
     description: objet ? descriptionObjet(objet) : undefined,
     indexable: Boolean(objet),
+    image: objet?.image,
   })
+
+  // Prix et stock relus à l'ouverture de la fiche, sans passer par le cache des pages.
+  const commerce = useCommerceFrais(objet)
+  useJsonLd(objet ? schemaProduit(objet, commerce) : null)
 
   if (enAttente) {
     return (
@@ -94,7 +100,7 @@ export default function ObjetPage() {
     )
   }
 
-  const commerce = objet.commerce
+  const aJour = { ...objet, commerce }
   const prix = commerce?.prix ?? null
   const ancienPrix = commerce?.ancienPrix ?? null
   const promo = prix != null && ancienPrix != null && ancienPrix > prix
@@ -117,9 +123,9 @@ export default function ObjetPage() {
 
   return (
     <>
-      {catalogueLive.erreur ? (
+      {donnees.erreur ? (
         <Container>
-          <ErreurBoutique onReessayer={() => void catalogueLive.recharger()} />
+          <ErreurBoutique onReessayer={() => void rafraichir(langue)} />
         </Container>
       ) : null}
       {/* Le récit. L'ivoire accueille la lecture : la pièce raconte, la maison
@@ -257,7 +263,7 @@ export default function ObjetPage() {
                       {l({ fr: 'Rupture de stock', en: 'Sold out' })}
                     </p>
                   </div>
-                ) : achetable(objet) ? (
+                ) : achetable(aJour) ? (
                   <div className="space-y-3 md:mt-8">
                     <Button
                       variant="primary"
@@ -265,7 +271,7 @@ export default function ObjetPage() {
                       className="w-full"
                       disabled={!ACHAT_ACTIF}
                       onClick={() => {
-                        ajouter(objet, quantite)
+                        ajouter(aJour, quantite)
                         setAjoute(true)
                       }}
                     >

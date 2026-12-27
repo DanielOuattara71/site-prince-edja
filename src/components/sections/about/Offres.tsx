@@ -1,7 +1,5 @@
 import { OFFRES } from '@/acces/preuves'
-import { useFamilleApi } from '@/api/useFamilleApi'
 import { useLangue } from '@/i18n/contexteLangue'
-import { versOffre, type OffrePublique } from '@/acces/adaptateurs'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
@@ -9,8 +7,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 /** Les huit offres de collaboration du CDC. Libellés du CDC, descriptions à valider. */
 export function Offres() {
   const { langue } = useLangue()
-  const api = useFamilleApi<OffrePublique[]>('offres')
-  const offres = api.actif?.length ? api.actif.map(versOffre) : OFFRES
+  if (OFFRES.length === 0) return null
   return (
     <Section tone="light" className="scroll-mt-32 bg-sand-150" id="offres">
       <Container className="space-y-12">
@@ -25,7 +22,7 @@ export function Offres() {
         </div>
 
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {offres.map((offre) => (
+          {OFFRES.map((offre) => (
             <li key={offre.titre} className="rounded-xl border border-sand-200 bg-sand-50 p-6">
               <h3 className="font-display uppercase text-heading-sm text-ink-900">{offre.titre}</h3>
               {offre.texte && <p className="mt-2 text-body text-ink-500">{offre.texte}</p>}

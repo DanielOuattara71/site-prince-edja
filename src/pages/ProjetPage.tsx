@@ -1,6 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { useParams } from 'react-router'
-import { usePageProjet } from '@/api/usePageProjet'
+import { pageProjet } from '@/acces/projets'
+import { useVerificationAbsence } from '@/api/rafraichissement'
+import { FicheSquelette } from '@/components/shop/EtatsBoutique'
 import { useSeo } from '@/hooks/useSeo'
 import { useLangue } from '@/i18n/contexteLangue'
 import { libelleFiabilite } from '@/lib/fiabilite'
@@ -27,7 +29,8 @@ const CarteParcours = lazy(() =>
 export default function ProjetPage() {
   const { slug } = useParams()
   const { l, langue } = useLangue()
-  const page = usePageProjet(slug ?? '')
+  const page = pageProjet(slug ?? '')
+  const enVerification = useVerificationAbsence(!page, langue)
   const titre =
     page && langue === 'en' && page.projet.titreEn ? page.projet.titreEn : page?.projet.titre
   const accroche =
@@ -40,6 +43,8 @@ export default function ProjetPage() {
     description: accroche || undefined,
     indexable: Boolean(page),
   })
+
+  if (enVerification) return <FicheSquelette />
 
   if (!page) {
     return (

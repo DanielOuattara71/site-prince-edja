@@ -1,6 +1,6 @@
 import { NAVIGATION_ARCHIVE } from '@/acces/projets'
 import { libelleFiabilite } from '@/lib/fiabilite'
-import { useProjets } from '@/api/useProjets'
+import { ARCHIVE, PROJETS } from '@/acces/projets'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
 import { couvertureProjet } from '@/lib/visuels'
 
@@ -14,7 +14,6 @@ import { Stagger } from '@/components/motion/Stagger'
 import { Button } from '@/components/ui/Button'
 
 export default function ArchivePage() {
-  const { ARCHIVE, PROJETS } = useProjets()
   const PROJET_ARCHIVE = PROJETS.find((projet) => projet.slug === 'archive-dafrique')
   const { l } = useLangue()
 

@@ -9,7 +9,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { AlbumScroll } from '@/components/sections/xplore/AlbumScroll'
 import { FeaturedFilm } from '@/components/sections/xplore/FeaturedFilm'
 import { GuidesGrid } from '@/components/sections/xplore/GuidesGrid'
-import { useProjets } from '@/api/useProjets'
+import { DESTINATIONS, PROJETS } from '@/acces/projets'
 import { couvertureProjet } from '@/lib/visuels'
 
 // Leaflet (~40 Ko + sa feuille de style) n'est chargé que sur cette page : la carte
@@ -20,7 +20,6 @@ const CarteParcours = lazy(() =>
 
 export default function XplorePage() {
   const { l, langue } = useLangue()
-  const { DESTINATIONS, PROJETS } = useProjets()
   const PROJET_XPLORE = PROJETS.find((projet) => projet.slug === 'xplore-cote-divoire')
   useSeo({
     title: "X'PLORE Côte d'Ivoire · Prince Edja",

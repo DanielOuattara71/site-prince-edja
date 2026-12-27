@@ -8,14 +8,16 @@
  */
 import { CATEGORIES as CATEGORIES_DEPART, type CategorieSite } from '@/data/categories'
 import { versCategories, type CategoriePublique } from './adaptateurs'
-import { lireGenere, SOURCE_API } from './source'
+import { lireFamille, SOURCE_API, surDonnees } from './source'
 
 export type { FamilleCategorie, CategorieSite } from '@/data/categories'
 
-const CATEGORIES_API: CategorieSite[] = SOURCE_API
-  ? (['article', 'produit', 'projet'] as const).flatMap((famille) =>
-      versCategories(famille, lireGenere<CategoriePublique[]>(`categories-${famille}`)),
-    )
-  : []
 // Une liste API vide ne vide pas les filtres : repli sur les catégories de départ (pas d'invention).
-export const CATEGORIES: CategorieSite[] = CATEGORIES_API.length > 0 ? CATEGORIES_API : CATEGORIES_DEPART
+export let CATEGORIES: CategorieSite[] = CATEGORIES_DEPART
+surDonnees(() => {
+  if (!SOURCE_API) return
+  const api = (['article', 'produit', 'projet'] as const).flatMap((famille) =>
+    versCategories(famille, lireFamille<CategoriePublique[]>(`categories-${famille}`)),
+  )
+  CATEGORIES = api.length > 0 ? api : CATEGORIES_DEPART
+})

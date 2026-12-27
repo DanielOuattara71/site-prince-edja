@@ -63,6 +63,12 @@ export function FournisseurPanier({ children }: { children: React.ReactNode }) {
           ),
         ),
       vider: () => setLignes([]),
+      actualiserPrix: (slug, prix) =>
+        setLignes((actuelles) =>
+          actuelles.some((l) => l.slug === slug && l.prixIndicatif !== prix)
+            ? actuelles.map((l) => (l.slug === slug ? { ...l, prixIndicatif: prix } : l))
+            : actuelles,
+        ),
     }),
     [lignes],
   )

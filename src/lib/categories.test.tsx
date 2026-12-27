@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router'
 import JournalPage from '@/pages/JournalPage'
 import HistoiresPage from '@/pages/HistoiresPage'
 import { FournisseurLangue } from '@/i18n/FournisseurLangue'
-import { FournisseurDonneesApi } from '@/api/FournisseurDonneesApi'
+
 import { ARTICLES } from '@/acces/journal'
 import { categoriesAffichees, slugCategorie } from '@/lib/categories'
 
@@ -58,9 +58,9 @@ describe('categoriesAffichees', () => {
 function rendre(page: React.ReactNode) {
   return render(
     <FournisseurLangue>
-      <FournisseurDonneesApi>
+      
         <MemoryRouter>{page}</MemoryRouter>
-      </FournisseurDonneesApi>
+      
     </FournisseurLangue>,
   )
 }

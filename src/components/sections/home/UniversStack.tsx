@@ -9,6 +9,7 @@ const HEADER_OFFSET = 96
 const STACK_STEP = 14
 
 export function UniversStack() {
+  if (UNIVERS.length === 0) return null
   const lastIndex = UNIVERS.length - 1
 
   return (

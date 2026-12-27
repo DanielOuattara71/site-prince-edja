@@ -5,14 +5,15 @@ import { useNavigate } from 'react-router'
 import {AnimatePresence, motion} from 'motion/react'
 import { Search, X } from 'lucide-react'
 import { useLangue } from '@/i18n/contexteLangue'
-import { useIndexRecherche } from '@/api/useIndexRecherche'
+import { BIJOUX, LIVRES } from '@/acces/boutique'
+import { versionDonnees } from '@/acces/source'
 import { avecPluriel } from '@/i18n/dictionnaire'
 import type { CleTraduction } from '@/i18n/dictionnaire'
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll'
 import { usePiegeFocus } from '@/hooks/usePiegeFocus'
 import { DUR, EASE_EXPO } from '@/lib/motion'
 import { cn } from '@/lib/cn'
-import { aplati, rechercher } from '@/lib/recherche'
+import { aplati, construireIndex, rechercher } from '@/lib/recherche'
 import type { Resultat, TypeResultat } from '@/lib/recherche'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
@@ -42,9 +43,14 @@ export default function PanneauRecherche({ ouvert, onClose }: Props) {
   const champ = useRef<HTMLInputElement>(null)
   const surface = usePiegeFocus<HTMLDivElement>(ouvert)
   const navigate = useNavigate()
-  const { t } = useLangue()
+  const { t, langue } = useLangue()
   const reduit = useReducedMotion()
-  const index = useIndexRecherche()
+  const version = versionDonnees()
+  const index = useMemo(
+    () => construireIndex([...BIJOUX, ...LIVRES], langue),
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- `version` change avec les données
+    [version, langue],
+  )
 
   const groupes = useMemo(() => rechercher(requete, index), [requete, index])
   const plats = useMemo(() => aplati(groupes), [groupes])
