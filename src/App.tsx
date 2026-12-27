@@ -1,5 +1,5 @@
 import { useCompteurVue } from '@/hooks/useCompteurVue'
-import { Suspense, useEffect } from 'react'
+import { Suspense, lazy, useEffect, useSyncExternalStore } from 'react'
 import {
   BrowserRouter,
   StaticRouter,
@@ -74,6 +74,26 @@ const PAGES = Object.entries({
 })
 const precharger = (chemin: string) =>
   PAGES.find(([adresse]) => matchPath(adresse, chemin))?.[1].precharger()
+
+/** TEMPORAIRE, en local seulement : voir `ChoixRideau`. */
+const ChoixRideau = import.meta.env.PUBLIC_ESSAI_RIDEAU
+  ? lazy(() => import('@/components/motion/ChoixRideau'))
+  : null
+function EssaiRideau() {
+  const monte = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  )
+  return (
+    ChoixRideau &&
+    monte && (
+      <Suspense>
+        <ChoixRideau />
+      </Suspense>
+    )
+  )
+}
 
 /** Rendu dans la page : son arrivée est connue quand elle est montée, pas quand l'adresse change. */
 function Arrivee({ premiereCle, adresse }: { premiereCle: string; adresse: string }) {
@@ -166,6 +186,8 @@ function SiteLayout() {
       {/* Fenêtre d'inscription à la lettre du Griot : déclenchée une fois (~20 s
           sur les pages de contenu), fermable, jamais avec une autre fenêtre. */}
         <FenetreNewsletter />
+
+        {ChoixRideau && <EssaiRideau />}
       </Rideau>
     </FournisseurPanier>
   )
