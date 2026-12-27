@@ -4,7 +4,7 @@ import { SITE } from '@/acces/site'
 import { ContexteRideau } from '@/components/motion/rideau-contexte'
 import { cn } from '@/lib/cn'
 import { RIDEAU, rythmeRideau } from '@/lib/motion'
-import { avecRideau } from '@/lib/trajets-rideau'
+import { trajetAutorise } from '@/lib/trajets-rideau'
 
 const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
@@ -47,6 +47,7 @@ interface RideauProps {
 export function Rideau({ children, precharger }: RideauProps) {
   const contexte = useContext(UNSAFE_NavigationContext)
   const panneau = useRef<HTMLDivElement>(null)
+  const ligne = useRef<HTMLDivElement>(null)
   const recul = useRef<Animation[]>([])
   const phase = useRef<'repos' | 'monte' | 'ouvre'>('repos')
   const partir = useRef(() => {})
@@ -109,7 +110,7 @@ export function Rideau({ children, precharger }: RideauProps) {
       await Promise.race([Promise.all([pause(RIDEAU.pause), arrivee.then(imagesPretes)]), limite])
       if (numero !== passage.current) return
 
-      await rideau.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], {
+      await rideau.animate([{ transform: 'none' }, { transform: 'translateY(calc(-100% - 2px))' }], {
         duration,
         easing: RIDEAU.courbe,
         fill: 'forwards',
@@ -127,15 +128,19 @@ export function Rideau({ children, precharger }: RideauProps) {
       const ici = window.location.pathname
       partir.current = () => direct.push(vers, ...reste)
       code.current = chemin === ici ? undefined : precharger?.(chemin)
+      const trajet = trajetAutorise(ici, chemin, reste[0])
       const autorise =
         phase.current !== 'ouvre' &&
-        avecRideau(ici, chemin, reste[0]) &&
+        trajet &&
         panneau.current?.animate &&
         !window.matchMedia('(prefers-reduced-motion: reduce)').matches
       if (!autorise) {
         if (phase.current === 'monte') ranger()
         partir.current()
-      } else if (phase.current === 'repos') void jouer()
+        return
+      }
+      ligne.current!.style.visibility = trajet.ligne ? '' : 'hidden'
+      if (phase.current === 'repos') void jouer()
       // Sinon il monte déjà : ce second clic n'a changé que la destination.
     },
     [direct, jouer, precharger, ranger],
@@ -174,7 +179,7 @@ export function Rideau({ children, precharger }: RideauProps) {
             ) : (
               <span
                 key={i}
-                className={cn('rideau-lettre', i === length - 1 && 'rideau-point text-clay-500')}
+                className={cn('rideau-lettre', i === length - 1 && 'text-clay-500')}
               >
                 <span data-lettre className="inline-block">
                   {lettre}
@@ -183,6 +188,8 @@ export function Rideau({ children, precharger }: RideauProps) {
             ),
           )}
         </span>
+        {/* Sous le panneau, donc hors de l'écran tant qu'il ne s'ouvre pas. */}
+        <div ref={ligne} data-ligne className="absolute inset-x-0 top-full h-0.5 bg-clay-500" />
       </div>
     </UNSAFE_NavigationContext.Provider>
   )

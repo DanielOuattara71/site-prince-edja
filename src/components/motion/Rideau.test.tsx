@@ -2,8 +2,9 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { BrowserRouter, Link, Route, Routes } from 'react-router'
 import { AnimatedOutlet } from '@/App'
+import { LoaderIntro } from '@/components/motion/LoaderIntro'
 import { Rideau } from '@/components/motion/Rideau'
-import { avecRideau, depuisCarte } from '@/lib/trajets-rideau'
+import { depuisCarte, trajetAutorise } from '@/lib/trajets-rideau'
 
 /** Animations pilotées à la main : `finir()` termine celles qui sont en cours. */
 let encours: (() => void)[] = []
@@ -54,6 +55,10 @@ const ouvrir = () =>
                 carte bijou
               </Link>
               <Link to="/boutique/oba">bijou suivant</Link>
+              <Link to="/xplore/le-fleuve" state={depuisCarte('episode')}>
+                carte épisode
+              </Link>
+              <Link to="/">menu accueil</Link>
               <Link to="/contact">menu contact</Link>
               <Link to="/?page=2">menu page 2</Link>
               <AnimatedOutlet />
@@ -65,6 +70,7 @@ const ouvrir = () =>
           <Route path="/commande" element={<p>panier</p>} />
           <Route path="/contact" element={<p>contact</p>} />
           <Route path="/boutique/:objet" element={<p>fiche</p>} />
+          <Route path="/xplore/:slug" element={<p>épisode</p>} />
         </Route>
       </Routes>
     </BrowserRouter>,
@@ -119,12 +125,43 @@ it.each([
   expect(window.location.pathname).toBe(chemin)
 })
 
+it('a le fond de l’écran de chargement, sans ocre', () => {
+  sessionStorage.clear()
+  ouvrir()
+  render(<LoaderIntro />)
+  const fond = (element: Element) => [...element.classList].filter((c) => c.startsWith('bg-'))
+  const chargeur = document.querySelector('.grain.fixed')!
+  expect(fond(chargeur)).toHaveLength(1)
+  expect(fond(document.querySelector('[data-rideau]')!)).toEqual(fond(chargeur))
+})
+
+it('souligne son bord d’ocre seulement si la page qui arrive commence en sombre', async () => {
+  const ligne = () => document.querySelector<HTMLElement>('[data-ligne]')!.style.visibility
+  ouvrir()
+  fireEvent.click(screen.getByText('menu boutique'))
+  await finir()
+  await screen.findByText('boutique')
+  expect(ligne()).toBe('hidden')
+  await ouverture()
+  fireEvent.click(screen.getByText('menu accueil'))
+  await finir()
+  await waitFor(() => expect(window.location.pathname).toBe('/'))
+  expect(ligne()).toBe('')
+  await ouverture()
+  // Un second clic pendant la montée change la destination, donc la ligne.
+  fireEvent.click(screen.getByText('menu boutique'))
+  fireEvent.click(screen.getByText('carte épisode'))
+  await finir()
+  await screen.findByText('épisode')
+  expect(ligne()).toBe('')
+})
+
 it('la liste d’autorisation : ces trajets, et aucun autre', () => {
-  expect(avecRideau('/', '/boutique')).toBe(true)
-  expect(avecRideau('/boutique', '/')).toBe(true)
-  expect(avecRideau('/xplore', '/xplore/le-fleuve', depuisCarte('episode'))).toBe(true)
-  expect(avecRideau('/journal/a', '/journal/b', depuisCarte('article'))).toBe(true)
-  expect(avecRideau('/', '/boutique/kowe', depuisCarte('bijou'))).toBe(true)
+  expect(trajetAutorise('/', '/boutique')).toBeTruthy()
+  expect(trajetAutorise('/boutique', '/')).toBeTruthy()
+  expect(trajetAutorise('/xplore', '/xplore/le-fleuve', depuisCarte('episode'))).toBeTruthy()
+  expect(trajetAutorise('/journal/a', '/journal/b', depuisCarte('article'))).toBeTruthy()
+  expect(trajetAutorise('/', '/boutique/kowe', depuisCarte('bijou'))).toBeTruthy()
   for (const [de, vers] of [
     ['/', '/xplore'],
     ['/journal', '/boutique'],
@@ -134,9 +171,9 @@ it('la liste d’autorisation : ces trajets, et aucun autre', () => {
     ['/boutique', '/commande'],
     ['/', '/xplore/le-fleuve'],
   ])
-    expect(avecRideau(de, vers), `${de} → ${vers}`).toBe(false)
+    expect(trajetAutorise(de, vers), `${de} → ${vers}`).toBeUndefined()
   // Une carte ne sert pas de passe-partout.
-  expect(avecRideau('/', '/contact', depuisCarte('bijou'))).toBe(false)
+  expect(trajetAutorise('/', '/contact', depuisCarte('bijou'))).toBeUndefined()
 })
 
 it('s’ouvre au bout de 2,5 s même si la page n’arrive pas', async () => {
