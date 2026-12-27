@@ -6,6 +6,8 @@ import { ParallaxImage } from '@/components/media/ParallaxImage'
 interface CityCardProps {
   city: TravelCity
   index: number
+  /** Niveau du titre : 2 quand la carte suit directement le titre de la page. */
+  niveau?: 2 | 3
 }
 
 /**
@@ -16,7 +18,8 @@ interface CityCardProps {
  * `group`, plus de zoom au survol, plus de titre qui change de couleur. Une carte
  * qui réagit sans rien ouvrir est une fausse porte.
  */
-export function CityCard({ city, index }: CityCardProps) {
+export function CityCard({ city, index, niveau = 3 }: CityCardProps) {
+  const Titre = `h${niveau}` as const
   const { langue } = useLangue()
 
   return (
@@ -29,7 +32,9 @@ export function CityCard({ city, index }: CityCardProps) {
       <p aria-hidden className="mt-5 font-display text-heading-sm text-gold-400">
         {String(index + 1).padStart(2, '0')}
       </p>
-      <h3 className="mt-1 font-display uppercase text-heading-md text-cream-100">{city.nom}</h3>
+      <Titre className="mt-1 font-display uppercase text-heading-md text-cream-100">
+        {city.nom}
+      </Titre>
       <p className="mt-2 text-body text-cream-100/60">{txt(city, 'intention', langue)}</p>
     </article>
   )

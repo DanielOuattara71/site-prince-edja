@@ -92,7 +92,7 @@ export default function TasteTravelPage() {
         <Container>
           <Stagger className="grid gap-12 sm:grid-cols-3 sm:gap-8">
             {TRAVEL_CITIES.map((city, index) => (
-              <CityCard key={city.nom} city={city} index={index} />
+              <CityCard key={city.nom} city={city} index={index} niveau={2} />
             ))}
           </Stagger>
 
