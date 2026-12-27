@@ -43,7 +43,7 @@ export function LookbookPleinEcran({ images, onOuvrir }: Props) {
 
   return (
     <section aria-label={l({ fr: 'Galerie de la maison', en: 'The house gallery' })} className="bg-sand-100">
-      <div className="px-4 pt-12 sm:px-6 sm:pt-16">
+      <div className="marge-large pt-12 sm:pt-16">
         <Eyebrow>{l({ fr: 'La galerie', en: 'The gallery' })}</Eyebrow>
         <h2 className="mt-4 font-display uppercase text-display-lg">
           {l({ fr: 'Regard', en: 'A closer look' })}
@@ -53,7 +53,7 @@ export function LookbookPleinEcran({ images, onOuvrir }: Props) {
         </h2>
       </div>
 
-      <div data-curseur="galerie" className="grid grid-cols-2 gap-2 px-4 pt-10 sm:px-6 sm:pt-12">
+      <div data-curseur="galerie" className="grid grid-cols-2 marge-large gap-2 pt-10 sm:pt-12">
         {rangees.map((rangee) =>
           rangee.map((image) => {
             const index = images.indexOf(image)

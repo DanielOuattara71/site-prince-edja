@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router'
 import { FiltresCatalogue } from './FiltresCatalogue'
@@ -10,6 +10,15 @@ import { CATALOGUE } from '@/lib/catalogue'
 
 /** Mission 2 : catalogue paginé, filtres et page dans l'adresse (SCHEMAS § 12.2). */
 
+// Les cartes se dévoilent en entrant à l'écran ; jsdom n'a pas ce détecteur.
+vi.stubGlobal(
+  'IntersectionObserver',
+  class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  },
+)
 afterEach(cleanup)
 
 let adresse = ''

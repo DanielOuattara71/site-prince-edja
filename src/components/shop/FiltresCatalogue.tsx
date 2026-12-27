@@ -10,6 +10,7 @@ import type { CleTraduction } from '@/i18n/dictionnaire'
 import { Pagination } from '@/components/ui/Pagination'
 import { BijouCard } from '@/components/cards/BijouCard'
 import { CarteLivre } from '@/components/shop/SectionLivres'
+import { placesMagazine } from '@/lib/magazine'
 import { useCorrigerPage, useEcranLarge, usePagination } from '@/hooks/usePagination'
 import {
   obtenirProduits,
@@ -106,6 +107,7 @@ export function FiltresCatalogue() {
     catalogue,
   )
   useCorrigerPage(resultat.page)
+  const places = placesMagazine(resultat.items.length)
 
   /** Un filtre ou le tri change : retour à la page 1. La saisie de recherche remplace l'historique. */
   const regler = (cle: string, valeur: string | null, remplacer = false) =>
@@ -160,7 +162,7 @@ export function FiltresCatalogue() {
     <section
       id="catalogue"
       aria-label={t('catalogue.titre')}
-      className="scroll-mt-24 space-y-10 border-t border-ink-900/10 pt-16 lg:pt-20"
+      className="scroll-mt-24 space-y-10"
     >
       <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-12">
@@ -291,19 +293,28 @@ export function FiltresCatalogue() {
             ) : null}
           </div>
         ) : (
-          <ul className="grid grid-cols-2 gap-[3px] sm:grid-cols-3">
-            {resultat.items.map((p) => (
-              <li key={p.id}>
-                {p.type === 'livre' ? (
-                  <CarteLivre livre={p.produit} />
-                ) : (
-                  <BijouCard
-                    bijou={p.produit}
-                    image={p.produit.image}
-                  />
-                )}
-              </li>
-            ))}
+          <ul className="magazine grid grid-cols-2 items-end gap-x-3 pt-4 lg:grid-cols-12 lg:gap-x-5">
+            {resultat.items.map((p, i) => {
+              const { classe, grande, rang } = places[i]!
+              return (
+                <li key={p.id} className={classe}>
+                  {p.type === 'livre' ? (
+                    <CarteLivre livre={p.produit} />
+                  ) : (
+                    <BijouCard
+                      bijou={p.produit}
+                      grande={grande}
+                      rang={rang}
+                      sizes={
+                        grande
+                          ? '(max-width: 1023px) 100vw, 50vw'
+                          : 'auto, (max-width: 1023px) 50vw, 25vw'
+                      }
+                    />
+                  )}
+                </li>
+              )
+            })}
           </ul>
         )}
       </div>

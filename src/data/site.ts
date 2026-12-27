@@ -8,11 +8,10 @@ import { img } from '@/lib/images'
  * claire ajoutée à tort fait l'inverse (crème sur ivoire).
  *
  * Deux familles, parce que les pages filles n'héritent pas toutes du fond de leur
- * parent : `/xplore/une-route` a gardé le héros sombre de `/xplore`, alors que
- * `/boutique/akuaba` (ObjetPage) s'ouvre sur un héros clair. `/boutique` reste donc
- * en correspondance exacte, sans quoi la fiche produit perd son menu.
+ * parent. L'accueil est donc en correspondance exacte. La boutique et ses fiches
+ * s'ouvrent sur l'ivoire : elles n'y sont pas.
  */
-const DARK_TOP_EXACTES = ['/', '/boutique']
+const DARK_TOP_EXACTES = ['/']
 
 const DARK_TOP_PREFIXES = ['/xplore', '/taste-and-travel', '/histoires', '/archive-afrique']
 

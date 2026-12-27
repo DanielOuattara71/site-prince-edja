@@ -21,6 +21,7 @@ import { LoaderIntro } from '@/components/motion/LoaderIntro'
 import { Rideau } from '@/components/motion/Rideau'
 import { useRideau } from '@/components/motion/rideau-contexte'
 import { CurseurGyeNyame } from '@/components/motion/CurseurGyeNyame'
+import { Rond } from '@/components/motion/Rond'
 import { FenetreNewsletter } from '@/components/newsletter/FenetreNewsletter'
 import { PAGES_LEGALES } from '@/acces/site'
 import { useLangue } from '@/i18n/contexteLangue'
@@ -150,6 +151,7 @@ function SiteLayout() {
       {/* Curseur monté ici et non à la racine : il ne doit pas toucher aux surfaces
           d'administration, qui vivent dans une application séparée. */}
       <CurseurGyeNyame />
+      <Rond />
 
       <Header />
 

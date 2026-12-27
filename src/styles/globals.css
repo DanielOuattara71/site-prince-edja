@@ -239,6 +239,11 @@
 
 /* Pendants forêt des deux voiles ci-dessus. `@utility` reste à la racine du fichier :
    imbriqué, il casserait le build entier. */
+/* Marges de la boutique : presque pleine largeur, comme une page de magazine. */
+@utility marge-large {
+  padding-inline: clamp(1rem, 2.4vw, 2.25rem);
+}
+
 @utility overlay-cinema-forest {
   background-image: var(--grad-cinema-forest);
 }
@@ -367,13 +372,25 @@
   }
 }
 
-/* Nom de la maison sur le rideau. Le masque coupe en haut et en bas seulement : l'accent d'une
-   capitale (« Ê ») dépasse sur les côtés. */
+/* Nom de la maison sur le rideau. */
 .rideau-marque {
   font-size: clamp(3.5rem, 13vw, 12rem);
   line-height: 1.1;
 }
-.rideau-lettre {
+/* Titre géant de la boutique et des fiches (`TitrePlein`) : il remplit sa colonne.
+   `--largeur` est la largeur du texte en corps, `--corps-max` borne les noms très courts. */
+.titre-plein {
+  container-type: inline-size;
+}
+.titre-plein h1 {
+  margin-inline: -0.02em;
+  font-size: min(100cqw / var(--largeur) * 0.995, var(--corps-max, 100rem));
+  line-height: 1.16;
+  font-kerning: none;
+}
+/* Lettre qui monte derrière un masque (rideau, titre géant). Il coupe en haut et en bas seulement :
+   l'accent d'une capitale (« Ê ») dépasse sur les côtés. */
+.lettre-masquee {
   display: inline-block;
   clip-path: inset(0 -0.25em);
   padding-top: 0.2em;
@@ -410,6 +427,45 @@ body.rideau-la * {
 }
 body.rideau-la :is(.curseur, .perle) {
   opacity: 0 !important;
+}
+
+/* Rond avec texte sur les images de cartes (`Rond`). Le pointeur du système reste visible. */
+.rond {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  width: 6.75rem;
+  height: 6.75rem;
+  padding: 0.75rem;
+  border-radius: 50%;
+  background: var(--color-clay-600);
+  color: var(--color-cream-100);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  pointer-events: none;
+  scale: 0;
+  transition: scale 0.35s var(--ease-expo);
+}
+.rond--visible {
+  scale: 1;
+}
+body.rideau-la .rond {
+  scale: 0;
+}
+
+/* Grille de magazine de la boutique : beaucoup d'air entre les rangées. */
+.magazine {
+  row-gap: 2.75rem;
+}
+@media (min-width: 64rem) {
+  .magazine {
+    row-gap: clamp(4.5rem, 9vw, 8.5rem);
+  }
 }
 
 /* Le symbole est opt-in : il ne se révèle que dans une zone `data-curseur` (galeries,

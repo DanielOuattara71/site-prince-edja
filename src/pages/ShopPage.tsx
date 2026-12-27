@@ -6,23 +6,21 @@ import { usePagination } from '@/hooks/usePagination'
 import { useLangue } from '@/i18n/contexteLangue'
 import { cadrageDe } from '@/lib/images'
 import { Section } from '@/components/layout/Section'
-import { Container } from '@/components/layout/Container'
-import { Reveal } from '@/components/motion/Reveal'
+import { TitrePlein } from '@/components/motion/TitrePlein'
 import { BijouCard } from '@/components/cards/BijouCard'
 import { ColonneMots } from '@/components/shop/ColonneMots'
 import { GalerieLightbox } from '@/components/shop/GalerieLightbox'
 import { LookbookPleinEcran } from '@/components/shop/LookbookPleinEcran'
-import {
-  couvertureBoutique,
-} from '@/lib/visuels'
+import { cn } from '@/lib/cn'
+import { couvertureBoutique } from '@/lib/visuels'
 import { FiltresCatalogue } from '@/components/shop/FiltresCatalogue'
 import { SectionLivres } from '@/components/shop/SectionLivres'
 
-/**
- * Photographie de couverture, en fond de hero.
- */
-function HeroCouverture() {
-  const couverture = couvertureBoutique()
+/** Photographie de couverture. Sans elle, le fond forêt et le titre restent seuls. */
+function Couverture() {
+  const { src, srcSet, sizes } = couvertureBoutique()
+  // En bandeau large, la photo de l'accueil se cadre sur le visage et les mains, pas au milieu.
+  const accueil = src.endsWith('/accueil-heros')
   const [presente, setPresente] = useState(false)
   const imgRef = useRef<HTMLImageElement>(null)
 
@@ -36,16 +34,19 @@ function HeroCouverture() {
     <>
       <img
         ref={imgRef}
-        src={couverture.src}
-        srcSet={couverture.srcSet}
-        sizes={couverture.sizes}
+        src={src}
+        srcSet={srcSet}
+        sizes={sizes}
         alt=""
+        fetchPriority="high"
         onLoad={() => setPresente(true)}
         onError={() => setPresente(false)}
-        className={
-          presente ? 'absolute inset-0 h-full w-full object-cover' : 'hidden'
-        }
-        style={cadrageDe(couverture.src)}
+        className={cn(
+          'absolute inset-0 h-full w-full object-cover',
+          !presente && 'invisible',
+          accueil && 'object-[31%_50%] md:object-[31%_10%]',
+        )}
+        style={accueil ? undefined : cadrageDe(src)}
       />
       {presente && (
         <>
@@ -58,12 +59,9 @@ function HeroCouverture() {
 }
 
 /**
- * Page Edja Shop.
- *
- * Composition inspirée d'Outfit et Slight Twist : hero photographique, signature Anton
- * sur sand, grille 4 colonnes accueillant les cartes 4:5 comme une planche de catalogue,
- * mosaïque lookbook sans cadre. Collections numérotées, échelle tactile par
- * culture d'origine, sans tabs.
+ * Page Edja Shop, sur le modèle de la maquette choisie par le client (27/12/2026) : un seul titre
+ * géant, EDJA SHOP, avec sa ligne ; la photo « Chaque bijou est une histoire » dès le premier
+ * écran ; puis une page de magazine, presque pleine largeur, avec beaucoup d'air.
  */
 export default function ShopPage() {
   const [galerieIndex, setGalerieIndex] = useState<number | null>(null)
@@ -93,61 +91,61 @@ export default function ShopPage() {
 
   return (
     <>
-      {/* Hero : Anton signature, fond forêt, ruban tissu sous la ligne de flottaison. */}
-      <Section tone="dark" padded={false} className="relative overflow-hidden bg-forest-950">
-        <HeroCouverture />
-
-        <Container className="relative z-10 flex min-h-[70svh] flex-col justify-end pb-16 pt-32 lg:min-h-[78svh] lg:pb-20">
-          <div className="space-y-6">
-            <p className="label-caps text-cream-100/70">
-              {l({ fr: 'Collection TRIBE — édition limitée', en: 'TRIBE collection — limited edition' })}
-            </p>
-            <h1 className="font-display uppercase text-display-xl text-cream-100">
+      {/* L'ouverture remplit le premier écran : le titre, sa ligne, et la photo prend le reste. */}
+      <Section
+        tone="light"
+        padded={false}
+        container={false}
+        className="marge-large flex flex-col bg-sand-50 pt-16 md:min-h-svh lg:pt-20"
+      >
+        <TitrePlein texte="Edja Shop" uneLigne />
+        <div className="relative mt-5 overflow-hidden bg-forest-950 text-cream-100 max-md:aspect-4/5 md:min-h-100 md:flex-1">
+          <Couverture />
+          <div className="absolute inset-0 z-10 flex items-end p-5 md:justify-end md:p-8 lg:items-center">
+            <h2 className="font-display uppercase text-display-lg md:w-fit md:max-w-3/5">
               {l({ fr: 'Chaque bijou', en: 'Every piece of jewellery' })}
               <br />
               {l({ fr: 'est une histoire', en: 'tells a story' })}
               <span aria-hidden className="text-clay-500">
                 .
               </span>
-            </h1>
-            <Reveal delay={0.15}>
-              <p className="max-w-xl text-body-lg text-cream-100/75">
-                {l({
-                  fr: 'Bronze, laiton, argent. Des objets rituels portés à la main — chacun raconte une culture d’Afrique de l’Ouest.',
-                  en: 'Bronze, brass, silver. Ritual objects worn by hand — each tells the story of a West African culture.',
-                })}
-              </p>
-            </Reveal>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Signature « LA COLLECTION » : Anton géant dans la famille de la boutique. */}
-      <section className="border-b border-ink-900/10 bg-sand-50 px-4 py-16 lg:px-6 lg:py-20">
-        <div className="mx-auto max-w-7xl">
-          <div>
-            <h2 className="mt-4 font-display uppercase text-display-xl text-ink-900">
-              {l({ fr: 'La', en: 'The' })}
-              <br />
-              Collection
-              <br />
-              TRIBE
-              <span aria-hidden className="text-clay-600">
-                .
-              </span>
             </h2>
           </div>
         </div>
+      </Section>
+
+      <div className="marge-large grid gap-x-5 gap-y-4 bg-sand-50 pt-6 lg:grid-cols-12">
+        <p className="text-body font-semibold text-ink-900 lg:col-span-5">
+          {l({ fr: 'Collection TRIBE — édition limitée', en: 'TRIBE collection — limited edition' })}
+        </p>
+        <p className="max-w-xl text-body text-ink-700 lg:col-span-5 lg:col-start-7">
+          {l({
+            fr: 'Bronze, laiton, argent. Des objets rituels portés à la main — chacun raconte une culture d’Afrique de l’Ouest.',
+            en: 'Bronze, brass, silver. Ritual objects worn by hand — each tells the story of a West African culture.',
+          })}
+        </p>
+      </div>
+
+      {/* Signature « La Collection TRIBE ». */}
+      <section className="marge-large bg-sand-50 pt-24 lg:pt-40">
+        <h2 className="font-display uppercase text-display-lg text-ink-900">
+          {l({ fr: 'La', en: 'The' })} Collection
+          <br />
+          TRIBE
+          <span aria-hidden className="text-clay-600">
+            .
+          </span>
+        </h2>
       </section>
 
-      {/* Sélection : rail horizontal (scroll-snap) des 4 premières pièces — cartes
-          larges, prix confirmés, flèches ; Outfit style éditorial. */}
+      {/* Sélection : rail horizontal (scroll-snap) des 4 premières pièces, avec ses flèches. La
+          quatrième dépasse de l'écran : on voit que la rangée défile. */}
       <section
         aria-labelledby="boutique-selection"
-        className="border-b border-ink-900/10 bg-sand-150 pt-10 pb-16"
+        className="bg-sand-50 pt-12 pb-24 lg:pb-40"
       >
         <div className="w-full">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4 px-4 sm:px-6 lg:px-10">
+          <div className="marge-large mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="label-caps text-clay-700">
                 {l({ fr: 'Notre sélection', en: 'Our selection' })}
@@ -187,13 +185,13 @@ export default function ShopPage() {
           </div>
           <div
             ref={rail}
-            className="flex snap-x snap-mandatory gap-[3px] overflow-x-auto scroll-pl-4 px-4 [scrollbar-width:none] pb-1 sm:scroll-pl-6 sm:px-6 sm:pb-2 [&::-webkit-scrollbar]:hidden"
+            className="marge-large flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-4 pb-2 [scrollbar-width:none] sm:scroll-pl-6 md:gap-5 lg:scroll-pl-9 [&::-webkit-scrollbar]:hidden"
             aria-label={l({ fr: 'Sélection de pièces Edja Shop', en: 'Edja Shop selection' })}
           >
-            {selection.map((bijou) => (
-              <Reveal key={bijou.slug} className="w-[calc(50vw-1px)] shrink-0 snap-start md:w-[30vw] xl:w-[calc(25vw-2px)]">
-                <BijouCard bijou={bijou} />
-              </Reveal>
+            {selection.map((bijou, rang) => (
+              <div key={bijou.slug} className="w-[44vw] shrink-0 snap-start md:w-[30vw]">
+                <BijouCard bijou={bijou} rang={rang} sizes="(max-width: 767px) 44vw, 30vw" />
+              </div>
             ))}
           </div>
         </div>
@@ -201,11 +199,14 @@ export default function ShopPage() {
 
       <ColonneMots />
 
-      {/* Le catalogue : heading Anton + grille 4 colonnes paginée. */}
-      <Section tone="light" className="bg-sand-100" padded={false} container={false}>
-        <Container className="px-4 pt-16 pb-16 sm:px-6">
-          <FiltresCatalogue />
-        </Container>
+      {/* Le catalogue : recherche, filtres et grille de magazine paginée. */}
+      <Section
+        tone="light"
+        className="marge-large bg-sand-50 pt-24 pb-24 lg:pt-40 lg:pb-40"
+        padded={false}
+        container={false}
+      >
+        <FiltresCatalogue />
       </Section>
 
       {/* Mosaïque lookbook : plein écran sans cadre, à la façon Slight Twist.

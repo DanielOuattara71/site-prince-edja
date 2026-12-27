@@ -50,6 +50,11 @@ const PAIRES = [
   // tombait à 3,07 (audit V2-05).
   ['clay-600', ['cream-100'], 4.5],
   ['clay-700', ['cream-100'], 4.5],
+  // Tuiles « Photo à venir » de la boutique (`VisuelPiece`).
+  ['night-900', ['sand-300'], 4.5],
+  ['ink-700', ['sand-200'], 4.5],
+  ['sand-200', ['ink-900'], 4.5],
+  ['sand-100', ['clay-700'], 4.5],
 ]
 
 function canal(valeur) {

@@ -179,7 +179,7 @@ export function Rideau({ children, precharger }: RideauProps) {
             ) : (
               <span
                 key={i}
-                className={cn('rideau-lettre', i === length - 1 && 'text-clay-500')}
+                className={cn('lettre-masquee', i === length - 1 && 'text-clay-500')}
               >
                 <span data-lettre className="inline-block">
                   {lettre}
