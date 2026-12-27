@@ -1,4 +1,5 @@
-import { ACHAT_ACTIF } from '@/acces/site'
+import { ACHAT_ACTIF, type Libelle } from '@/acces/site'
+import type { Bijou } from '@/types'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight, Minus, Plus } from 'lucide-react'
@@ -16,34 +17,66 @@ import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
-import { MentionPhoto } from '@/components/shop/MentionPhoto'
-import { LazyImage } from '@/components/media/LazyImage'
+import { VisuelPiece } from '@/components/shop/VisuelPiece'
 import { AfricanPattern } from '@/components/motifs/AfricanPattern'
-import { Reveal } from '@/components/motion/Reveal'
+import { Devoile } from '@/components/motion/Devoile'
+import { TitrePlein } from '@/components/motion/TitrePlein'
+import { cn } from '@/lib/cn'
+import { introDelay } from '@/lib/motion'
 import { formatFCFA } from '@/lib/format'
 
+/** La pièce d'avant (petite) ou d'après (grande). Pas une carte : ce trajet n'a pas de rideau. */
+function Voisine({ piece, sens }: { piece: Bijou; sens: 'precedente' | 'suivante' }) {
+  const { l, langue } = useLangue()
+  const suivante = sens === 'suivante'
+  const nom = nomBijou(piece, langue)
+
+  return (
+    <Link
+      to={`/boutique/${piece.slug}`}
+      className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600"
+    >
+      <Devoile
+        rang={suivante ? 1 : 0}
+        rond={l({ fr: 'Voir la pièce', en: 'View the piece' })}
+        className={cn('aspect-4/5', suivante && 'lg:aspect-square')}
+      >
+        <VisuelPiece
+          piece={piece}
+          alt=""
+          sizes={suivante ? '(max-width: 1023px) 50vw, 50vw' : '(max-width: 1023px) 50vw, 25vw'}
+          className="transition-transform duration-(--d-reveal) ease-expo group-hover:scale-[1.03]"
+        />
+      </Devoile>
+      <span className="mt-3 flex flex-wrap items-center justify-between gap-x-3 text-body">
+        <span className="font-bold text-ink-900">{nom}</span>
+        <span className="flex items-center gap-2 font-medium text-ink-700">
+          {!suivante && <ArrowLeft aria-hidden className="size-4 shrink-0" />}
+          {suivante ? l({ fr: 'Suivante', en: 'Next' }) : l({ fr: 'Précédente', en: 'Previous' })}
+          {suivante && <ArrowRight aria-hidden className="size-4 shrink-0" />}
+        </span>
+      </span>
+      <span className="text-caption text-ink-500">
+        {piece.numero} · {cultureBijou(piece, langue)}
+      </span>
+    </Link>
+  )
+}
+
 /**
- * Fiche produit de la collection TRIBE.
+ * Fiche d'une pièce, sur le modèle de la maquette choisie par le client (27/12/2026).
  *
- * Maquette retenue « le carnet réordonné » : la phrase « chaque produit doit
- * raconter son histoire » structure la page.
- *
- * 1. Le fil d'Ariane a cédé la place au retour au catalogue : la colonne de gauche
- *    accueille le regard (galerie défilante), la colonne de droite porte le récit.
- * 2. La scène sombre du récit a laissé place à l'ivoire : le produit raconte, le
- *    décor reste sobre — le texte devient l'image.
- * 3. La fiche de vente se lit comme une éditoriale : retour, titre, prix, histoire,
- *    quantité — puis l'attente ou la commande.
- * 4. Le récit enchaîne par numéro (« précédente / suivante ») : la collection se
- *    lit comme un album, la culture reste en étiquette.
+ * 1. Les photos à gauche ; à droite, dans une colonne qui suit le défilement : le nom, seul titre
+ *    géant de la page, le prix, l'histoire, la quantité et le bouton sur une ligne, puis les
+ *    détails que la maison a remplis.
+ * 2. Le récit enchaîne par numéro (« précédente / suivante ») : la collection se lit comme un
+ *    album.
  */
 export default function ObjetPage() {
   const { objet: slug } = useParams<{ objet: string }>()
   const donnees = useEtatDonnees()
   // Les livres sont des produits d'Edja Shop comme les bijoux : leur carte mène ici aussi.
-  const collection = PIECES.some((item) => item.slug === slug)
-    ? PIECES
-    : LIVRES
+  const collection = PIECES.some((item) => item.slug === slug) ? PIECES : LIVRES
   const objet = collection.find((item) => item.slug === slug)
   const { t, l, langue } = useLangue()
   const { present, basculer } = useDemande()
@@ -104,8 +137,7 @@ export default function ObjetPage() {
   const aJour = { ...objet, commerce }
   // Plusieurs tailles ou matières : chacune a son prix et son stock.
   const variantes = (commerce?.variantes.length ?? 0) > 1 ? (commerce?.variantes ?? []) : []
-  const variante =
-    variantes.find((v) => v.id === varianteId) ?? variantes.find((v) => v.disponible)
+  const variante = variantes.find((v) => v.id === varianteId) ?? variantes.find((v) => v.disponible)
   const prix = variante ? variante.prix : (commerce?.prix ?? null)
   const ancienPrix = variante ? variante.ancienPrix : (commerce?.ancienPrix ?? null)
   const promo = prix != null && ancienPrix != null && ancienPrix > prix
@@ -124,7 +156,22 @@ export default function ObjetPage() {
   const ficheAttendue =
     !commerce?.prixConfirme && !commerce?.createur && !(commerce?.matieres?.length ?? 0)
 
+  const epuise = commerce?.disponible === false
+  const achat = ACHAT_ACTIF && achetable(aJour) && prix != null
+
   const visuels = [objet.image, ...galerie]
+  const createur = commerce?.createur
+  const details: [Libelle, string][] = (
+    [
+      [{ fr: 'Numéro', en: 'Number' }, objet.numero],
+      [{ fr: 'Culture', en: 'Culture' }, cultureBijou(objet, langue)],
+      [
+        { fr: 'Créateur', en: 'Maker' },
+        [createur?.nom, createur?.ville, createur?.pays].filter(Boolean).join(' · '),
+      ],
+      [{ fr: 'Matière', en: 'Material' }, (commerce?.matieres ?? []).join(', ')],
+    ] satisfies [Libelle, string][]
+  ).filter(([, valeur]) => valeur)
 
   return (
     <>
@@ -133,301 +180,255 @@ export default function ObjetPage() {
           <ErreurBoutique onReessayer={() => void rafraichir(langue)} />
         </Container>
       ) : null}
-      {/* Le récit. L'ivoire accueille la lecture : la pièce raconte, la maison
-          pose le décor. Plus de scène sombre — le texte devient l'image. */}
-      <Section tone="light" padded={false} container={false} className="pt-28 pb-40">
-        <div className="px-4">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-16">
-            {/* La galerie : le regard du visiteur. Mobile, rangée carrée qui
-                défile ; bureau, colonne portrait qui défile. */}
-            <div className="min-w-0 lg:col-span-9">
-              <div className="scrollbar-hidden flex w-full gap-6 overflow-x-auto px-4 lg:flex-col lg:px-0">
-                {visuels.map((src, index) => (
-                  <div key={src} className="relative w-[85vw] shrink-0 lg:w-full">
-                    <LazyImage
-                      src={src}
-                      alt={
-                        index === 0
-                          ? `${nomBijou(objet, langue)}, pièce d’Edja Shop`
-                          : `${nomBijou(objet, langue)}, visuel supplémentaire`
-                      }
-                      className="aspect-square w-full lg:aspect-[9/12]"
-                    />
-                    <MentionPhoto image={src} />
-                  </div>
-                ))}
-              </div>
-            </div>
+      {/* La pièce : ses photos à gauche, tout ce qui sert la décision à droite, dans une colonne
+          qui reste à l'écran pendant que les photos défilent (maquette du 27/12/2026). */}
+      <Section
+        tone="light"
+        padded={false}
+        container={false}
+        className="marge-large pt-16 pb-24 lg:pt-22 lg:pb-40"
+      >
+        <div className="grid items-start gap-x-5 gap-y-6 md:grid-cols-12">
+          {/* Sur téléphone, les photos défilent de côté, bord à bord. */}
+          <div className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto [scrollbar-width:none] md:col-span-7 md:mx-0 md:grid md:gap-5 md:overflow-visible [&::-webkit-scrollbar]:hidden">
+            {visuels.map((src, index) => (
+              <Devoile
+                key={src}
+                retard={index === 0 ? introDelay() + 0.22 : 0}
+                className={cn(
+                  'aspect-4/5 shrink-0 snap-start md:w-full',
+                  visuels.length > 1 ? 'w-[88%]' : 'w-full',
+                )}
+              >
+                <VisuelPiece
+                  piece={objet}
+                  image={src}
+                  prioritaire={index === 0}
+                  sizes="(max-width: 767px) 100vw, 58vw"
+                  alt={
+                    index === 0
+                      ? `${nomBijou(objet, langue)}, pièce d’Edja Shop`
+                      : `${nomBijou(objet, langue)}, visuel supplémentaire`
+                  }
+                />
+              </Devoile>
+            ))}
+          </div>
 
-            {/* La colonne du récit : le récit d'abord, l'action ensuite — tout ce
-                qui sert la décision tient dans cette colonne. */}
-            <div className="min-w-0 lg:col-span-7">
-              <div className="lg:sticky lg:top-28">
-                <Link
-                  to="/boutique"
-                  className="group mb-4 flex min-h-11 w-fit items-center gap-1 tracking-tight text-current"
-                >
-                  <ArrowLeft
-                    aria-hidden
-                    className="mr-2 size-4 shrink-0 transition-transform duration-100 group-active:-translate-x-1"
-                  />
-                  {l({ fr: 'Retour à Edja Shop', en: 'Back to Edja Shop' })}
-                </Link>
+          <div className="min-w-0 md:sticky md:top-24 md:col-span-5 lg:col-span-4 lg:col-start-9">
+            {/* Au premier plan : le masque du titre géant remonte sur lui et prenait le clic. */}
+            <Link
+              to="/boutique"
+              className="group relative z-10 inline-flex min-h-11 items-center gap-2 text-button font-semibold text-ink-900"
+            >
+              <ArrowLeft
+                aria-hidden
+                className="size-4 shrink-0 transition-transform duration-(--d-fast) group-hover:-translate-x-1"
+              />
+              {l({ fr: 'Retour à Edja Shop', en: 'Back to Edja Shop' })}
+            </Link>
 
-                <Eyebrow tone="light" num={objet.numero}>
-                  Edja Shop · {cultureBijou(objet, langue)}
-                </Eyebrow>
+            <TitrePlein
+              texte={nomBijou(objet, langue)}
+              point
+              className="mt-2 [--corps-max:10.5rem]"
+            />
 
-                <h1 className="mt-4 mb-5 font-display uppercase text-display-lg text-ink-900">
-                  {nomBijou(objet, langue)}
-                  <span aria-hidden className="text-clay-500">
-                    .
-                  </span>
-                </h1>
-
-                <p className="mb-5 text-3xl md:mb-4 md:text-5xl">
-                  {prix != null && commerce?.prixConfirme ? (
-                    promo ? (
-                      <>
-                        <span className="text-ink-500 line-through">{formatFCFA(ancienPrix)}</span>{' '}
-                        <span className="text-promo-500">{formatFCFA(prix)}</span>
-                      </>
-                    ) : (
-                      <span className="text-ink-500">{formatFCFA(prix)}</span>
-                    )
-                  ) : (
-                    <span className="text-ink-500">{t('demande.surDemande')}</span>
+            <p className="mt-5 flex flex-wrap gap-x-3 text-heading-sm font-semibold text-ink-900">
+              {prix != null && commerce?.prixConfirme ? (
+                <>
+                  {promo && (
+                    <span className="text-ink-500 line-through">{formatFCFA(ancienPrix)}</span>
                   )}
-                </p>
+                  <span className={promo ? 'text-promo-500' : undefined}>{formatFCFA(prix)}</span>
+                </>
+              ) : (
+                t('demande.surDemande')
+              )}
+            </p>
 
-                <p className="mb-8 max-w-3xl font-quote text-3xl italic leading-snug text-ink-700 md:text-5xl">
-                  {histoireBijou(objet, langue)}
-                </p>
+            <p className="mt-3 text-balance font-quote text-heading-sm italic text-ink-700">
+              {histoireBijou(objet, langue)}
+            </p>
 
-                {variantes.length > 0 ? (
-                  <fieldset className="mb-8 space-y-3">
-                    <legend className="label-caps text-ink-500">
-                      {l({ fr: 'Choisir une version', en: 'Choose a version' })}
-                    </legend>
-                    <div className="flex flex-wrap gap-3">
-                      {variantes.map((v) => (
-                        <label
-                          key={v.id}
-                          className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-sand-300 px-4 text-body text-ink-900 transition-colors has-checked:border-ink-900 has-checked:bg-ink-900 has-checked:text-cream-100 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-clay-600 has-disabled:cursor-not-allowed has-disabled:text-ink-500 has-disabled:line-through"
-                        >
-                          <input
-                            type="radio"
-                            name="variante"
-                            className="sr-only"
-                            checked={variante?.id === v.id}
-                            disabled={!v.disponible}
-                            onChange={() => {
-                              setVarianteId(v.id)
-                              setAjoute(false)
-                            }}
-                          />
-                          {nomVariante(v)}
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                ) : null}
-
-                <div className="mb-8 flex items-center border-current py-4 md:border-b-2 text-2xl md:text-4xl text-ink-900">
-                  <button
-                    type="button"
-                    onClick={diminuer}
-                    disabled={quantite <= 1}
-                    aria-label={l({ fr: 'Diminuer la quantité', en: 'Decrease quantity' })}
-                    className="inline-flex min-h-11 items-center transition-all duration-100 hover:opacity-80 active:scale-90 pr-4 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    <Minus aria-hidden className="size-9" />
-                  </button>
-                  {/* Annoncée à chaque changement : les boutons seuls ne disent pas le résultat. */}
-                  <span aria-live="polite" className="min-w-10 text-center md:min-w-16">
-                    <span className="sr-only">{l({ fr: 'Quantité : ', en: 'Quantity: ' })}</span>
-                    {quantite}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={augmenter}
-                    aria-label={l({ fr: 'Augmenter la quantité', en: 'Increase quantity' })}
-                    className="inline-flex min-h-11 items-center transition-all duration-100 hover:opacity-80 active:scale-90 pl-4"
-                  >
-                    <Plus aria-hidden className="size-9" />
-                  </button>
+            {variantes.length > 0 ? (
+              <fieldset className="mt-7 space-y-3">
+                <legend className="label-caps text-ink-500">
+                  {l({ fr: 'Choisir une version', en: 'Choose a version' })}
+                </legend>
+                <div className="flex flex-wrap gap-3">
+                  {variantes.map((v) => (
+                    <label
+                      key={v.id}
+                      className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-sand-300 px-4 text-body text-ink-900 transition-colors has-checked:border-ink-900 has-checked:bg-ink-900 has-checked:text-cream-100 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-clay-600 has-disabled:cursor-not-allowed has-disabled:text-ink-500 has-disabled:line-through"
+                    >
+                      <input
+                        type="radio"
+                        name="variante"
+                        className="sr-only"
+                        checked={variante?.id === v.id}
+                        disabled={!v.disponible}
+                        onChange={() => {
+                          setVarianteId(v.id)
+                          setAjoute(false)
+                        }}
+                      />
+                      {nomVariante(v)}
+                    </label>
+                  ))}
                 </div>
+              </fieldset>
+            ) : null}
 
-                {/* L'action. La règle d'honnêteté dure : sans prix confirmé, sans
-                    matière, sans créateur, la commande cède la place à la promesse. */}
-                {ficheAttendue ? (
-                  <div className="relative isolate overflow-hidden rounded-xl border border-sand-300 bg-sand-100">
-                    <AfricanPattern
-                      motif="cauri-africain"
-                      opacite={0.07}
-                      className="-bottom-8 -right-8 h-32 w-44"
-                    />
-                    <div className="relative z-10 space-y-3 p-6">
-                      <p className="label-caps text-clay-600">
-                        {l({
-                          fr: 'La fiche arrive de l’atelier',
-                          en: 'The specs card arrives from the workshop',
-                        })}
-                      </p>
-                      <p className="text-body text-ink-700">
-                        {l({
-                          fr: 'Matières, dimensions, entretien, origine, créateur, délais, frais, retours et taxes : rien n’est affiché tant que la maison ne l’a pas fourni et validé — une provenance inventée engagerait la maison.',
-                          en: 'Materials, dimensions, care, origin, maker, lead times, fees, returns and taxes: nothing is displayed until the house provides and validates it — an invented provenance would commit the house.',
-                        })}
-                      </p>
-                      <Link
-                        to="/contact"
-                        className="inline-flex min-h-11 items-center text-caption font-semibold text-clay-600 underline-offset-4 transition-colors hover:text-clay-700 hover:underline"
-                      >
-                        {l({
-                          fr: 'Poser une question sur cette pièce',
-                          en: 'Ask about this piece',
-                        })}
-                      </Link>
-                    </div>
-                  </div>
-                ) : commerce?.disponible === false ? (
-                  <div className="md:mt-8">
-                    <p className="pointer-events-none text-4xl font-light text-promo-500 line-through decoration-2">
-                      {l({ fr: 'Rupture de stock', en: 'Sold out' })}
-                    </p>
-                  </div>
-                ) : ACHAT_ACTIF && achetable(aJour) && prix != null ? (
-                  <div className="space-y-3 md:mt-8">
-                    <Button
-                      variant="primary"
-                      magnetic={false}
-                      className="w-full"
-                      onClick={() => {
-                        ajouter(aJour, quantite, variante?.id)
-                        setAjoute(true)
-                      }}
-                    >
-                      {ajoute
-                        ? l({ fr: 'Ajouté au panier', en: 'Added to basket' })
-                        : l({ fr: 'Ajouter au panier', en: 'Add to basket' })}
-                    </Button>
-                    <Button to="/commande" variant="dark" magnetic={false} className="w-full">
-                      {l({ fr: 'Voir le panier', en: 'View basket' })}
-                    </Button>
-                    <button
-                      type="button"
-                      onClick={() => basculer(objet)}
-                      className="inline-flex min-h-11 items-center text-caption font-semibold text-clay-600 underline-offset-4 hover:underline"
-                    >
-                      {choisi ? t('demande.retirer') : t('carte.ajouter')}
-                    </button>
-                  </div>
-                ) : (
-                  <Button
-                    variant="primary"
-                    magnetic={false}
-                    className="w-full"
-                    onClick={() => basculer(objet)}
-                  >
-                    {choisi ? t('demande.retirer') : t('carte.ajouter')}
-                  </Button>
-                )}
-
-                {/* Le créateur, quand il existe : il rejoint le récit, jamais les
-                    « à fournir ». */}
-                {commerce?.createur && (
-                  <div className="space-y-2 border-t border-sand-200 pt-6">
-                    <p className="label-caps text-ink-500">{l({ fr: 'Créateur', en: 'Maker' })}</p>
-                    <div className="text-body text-ink-700">
-                      <p className="font-semibold">{commerce.createur.nom}</p>
-                      <p>
-                        {[commerce.createur.ville, commerce.createur.pays]
-                          .filter(Boolean)
-                          .join(' · ')}
-                      </p>
-                      <p>{commerce.createur.bio}</p>
-                    </div>
-                  </div>
-                )}
+            {/* L'action. La règle d'honnêteté dure : sans prix confirmé, sans matière, sans
+                créateur, la commande cède la place à la promesse. */}
+            <div className="mt-7 flex gap-2 xl:gap-3">
+              <div className="flex shrink-0 items-center rounded-full border border-ink-900 text-ink-900">
+                <button
+                  type="button"
+                  onClick={diminuer}
+                  disabled={quantite <= 1}
+                  aria-label={l({ fr: 'Diminuer la quantité', en: 'Decrease quantity' })}
+                  className="flex size-11 cursor-pointer items-center justify-center rounded-full disabled:cursor-not-allowed disabled:text-ink-500"
+                >
+                  <Minus aria-hidden className="size-4" />
+                </button>
+                {/* Annoncée à chaque changement : les boutons seuls ne disent pas le résultat. */}
+                <span aria-live="polite" className="min-w-5 text-center text-body font-bold">
+                  <span className="sr-only">{l({ fr: 'Quantité : ', en: 'Quantity: ' })}</span>
+                  {quantite}
+                </span>
+                <button
+                  type="button"
+                  onClick={augmenter}
+                  aria-label={l({ fr: 'Augmenter la quantité', en: 'Increase quantity' })}
+                  className="flex size-11 cursor-pointer items-center justify-center rounded-full"
+                >
+                  <Plus aria-hidden className="size-4" />
+                </button>
               </div>
+              {!ficheAttendue && !epuise && (
+                <Button
+                  variant="primary"
+                  magnetic={false}
+                  className="min-w-0 flex-1 px-2"
+                  onClick={() => {
+                    if (!achat) return basculer(objet)
+                    ajouter(aJour, quantite, variante?.id)
+                    setAjoute(true)
+                  }}
+                >
+                  {!achat
+                    ? choisi
+                      ? t('demande.retirer')
+                      : t('carte.ajouter')
+                    : ajoute
+                      ? l({ fr: 'Ajouté au panier', en: 'Added to basket' })
+                      : l({ fr: 'Ajouter au panier', en: 'Add to basket' })}
+                </Button>
+              )}
             </div>
+
+            {ficheAttendue ? (
+              <div className="mt-6">
+                <div className="relative isolate overflow-hidden rounded-xl border border-sand-300 bg-sand-100">
+                  <AfricanPattern
+                    motif="cauri-africain"
+                    opacite={0.07}
+                    className="-bottom-8 -right-8 h-32 w-44"
+                  />
+                  <div className="relative z-10 space-y-3 p-6">
+                    <p className="label-caps text-clay-600">
+                      {l({
+                        fr: 'La fiche arrive de l’atelier',
+                        en: 'The specs card arrives from the workshop',
+                      })}
+                    </p>
+                    <p className="text-body text-ink-700">
+                      {l({
+                        fr: 'Matières, dimensions, entretien, origine, créateur, délais, frais, retours et taxes : rien n’est affiché tant que la maison ne l’a pas fourni et validé — une provenance inventée engagerait la maison.',
+                        en: 'Materials, dimensions, care, origin, maker, lead times, fees, returns and taxes: nothing is displayed until the house provides and validates it — an invented provenance would commit the house.',
+                      })}
+                    </p>
+                    <Link
+                      to="/contact"
+                      className="inline-flex min-h-11 items-center text-caption font-semibold text-clay-600 underline-offset-4 transition-colors hover:text-clay-700 hover:underline"
+                    >
+                      {l({
+                        fr: 'Poser une question sur cette pièce',
+                        en: 'Ask about this piece',
+                      })}
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ) : epuise ? (
+              <p className="mt-5 text-heading-sm font-semibold text-promo-500">
+                {l({ fr: 'Rupture de stock', en: 'Sold out' })}
+              </p>
+            ) : achat ? (
+              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <Button to="/commande" variant="dark" magnetic={false}>
+                  {l({ fr: 'Voir le panier', en: 'View basket' })}
+                </Button>
+                <button
+                  type="button"
+                  onClick={() => basculer(objet)}
+                  className="inline-flex min-h-11 cursor-pointer items-center text-caption font-semibold text-clay-600 underline-offset-4 hover:underline"
+                >
+                  {choisi ? t('demande.retirer') : t('carte.ajouter')}
+                </button>
+              </div>
+            ) : null}
+
+            {/* Une ligne n'apparaît que si la maison l'a remplie : jamais de « à fournir ». */}
+            <dl className="mt-8 border-t border-sand-200 text-body">
+              {details.map(([libelle, valeur]) => (
+                <div
+                  key={libelle.fr}
+                  className="flex justify-between gap-6 border-b border-sand-200 py-3"
+                >
+                  <dt className="text-ink-500">{l(libelle)}</dt>
+                  <dd className="text-right font-semibold text-ink-900">{valeur}</dd>
+                </div>
+              ))}
+            </dl>
+            {commerce?.createur?.bio ? (
+              <p className="mt-5 text-body text-ink-700">{commerce.createur.bio}</p>
+            ) : null}
           </div>
         </div>
       </Section>
 
       {/* Le fil du récit : la collection se lit comme un album. La « même culture »
-          plaidait par catégorie ; le numéro plaid par voisinage, l'histoire se
-          continue à la pièce suivante. */}
+          plaidait par catégorie ; le numéro plaide par voisinage, l'histoire se
+          continue à la pièce suivante, en grand. */}
       {parNumero.length > 1 && (
-        <Reveal>
-          <Section tone="light" padded={false} className="pb-24">
-            <Container>
-              <div className="space-y-8 border-t border-sand-200 pt-10">
-                <div className="space-y-2">
-                  <Eyebrow>
-                    {l({ fr: 'La collection se lit', en: 'The collection reads on' })}
-                  </Eyebrow>
-                  <h2 className="font-display uppercase text-display-lg">
-                    {l({ fr: 'Le récit continue', en: 'The story goes on' })}
-                    <span aria-hidden className="text-clay-500">
-                      .
-                    </span>
-                  </h2>
-                </div>
+        <Section
+          tone="light"
+          padded={false}
+          container={false}
+          className="marge-large pb-24 lg:pb-40"
+        >
+          <div className="space-y-2">
+            <Eyebrow>{l({ fr: 'La collection se lit', en: 'The collection reads on' })}</Eyebrow>
+            <h2 className="font-display uppercase text-display-lg">
+              {l({ fr: 'Le récit continue', en: 'The story goes on' })}
+              <span aria-hidden className="text-clay-500">
+                .
+              </span>
+            </h2>
+          </div>
 
-                <ul className="grid gap-2 sm:grid-cols-2">
-                  {[
-                    {
-                      piece: precedente,
-                      signe: 'left' as const,
-                      libelle: { fr: 'Précédente', en: 'Previous' },
-                    },
-                    {
-                      piece: suivante,
-                      signe: 'right' as const,
-                      libelle: { fr: 'Suivante', en: 'Next' },
-                    },
-                  ].map(({ piece, signe, libelle }) => (
-                    <li key={piece.slug}>
-                      <Link
-                        to={`/boutique/${piece.slug}`}
-                        className="group relative isolate flex flex-col gap-5 overflow-hidden rounded-xl border border-sand-200 bg-sand-50 px-6 py-8 transition-colors duration-(--d-base) hover:bg-sand-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600"
-                      >
-                        <AfricanPattern
-                          motif="cauri-africain"
-                          opacite={0.07}
-                          className={
-                            signe === 'left'
-                              ? '-bottom-8 -left-8 h-24 w-32'
-                              : '-bottom-8 -right-8 h-24 w-32'
-                          }
-                        />
-                        <div className="relative z-10 flex items-center justify-between gap-4">
-                          <span className="label-caps flex items-center gap-2 text-ink-500">
-                            {signe === 'left' && (
-                              <ArrowLeft aria-hidden className="size-4 shrink-0" />
-                            )}
-                            <span>{l(libelle)}</span>
-                            {signe === 'right' && (
-                              <ArrowRight aria-hidden className="size-4 shrink-0" />
-                            )}
-                          </span>
-                          <span className="font-display text-display-lg text-ink-500">
-                            {piece.numero}
-                          </span>
-                        </div>
-                        <p className="relative z-10 font-display uppercase text-display-lg leading-none text-ink-900">
-                          {nomBijou(piece, langue)}
-                        </p>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Container>
-          </Section>
-        </Reveal>
+          <ul className="mt-10 grid grid-cols-2 items-end gap-x-3 lg:mt-14 lg:grid-cols-12 lg:gap-x-5">
+            <li className="lg:col-span-3">
+              <Voisine piece={precedente} sens="precedente" />
+            </li>
+            <li className="lg:col-span-6 lg:col-start-7">
+              <Voisine piece={suivante} sens="suivante" />
+            </li>
+          </ul>
+        </Section>
       )}
     </>
   )

@@ -69,7 +69,9 @@ describe('pages', () => {
   it('rend une fiche complète : contenu, balises, produit structuré, cache étiqueté', async () => {
     const { r, html } = await lire(serveur(), '/boutique/alpha')
     expect(r.status).toBe(200)
-    expect(html).toMatch(/<h1[^>]*>Pièce alpha/)
+    // Le titre géant est découpé en lettres : on lit son texte, sans les balises.
+    const titre = /<h1[^>]*aria-label="Pièce alpha"[^>]*>(.*?)<\/h1>/s.exec(html)?.[1] ?? ''
+    expect(titre.replace(/<[^>]+>/g, '')).toBe('Pièce alpha.')
     expect(html).toContain('<title>Pièce alpha · Edja Shop</title>')
     expect(html).toContain('<link rel="canonical" href="https://site.test/boutique/alpha" />')
     expect(html).toContain('"@type":"Product"')
