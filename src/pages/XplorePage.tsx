@@ -4,13 +4,14 @@ import { lazy, Suspense } from 'react'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Reveal } from '@/components/motion/Reveal'
+import { TitrePlein } from '@/components/motion/TitrePlein'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { AlbumScroll } from '@/components/sections/xplore/AlbumScroll'
 import { FeaturedFilm } from '@/components/sections/xplore/FeaturedFilm'
 import { GuidesGrid } from '@/components/sections/xplore/GuidesGrid'
-import { DESTINATIONS, PROJETS } from '@/acces/projets'
-import { couvertureProjet } from '@/lib/visuels'
+import { DESTINATIONS, PROJETS, visuelDuProjet } from '@/acces/projets'
+import { VISUEL_COUVERTURE_PROJET } from '@/lib/visuels'
 
 // Leaflet (~40 Ko + sa feuille de style) n'est chargé que sur cette page : la carte
 // n'existe nulle part ailleurs, le reste du site ne paie rien.
@@ -21,6 +22,10 @@ const CarteParcours = lazy(() =>
 export default function XplorePage() {
   const { l, langue } = useLangue()
   const PROJET_XPLORE = PROJETS.find((projet) => projet.slug === 'xplore-cote-divoire')
+  const couverture =
+    PROJET_XPLORE?.bandeau ||
+    (PROJET_XPLORE && visuelDuProjet(PROJET_XPLORE)) ||
+    VISUEL_COUVERTURE_PROJET
   useSeo({
     title: "X'PLORE Côte d'Ivoire · Prince Edja",
     description: l({
@@ -31,43 +36,43 @@ export default function XplorePage() {
 
   return (
     <>
-      <Section
-        tone="dark"
-        container={false}
-        padded={false}
-        className="pt-32 pb-20 lg:pt-44 lg:pb-28"
-      >
-        <Container className="max-w-3xl space-y-6">
-          <Eyebrow tone="dark">
+      <Section tone="dark" container={false} padded={false} className="pt-28 lg:pt-36">
+        <div className="marge-large pb-12 lg:pb-16">
+          <Eyebrow tone="dark" className="mb-3">
             {l({ fr: 'Série documentaire · Saison 1', en: 'Documentary series · Season 1' })}
           </Eyebrow>
-          <h1 className="font-display uppercase text-display-lg">
-            {l({ fr: 'Six routes. Six histoires', en: 'Six routes. Six stories' })}
-            <span aria-hidden className="text-clay-500">
-              .
-            </span>
-          </h1>
-          <Reveal delay={0.1}>
-            <blockquote className="border-l-2 border-gold-400 pl-6 font-quote italic leading-snug text-heading-sm text-cream-100 sm:text-heading-md">
-              {l({
-                fr: '« On protège ce que l’on a vu. X’PLORE montre avant de convaincre. »',
-                en: '“We protect what we have seen. X’PLORE shows before it persuades.”',
-              })}
-            </blockquote>
-          </Reveal>
-          <Reveal delay={0.18}>
-            <p className="max-w-2xl text-body-lg text-cream-100/70">
-              {l({
-                fr: 'La nature, la mémoire, les lieux et celles et ceux qui leur donnent un sens. Chaque épisode de 26 minutes prend la route et revient avec un récit de cinéma.',
-                en: 'Nature, memory, places and those who give them meaning. Each 26-minute episode hits the road and comes back with a cinematic story.',
-              })}
-            </p>
-          </Reveal>
-        </Container>
+          <TitrePlein
+            texte={l({
+              fr: 'Six\u00a0routes. Six\u00a0histoires',
+              en: 'Six\u00a0routes. Six\u00a0stories',
+            })}
+            uneLigne="ordinateur"
+            point
+            className="text-cream-100"
+          />
+          <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-5">
+            <Reveal delay={0.1} className="lg:col-span-6">
+              <blockquote className="border-l-2 border-gold-400 pl-6 font-quote italic leading-snug text-heading-sm text-cream-100 sm:text-heading-md">
+                {l({
+                  fr: '« On protège ce que l’on a vu. X’PLORE montre avant de convaincre. »',
+                  en: '“We protect what we have seen. X’PLORE shows before it persuades.”',
+                })}
+              </blockquote>
+            </Reveal>
+            <Reveal delay={0.18} className="lg:col-span-5 lg:col-start-8">
+              <p className="max-w-2xl text-body-lg text-cream-100/80">
+                {l({
+                  fr: 'La nature, la mémoire, les lieux et celles et ceux qui leur donnent un sens. Chaque épisode de 26 minutes prend la route et revient avec un récit de cinéma.',
+                  en: 'Nature, memory, places and those who give them meaning. Each 26-minute episode hits the road and comes back with a cinematic story.',
+                })}
+              </p>
+            </Reveal>
+          </div>
+        </div>
 
         <div className="relative">
           <ParallaxImage
-            src={couvertureProjet(PROJET_XPLORE)}
+            src={couverture}
             alt={
               langue === 'en' && PROJET_XPLORE?.titreEn
                 ? PROJET_XPLORE.titreEn
@@ -75,8 +80,7 @@ export default function XplorePage() {
             }
             range={0}
             className="h-[70svh] lg:h-svh"
-            // L'affiche est un visuel graphique : on l'affiche en entier, sans zoom ni
-            // parallaxe, pour que son texte et son logo restent lisibles.
+            // Une affiche envoyée dans l'admin peut porter un texte : ni zoom ni parallaxe.
             imgClassName="scale-100"
           />
           <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-night-900/90 to-transparent" />
@@ -102,8 +106,8 @@ export default function XplorePage() {
             </h2>
             <p className="max-w-2xl text-body text-ink-500">
               {l({
-                fr: 'Les six étapes de la saison, sur la carte de la Côte d\'Ivoire. Cliquez sur une étape pour ouvrir sa fiche. Les saisons suivantes s\'ajouteront au même réseau.',
-                en: 'The six stops of the season, on the map of Côte d\'Ivoire. Click a stop to open its page. Future seasons will join the same network.',
+                fr: "Les six étapes de la saison, sur la carte de la Côte d'Ivoire. Cliquez sur une étape pour ouvrir sa fiche. Les saisons suivantes s'ajouteront au même réseau.",
+                en: "The six stops of the season, on the map of Côte d'Ivoire. Click a stop to open its page. Future seasons will join the same network.",
               })}
             </p>
           </div>
