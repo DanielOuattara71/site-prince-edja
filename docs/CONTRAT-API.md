@@ -1,6 +1,6 @@
 # CONTRAT-API — Prince EDJA
 
-> **Version 1.23.0 · 02/12/2026 · ARRÊTÉE.**
+> **Version 1.24.0 · 27/12/2026 · ARRÊTÉE.**
 > Contrat de la face d'administration (`/admin/api/v1`) entre l'interface d'admin (`admin/`) et
 > le back end (`prince-edja-api`). Depuis la 1.13.0, la **face publique (§ 18) est normative** pour
 > le site comme pour le back end : elle n'est plus une annexe de référence.
@@ -208,6 +208,7 @@ interface ErreurApi {
 | 422 | `COORDONNEES_HORS_PAYS` | Destination hors des limites du pays déclaré (§ 9.5) | — |
 | 429 | `TROP_DE_REQUETES` | Limitation de débit | En-tête `Retry-After` (secondes) |
 | 500 | `ERREUR_INTERNE` | Erreur inattendue | — |
+| 503 | `VENTE_FERMEE` | Commande ou paiement alors que la vente en ligne est fermée (§ 41) | — |
 
 ### 4.3 Règles de gestion appliquées par la face d'admin
 
@@ -239,6 +240,7 @@ admin (qui masque). Pour un vendeur, l'objet doit porter son `createurId`.
 | Catégories de la boutique | Non (lecture) | Oui | Oui |
 | Créateurs : créer, modifier, publier, désactiver | Non (lecture) | Oui | Oui |
 | Messages, demandes, abonnés : lire, traiter, exporter, supprimer | Non | Oui | Oui |
+| Commandes : lire, compter, rembourser (§ 41) | Non | Oui | Oui |
 | Identité, audience, navigation, textes d'interface, motifs de contact | Non | Oui | Oui |
 | Signature et manifeste du héros (avec `confirmeModificationHero`) | Non | Oui | Oui |
 | Paramètres : `languesActives`, destinataires, durées | Non | Oui | Oui |
@@ -1247,6 +1249,7 @@ développement : la valeur par défaut est sûre et modifiable sans rupture.
 | 1.21.0 | 22/11/2026 | § 38 (demandé par le client le 22/11) **arrêtée** : l'envoi d'un média admin n'exige plus d'`emplacement` — l'absence de champ vaut `null` (« emplacement non précisé »). Règle de la 1.6.0 § 23.1 levée ; filtre, lecture et `PATCH` inchangés. Minior : champ passé facultatif. | Responsable technique (admin et back end) |
 | 1.22.0 | 01/12/2026 | § 39 **arrêtée** : paiement idempotent et traçable — `Idempotency-Key`/`idempotencyKey`, `UNIQUE`, payload hash, rejeu, `IDEMPOTENCE_EN_COURS`, `IDEMPOTENCE_CONFLIT`, tables `paiement_tentative`, `evenement_paiement`, `remboursement`, `outbox`. Additif. | Responsable technique (admin et back end) |
 | 1.23.0 | 02/12/2026 | § 40 **arrêtée** : `DEPLOY_HOOK_URL` facultatif, publication no-rebuild sans `WEBHOOK_ABSENT`, `BUILD_CALLBACK_SECRET` si hook. Additif. | Responsable technique (admin et back end) |
+| 1.24.0 | 27/12/2026 | § 41 (demandé par le client le 27/12) **arrêtée** : vente en ligne fermée côté serveur par défaut en production (`VENTE_EN_LIGNE`, `503 VENTE_FERMEE`) ; commandes, compteurs et remboursements réservés aux admins. | Responsable technique (admin et back end) |
 
 ---
 
@@ -2108,3 +2111,14 @@ Extension additive ; aucune réponse publique existante n’est retirée ni reno
 ## 40. Version 1.23.0 — hook rebuild contenu facultatif (ARRÊTÉE)
 
 `DEPLOY_HOOK_URL` devient facultatif, y compris en production. `BUILD_CALLBACK_SECRET` n’est exigé que si `DEPLOY_HOOK_URL` est présente. Sans hook, la publication est persistée puis marquée `reussie` sans `WEBHOOK_ABSENT`, sans appel externe et sans callback. `serve:dynamic`/`useFamilleApi` + invalidation servent le contenu sans rebuild. Le hook reste utilisable pour un rebuild manuel/automatique ; production no-rebuild n’est plus contrainte de fournir `DEPLOY_HOOK_URL`.
+
+## 41. Version 1.24.0 — vente en ligne fermée côté serveur, commandes réservées aux admins (ARRÊTÉE)
+
+> Statut : **arrêtée le 27/12/2026**. Demandée par le client le même jour : le site ouvre avec les
+> demandes de devis (`POST /demandes`), l'achat en ligne reste coupé.
+
+1. La variable `VENTE_EN_LIGNE` (`true` | `false`) ouvre ou ferme la vente **côté API**. Absente, elle vaut `false` en production et `true` ailleurs (simulation).
+2. Vente fermée, `POST /public/api/v1/commandes` et `POST /public/api/v1/webhooks/wave` répondent `503 VENTE_FERMEE`, avant toute écriture : ni commande, ni stock réservé, ni clé d'idempotence, ni événement. Le `503` du webhook laisse Wave réessayer (3 jours) : un paiement réel n'est jamais perdu en silence.
+3. Le suivi (`GET /commandes/:numero`) et l'annulation restent possibles : une commande déjà créée peut toujours libérer son stock.
+4. En production, `VENTE_EN_LIGNE=true` exige `WAVE_API_KEY` et `WAVE_WEBHOOK_SECRET` : l'API refuse de démarrer sinon.
+5. `GET /admin/api/v1/commandes`, `/commandes/:numero`, `/commandes-compteurs` et `POST /commandes/:numero/rembourser` sont réservés aux rôles `admin` et `super_admin`. Tout autre rôle reçoit `403 DROIT_INSUFFISANT`, que la commande existe ou non.
