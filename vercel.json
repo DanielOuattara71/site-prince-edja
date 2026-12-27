@@ -2,13 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/site-prince-edja/travailler-ensemble",
-      "destination": "/site-prince-edja/contact",
-      "permanent": true
-    },
-    {
-      "source": "/site-prince-edja/a-propos/influence",
-      "destination": "/site-prince-edja/a-propos#audience",
+      "source": "/site-prince-edja/:path*",
+      "destination": "/:path*",
       "permanent": true
     },
     {
@@ -28,24 +23,12 @@
       "destination": "https://backend-prince-edja.onrender.com/admin/api/v1/:path*"
     },
     {
-      "source": "/site-prince-edja/commande/:path*",
-      "destination": "/coquille.html"
-    },
-    {
-      "source": "/site-prince-edja/newsletter/:path*",
-      "destination": "/coquille.html"
-    },
-    {
       "source": "/commande/:path*",
       "destination": "/coquille.html"
     },
     {
       "source": "/newsletter/:path*",
       "destination": "/coquille.html"
-    },
-    {
-      "source": "/site-prince-edja/:path*",
-      "destination": "/:path*"
     },
     {
       "source": "/admin/:path*",

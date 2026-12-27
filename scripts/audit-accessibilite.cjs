@@ -2,7 +2,7 @@
  * Audit d'accessibilité WCAG AA des pages principales du site (F3 du PROMPT-SUITE).
  *
  * - aucune nouvelle dépendance (Playwright + axe-core viennent de l'admin) ;
- * - sert `dist/` avec la base `/site-prince-edja/` (GitHub Pages) ;
+ * - sert `dist/` avec la base de `site.config.json` ;
  * - retourne un code non nul si violation de niveau `serious` ou `critical`.
  *
  *   npm run build && node scripts/audit-accessibilite.cjs
@@ -15,7 +15,7 @@ const ADMIN_NM = join(__dirname, '..', 'admin', 'node_modules')
 const { chromium } = require(join(ADMIN_NM, 'playwright'))
 
 const dist = resolve(__dirname, '..', 'dist')
-const BASE = '/site-prince-edja'
+const BASE = require('../site.config.json').base.replace(/\/+$/, '')
 const PORT = 4190
 
 const TYPES = new Map([

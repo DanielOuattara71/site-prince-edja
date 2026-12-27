@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { ORIGINE_SITE } from '@/lib/origine'
 
 export interface SeoOptions {
   title: string
@@ -51,7 +52,8 @@ function upsertMeta(attr: 'name' | 'property', cle: string, contenu: string) {
  * Unique point d'écriture des balises de page.
  *
  * Les balises `og` doivent être **absolues** : un robot social n'exécute pas le JS, il
- * ne lit que le HTML servi. Le canonical est pris sur l'URL courante sans requête ni
+ * ne lit que le HTML servi. Le canonical est l'adresse officielle du site (`site.config.json`),
+ * jamais celle d'un aperçu, suivie du chemin courant sans requête ni
  * ancre. Dire que `?utm_source=…` est une autre page créerait des doublons.
  */
 export function useSeo({ title, description, indexable = true, requete = '' }: SeoOptions) {
@@ -75,14 +77,14 @@ export function useSeo({ title, description, indexable = true, requete = '' }: S
     upsertMeta('property', 'og:title', title)
     upsertMeta('name', 'robots', indexable ? 'index, follow' : 'noindex, follow')
 
-    const url = window.location.origin + window.location.pathname + requete
+    const url = ORIGINE_SITE + window.location.pathname + requete
     upsertMeta('property', 'og:url', url)
 
     const ogImage = document.head
       .querySelector<HTMLMetaElement>('meta[property="og:image"]')
       ?.getAttribute('content')
     if (ogImage) {
-      upsertMeta('property', 'og:image', new URL(ogImage, window.location.origin).href)
+      upsertMeta('property', 'og:image', new URL(ogImage, ORIGINE_SITE).href)
     }
 
     let lien = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')

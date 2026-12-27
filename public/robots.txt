@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://danielouattara71.github.io/site-prince-edja/sitemap.xml

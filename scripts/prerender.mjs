@@ -3,9 +3,9 @@
  * `<title>`, balises `og:*`, canonical, robots et **contenu** — à partir du rendu SSR
  * (`vite build --ssr src/entry-server.tsx --outDir dist-ssr`).
  *
- * Origine absolue (og:url, canonical) : `PUBLIC_SITE_ORIGIN` (variable publique de build), sinon
- * l'adresse canonique actuelle du dépôt (`https://prince-edja.vercel.app`). Quand le domaine
- * sera tranché (question 21), poser la variable et tout est cohérent d'un coup.
+ * Origine absolue (og:url, canonical, og:image) et chemin de base : `site.config.json`, seul
+ * endroit à modifier pour changer de domaine. `sitemap.xml` et `robots.txt` sont écrits ici, à
+ * partir des pages réellement publiées et indexables.
  *
  * Aucune dépendance : node uniquement. Il écrit aussi `dist/404.html` (coquille vide) pour
  * qu'une route inconnue rende le 404 stylé du site au lieu de la page 404 de l'hébergeur, et
@@ -18,10 +18,9 @@ import { dirname, resolve } from 'node:path'
 const dist = resolve('dist')
 const distSsr = resolve('dist-ssr', 'entry-server.js')
 
-const origine = (process.env.PUBLIC_SITE_ORIGIN ?? 'https://prince-edja.vercel.app').replace(
-  /\/+$/,
-  '',
-)
+const config = JSON.parse(await readFile(resolve('site.config.json'), 'utf8'))
+const origine = config.origine.replace(/\/+$/, '')
+const adresseBase = `${origine}${config.base.replace(/\/+$/, '')}`
 
 const { routesPubliques, rendreRoute } = await import(new URL(`file://${distSsr}`))
 
@@ -69,7 +68,7 @@ function rendreHead(head, balise) {
     ajouts.push(`<link rel="canonical" href="${echapperAttribut(balise.url)}" />`)
   }
   ajouts.push(
-    `<meta property="og:image" content="${echapperAttribut(`${origine}/images/og-prince-edja.jpg`)}" />`,
+    `<meta property="og:image" content="${echapperAttribut(`${adresseBase}/images/og-prince-edja.jpg`)}" />`,
   )
   return head.replace('</head>', `  ${ajouts.join('\n    ')}\n  </head>`)
 }
@@ -77,6 +76,7 @@ function rendreHead(head, balise) {
 const routes = routesPubliques()
 let ecrites = 0
 const manquants = []
+const indexables = []
 
 for (const route of routes) {
   const page = await rendreRoute(route, origine)
@@ -103,6 +103,7 @@ for (const route of routes) {
     await writeFile(cible, head)
   }
   ecrites += 1
+  if (page.indexable) indexables.push(page.url)
 }
 
 // 404 : coquille vide (le routeur affiche le 404 stylé, sans mismatch d'hydratation).
@@ -112,6 +113,19 @@ const coquille = template.replace(
 )
 await writeFile(resolve(dist, '404.html'), coquille)
 await writeFile(resolve(dist, 'coquille.html'), coquille)
+
+await writeFile(
+  resolve(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indexables.map((url) => `  <url><loc>${echapperTexte(url)}</loc></url>`).join('\n')}
+</urlset>
+`,
+)
+await writeFile(
+  resolve(dist, 'robots.txt'),
+  `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${adresseBase}/sitemap.xml\n`,
+)
 
 console.log(`[prérendu] origine ${origine}`)
 console.log(`[prérendu] ${ecrites} page(s) sur ${routes.length}, ${manquants.length} ignorée(s)`)

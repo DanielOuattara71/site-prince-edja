@@ -74,9 +74,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const port = Number(process.argv[2] ?? 4174)
   createServer(async (requete, reponse) => {
     try {
-      const { pathname } = new URL(requete.url ?? '/', 'http://x')
+      const { pathname, search } = new URL(requete.url ?? '/', 'http://x')
       const r = await resoudre(dist, regles, decodeURIComponent(pathname))
-      if (r.cible) return reponse.writeHead(r.statut, { Location: r.cible }).end()
+      if (r.cible) return reponse.writeHead(r.statut, { Location: r.cible + search }).end()
       if (!r.fichier) return reponse.writeHead(r.statut).end()
       reponse.writeHead(r.statut, {
         'Content-Type': TYPES[extname(r.fichier).toLowerCase()] ?? 'application/octet-stream',

@@ -25,11 +25,9 @@ import { extname, join, normalize, resolve, sep } from 'node:path'
 const API = (process.env.PUBLIC_API_URL ?? '').trim().replace(/\/+$/, '')
 const PORT = Number(process.env.PORT ?? 4174)
 const TTL_MS = Math.max(5, Number(process.env.DONNEES_TTL ?? 60)) * 1000
-const ORIGINE = (process.env.PUBLIC_SITE_ORIGIN ?? 'https://prince-edja.vercel.app').replace(
-  /\/+$/,
-  '',
-)
-const BASE = '/site-prince-edja'
+const CONFIG = JSON.parse(await readFile(new URL('../site.config.json', import.meta.url), 'utf8'))
+const ORIGINE = CONFIG.origine.replace(/\/+$/, '')
+const BASE = CONFIG.base.replace(/\/+$/, '')
 const DIST = resolve('dist')
 
 if (!API) {

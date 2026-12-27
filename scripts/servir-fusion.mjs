@@ -11,7 +11,7 @@
  *
  * Variables (défauts locaux) :
  *   PUBLIC_PORT=8080 API_PORT=3000 SITE_PORT=4174
- *   API_ROOT=../prince-edja-api SITE_ROOT=. PUBLIC_BASE=/site-prince-edja
+ *   API_ROOT=../prince-edja-api SITE_ROOT=. PUBLIC_BASE=
  *   PUBLIC_ORIGIN=http://127.0.0.1:<PUBLIC_PORT> PUBLIC_API_URL=<origine publique>
  *   PRINCE_API_URL=http://127.0.0.1:<API_PORT> (interne, vers l'API)
  */
@@ -26,7 +26,7 @@ const API_ROOT = resolve(SITE_ROOT, process.env.API_ROOT ?? '../prince-edja-api'
 const API_PORT = Number(process.env.API_PORT ?? 3000)
 const SITE_PORT = Number(process.env.SITE_PORT ?? 4174)
 const PUBLIC_PORT = Number(process.env.PUBLIC_PORT ?? 8080)
-const PUBLIC_BASE = (process.env.PUBLIC_BASE ?? '/site-prince-edja').replace(/\/+$/, '')
+const PUBLIC_BASE = (process.env.PUBLIC_BASE ?? '').replace(/\/+$/, '')
 const PUBLIC_ORIGIN = (
   process.env.PUBLIC_ORIGIN ?? `http://127.0.0.1:${PUBLIC_PORT}`
 ).replace(/\/+$/, '')

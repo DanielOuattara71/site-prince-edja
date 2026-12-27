@@ -31,7 +31,7 @@ const lire = async (chemin: string) => {
   return [r.statut, r.cible ?? r.fichier?.slice(dist.length + 1) ?? null]
 }
 
-describe.each(['', '/site-prince-edja'])('adresses sous « %s »', (base) => {
+describe('adresses du site', () => {
   it.each([
     ['/', 200, 'index.html'],
     ['/boutique', 200, 'boutique/index.html'],
@@ -43,10 +43,15 @@ describe.each(['', '/site-prince-edja'])('adresses sous « %s »', (base) => {
     ['/page-inexistante', 404, '404.html'],
     ['/boutique/inconnue', 404, '404.html'],
     ['/assets/absent.js', 404, '404.html'],
-    ['/travailler-ensemble', 308, `${base}/contact`],
+    ['/travailler-ensemble', 308, '/contact'],
   ])('%s → %i', async (chemin, statut, cible) => {
-    expect(await lire(`${base}${chemin}`)).toEqual([statut, cible])
+    expect(await lire(chemin)).toEqual([statut, cible])
   })
+})
+
+it('renvoie les anciennes adresses GitHub Pages vers les nouvelles', async () => {
+  expect(await lire('/site-prince-edja')).toEqual([308, '/'])
+  expect(await lire('/site-prince-edja/boutique/kowe')).toEqual([308, '/boutique/kowe'])
 })
 
 it('garde l’admin et ses écrans', async () => {
