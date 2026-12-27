@@ -68,9 +68,8 @@ export function introAlreadyPlayed(): boolean {
 
 export function introDelay(): number {
   if (typeof window === 'undefined') return 0
-  // Le titre se lève quand le pan ocre le découvre : fin du chargement à 1,83 s (3 × 400 + 550
-  // + 80 ms), découvert 0,3 à 0,4 s plus tard ; `Hero` ajoute 0,22 s à ce délai.
-  return introAlreadyPlayed() ? 0 : 1.8
+  // Le héros démarre quand le loader se retire (LoaderIntro : 3 × 400 + 550 + 80 ms).
+  return introAlreadyPlayed() ? 0 : 1.75
 }
 
 export function markIntroDone(): void {

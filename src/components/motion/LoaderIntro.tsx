@@ -1,21 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import {
   EASE_EXPO,
   EASE_QUART,
   introAlreadyPlayed,
   markIntroDone,
-  RIDEAU,
-  rythmeRideau,
 } from '@/lib/motion'
 import { SITE } from '@/acces/site'
 import { MaskEmblem } from '@/components/motion/MaskEmblem'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 // Contenu visible à ~2,5 s (décision du client, 07/11/2026 ; audit AUD-020 : ~3,4 s avant).
-// Trois mots × 400 ms, le nom 550 ms, sortie ~0,5 s. `introDelay` (lib/motion) suit ce total.
-// Sortie combinée au rideau (27/12/2026) : l'écran part par le haut avec le même mouvement,
-// suivi d'un pan ocre qui dévoile la page. Premier chargement seulement ; ensuite, `Rideau`.
+// Trois mots × 400 ms, le nom 550 ms, sortie 0,5 s. `introDelay` (lib/motion) suit ce total.
 const WORD_MS = 400
 const BRAND_MS = 550
 const dureeTotale = () => SITE.tagline.length * WORD_MS + BRAND_MS + 80
@@ -29,9 +25,6 @@ export function LoaderIntro() {
   const [done, setDone] = useState(false)
   const [phase, setPhase] = useState<Phase>('words')
   const [index, setIndex] = useState(0)
-  const [sort, setSort] = useState(false)
-  const ecran = useRef<HTMLDivElement>(null)
-  const pan = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     // Même rendu à l'hydratation ; la lecture de localStorage (intro déjà jouée) et
@@ -49,7 +42,7 @@ export function LoaderIntro() {
         setTimeout(() => setPhase('brand'), SITE.tagline.length * WORD_MS),
         setTimeout(() => {
           markIntroDone()
-          setSort(true)
+          setDone(true)
         }, dureeTotale()),
       )
     })
@@ -57,47 +50,22 @@ export function LoaderIntro() {
       cancelAnimationFrame(frame)
       minuter.actifs.forEach(clearTimeout)
     }
-  }, [reducedMotion])
-
-  useEffect(() => {
-    if (!sort) return
-    const rythme = rythmeRideau()
-    // L'arrondi du bas (12vh) dépasse de l'écran : il doit sortir avec lui.
-    const sorties = [
-      { element: ecran.current, vers: 'translateY(calc(-100% - 12vh))' },
-      { element: pan.current, vers: 'translateY(-100%)' },
-    ].map(({ element, vers }, rang) =>
-      element?.animate?.([{ transform: 'none' }, { transform: vers }], {
-        duration: RIDEAU.passage * rythme,
-        delay: rang * RIDEAU.retardPage * rythme,
-        easing: RIDEAU.courbe,
-        fill: 'forwards',
-      }),
-    )
-    let vivant = true
-    Promise.all(sorties.map((sortie) => sortie?.finished))
-      .then(() => vivant && setDone(true))
-      .catch(() => {})
-    return () => {
-      vivant = false
-    }
-  }, [sort])
+  }, [done, reducedMotion])
 
   if (done) return null
 
   return (
-    <>
-      {sort ? (
-        <div ref={pan} data-pan-ocre aria-hidden className="fixed inset-0 z-[70] bg-clay-500" />
-      ) : null}
-      <div
-        ref={ecran}
+    <AnimatePresence>
+      <motion.div
+        key="loader"
         role="status"
         aria-label="Chargement du site Prince Edja"
         tabIndex={-1}
         onKeyDown={(event) => {
           if (event.key === 'Tab') event.preventDefault()
         }}
+        exit={{ y: '-100%' }}
+        transition={{ duration: 0.5, ease: EASE_QUART }}
         className="grain fixed inset-0 z-[70] flex flex-col items-center justify-center gap-6 bg-night-900 text-cream-100 sm:gap-10"
       >
         <motion.div
@@ -113,15 +81,20 @@ export function LoaderIntro() {
           </motion.div>
         </motion.div>
 
-        <div aria-live="polite" className="flex h-14 items-center overflow-hidden">
-          <AnimatePresence mode="wait">
+        {/* Un mot sort pendant que le suivant entre, au même endroit : l'un après l'autre
+            (`mode="wait"`), chacun prenait plus que ses 400 ms et deux mots sur trois sautaient. */}
+        <div
+          aria-live="polite"
+          className="grid h-14 items-center justify-items-center overflow-hidden *:[grid-area:1/1]"
+        >
+          <AnimatePresence>
             {phase === 'words' ? (
               <motion.p
                 key={`word-${index}`}
                 initial={{ y: '70%', opacity: 0 }}
                 animate={{ y: '0%', opacity: 1 }}
                 exit={{ y: '-70%', opacity: 0 }}
-                transition={{ duration: WORD_MS / 1000 - 0.06, ease: EASE_QUART }}
+                transition={{ duration: WORD_MS / 2000, ease: EASE_QUART }}
                 className="font-quote italic text-body-lg text-cream-100/85"
               >
                 {SITE.tagline[index]}
@@ -135,7 +108,7 @@ export function LoaderIntro() {
                 key="brand"
                 initial={{ y: '110%' }}
                 animate={{ y: '0%' }}
-                transition={{ duration: 0.6, ease: EASE_EXPO }}
+                transition={{ duration: 0.6, delay: 0.14, ease: EASE_EXPO }}
                 className="font-display uppercase text-heading-md tracking-wide text-cream-100"
               >
                 {SITE.name}
@@ -158,7 +131,7 @@ export function LoaderIntro() {
           className="absolute inset-x-0 top-full h-[12vh]"
           style={{ borderRadius: '0 0 100% 100%', background: 'var(--color-night-900)' }}
         />
-      </div>
-    </>
+      </motion.div>
+    </AnimatePresence>
   )
 }
