@@ -70,7 +70,7 @@ export default function ShopPage() {
     piste.scrollBy({ left: sens * largeur, behavior: 'smooth' })
   }
 
-  const { t, l } = useLangue()
+  const { t, l, langue } = useLangue()
   const { page } = usePagination()
   useSeo({
     title:
@@ -100,7 +100,13 @@ export default function ShopPage() {
         <div className="relative mt-5 overflow-hidden bg-forest-950 text-cream-100 max-md:aspect-4/5 md:min-h-100 md:flex-1">
           <Couverture />
           <div className="absolute inset-0 z-10 flex items-end p-5 md:justify-end md:p-8 lg:items-center">
-            <h2 className="font-display uppercase text-display-lg md:w-fit md:max-w-3/5">
+            {/* La phrase anglaise, plus longue, passe à la ligne plus tôt pour laisser le visage libre. */}
+            <h2
+              className={cn(
+                'font-display uppercase text-display-lg md:w-fit',
+                langue === 'en' ? 'md:max-w-1/2' : 'md:max-w-3/5',
+              )}
+            >
               {l({ fr: 'Chaque bijou', en: 'Every piece of jewellery' })}
               <br />
               {l({ fr: 'est une histoire', en: 'tells a story' })}
