@@ -115,7 +115,7 @@ export function Header() {
           )}
         />
 
-        <Container className="relative flex h-16 items-center justify-between gap-3 lg:h-20 lg:gap-4">
+        <Container className="relative flex h-16 items-center justify-between gap-3 lg:h-20 lg:gap-4 lg:max-[1100px]:px-6">
           <Link
             to="/"
             aria-label="Prince Edja · Accueil"

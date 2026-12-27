@@ -50,7 +50,8 @@ export function RechercheGlobale({ tone = 'sombre', className }: RechercheGlobal
         )}
       >
         <Search aria-hidden className="size-4" />
-        <span className="sr-only lg:not-sr-only">{t('recherche.declencheur')}</span>
+        {/* Sous 1180 px, la loupe seule : avec le mot, le bouton de droite sortait de l'écran. */}
+        <span className="sr-only min-[1180px]:not-sr-only">{t('recherche.declencheur')}</span>
         <kbd aria-hidden className="hidden text-caption opacity-60 xl:inline">
           ⌘K
         </kbd>
