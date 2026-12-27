@@ -1,3 +1,4 @@
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { Marquee } from '@/components/motion/Marquee'
 import { useLangue } from '@/i18n/contexteLangue'
 
@@ -10,6 +11,8 @@ import { useLangue } from '@/i18n/contexteLangue'
  * de l'accueil et les métadonnées du site.
  */
 export function NameBanner() {
+  // Les copies ne servent qu'à la boucle : sans défilement, une seule suffit.
+  const reduit = useReducedMotion()
   const { l } = useLangue()
   const phrase = l({ fr: 'RACONTER · TRANSMETTRE · VOYAGER', en: 'TELL · TRANSMIT · TRAVEL' })
 
@@ -21,7 +24,7 @@ export function NameBanner() {
       <h2 className="sr-only">{l({ fr: 'Raconter · transmettre · voyager', en: 'Tell · transmit · travel' })}</h2>
       <div aria-hidden>
         <Marquee duration={60}>
-          {Array.from({ length: 4 }, (_, index) => (
+          {Array.from({ length: reduit ? 1 : 4 }, (_, index) => (
             <span key={index} className="flex shrink-0 items-center whitespace-nowrap px-6 font-display uppercase leading-none text-cream-100 text-heading-md sm:text-heading-md lg:text-display-lg">
               {phrase}
               <span className="mx-6 inline-block size-2 shrink-0 rounded-full bg-gold-400 sm:size-2.5 align-middle" />

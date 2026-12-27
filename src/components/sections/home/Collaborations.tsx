@@ -1,3 +1,4 @@
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useLangue } from '@/i18n/contexteLangue'
 import { Section } from '@/components/layout/Section'
 import { ImageSite } from '@/components/media/ImageSite'
@@ -24,6 +25,7 @@ const VITESSE = 60
  * revient seule dès la première entrée. Une tuile sans logo montre le nom seul.
  */
 export function Collaborations() {
+  const reduit = useReducedMotion()
   const { l } = useLangue()
   if (PARTENAIRES.length === 0) return null
 
@@ -55,7 +57,7 @@ export function Collaborations() {
           défilement continu. */}
       <div className="mt-16">
         <Marquee duration={duration}>
-          {Array.from({ length: repetitions * PARTENAIRES.length }, (_, index) => {
+          {Array.from({ length: (reduit ? 1 : repetitions) * PARTENAIRES.length }, (_, index) => {
             const partenaire = PARTENAIRES[index % PARTENAIRES.length]
             return (
               <div
