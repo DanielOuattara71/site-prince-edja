@@ -725,7 +725,11 @@ body.curseur-on .perle {
 }
 @media (min-width: 64rem) {
   .heros-texte {
-    padding-top: 8rem;
+    padding-top: 6.5rem;
+  }
+  /* Sur un écran peu haut, le nom rétrécit pour rester entier sous le texte et les boutons. */
+  .heros-nom {
+    --corps-max: max(6rem, 80svh - 20.5rem);
   }
 }
 
