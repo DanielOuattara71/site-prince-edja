@@ -72,6 +72,14 @@ export interface ImagePublique {
   hauteur: number | null
   declinaisons: { largeur: number; url: string }[]
 }
+export type CleTexteEpisode =
+  | 'synopsisLong'
+  | 'noteIntention'
+  | 'personnages'
+  | 'makingOf'
+  | 'presse'
+  | 'credits'
+
 export interface Episode {
   slug: string
   numero: string
@@ -87,6 +95,11 @@ export interface Episode {
   projetId?: string | null
   /** Illustrations complémentaires, ordonnées (contrat 1.6.0 § 23.2). */
   illustrations?: ImagePublique[]
+  /** Textes longs de la fiche, saisis dans l'admin ; seuls les blocs remplis arrivent ici. */
+  textes?: { cle: CleTexteEpisode; texte: string }[]
+  /** Lien de la bande-annonce et durée en minutes. */
+  bandeAnnonce?: string
+  duree?: number
   tags: Tags
 }
 
@@ -176,6 +189,8 @@ export interface Article {
   pdf?: string
   /** Corps riche (Tiptap) tel que renvoyé par l'API publique ; absent en mode démonstration. */
   corps?: unknown
+  /** Photos citées dans le corps, par identifiant de média (§ 18.1). */
+  mediasCorps?: Record<string, ImagePublique>
   /** Traduction anglaise (si chargée), repli FR si `null`. */
   titreEn?: string | null
   extraitEn?: string | null

@@ -123,7 +123,7 @@ export default function ArticlePage() {
         ) : null}
 
         <div className="mx-auto mt-14 max-w-3xl space-y-8 lg:mt-20">
-          {article.corps ? <CorpsRiche corps={article.corps} /> : null}
+          {article.corps ? <CorpsRiche corps={article.corps} medias={article.mediasCorps} /> : null}
 
           {article.pdf ? (
             <div className="flex flex-wrap items-center justify-between gap-6 rounded-xl border border-sand-200 bg-sand-100 p-6">

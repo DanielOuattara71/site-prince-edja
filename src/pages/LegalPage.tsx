@@ -56,7 +56,7 @@ export default function LegalPage() {
         <div className="max-w-3xl space-y-8 lg:col-span-5 lg:col-start-8">
           {page.corps ? (
             <article className="space-y-6">
-              <CorpsRiche corps={page.corps} />
+              <CorpsRiche corps={page.corps} medias={page.mediasCorps} />
             </article>
           ) : (
             <div className="space-y-3 rounded-xl border border-sand-200 bg-sand-100 p-6 lg:p-8">

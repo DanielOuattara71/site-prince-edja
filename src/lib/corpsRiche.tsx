@@ -4,9 +4,17 @@
  * Whitelist stricte de nœuds et de marques : toute chose inconnue est supprimée, jamais rendue.
  * Un lien externe passe par un `rel="noopener noreferrer"` + `target="_blank"`.
  *
- * Entrée : JSON issu du back end (`mediasCorps`), jamais HTML.
+ * Entrée : JSON issu du back end, jamais HTML. Une photo du texte n'y porte que son identifiant :
+ * son adresse et sa description viennent de `mediasCorps` (§ 18.1). Une photo absente de cette
+ * table (retirée de la médiathèque) s'efface.
  */
-import type { ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
+import { Link } from 'react-router'
+import { LazyImage } from '@/components/media/LazyImage'
+import type { ImagePublique } from '@/types'
+
+export type MediasCorps = Record<string, ImagePublique>
+const Medias = createContext<MediasCorps>({})
 
 export interface CorpsMarque {
   type: string
@@ -29,7 +37,7 @@ export type CorpsPublie = unknown
 
 const TAG_MARQUES: Record<string, string> = {
   bold: 'strong',
-  em: 'em',
+  italic: 'em',
   underline: 'u',
   strike: 's',
   code: 'code',
@@ -38,7 +46,7 @@ const TAG_MARQUES: Record<string, string> = {
 function HrefValide(attrs: Record<string, unknown> | undefined): string | undefined {
   const href = typeof attrs?.['href'] === 'string' ? attrs['href'].toString() : undefined
   if (!href) return undefined
-  if (/^(https?:|mailto:)/.test(href)) return href
+  if (/^(https?:|mailto:|\/(?!\/))/i.test(href)) return href
   return undefined
 }
 
@@ -47,12 +55,20 @@ function avecMarques(node: CorpsNoeud, enfants: ReactNode): ReactNode {
     if (marque.type === 'link') {
       const href = HrefValide(marque.attrs)
       if (!href) return acc
-      const externe = /^https?:/.test(href)
+      const classe = 'text-clay-600 underline-offset-4 hover:underline'
+      if (href.startsWith('/'))
+        return (
+          <Link key="lien" to={href} className={classe}>
+            {acc}
+          </Link>
+        )
+      const externe = /^https?:/i.test(href)
       return (
         <a
           href={href}
           {...(externe ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          className="text-clay-600 underline-offset-4 hover:underline"
+          key="lien"
+          className={classe}
         >
           {acc}
         </a>
@@ -69,6 +85,21 @@ function avecMarques(node: CorpsNoeud, enfants: ReactNode): ReactNode {
       <El key={marque.type}>{acc}</El>
     )
   }, enfants)
+}
+
+function PhotoDuTexte({ id }: { id: unknown }) {
+  const photo = useContext(Medias)[String(id)]
+  if (!photo) return null
+  const { largeur, hauteur } = photo
+  return (
+    <LazyImage
+      src={photo.url}
+      alt={photo.alt}
+      sizes="(max-width: 768px) 100vw, 768px"
+      ratio={largeur && hauteur ? `${largeur}/${hauteur}` : '3/2'}
+      className="rounded-xl"
+    />
+  )
 }
 
 function rendreNoeud(node: CorpsNoeud, i: number): ReactNode {
@@ -102,7 +133,11 @@ function rendreNoeud(node: CorpsNoeud, i: number): ReactNode {
       )
     case 'orderedList':
       return (
-        <ol key={i} className="list-decimal space-y-1 pl-5 marker:text-ink-500">
+        <ol
+          key={i}
+          start={Number(node.attrs?.['start']) || undefined}
+          className="list-decimal space-y-1 pl-5 marker:text-ink-500"
+        >
           {rendreContenu(node.content, i)}
         </ol>
       )
@@ -118,6 +153,8 @@ function rendreNoeud(node: CorpsNoeud, i: number): ReactNode {
           {rendreContenu(node.content, i)}
         </blockquote>
       )
+    case 'image':
+      return <PhotoDuTexte key={i} id={node.attrs?.['mediaId']} />
     case 'hardBreak':
       return <br key={i} />
     case 'horizontalRule':
@@ -144,8 +181,12 @@ function normaliserCorps(corps: unknown): CorpsNoeud[] | null {
   return null
 }
 
-export function CorpsRiche({ corps }: { corps: unknown }) {
+export function CorpsRiche({ corps, medias = {} }: { corps: unknown; medias?: MediasCorps }) {
   const noeuds = normaliserCorps(corps)
   if (!noeuds || noeuds.length === 0) return null
-  return <div className="space-y-4">{rendreContenu(noeuds, 0)}</div>
+  return (
+    <Medias value={medias}>
+      <div className="space-y-4">{rendreContenu(noeuds, 0)}</div>
+    </Medias>
+  )
 }

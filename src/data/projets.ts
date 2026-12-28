@@ -6,6 +6,8 @@
  * comme squelettes au statut « en préparation », jamais remplis de plausible.
  */
 
+import type { ImagePublique } from '@/types'
+
 export type StatutProjet = 'disponible' | 'en production' | 'en préparation'
 
 export interface Projet {
@@ -26,6 +28,13 @@ export interface Projet {
   /** 1.15.0 § 32.5 : textes du héros, lus sur la fiche projet en mode API. */
   citation?: string
   bandeau?: string
+  /** Présentation mise en forme, avec ses photos, et textes complémentaires de la fiche. */
+  contenu?: unknown
+  mediasCorps?: Record<string, ImagePublique>
+  programme?: string
+  festivals?: string
+  /** Blocs facultatifs masqués depuis l'admin : `synopsis`, `festivals`, `partenaires`. */
+  blocsMasques?: string[]
   /** Traduction anglaise (si chargée), repli FR si `null`. */
   titreEn?: string | null
   accrocheEn?: string | null

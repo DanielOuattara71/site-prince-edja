@@ -16,12 +16,13 @@ import type { BlocFooter, EntreeNav, LienNav, PageLegale } from '@/data/navigati
 import { CHEMINS } from './projets'
 import { lireFamille, SOURCE_API, surDonnees } from './source'
 import { cheminDeCible, versPageLegale, type CibleInterne, type PageLegalePublique } from './adaptateurs'
-import type { CorpsPublie } from '@/lib/corpsRiche'
+import type { CorpsPublie, MediasCorps } from '@/lib/corpsRiche'
 
 /** Pages légales : le squelette parcours/résumé (`sections`) reste la référence hors mode API ;
  *  en mode API, une page publiée porte son corps riche en plus (CorpsRiche). */
 export interface PageLegaleAvecCorps extends PageLegale {
   corps: CorpsPublie | null
+  mediasCorps?: MediasCorps
 }
 
 import { SITE as SITE_DEPART, isDarkTop } from '@/data/site'
@@ -52,6 +53,7 @@ function construirePagesLegales(api: PageLegalePublique[]): PageLegaleAvecCorps[
       resume: fusion.resume,
       sections: corpsVide(corps) ? p.sections : [],
       corps,
+      mediasCorps: trouvee.mediasCorps,
     }
   })
 }

@@ -1,3 +1,5 @@
+import { CorpsRiche } from '@/lib/corpsRiche'
+import { TextesLongs } from '@/components/sections/TextesLongs'
 import { lazy, Suspense } from 'react'
 import { useParams } from 'react-router'
 import { PROJETS, pageProjet, visuelDuProjet } from '@/acces/projets'
@@ -68,7 +70,26 @@ export default function ProjetPage() {
   const bandeau =
     projet.bandeau || (projet.template === 'film' ? visuelDuProjet(projet) : projet.image)
   const guides = episodes.filter((e) => e.guide)
-  const sansContenu = episodes.length === 0 && entrees.length === 0 && villes.length === 0
+  // Blocs promis par l'admin (« Ce que la page montre ») : vide ou masqué, un bloc disparaît.
+  const montre = (bloc: string) => !projet.blocsMasques?.includes(bloc)
+  const corps = projet.contenu ? (
+    <CorpsRiche corps={projet.contenu} medias={projet.mediasCorps} />
+  ) : null
+  const textes =
+    projet.template === 'bibliotheque'
+      ? []
+      : [
+          ...(corps && montre('synopsis')
+            ? [{ titre: l({ fr: 'Présentation', en: 'About' }), contenu: corps }]
+            : []),
+          ...(projet.programme && projet.template === 'programme'
+            ? [{ titre: l({ fr: 'Le programme', en: 'The programme' }), contenu: projet.programme }]
+            : []),
+          ...(projet.festivals && montre('festivals')
+            ? [{ titre: l({ fr: 'Festivals', en: 'Festivals' }), contenu: projet.festivals }]
+            : []),
+        ]
+  const sansContenu = episodes.length + entrees.length + villes.length === 0 && textes.length === 0
   // Pastille du bandeau : un chiffre calculé sur les contenus du projet, jamais une mention
   // éditoriale inventée (X'PLORE affiche « Saison 1 · Six épisodes de 26 minutes »).
   const leBandeau =
@@ -167,6 +188,8 @@ export default function ProjetPage() {
         </Section>
       ) : null}
 
+      <TextesLongs blocs={textes} />
+
       {projet.template === 'film' ? (
         <>
           {destinations.length > 0 ? (
@@ -234,24 +257,25 @@ export default function ProjetPage() {
               </Container>
             </Section>
           ) : null}
-          {partenaires.length > 0 ? (
-            <Section tone="light">
-              <Container className="space-y-4">
-                <Eyebrow>{l({ fr: 'Partenaires', en: 'Partners' })}</Eyebrow>
-                <ul className="flex flex-wrap gap-3">
-                  {partenaires.map((partenaire) => (
-                    <li
-                      key={partenaire.nom}
-                      className="rounded-full border border-sand-300 px-4 py-2 text-caption font-semibold text-ink-900"
-                    >
-                      {partenaire.nom}
-                    </li>
-                  ))}
-                </ul>
-              </Container>
-            </Section>
-          ) : null}
         </>
+      ) : null}
+
+      {partenaires.length > 0 && montre('partenaires') ? (
+        <Section tone="light">
+          <Container className="space-y-4">
+            <Eyebrow>{l({ fr: 'Partenaires', en: 'Partners' })}</Eyebrow>
+            <ul className="flex flex-wrap gap-3">
+              {partenaires.map((partenaire) => (
+                <li
+                  key={partenaire.nom}
+                  className="rounded-full border border-sand-300 px-4 py-2 text-caption font-semibold text-ink-900"
+                >
+                  {partenaire.nom}
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
       ) : null}
 
       {projet.template === 'bibliotheque' ? (

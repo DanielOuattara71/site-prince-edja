@@ -16,12 +16,18 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Button } from '@/components/ui/Button'
 import { LazyImage } from '@/components/media/LazyImage'
 import { Reveal } from '@/components/motion/Reveal'
+import { TextesLongs } from '@/components/sections/TextesLongs'
+import type { CleTexteEpisode } from '@/types'
 
-/*
- * Sections du gabarit que les données ne portent pas encore : trailer, synopsis long, note
- * d'intention, personnages, making-of, presse, crédits. Elles ne sont plus annoncées sur la page
- * (texte d'atelier, audit V2-03, décision § 8.5) : elles y entreront avec leur contenu.
- */
+/** Textes longs de la fiche : chacun n'apparaît que rempli dans l'admin (règle § 8.5). */
+const TITRES_TEXTES: Record<CleTexteEpisode, { fr: string; en: string }> = {
+  synopsisLong: { fr: 'Synopsis', en: 'Synopsis' },
+  noteIntention: { fr: 'Note d’intention', en: 'Director’s note' },
+  personnages: { fr: 'Personnages', en: 'Characters' },
+  makingOf: { fr: 'Making-of', en: 'Making of' },
+  presse: { fr: 'Presse', en: 'Press' },
+  credits: { fr: 'Crédits', en: 'Credits' },
+}
 
 export default function EpisodeDetailPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -92,6 +98,7 @@ export default function EpisodeDetailPage() {
         <p className="label-caps text-cream-100/90 lg:col-span-4 lg:col-start-9 lg:text-right">
           {[
             l({ fr: 'Documentaire', en: 'Documentary' }),
+            episode.duree ? `${episode.duree} min` : null,
             episode.tags.annee,
             libelleTag(episode.tags.pays?.[0]),
           ]
@@ -99,6 +106,19 @@ export default function EpisodeDetailPage() {
             .join(' · ')}
         </p>
       </HerosFilm>
+
+      <TextesLongs
+        blocs={(episode.textes ?? []).map(({ cle, texte }) => ({
+          titre: l(TITRES_TEXTES[cle]),
+          contenu: texte,
+        }))}
+      >
+        {episode.bandeAnnonce ? (
+          <Button href={episode.bandeAnnonce} external variant="dark">
+            {l({ fr: 'Voir la bande-annonce', en: 'Watch the trailer' })}
+          </Button>
+        ) : null}
+      </TextesLongs>
 
       {/* Photos d'illustration (1.6.0 § 23.2) : la fiche ne s'affiche qu'avec des images. */}
       {episode.illustrations && episode.illustrations.length > 0 ? (

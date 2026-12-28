@@ -18,6 +18,7 @@ import type { Fiabilite, EntreeArchive } from '@/data/archive'
 import type {
   Article,
   Bijou, VarianteBijou,
+  CleTexteEpisode,
   Distinction,
   Episode,
   GalleryItem,
@@ -50,6 +51,8 @@ interface ContenuPublic {
   titre?: string
   traduction?: Traduction
   image?: ImagePublique | null
+  /** Photos citées dans un corps riche, par identifiant de média (§ 18.1). */
+  mediasCorps?: Record<string, ImagePublique>
 }
 
 export interface ArticlePublic extends ContenuPublic {
@@ -71,6 +74,8 @@ export interface EpisodePublic extends ContenuPublic {
   projetId?: string | null
   /** Illustrations complémentaires, ordonnées (contrat 1.6.0 § 23.2). */
   illustrations?: ImagePublique[]
+  trailerUrl?: string | null
+  dureeMinutes?: number | null
 }
 
 export type CibleInterne =
@@ -89,6 +94,7 @@ export interface ProjetPublic extends ContenuPublic {
   /** 1.15.0 § 32.5 : le héros de la page publique lit ces champs du projet, pas un texte figé. */
   citation?: string | null
   bandeau?: ImagePublique | null
+  blocsMasques?: string[]
 }
 
 export interface DestinationPublique extends ContenuPublic {
@@ -232,9 +238,26 @@ export function versArticle(a: ArticlePublic): Article {
     pdf: a.pdf?.url,
     // Le corps vient de la traduction publique (§ 18.1) ; vide en données de départ.
     corps: a.traduction?.['corps'] ?? undefined,
+    mediasCorps: a.mediasCorps,
     tags: { format: 'article', projet: 'JOURNAL' },
   }
 }
+
+/** Un corps riche dit quelque chose s'il porte au moins un texte ou une photo. */
+function corpsRempli(noeud: unknown): boolean {
+  if (!noeud || typeof noeud !== 'object') return false
+  const { type, text, content } = noeud as { type?: string; text?: string; content?: unknown[] }
+  return type === 'image' || Boolean(text?.trim()) || (content ?? []).some(corpsRempli)
+}
+
+const TEXTES_EPISODE: CleTexteEpisode[] = [
+  'synopsisLong',
+  'noteIntention',
+  'personnages',
+  'makingOf',
+  'presse',
+  'credits',
+]
 
 export function versEpisode(e: EpisodePublic): Episode {
   return {
@@ -247,6 +270,12 @@ export function versEpisode(e: EpisodePublic): Episode {
     guide: e.guide?.url,
     projetId: e.projetId ?? null,
     illustrations: e.illustrations ?? [],
+    textes: TEXTES_EPISODE.flatMap((cle) => {
+      const contenu = texte(e.traduction, cle).trim()
+      return contenu ? [{ cle, texte: contenu }] : []
+    }),
+    bandeAnnonce: e.trailerUrl ?? undefined,
+    duree: e.dureeMinutes ?? undefined,
     // Les épisodes du site sont ceux de X'PLORE (/xplore/:slug).
     tags: { format: 'film', projet: 'XPLORE' },
   }
@@ -292,6 +321,11 @@ export function versProjet(
     template,
     citation: texte(p.traduction, 'citation'),
     bandeau: imageDuSujet(url(p.bandeau)),
+    contenu: corpsRempli(p.traduction?.['contenu']) ? p.traduction?.['contenu'] : undefined,
+    mediasCorps: p.mediasCorps,
+    programme: texte(p.traduction, 'programme').trim(),
+    festivals: texte(p.traduction, 'festivals').trim(),
+    blocsMasques: p.blocsMasques ?? [],
     aFournir: false,
     route:
       cheminDeCible(p.cible, chemins) ??
