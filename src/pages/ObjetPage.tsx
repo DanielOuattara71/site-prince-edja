@@ -57,7 +57,7 @@ function Voisine({ piece, sens }: { piece: Bijou; sens: 'precedente' | 'suivante
         </span>
       </span>
       <span className="text-caption text-ink-500">
-        {piece.numero} · {cultureBijou(piece, langue)}
+        {[piece.numero, cultureBijou(piece, langue)].filter(Boolean).join(' · ')}
       </span>
     </Link>
   )

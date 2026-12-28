@@ -43,6 +43,7 @@ export function BijouCard({
   const { present, basculer } = useDemande()
   const { t, l, langue } = useLangue()
   const commerce = bijou.commerce
+  const culture = cultureBijou(bijou, langue)
   const prix = commerce?.prix ?? null
   const ancienPrix = commerce?.ancienPrix ?? null
   const choisi = present(bijou.slug)
@@ -63,7 +64,7 @@ export function BijouCard({
           <VisuelPiece
             piece={bijou}
             sizes={sizes}
-            alt={`Bijou ${nomBijou(bijou, langue)}, inspiré de la culture ${cultureBijou(bijou, langue)}`}
+            alt={`Bijou ${nomBijou(bijou, langue)}${culture ? `, inspiré de la culture ${culture}` : ''}`}
             className="transition-transform duration-(--d-reveal) ease-expo group-hover:scale-[1.03]"
           />
         </Devoile>
@@ -82,7 +83,7 @@ export function BijouCard({
             </span>
           </p>
         </div>
-        <p className="text-caption text-ink-500">{cultureBijou(bijou, langue)}</p>
+        <p className="text-caption text-ink-500">{culture}</p>
       </Link>
 
       {/* Pleine largeur sur téléphone, où la carte est étroite ; à sa taille ailleurs, sous une
