@@ -78,8 +78,8 @@ function CarteAvecPhoto({ d }: { d: Distinction }) {
   return (
     <article className="group relative h-full overflow-hidden rounded-md border border-sand-200/70 bg-sand-50">
       {/*
-        L'image occupe toute la carte ; les informations n'apparaissent qu'au survol,
-        sous un voile encre.
+        L'image occupe toute la carte ; le titre reste lisible au repos, la description
+        et la source viennent au survol, sous un voile encre.
       */}
       <div className="relative aspect-[4/5] max-h-[70vh] overflow-hidden bg-sand-100">
         <button
@@ -114,30 +114,36 @@ function CarteAvecPhoto({ d }: { d: Distinction }) {
           />
           <span
             aria-hidden
-            className="absolute inset-x-6 top-6 h-px origin-left scale-x-0 bg-gold-400 transition-transform duration-(--d-base) ease-expo group-hover:scale-x-100 group-focus-within:scale-x-100 pointer-coarse:scale-x-100 motion-reduce:transition-none"
+            className="absolute left-28 right-6 top-8 h-px origin-left scale-x-0 bg-gold-400 transition-transform duration-(--d-base) ease-expo group-hover:scale-x-100 group-focus-within:scale-x-100 pointer-coarse:scale-x-100 motion-reduce:transition-none"
           />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6">
-            <div className="translate-y-2 opacity-0 transition-all duration-(--d-base) ease-expo group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 pointer-coarse:translate-y-0 pointer-coarse:opacity-100 motion-reduce:transition-none">
-              <p className="label-caps flex items-center gap-2 text-cream-100">
-                <span aria-hidden className="size-1.5 rounded-full bg-gold-400" />
-                {d.delivreePar ?? 'Distinction'}
-              </p>
-              <h3 className="mt-2 font-display uppercase text-heading-sm text-cream-100">
-                {txt(d, 'titre', langue)}
-              </h3>
-              <p className="mt-2 text-caption leading-relaxed text-cream-100/75">
-                {txt(d, 'description', langue)}
-              </p>
-              {d.url && (
-                <a
-                  href={d.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pointer-events-auto mt-3 inline-flex min-h-11 items-center gap-1.5 text-caption font-semibold text-cream-100 underline-offset-4 hover:text-gold-400 hover:underline"
-                >
-                  {l({ fr: 'Voir la source →', en: 'See the source →' })}
-                </a>
-              )}
+          <span
+            aria-hidden
+            className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-night-900/90 to-transparent"
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 pb-12">
+            <p className="label-caps flex items-center gap-2 text-cream-100">
+              <span aria-hidden className="size-1.5 rounded-full bg-gold-400" />
+              {d.delivreePar ?? 'Distinction'}
+            </p>
+            <h3 className="mt-2 font-display uppercase text-balance text-heading-sm text-cream-100">
+              {txt(d, 'titre', langue)}
+            </h3>
+            <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-(--d-base) ease-expo group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100 pointer-coarse:grid-rows-[1fr] pointer-coarse:opacity-100 motion-reduce:transition-none">
+              <div className="overflow-hidden">
+                <p className="mt-2 text-caption leading-relaxed text-cream-100/85">
+                  {txt(d, 'description', langue)}
+                </p>
+                {d.url && (
+                  <a
+                    href={d.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pointer-events-auto mt-3 inline-flex min-h-11 items-center gap-1.5 text-caption font-semibold text-cream-100 underline-offset-4 hover:text-gold-400 hover:underline"
+                  >
+                    {l({ fr: 'Voir la source →', en: 'See the source →' })}
+                  </a>
+                )}
+              </div>
             </div>
           </div>
           <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-cream-100/80 px-3 py-1 text-caption font-semibold tracking-wide text-ink-700 opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">

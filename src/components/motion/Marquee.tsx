@@ -17,7 +17,9 @@ export function Marquee({ children, duration = 36, reverse = false, className }:
     return (
       // Sans défilement, tout passe à la ligne : rien n'est caché, rien à faire glisser.
       <div className={className}>
-        <div className="flex flex-wrap items-center gap-y-4 *:max-w-full *:whitespace-normal">{children}</div>
+        <div className="flex flex-wrap items-center gap-y-4 *:max-w-full **:whitespace-normal">
+          {children}
+        </div>
       </div>
     )
   }

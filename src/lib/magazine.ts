@@ -5,8 +5,10 @@ export interface PlaceMagazine {
   rang: number
 }
 
-const PETITE = 'lg:col-span-2'
-const MOYENNE = 'lg:col-span-3'
+// Côte à côte, deux cartes de même taille s'alignent par le haut : un nom sur deux lignes ne
+// décale plus la photo. À côté d'une grande, les petites restent posées en bas.
+const PETITE = 'self-start lg:self-end lg:col-span-2'
+const MOYENNE = 'self-start lg:col-span-3'
 const GRANDE = 'col-span-2 lg:col-span-6'
 
 /** Trois rangées qui se répètent, sur douze colonnes. Sur téléphone : deux colonnes. */
