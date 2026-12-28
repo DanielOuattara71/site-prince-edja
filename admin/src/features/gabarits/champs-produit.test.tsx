@@ -13,6 +13,8 @@ const boutonPanel = (nom: string) => {
 }
 import { afterEach, describe, expect, it } from 'vitest'
 import { App } from '@/app/App'
+import { SPEC_LIVRES } from '@/features/editorial/specs'
+import { valeursVides, versEntree } from '@/features/gabarits/declaratif'
 import { magasin } from '@/api/mocks/magasin'
 import { connecter, utiliserFauxServeur, type RoleEssai } from '@/test/faux-serveur'
 
@@ -73,4 +75,15 @@ describe('SelectuerCategorie (ex. : projet)', () => {
       ),
     ).toBeTruthy()
   }, 40_000)
+})
+
+describe('Créateur d’un livre', () => {
+  it('laissé vide, il n’est pas envoyé : le serveur rattache le créateur principal', () => {
+    const valeurs = valeursVides(SPEC_LIVRES)
+    expect(JSON.parse(JSON.stringify(versEntree(SPEC_LIVRES, valeurs)))).not.toHaveProperty(
+      'createurId',
+    )
+    valeurs['createurId'] = 'c1'
+    expect(versEntree(SPEC_LIVRES, valeurs)['createurId']).toBe('c1')
+  })
 })

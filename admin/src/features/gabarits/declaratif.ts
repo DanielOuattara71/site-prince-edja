@@ -400,6 +400,9 @@ function versApi(champ: ChampDeclaratif, valeur: unknown): unknown {
     case 'template':
       // Vide : rien n'est envoyé ; le serveur garde le template du format.
       return String(valeur) || undefined
+    case 'createur':
+      // Hors multi-vendeurs, le champ est masqué : le serveur rattache le créateur principal.
+      return String(valeur ?? '') || undefined
     case 'sources':
       return (valeur as SourceFormulaire[]).map((s) => ({
         libelle: s.libelle.trim(),

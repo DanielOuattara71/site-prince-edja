@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest'
+import { ErreurApi } from '@/api/erreurs'
 import { seConnecter } from '@/api/endpoints/auth'
 import { bijoux, categories, createurs } from '@/api/endpoints/boutique'
 import { articles, journal, lireTableauDeBord, medias, site, tags } from '@/api/endpoints/contenus'
@@ -30,6 +31,14 @@ import {
   parametres,
   textesInterface,
 } from '@/api/endpoints/reglages'
+
+import * as specs from '@/features/editorial/specs'
+import {
+  valeursDepuis,
+  valeursVides,
+  versEntree,
+  versModification,
+} from '@/features/gabarits/declaratif'
 
 /**
  * Test de contrat contre le **vrai** back end (PROMPT-CORRECTION, étape E2 ; LIAISON, étape 10).
@@ -178,6 +187,40 @@ describe.runIf(actif)('contrat de l’admin contre le vrai back end (E2)', () =>
 
     await episodes.supprimer(episode.id, episode.version)
     await projets.supprimer(projet.id, projet.version)
+  })
+
+  /**
+   * Chaque formulaire, rempli au strict minimum : ce que l'écran envoie vraiment doit être accepté
+   * à la création, puis à l'enregistrement suivant. Un champ laissé vide ne bloque pas.
+   */
+  const detaille = (erreur: unknown): never => {
+    throw erreur instanceof ErreurApi ? new Error(JSON.stringify(erreur.details)) : erreur
+  }
+  it.each(
+    Object.values(specs)
+      .filter((spec) => !spec.fermee)
+      .map((spec) => [spec.ressource, spec] as const),
+  )('formulaire %s : brouillon minimal créé, relu, réenregistré', async (_nom, spec) => {
+    const produits = await categories.lister({ pageSize: 1 }, undefined, { famille: 'produit' })
+    const affiche = await medias.lister({ pageSize: 1, mime: 'image' })
+    const valeurs = valeursVides(spec)
+    for (const champ of [...(spec.principal ?? []), ...spec.lateral]) {
+      if (!('obligatoire' in champ) || !champ.obligatoire) continue
+      if (champ.type === 'texte') valeurs[champ.cle] = marque.slice(-6)
+      else if (champ.type === 'choix') valeurs[champ.cle] = champ.options[0]?.valeur ?? ''
+      else if (champ.type === 'categorie') valeurs[champ.cle] = produits.items[0]?.id ?? ''
+      else if (champ.type === 'image') valeurs[champ.cle] = affiche.items[0]?.id ?? null
+    }
+    valeurs.traductions.fr[spec.champTitre] = `Contrat ${marque}`
+    const cree = await spec.api.creer(versEntree(spec, valeurs) as never).catch(detaille)
+    const relu = valeursDepuis(spec, cree)
+    // Le serveur crée une première variante sans nom : l'écran la fait nommer avant d'enregistrer.
+    for (const v of (relu['variantes'] as { libelle: string }[] | undefined) ?? [])
+      v.libelle ||= 'Broché'
+    const modifie = await spec.api
+      .modifier(cree.id, versModification(spec, relu, cree) as never)
+      .catch(detaille)
+    await spec.api.supprimer(modifie.id, modifie.version)
   })
 
   it('livre avec variantes, puis variantes réécrites avec le livre', async () => {
