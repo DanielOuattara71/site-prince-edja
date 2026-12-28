@@ -27,6 +27,7 @@ import { PAGES_LEGALES } from '@/acces/site'
 import { useLangue } from '@/i18n/contexteLangue'
 import { useRafraichissement } from '@/api/rafraichissement'
 import { FournisseurDemande } from '@/lib/demande'
+import { annoncerPret } from '@/lib/clics-precoces'
 import { pageALaDemande } from '@/lib/page-a-la-demande'
 import { FournisseurPanier } from '@/lib/panier'
 import { BoutonDemande } from '@/components/shop/BoutonDemande'
@@ -80,6 +81,7 @@ const precharger = (chemin: string) =>
 function Arrivee({ premiereCle, adresse }: { premiereCle: string; adresse: string }) {
   const { annoncerPage } = useRideau()
   useArriveePage(premiereCle)
+  useEffect(() => annoncerPret('page'), [])
   useEffect(() => {
     // Une page qui redirige a déjà changé l'adresse : c'est la suivante qui ouvrira le rideau.
     if (window.location.pathname === adresse) annoncerPage()
@@ -133,6 +135,7 @@ export function AnimatedOutlet() {
 function SiteLayout() {
   const { t, langue } = useLangue()
   useRafraichissement(langue)
+  useEffect(() => annoncerPret('cadre'), [])
 
   return (
     <FournisseurPanier>

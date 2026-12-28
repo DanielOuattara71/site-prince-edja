@@ -901,3 +901,8 @@ body.curseur-on .perle {
   max-width: none !important;
 }
 
+/* Clic fait avant l'arrivée du code de la page : gardé, puis rejoué (`public/clics.js`). */
+button[data-attente] {
+  opacity: 0.6;
+  cursor: progress;
+}
