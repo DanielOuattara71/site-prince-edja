@@ -1140,3 +1140,16 @@ ImagePublique[]` (vide par défaut, 1.6.0 § 23.3).
   d’envoi est actif sans saisie. La fiche média garde l’emplacement **facultatif** et modifiable.
 - Côté back end : zod `champsEnvoi` accepte l’absence ; service persiste `null`.
 - Aucun changement côté site public : l’emplacement n’est jamais exposé dans l’API publique.
+
+### D-98 · Essai complet de l'admin (28/12/2026)
+
+- **Galeries** (« Médiathèque › Sur le site ») : « Ajouter une photo » est rétabli. Le bouton avait
+  disparu dans `9dab943` sans décision. Le statut de chaque photo s'affiche ; une photo hors ligne se
+  supprime ici, une photo en ligne se dépublie d'abord depuis sa fiche.
+- **Épisodes** : la liste autonome reste retirée (D-96). L'admin exige donc un projet pour
+  enregistrer un épisode, sinon il serait introuvable ; le serveur, lui, accepte toujours un épisode
+  sans projet. Un projet Programme ou Bibliothèque montre les épisodes qui lui restent rattachés,
+  car ils empêchent sa suppression (RG-32).
+- **Historique** : relu à chaque enregistrement. La première écriture d'un contenu importé garde son
+  état d'origine (contrat 1.30.0).
+- **PDF** : un guide déposé porte le nom de son fichier.
