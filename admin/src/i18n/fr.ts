@@ -729,9 +729,14 @@ export const fr = {
   'surLeSite.photoChangee': 'Photo changée. Le site l’affiche dans quelques secondes.',
   'surLeSite.galerie.accueil': 'Galerie de l’accueil',
   'surLeSite.galerie.boutique': 'Galerie de la boutique',
-  'surLeSite.galerieAide': 'Glissez une ligne, ou utilisez les flèches, pour changer l’ordre.',
+  'surLeSite.galerieAide':
+    'Glissez une ligne, ou utilisez les flèches, pour changer l’ordre. Pour retirer une photo en ligne, ouvrez-la et choisissez « Dépublier ».',
   'surLeSite.galerieVide': 'Aucune photo dans cette galerie pour le moment.',
   'surLeSite.ajouterPhoto': 'Ajouter une photo',
+  'surLeSite.photoSupprimee': 'Photo retirée de la galerie.',
+  'surLeSite.supprimerTitre': 'Supprimer cette photo ?',
+  'surLeSite.supprimerTexte':
+    'Elle quitte la galerie. Son fichier reste dans la médiathèque. Action irréversible.',
   'guides.intro': 'Un PDF rattaché à une destination ou à un épisode.',
   'guides.nom': 'Fichier',
   'guides.sansNom': 'Guide PDF (sans légende)',

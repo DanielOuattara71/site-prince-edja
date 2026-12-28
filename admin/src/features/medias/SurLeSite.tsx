@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ImageOff } from 'lucide-react'
+import { ImageOff, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { galerie } from '@/api/endpoints/editorial'
 import { emplacementsPhotos } from '@/api/endpoints/emplacements'
+import type { ResumeContenu } from '@/api/schemas/communs'
 import { EMPLACEMENTS_GALERIE } from '@/api/schemas/editorial'
 import type { EmplacementPhoto } from '@/api/schemas/emplacements'
 import { useSession } from '@/auth/contexte-session'
@@ -14,17 +15,21 @@ import { ListeOrdonnable } from '@/components/listes/ListeOrdonnable'
 import { SelecteurMedia } from '@/components/medias/SelecteurMedia'
 import { useNotifications } from '@/components/retours/contexte-notifications'
 import { Bouton } from '@/components/ui/Bouton'
+import { Confirmation } from '@/components/ui/Confirmation'
+import { PastilleStatut } from '@/components/ui/PastilleStatut'
 import { CLASSES_LIEN } from '@/components/ui/classes'
 import { EtatErreur, EtatVide } from '@/components/ui/Etats'
 import { Squelette } from '@/components/ui/Squelette'
 import { t, type CleTraduction } from '@/i18n/fr'
 import { formaterDateHeure } from '@/lib/dates'
 import { messageErreur } from '@/lib/message-erreur'
+import { etatAffiche } from '@/lib/statuts'
 
 /**
  * Médiathèque › Sur le site (ECRANS § 5.2) : trois blocs. Les **photos fixes** (une place unique
  * du site, on ne la crée pas ici), puis les **galeries** de l'accueil et de la boutique,
- * ordonnables au glisser-déposer ou au clavier. Les photos des produits, articles et projets
+ * ordonnables au glisser-déposer ou au clavier ; une photo s'y ajoute, et se supprime une fois
+ * retirée du site. Les photos des produits, articles et projets
  * restent dans leur propre fiche.
  */
 export default function SurLeSite() {
@@ -146,6 +151,9 @@ function BlocGalerie({ emplacement }: { emplacement: (typeof EMPLACEMENTS_GALERI
   const client = useQueryClient()
   const notifier = useNotifications()
   const ordonnable = peut(moi?.compte, 'ordonner', 'galerie')
+  const creer = peut(moi?.compte, 'creer', 'galerie')
+  const peutSupprimer = peut(moi?.compte, 'supprimer', 'galerie')
+  const [suppression, setSuppression] = useState<ResumeContenu | null>(null)
   const cle = ['galerie', 'liste', 'sur-le-site', emplacement]
   const liste = useQuery({
     queryKey: cle,
@@ -157,18 +165,37 @@ function BlocGalerie({ emplacement }: { emplacement: (typeof EMPLACEMENTS_GALERI
     onError: (erreur) => notifier.erreur(messageErreur(erreur)),
     onSettled: () => client.invalidateQueries({ queryKey: ['galerie'] }),
   })
+  const supprimer = useMutation({
+    mutationFn: (o: ResumeContenu) => galerie.supprimer(o.id, o.version),
+    onSuccess: () => notifier.succes(t('surLeSite.photoSupprimee')),
+    onError: (erreur) => notifier.erreur(messageErreur(erreur)),
+    onSettled: () => {
+      setSuppression(null)
+      void client.invalidateQueries({ queryKey: ['galerie'] })
+    },
+  })
   const titre = t(`surLeSite.galerie.${emplacement}` as CleTraduction)
   const id = `galerie-${emplacement}`
 
   return (
     <section aria-labelledby={id} className="space-y-4">
-      <div>
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id={id} className="font-display text-heading-sm uppercase text-ink-900">
             {titre}
           </h2>
           <p className="text-body text-ink-700">{t('surLeSite.galerieAide')}</p>
         </div>
+        {creer ? (
+          <Link
+            to={`/galerie/nouveau?emplacement=${emplacement}`}
+            aria-label={`${t('surLeSite.ajouterPhoto')} — ${titre}`}
+            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-sand-300 px-4 text-button font-semibold text-ink-900 hover:bg-sand-100"
+          >
+            <Plus aria-hidden className="size-4" />
+            {t('surLeSite.ajouterPhoto')}
+          </Link>
+        ) : null}
       </div>
       {liste.isPending ? (
         <Squelette lignes={3} />
@@ -190,12 +217,40 @@ function BlocGalerie({ emplacement }: { emplacement: (typeof EMPLACEMENTS_GALERI
             ordonner.mutate(nouveaux.map((o) => o.id))
           }}
           renderLigne={(o) => (
-            <Link to={`/galerie/${o.id}`} className={CLASSES_LIEN}>
-              {o.titre || t('declaratif.sansTitre')}
-            </Link>
+            <div className="flex flex-1 flex-wrap items-center justify-between gap-3">
+              <Link to={`/galerie/${o.id}`} className={CLASSES_LIEN}>
+                {o.titre || t('declaratif.sansTitre')}
+              </Link>
+              <span className="flex flex-wrap items-center gap-2">
+                {o.statut ? <PastilleStatut etat={etatAffiche(o.statut, o.publieLe)} /> : null}
+                {/* Une photo en ligne se retire d'abord depuis sa fiche (« Dépublier »). */}
+                {peutSupprimer && o.statut !== 'publie' ? (
+                  <Bouton
+                    variante="discret"
+                    aria-label={`${t('liste.supprimer')} « ${o.titre || t('declaratif.sansTitre')} »`}
+                    onClick={() => setSuppression(o)}
+                  >
+                    {t('liste.supprimer')}
+                  </Bouton>
+                ) : null}
+              </span>
+            </div>
           )}
         />
       )}
+      {suppression ? (
+        <Confirmation
+          ouverte
+          titre={t('surLeSite.supprimerTitre')}
+          objet={suppression.titre || t('declaratif.sansTitre')}
+          consequence={t('surLeSite.supprimerTexte')}
+          libelleConfirmer={t('liste.supprimer')}
+          danger
+          enCours={supprimer.isPending}
+          surConfirmer={() => supprimer.mutate(suppression)}
+          surAnnuler={() => setSuppression(null)}
+        />
+      ) : null}
     </section>
   )
 }

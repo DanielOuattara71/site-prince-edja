@@ -19,6 +19,60 @@ const echec = (promesse: Promise<unknown>) =>
     (e: unknown) => e as ErreurApi,
   )
 
+describe('galeries de l’accueil et de la boutique', () => {
+  it('une photo s’ajoute depuis l’écran, avec sa galerie déjà choisie', async () => {
+    await connecter('admin')
+    window.history.pushState({}, '', '/galerie')
+    render(<App />)
+    const lien = await screen.findByRole('link', {
+      name: 'Ajouter une photo — Galerie de la boutique',
+    })
+    fireEvent.click(lien)
+    await waitFor(() =>
+      expect((document.getElementById('emplacement') as HTMLSelectElement | null)?.value).toBe(
+        'boutique',
+      ),
+    )
+  })
+
+  it('le statut se voit ; seule une photo hors ligne se supprime, après confirmation', async () => {
+    const modele = magasin.galerie[0]!
+    const base = { ...structuredClone(modele), emplacement: 'boutique' as const }
+    const [hors, enLigne] = [
+      '00000000-0000-4000-8000-000000000ea1',
+      '00000000-0000-4000-8000-000000000ea2',
+    ]
+    magasin.galerie = [
+      {
+        ...base,
+        id: hors,
+        statut: 'brouillon',
+        traductions: { fr: { etiquette: 'Photo retirée', titre: 'Photo retirée', legende: null } },
+      },
+      {
+        ...base,
+        id: enLigne,
+        statut: 'publie',
+        publieLe: '2026-01-01T00:00:00.000Z',
+        traductions: {
+          fr: { etiquette: 'Photo en ligne', titre: 'Photo en ligne', legende: null },
+        },
+      },
+    ] as typeof magasin.galerie
+    await connecter('admin')
+    window.history.pushState({}, '', '/galerie')
+    render(<App />)
+    const bloc = await screen.findByRole('region', { name: 'Galerie de la boutique' })
+    expect(await within(bloc).findByText('Brouillon')).toBeTruthy()
+    expect(within(bloc).getByText('Publié')).toBeTruthy()
+    expect(within(bloc).queryByRole('button', { name: 'Supprimer « Photo en ligne »' })).toBeNull()
+    fireEvent.click(within(bloc).getByRole('button', { name: 'Supprimer « Photo retirée »' }))
+    const dialogue = await screen.findByRole('dialog', { name: 'Supprimer cette photo ?' })
+    fireEvent.click(within(dialogue).getByRole('button', { name: 'Supprimer' }))
+    await waitFor(() => expect(magasin.galerie.map((g) => g.id)).toEqual([enLigne]))
+  })
+})
+
 describe('photos fixes : règles et droits', () => {
   it('cinq emplacements de départ ; aucun format conseillé inventé', async () => {
     await connecter('editeur')
