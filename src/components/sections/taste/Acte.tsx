@@ -4,7 +4,7 @@ import { AfricanPattern, type MotifAfricain } from '@/components/motifs/AfricanP
 import { useLangue } from '@/i18n/contexteLangue'
 import { cn } from '@/lib/cn'
 import { txt } from '@/lib/texteLangue'
-import { largeurTitre } from '@/lib/titre-plein'
+import { largeurTitre, lignesGrandTitre } from '@/lib/titre-plein'
 import type { TravelCity } from '@/types'
 
 /** Fond et motif d'une ville qui attend sa photo, dans l'ordre des actes. */
@@ -52,9 +52,11 @@ export function Acte({ ville, rang }: { ville: TravelCity; rang: number }) {
       </div>
       <div
         className="acte-nom self-center"
-        style={{ '--largeur': largeurTitre(ville.nom, true).toFixed(3) } as CSSProperties}
+        style={
+          { '--largeur': largeurTitre(ville.nom, lignesGrandTitre(ville.nom)).toFixed(3) } as CSSProperties
+        }
       >
-        <h2 className="font-display uppercase whitespace-nowrap">{ville.nom}</h2>
+        <h2 className="font-display uppercase">{ville.nom}</h2>
       </div>
       <p className="text-center text-body-lg font-semibold text-balance">
         {txt(ville, 'intention', langue)}

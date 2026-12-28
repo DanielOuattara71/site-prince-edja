@@ -4,7 +4,7 @@ import { ArrowUpRight, Minus, Plus } from 'lucide-react'
 import type * as L from 'leaflet'
 import { EPISODES, type Destination } from '@/acces/projets'
 import { coordonneeValide, tracerParcours } from '@/lib/routage'
-import { placerEtiquettes, REPERE, REPERE_MOBILE } from '@/lib/etiquettes-carte'
+import { nomCourt, placerEtiquettes, REPERE, REPERE_MOBILE } from '@/lib/etiquettes-carte'
 import { CADRE_CARTE, COTE_DIVOIRE, BORNES_PAYS } from '@/lib/geo'
 import { txt } from '@/lib/texteLangue'
 import { useLangue } from '@/i18n/contexteLangue'
@@ -167,7 +167,7 @@ export function CarteParcours({
         const repere = L.marker([etape.lat, etape.lng], {
           icon: L.divIcon({
             className: 'marqueur-etape',
-            html: repereEtape(numero, etape.nom),
+            html: repereEtape(numero, nomCourt(etape.nom)),
             iconSize: [44, 44],
             iconAnchor: [22, 22],
           }),
@@ -185,6 +185,7 @@ export function CarteParcours({
         })
         const element = repere.getElement()
         element?.setAttribute('role', 'link')
+        element?.setAttribute('aria-label', etape.nom)
         element?.addEventListener('focus', choisir)
         element?.addEventListener('keydown', (evenement) => {
           if (evenement.key === 'Enter') ouvrir()
@@ -197,7 +198,7 @@ export function CarteParcours({
         conteneur.dataset.petite = String(petite)
         const cotes = placerEtiquettes(
           ordre.map(({ etape }) => ({
-            nom: etape.nom,
+            nom: nomCourt(etape.nom),
             ...map.latLngToContainerPoint([etape.lat, etape.lng]),
           })),
           { largeur: conteneur.clientWidth, hauteur: conteneur.clientHeight },
@@ -305,6 +306,7 @@ export function CarteParcours({
 
   if (!active) return null
   const { film } = active
+  const photo = film?.image || active.etape.image
 
   return (
     <div className={cn('grid gap-5 lg:grid-cols-12', className)}>
@@ -369,15 +371,15 @@ export function CarteParcours({
           className="group relative isolate flex min-h-72 grow flex-col justify-end overflow-hidden rounded-md bg-night-900 p-6 text-cream-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600"
         >
           <span key={active.etape.slug} className="fiche-etape absolute inset-0 -z-10 block">
-            {film?.image && proche ? (
+            {photo && proche ? (
               <LazyImage
-                src={film.image}
+                src={photo}
                 alt=""
                 sizes="(min-width: 1024px) 33vw, 100vw"
                 className="h-full w-full bg-night-900"
                 imgClassName="group-hover:scale-[1.03]"
               />
-            ) : film?.image ? null : (
+            ) : photo ? null : (
               <FondMotif numero={active.numero} />
             )}
             <span className="absolute inset-0 bg-gradient-to-t from-night-900/90 via-night-900/45 to-transparent" />

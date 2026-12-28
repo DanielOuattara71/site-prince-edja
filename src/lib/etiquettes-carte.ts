@@ -1,7 +1,10 @@
 import { largeurTitre } from '@/lib/titre-plein'
 
-/** Côté du repère où se pose le nom de l'étape. */
-export type Cote = 'droite' | 'gauche' | 'bas' | 'haut'
+/**
+ * Côté du repère où se pose le nom de l'étape. « aucun » : la place manque, le nom couvrirait un
+ * voisin. Le numéro reste sur la carte, et la liste à côté donne le nom.
+ */
+export type Cote = 'droite' | 'gauche' | 'bas' | 'haut' | 'aucun'
 
 /** Mesures en pixels, tenues par `.marqueur-etape` (globals.css). */
 export interface Repere {
@@ -15,6 +18,9 @@ export const REPERE: Repere = { rayon: 17, ecart: 6, corps: 14, marge: 8, hauteu
 export const REPERE_MOBILE: Repere = { rayon: 13, ecart: 4, corps: 12, marge: 6, hauteur: 21 }
 
 const AIR = 4
+/** Au-delà de cette surface cachée (px²), mieux vaut pas de nom du tout. */
+const GENE_SANS_NOM = 80
+const NULLE = { x1: 0, y1: 0, x2: 0, y2: 0 }
 const ORDRE: Cote[] = ['droite', 'gauche', 'bas', 'haut']
 
 interface Boite {
@@ -28,9 +34,18 @@ interface Point {
   y: number
 }
 
+/** Nom posé sur la carte : au-delà de 22 signes, il couvrait ses voisins et sortait du cadre. */
+export function nomCourt(nom: string, max = 22): string {
+  if (nom.length <= max) return nom
+  const coupe = nom.slice(0, max - 1)
+  const mots = nom[max - 1] === ' ' ? coupe : coupe.replace(/\s+\S*$/, '')
+  // Ni petit mot (« et », « de la ») ni ponctuation avant les points de suspension.
+  return `${mots.replace(/(\s+\S{1,3})+$/, '').replace(/[\s,;:.-]+$/, '')}…`
+}
+
 export function boiteEtiquette(point: Point, nom: string, cote: Cote, r = REPERE): Boite {
   // `AIR` : deux noms voisins ne se touchent pas, même si la police varie d'un pixel.
-  const l = largeurTitre(nom, true) * r.corps * 1.06 + r.marge * 2 + AIR
+  const l = largeurTitre(nom, 1) * r.corps * 1.06 + r.marge * 2 + AIR
   const h = r.hauteur + AIR
   const d = r.rayon + r.ecart
   const x1 = cote === 'droite' ? point.x + d : cote === 'gauche' ? point.x - d - l : point.x - l / 2
@@ -52,7 +67,7 @@ export const recouvrement = (a: Boite, b: Boite) =>
 
 /**
  * Choisit un côté pour chaque nom : aucun nom ne cache un repère ni un autre nom, et aucun ne sort
- * du cadre. Quand la place manque vraiment, la disposition qui gêne le moins l'emporte.
+ * du cadre. Quand la place manque vraiment, un nom est retiré plutôt que de couvrir ses voisins.
  *
  * On essaie les côtés étape par étape et on abandonne dès qu'une disposition fait pire que la
  * meilleure connue. `ESSAIS` borne le calcul si une saison compte beaucoup d'étapes.
@@ -64,8 +79,8 @@ export function placerEtiquettes(
   r = REPERE,
 ): Cote[] {
   const reperes = etapes.map((etape) => boiteRepere(etape, r))
-  const choix = etapes.map((etape, i) =>
-    ORDRE.map((cote, rang) => {
+  const choix = etapes.map((etape, i) => [
+    ...ORDRE.map((cote, rang) => {
       const boite = boiteEtiquette(etape, etape.nom, cote, r)
       const dehors =
         Math.max(0, -boite.x1) +
@@ -75,7 +90,8 @@ export function placerEtiquettes(
       const caches = reperes.reduce((n, b, j) => (i === j ? n : n + recouvrement(boite, b)), 0)
       return { cote, boite, gene: rang * 0.01 + dehors * 40 + caches }
     }).sort((a, b) => a.gene - b.gene),
-  )
+    { cote: 'aucun' as Cote, boite: NULLE, gene: GENE_SANS_NOM },
+  ])
 
   let meilleur = { gene: Infinity, cotes: [] as Cote[] }
   let essais = 0

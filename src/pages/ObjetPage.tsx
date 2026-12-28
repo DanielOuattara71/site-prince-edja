@@ -256,6 +256,7 @@ export default function ObjetPage() {
             <TitrePlein
               texte={nomBijou(objet, langue)}
               point
+              lignes={4}
               className="mt-2 [--corps-max:10.5rem]"
             />
 
@@ -446,7 +447,7 @@ export default function ObjetPage() {
             </h2>
           </div>
 
-          <ul className="mt-10 grid grid-cols-2 items-end gap-x-3 lg:mt-14 lg:grid-cols-12 lg:gap-x-5">
+          <ul className="mt-10 grid grid-cols-2 items-start gap-x-3 lg:items-end lg:mt-14 lg:grid-cols-12 lg:gap-x-5">
             <li className="lg:col-span-3">
               <Voisine piece={precedente} sens="precedente" />
             </li>

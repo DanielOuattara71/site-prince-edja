@@ -11,6 +11,7 @@ import { FondMotif } from '@/components/motifs/FondMotif'
 import type { Episode } from '@/types'
 import { cn } from '@/lib/cn'
 import { Button } from '@/components/ui/Button'
+import { TitreAjuste } from '@/components/ui/TitreAjuste'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useLangue } from '@/i18n/contexteLangue'
 
@@ -35,10 +36,9 @@ function Panel({ episode, index }: { episode: Episode; index: number }) {
       )}
       <div
         className={cn(
-          'absolute inset-0',
-          alignRight
-            ? 'bg-gradient-to-l from-night-900/90 via-night-900/30 to-transparent'
-            : 'bg-gradient-to-r from-night-900/90 via-night-900/30 to-transparent',
+          // Sur téléphone, le texte est toujours à gauche et couvre la photo : voile de ce côté, plus dense.
+          'absolute inset-0 bg-gradient-to-r from-night-900/90 via-night-900/65 to-night-900/25 lg:via-night-900/30 lg:to-transparent',
+          alignRight && 'lg:bg-gradient-to-l',
         )}
       />
       <span
@@ -60,9 +60,12 @@ function Panel({ episode, index }: { episode: Episode; index: number }) {
         <p className="label-caps text-gold-400">
           Film {episode.numero} · {episode.lieu}
         </p>
-        <h3 className="font-display uppercase text-cream-100 text-display-lg lg:text-display-xl">
-          {titre}
-        </h3>
+        <TitreAjuste
+          niveau={3}
+          texte={titre}
+          lignes={3}
+          className="text-cream-100 lg:[--corps:var(--text-display-xl)]"
+        />
         <p className="text-body-lg text-cream-100/80">{pitch}</p>
         <div className={cn('pt-2', alignRight && 'lg:flex lg:justify-end')}>
           <Button to={`/xplore/${episode.slug}`} carte="episode" variant="ghost-light">

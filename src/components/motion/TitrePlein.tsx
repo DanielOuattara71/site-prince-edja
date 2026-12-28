@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { motion } from 'motion/react'
 import { cn } from '@/lib/cn'
 import { EASE_EXPO, introDelay, rythmeRideau } from '@/lib/motion'
-import { largeurTitre } from '@/lib/titre-plein'
+import { largeurTitre, lignesGrandTitre } from '@/lib/titre-plein'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 interface TitrePleinProps {
@@ -12,6 +12,8 @@ interface TitrePleinProps {
    * passe à la ligne entre deux mots.
    */
   uneLigne?: boolean | 'ordinateur'
+  /** Nombre de lignes à ne pas dépasser : un titre long rétrécit. */
+  lignes?: number
   /** Point ocre de la maison, après le nom d'une pièce. */
   point?: boolean
   /** Ligne tracée sous le titre. */
@@ -28,6 +30,7 @@ const PAS = 0.038
 export function TitrePlein({
   texte,
   uneLigne = false,
+  lignes = 6,
   point = false,
   trait = true,
   className,
@@ -37,6 +40,9 @@ export function TitrePlein({
   const rythme = typeof window === 'undefined' ? 1 : rythmeRideau()
   const complet = point ? `${texte}.` : texte
   const mots = complet.split(' ')
+  const lignesLarges = lignesGrandTitre(complet)
+  // Un titre long arrive dans le même temps qu'un titre court.
+  const pas = Math.min(PAS, (30 * PAS) / complet.length)
   let rang = 0
 
   return (
@@ -48,8 +54,9 @@ export function TitrePlein({
       )}
       style={
         {
-          '--largeur': largeurTitre(complet, uneLigne === true).toFixed(3),
-          '--largeur-ligne': largeurTitre(complet, true).toFixed(3),
+          '--largeur': largeurTitre(complet, uneLigne === true ? 1 : lignes).toFixed(3),
+          '--largeur-ligne': largeurTitre(complet, lignesLarges).toFixed(3),
+          '--repli': lignesLarges > 1 ? 'normal' : 'nowrap',
         } as CSSProperties
       }
     >
@@ -76,7 +83,7 @@ export function TitrePlein({
                         transition={{
                           duration: 0.85 * rythme,
                           ease: EASE_EXPO,
-                          delay: depart + ordre * PAS * rythme,
+                          delay: depart + ordre * pas * rythme,
                         }}
                       >
                         {lettre}
@@ -100,7 +107,7 @@ export function TitrePlein({
           transition={{
             duration: 0.9 * rythme,
             ease: EASE_EXPO,
-            delay: depart + (complet.length * PAS + 0.2) * rythme,
+            delay: depart + (complet.length * pas + 0.2) * rythme,
           }}
         />
       )}

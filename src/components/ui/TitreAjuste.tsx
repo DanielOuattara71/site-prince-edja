@@ -8,6 +8,8 @@ interface TitreAjusteProps {
   point?: boolean
   /** Le titre tient sur une ligne, quitte à être plus petit. */
   uneLigne?: boolean
+  /** Nombre de lignes à ne pas dépasser : un titre long rétrécit. */
+  lignes?: number
   className?: string
 }
 
@@ -20,6 +22,7 @@ export function TitreAjuste({
   niveau = 2,
   point = false,
   uneLigne = false,
+  lignes = 5,
   className,
 }: TitreAjusteProps) {
   const Titre = `h${niveau}` as const
@@ -28,7 +31,7 @@ export function TitreAjuste({
       className="titre-ajuste"
       style={
         {
-          '--largeur': largeurTitre(point ? `${texte}.` : texte, uneLigne).toFixed(3),
+          '--largeur': largeurTitre(point ? `${texte}.` : texte, uneLigne ? 1 : lignes).toFixed(3),
         } as CSSProperties
       }
     >

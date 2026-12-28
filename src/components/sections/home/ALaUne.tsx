@@ -8,6 +8,7 @@ import { Reveal } from '@/components/motion/Reveal'
 import { TuileAVenir } from '@/components/motifs/TuileAVenir'
 import { LazyImage } from '@/components/media/LazyImage'
 import { Eyebrow } from '@/components/ui/Eyebrow'
+import { TitreAjuste } from '@/components/ui/TitreAjuste'
 import { depuisCarte } from '@/lib/trajets-rideau'
 
 /**
@@ -70,7 +71,7 @@ export function ALaUne() {
 
             <div className="space-y-5 lg:col-span-5">
               <Eyebrow>{une.etiquette}</Eyebrow>
-              <h2 className="font-display uppercase text-display-lg">{une.titre}</h2>
+              <TitreAjuste texte={une.titre} />
               <p className="max-w-xl text-body-lg text-ink-700">{une.chapo}</p>
               <span className="text-button font-semibold text-clay-600">
                 {l({ fr: 'Voir', en: 'View' })}

@@ -391,7 +391,7 @@
 @media (min-width: 48rem) {
   .titre-plein--ordinateur h1 {
     --largeur: var(--largeur-ligne);
-    white-space: nowrap;
+    white-space: var(--repli, nowrap);
   }
 }
 
@@ -400,7 +400,7 @@
   container-type: inline-size;
 }
 .titre-ajuste > * {
-  font-size: min(var(--text-display-lg), calc(100cqw / var(--largeur) * 0.98));
+  font-size: min(var(--corps, var(--text-display-lg)), calc(100cqw / var(--largeur) * 0.98));
   line-height: 1.16;
   text-wrap: balance;
 }
@@ -861,6 +861,12 @@ body.curseur-on .perle {
   top: calc(50% + var(--rayon) + var(--ecart));
 }
 [data-cote='haut'] .marqueur-etape__nom {
+  bottom: calc(50% + var(--rayon) + var(--ecart));
+}
+[data-cote='aucun']:not(:hover, :focus-visible) .marqueur-etape__nom {
+  display: none;
+}
+[data-cote='aucun'] .marqueur-etape__nom {
   bottom: calc(50% + var(--rayon) + var(--ecart));
 }
 .marqueur-etape[data-actif] .marqueur-etape__pastille {

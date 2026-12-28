@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   boiteEtiquette,
   boiteRepere,
+  nomCourt,
   placerEtiquettes,
   REPERE,
   REPERE_MOBILE,
@@ -55,7 +56,41 @@ describe('étiquettes de la carte', () => {
     expect(performance.now() - debut).toBeLessThan(500)
   })
 
+  it('neuf étapes sur un téléphone : un nom sans place est retiré, jamais caché ni coupé', () => {
+    const neuf = [
+      ...ETAPES.slice(0, 6),
+      { nom: 'Grand-Lahou', lat: 5.13, lng: -5.02 },
+      { nom: 'Assinie-Mafia, entre…', lat: 5.12, lng: -3.28 },
+      { nom: 'Man', lat: 7.41, lng: -7.55 },
+    ]
+    const points = auCadre(330, 400, 44, neuf)
+    const cotes = placerEtiquettes(points, { largeur: 330, hauteur: 400 }, REPERE_MOBILE)
+    const poses = points.flatMap((p, i) =>
+      cotes[i] === 'aucun'
+        ? []
+        : [{ p, boite: boiteEtiquette(p, p.nom, cotes[i]!, REPERE_MOBILE) }],
+    )
+    expect(poses.length).toBeGreaterThanOrEqual(6)
+    poses.forEach(({ p, boite }, i) => {
+      const caches = points
+        .filter((q) => q !== p)
+        .map((q) => recouvrement(boite, boiteRepere(q, REPERE_MOBILE)))
+      const heurts = poses.slice(i + 1).map((autre) => recouvrement(boite, autre.boite))
+      expect(Math.max(0, ...caches, ...heurts), p.nom).toBeLessThan(80)
+      expect(boite.x2, p.nom).toBeLessThanOrEqual(330)
+    })
+  })
+
   it('sans étape, aucune étiquette', () => {
     expect(placerEtiquettes([], { largeur: 300, hauteur: 300 })).toEqual([])
   })
+})
+
+it('raccourcit un nom trop long pour la carte, sans toucher aux autres', () => {
+  expect(nomCourt('N’Zi/Bouaké')).toBe('N’Zi/Bouaké')
+  expect(nomCourt('Assinie-Mafia, entre océan et lagune, le village des grands départs')).toBe(
+    'Assinie-Mafia, entre…',
+  )
+  expect(nomCourt('Grand-Lahou, passe et lagune')).toBe('Grand-Lahou, passe…')
+  expect(nomCourt('Anticonstitutionnellementbourg')).toBe('Anticonstitutionnelle…')
 })

@@ -63,7 +63,7 @@ export function FilmsList() {
             className="titre-ajuste [--largeur:1] lg:[--largeur:var(--ligne)]"
             style={
               {
-                '--ligne': Math.max(...titre.map((ligne) => largeurTitre(ligne, true))),
+                '--ligne': Math.max(...titre.map((ligne) => largeurTitre(ligne, 1))),
               } as CSSProperties
             }
           >
