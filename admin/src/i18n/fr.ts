@@ -586,7 +586,7 @@ export const fr = {
   'projet.citationAide':
     'Facultative. Une phrase en exergue, comme « On protège ce que l’on a vu. » sur X’PLORE.',
   'projet.programme': 'Programme',
-  'projet.programmeAide': 'Le déroulé de l’émission, affiché après les escales.',
+  'projet.programmeAide': 'Le déroulé de l’émission, affiché avant les escales.',
   'projet.festivals': 'Festivals, prix et diffusions',
   'projet.festivalsAide':
     'Une ligne par sélection, prix ou diffusion. Rien n’est affiché tant que ce champ est vide.',
@@ -760,7 +760,8 @@ export const fr = {
   'destination.nom': 'Nom',
   'destination.texte': 'Texte',
   'destination.latitude': 'Latitude (degrés)',
-  'destination.latitudeAide': 'Entre −90 et 90 ; positive au nord de l’équateur.',
+  'destination.latitudeAide':
+    'Entre −90 et 90 ; positive au nord de l’équateur. Sans latitude ni longitude, l’étape n’a ni place sur la carte, ni page.',
   'destination.longitude': 'Longitude (degrés)',
   'destination.longitudeAide':
     'Entre −180 et 180 ; négative à l’ouest du méridien de Greenwich (toute la Côte d’Ivoire).',
@@ -810,13 +811,14 @@ export const fr = {
   'presse.titre': 'Titre',
   'presse.resume': 'Résumé',
   'presse.citation': 'Citation',
-  'presse.citationAide': 'Affichée quand la parution est à la une.',
+  'presse.citationAide':
+    'Affichée sur l’accueil, la boutique et la page Presse quand la parution est à la une.',
   'presse.source': 'Média (source)',
   'presse.date': 'Date de parution',
   'presse.lien': 'Lien vers l’article',
   'presse.lienAide': 'Obligatoire pour publier : la source doit pouvoir être vérifiée.',
   'presse.avatar': 'Logo ou visuel du média',
-  'presse.avatarAide': 'Le site n’affiche pas encore cette image.',
+  'presse.avatarAide': 'Affiché à côté de la citation, quand la parution est à la une.',
   'presse.aLaUne': 'À la une',
   'presse.aLaUneAide': 'Une seule parution à la fois : la mettre à la une retire les autres.',
 
@@ -1254,13 +1256,13 @@ export const fr = {
 
   'galerie.nouvelle': 'Nouvelle galerie',
   'galerie.titre': 'Titre',
-  'galerie.titreAide': 'Titre affiché sur le site avec la galerie.',
+  'galerie.titreAide': 'Affiché quand on ouvre la photo, dans la galerie de la boutique.',
   'galerie.emplacement': 'Emplacement',
   'galerie.emplacement.accueil': 'Accueil',
   'galerie.emplacement.boutique': 'Boutique',
   'galerie.emplacementAide': 'Page du site où la galerie s’affiche.',
   'galerie.etiquette': 'Étiquette',
-  'galerie.etiquetteAide': 'Libellé court associé à la galerie.',
+  'galerie.etiquetteAide': 'Libellé court posé sur la photo, dans la galerie de l’accueil.',
   'galerie.media': 'Médias',
   'galerie.legende': 'Légende',
   'galerie.ratio': 'Ratio',
@@ -1442,7 +1444,8 @@ export const fr = {
   'partenaire.nom': 'Nom',
   'partenaire.logo': 'Logo',
   'partenaire.lien': 'Lien',
-  'partenaire.lienAide': 'Adresse du site du partenaire.',
+  'partenaire.lienAide':
+    'Adresse du site du partenaire, ouverte depuis la page du projet.',
 
   'textes.titre': 'Textes d’interface',
   'textes.intro': 'Les libellés du back office, un par clé.',
