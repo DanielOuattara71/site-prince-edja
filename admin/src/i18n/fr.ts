@@ -413,6 +413,14 @@ export const fr = {
   'versions.actuelle': 'actuelle',
   'versions.systeme': 'Système',
   'versions.comparer': 'Comparer',
+  'versions.action.origine': 'État d’origine',
+  'versions.action.creation': 'Création',
+  'versions.action.modification': 'Modification',
+  'versions.action.restauration': 'Restauration',
+  'versions.action.publie': 'Publication',
+  'versions.action.brouillon': 'Retour en brouillon',
+  'versions.action.en_relecture': 'Envoi en relecture',
+  'versions.action.archive': 'Archivage',
   'versions.identique': 'Aucune différence visible avec la version actuelle.',
   'versions.differences': 'Différences entre la version actuelle et la version',
   'versions.champ': 'Champ',
@@ -562,7 +570,7 @@ export const fr = {
   'projet.format': 'Format',
   'projet.avancement': 'Avancement',
   'projet.avancementAide':
-    'L’état de production du film, distinct du statut éditorial. Un projet en préparation peut se publier sans image.',
+    'L’état de production du film, distinct du statut éditorial. La photo d’affiche est demandée dans tous les cas.',
   'projet.annee': 'Année',
   'projet.image': 'Affiche',
   'projet.cible': 'Lien personnalisé',
@@ -635,6 +643,7 @@ export const fr = {
   'projet.creeLe': 'Créé le',
   'projet.episodesCourts': 'épisode',
   'article.onglets': 'Sections de l’article',
+  'episode.projetAide': 'L’épisode se retrouve ensuite dans la fiche de ce projet.',
   'episode.projet': 'Projet',
   'livre.nouveau': 'Nouveau livre',
   'livre.reference': 'Référence',
@@ -940,6 +949,8 @@ export const fr = {
   'formulaire.versionPerimee':
     'Ce contenu a été modifié entre-temps par quelqu’un d’autre. Rechargez la page pour repartir de la dernière version.',
 
+  'cycle.sansAnglais': 'La version anglaise est vide : ouvrez « Anglais » et remplissez-la.',
+  'cycle.sansFrancais': 'La version française est vide : ouvrez « Français » et remplissez-la.',
   'cycle.manquants':
     'Des informations manquent pour continuer : la liste est en tête du formulaire.',
   'cycle.succes.soumettre': 'Contenu soumis à relecture.',

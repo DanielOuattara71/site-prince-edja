@@ -1,4 +1,5 @@
 import { manquantsSchema, usageSchema, type Usage } from '@/api/schemas/communs'
+import { t } from '@/i18n/fr'
 import { z } from 'zod'
 
 /**
@@ -50,7 +51,16 @@ export function aLeCode(erreur: unknown, code: string): erreur is ErreurApi {
 /** Champs manquants d'un `422 RG-03`, pour la liste cliquable du formulaire. */
 export function manquantsDe(erreur: ErreurApi): z.infer<typeof manquantsSchema>['manquants'] {
   const lu = manquantsSchema.safeParse(erreur.details)
-  return lu.success ? lu.data.manquants : []
+  if (!lu.success) return []
+  // « Traduction en absente. » ne dit pas quoi faire : la langue vide se nomme, avec son onglet.
+  return lu.data.manquants.map((m) =>
+    m.champ === 'traductions.en' || m.champ === 'traductions.fr'
+      ? {
+          ...m,
+          message: t(m.champ === 'traductions.en' ? 'cycle.sansAnglais' : 'cycle.sansFrancais'),
+        }
+      : m,
+  )
 }
 
 /** Usages d'un `422 RG-08`, pour `PanneauUsages`. */

@@ -107,6 +107,8 @@ export function ChampFormulaire({
               <SelecteurRelation
                 id={champ.cle}
                 libelle={champ.libelle}
+                aide={champ.aide}
+                requis={Boolean(champ.obligatoire)}
                 ressource={champ.ressource}
                 valeur={String(field.value ?? '')}
                 surChange={field.onChange}
@@ -410,6 +412,8 @@ const LISTES = { episodes, destinations, offres, projets } as const
 function SelecteurRelation({
   id,
   libelle,
+  aide,
+  requis = false,
   ressource,
   valeur,
   surChange,
@@ -417,6 +421,8 @@ function SelecteurRelation({
 }: {
   id: string
   libelle: string
+  aide?: string | undefined
+  requis?: boolean
   ressource: keyof typeof LISTES
   valeur: string
   surChange: (id: string) => void
@@ -433,6 +439,8 @@ function SelecteurRelation({
       key={liste.isSuccess ? 'pret' : 'attente'}
       id={id}
       libelle={libelle}
+      aide={aide}
+      required={requis}
       invite={t('declaratif.aucun')}
       disabled={!liste.isSuccess}
       erreur={erreur}

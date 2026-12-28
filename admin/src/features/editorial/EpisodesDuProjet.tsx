@@ -51,7 +51,7 @@ export function EpisodesDuProjet({ contenu }: { contenu: ContenuDeclaratif | nul
   const liste = useQuery({
     queryKey: ['episodes', 'liste', 'projet', id],
     queryFn: () => episodes.lister({ pageSize: 100, tri: 'numero' }, undefined, { projetId: id }),
-    enabled: Boolean(id) && template === 'film',
+    enabled: Boolean(id),
   })
 
   const items = (liste.data?.items as ResumeEpisode[] | undefined) ?? []
@@ -85,9 +85,12 @@ export function EpisodesDuProjet({ contenu }: { contenu: ContenuDeclaratif | nul
 
   // Tous les hooks sont appelés avant ce retour : le template est verrouillé après la création,
   // mais passer de l'aperçu à un projet enregistré ne doit pas changer le nombre de hooks.
-  if (template !== 'film') return <UniteDuProjet template={template} id={id} />
+  // Un programme ou une bibliothèque n'a pas d'épisodes à créer (D-95), mais ceux qui lui restent
+  // rattachés empêchent sa suppression (RG-32) : ils se montrent, pour être déplacés ou supprimés.
+  const film = template === 'film'
+  if (!film && items.length === 0) return <UniteDuProjet template={template} id={id} />
 
-  return (
+  const bloc = (
     <section
       aria-labelledby="episodes-du-projet"
       className="space-y-4 rounded-xl border border-sand-200 bg-sand-100 p-4"
@@ -108,7 +111,7 @@ export function EpisodesDuProjet({ contenu }: { contenu: ContenuDeclaratif | nul
             </p>
           ) : null}
         </div>
-        {id ? (
+        {id && film ? (
           <Link
             to={`/episodes/nouveau?projetId=${encodeURIComponent(id)}`}
             className="inline-flex min-h-11 items-center gap-2 rounded-md bg-clay-600 px-4 text-button font-semibold text-cream-100 hover:bg-clay-700"
@@ -222,6 +225,13 @@ export function EpisodesDuProjet({ contenu }: { contenu: ContenuDeclaratif | nul
         />
       ) : null}
     </section>
+  )
+  if (film) return bloc
+  return (
+    <div className="space-y-4">
+      <UniteDuProjet template={template} id={id} />
+      {bloc}
+    </div>
   )
 }
 

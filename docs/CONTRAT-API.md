@@ -1052,6 +1052,9 @@ n'est simplement pas encore à jour.
 | `GET /versions/:ressource/:id/:version` | `200 { version, instantane: unknown }` (forme de l'objet à cette version) |
 | `POST /restauration` | Corps `{ ressource, id, version, versionCourante }` → `200` objet complet. Crée une **nouvelle** version (l'historique n'est jamais réécrit), journalise, et déclenche une reconstruction si le contenu est publié. La restauration ne change pas le statut. Admin. |
 
+Un contenu importé n'a pas d'historique. Sa première écriture enregistre aussi son état précédent,
+avec l'action `origine` : on peut toujours y revenir (1.30.0).
+
 `ressource` : toute ressource de cycle de vie (§ 7.1), plus `identite`, `navigation`, `textes-interface`,
 `parametres`.
 

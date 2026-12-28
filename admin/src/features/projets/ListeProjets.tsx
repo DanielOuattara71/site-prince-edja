@@ -264,7 +264,7 @@ export default function ListeProjets() {
               )}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Link to={`/episodes?projetId=${encodeURIComponent(rg32.id)}`} className={CLASSES_LIEN}>
+            <Link to={`/projets/${encodeURIComponent(rg32.id)}`} className={CLASSES_LIEN}>
               {t('projet.rg32VoirEpisodes')}
             </Link>
             <Bouton variante="secondaire" onClick={() => setRg32(null)}>

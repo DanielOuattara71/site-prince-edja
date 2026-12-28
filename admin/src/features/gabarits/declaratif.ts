@@ -542,7 +542,10 @@ export function schemaFormulaire(spec: SpecRessource) {
       const valeur = valeurs[champ.cle]
       const texte = typeof valeur === 'string' ? valeur.trim() : ''
       if (
-        (champ.type === 'texte' || champ.type === 'choix' || champ.type === 'categorie') &&
+        (champ.type === 'texte' ||
+          champ.type === 'choix' ||
+          champ.type === 'categorie' ||
+          champ.type === 'relation') &&
         champ.obligatoire &&
         !texte
       ) {

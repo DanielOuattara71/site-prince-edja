@@ -84,6 +84,7 @@ describe('conversions déclaratives', () => {
     episode.traductions.fr['titre'] = 'Exemple'
     const refus = schemaFormulaire(SPEC_EPISODES).safeParse(episode)
     expect(refus.success ? [] : refus.error.issues.map((i) => i.path.join('.'))).toEqual([
+      'projetId',
       'trailerUrl',
     ])
   })
@@ -162,6 +163,13 @@ describe('écrans', () => {
     expect((document.getElementById('traductions.fr.slug') as HTMLInputElement).value).toBe(
       'exemple-la-lagune',
     )
+    // Un épisode se retrouve par la fiche de son projet : celui-ci est exigé.
+    await waitFor(() =>
+      expect((document.getElementById('projetId') as HTMLSelectElement).disabled).toBe(false),
+    )
+    fireEvent.change(document.getElementById('projetId') as HTMLElement, {
+      target: { value: magasin.projets[0]!.id },
+    })
     fireEvent.click(screen.getByRole('button', { name: 'Enregistrer le brouillon' }))
     expect(await titre('07 — Exemple : la lagune')).toBeTruthy()
     expect(magasin.episodes.some((e) => e.numero === '07')).toBe(true)

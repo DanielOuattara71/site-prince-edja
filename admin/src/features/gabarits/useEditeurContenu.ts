@@ -143,6 +143,8 @@ export function useEditeurContenu<C extends ContenuEditable, V extends FieldValu
       void client.invalidateQueries({ queryKey: [ressource, 'liste'] })
       setEnregistrement('enregistre')
       setEnregistreA(maintenantIso())
+      // La liste des manques d'une publication refusée ne vaut plus pour ce qui vient d'être écrit.
+      cycle.effacerManquants()
       if (!silencieux) notifier.succes(t('formulaire.enregistre'))
       return resultat
     } catch (erreur) {

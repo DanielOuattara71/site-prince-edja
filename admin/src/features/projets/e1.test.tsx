@@ -164,7 +164,42 @@ describe('projets et épisodes (ECRANS § 3.3, § 3.4)', () => {
     expect(refus.textContent).toContain(String(nombre))
     expect(screen.queryByRole('dialog')).toBeNull()
     const lien = within(refus).getByRole('link', { name: 'Voir les épisodes de ce projet' })
-    expect(lien.getAttribute('href')).toBe(`/episodes?projetId=${projet.id}`)
+    // La liste /episodes n'existe plus (D-96) : la fiche du projet porte ses épisodes.
+    expect(lien.getAttribute('href')).toBe(`/projets/${projet.id}`)
+  })
+
+  it('un projet d’un autre modèle montre les épisodes qui lui restent rattachés', async () => {
+    const projet = magasin.projets[0]
+    if (!projet) throw new Error('Jeu d’exemple absent.')
+    const precedent = projet.template
+    projet.template = 'programme'
+    magasin.episodes.push({
+      ...structuredClone(magasin.episodes[0]!),
+      id: '00000000-0000-4000-8000-000000000f98',
+      projetId: projet.id,
+    })
+    try {
+      await ouvrir('admin', `/projets/${projet.id}`)
+      const bloc = await screen.findByRole('region', { name: 'Épisodes du projet' })
+      expect(within(bloc).getAllByRole('button', { name: 'Supprimer' }).length).toBeGreaterThan(0)
+      expect(screen.getByRole('region', { name: 'Escales du programme' })).toBeTruthy()
+      expect(screen.queryByRole('link', { name: /Ajouter un épisode/ })).toBeNull()
+    } finally {
+      projet.template = precedent
+    }
+  })
+
+  it('un épisode sans projet n’est pas enregistré : il serait introuvable dans l’admin', async () => {
+    const avant = magasin.episodes.length
+    await ouvrir('admin', '/episodes/nouveau')
+    await titre('Nouvel épisode')
+    fireEvent.change(document.getElementById('numero') as HTMLElement, { target: { value: '88' } })
+    fireEvent.change(document.getElementById('traductions.fr.titre') as HTMLElement, {
+      target: { value: 'Exemple : orphelin' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer le brouillon' }))
+    expect(await screen.findAllByText('Projet : obligatoire.')).not.toHaveLength(0)
+    expect(magasin.episodes.length).toBe(avant)
   })
 })
 

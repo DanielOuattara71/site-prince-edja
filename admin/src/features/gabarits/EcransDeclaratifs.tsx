@@ -449,7 +449,7 @@ export function ListeDeclarative({
       libelle: f.libelle,
       options: (relations[i]?.data?.items ?? []).map((o) => ({
         valeur: o.id,
-        libelle: o.numero ? ` — ` : o.titre,
+        libelle: o.numero ? `${o.numero} — ${o.titre}` : o.titre,
       })),
     })),
   ]

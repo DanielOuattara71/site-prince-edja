@@ -51,6 +51,8 @@ const texteResume = (o: ResumeDeclaratif, cle: string) => {
 export const SPEC_EPISODES: SpecRessource = {
   ressource: 'episodes',
   chemin: '/episodes',
+  // La liste autonome est retirée (D-96) : le fil d'Ariane ramène à la liste des projets.
+  cheminListe: '/projets/liste',
   titreListe: t('menu.episodes'),
   nouveau: t('episode.nouveau'),
   champTitre: 'titre',
@@ -117,8 +119,16 @@ export const SPEC_EPISODES: SpecRessource = {
     { cle: 'credits', libelle: t('episode.credits'), multiligne: true, max: 8000, vide: 'null' },
   ],
   lateral: [
-    // Un épisode appartient à zéro ou un projet ; l'ordre suit le numéro (RG-32).
-    { type: 'relation', cle: 'projetId', libelle: t('episode.projet'), ressource: 'projets' },
+    // L'ordre suit le numéro (RG-32). Le serveur accepte un épisode sans projet ; l'admin l'exige,
+    // car seule la fiche du projet mène à ses épisodes (D-96).
+    {
+      type: 'relation',
+      cle: 'projetId',
+      libelle: t('episode.projet'),
+      aide: t('episode.projetAide'),
+      ressource: 'projets',
+      obligatoire: true,
+    },
     { type: 'image', cle: 'imageId', libelle: t('episode.image') },
     {
       type: 'galerie',

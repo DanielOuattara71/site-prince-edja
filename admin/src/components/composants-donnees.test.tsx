@@ -333,6 +333,45 @@ describe('historique des versions (§ 14.2)', () => {
     expect(article?.version).toBe(modifie.version + 1)
     expect(article?.statut).toBe('brouillon')
   })
+
+  it('un enregistrement apparaît sans recharger la page, et l’action se lit en français', async () => {
+    const { connecter } = await import('@/test/faux-serveur')
+    await connecter('admin')
+    const initial = await articles.lire(IDS_EXEMPLE.articleBrouillon)
+    // Les onglets gardent l'historique monté : seul le numéro de version change.
+    function Fiche() {
+      const [actuel, setActuel] = useState(initial)
+      return (
+        <>
+          <button
+            type="button"
+            onClick={() =>
+              void articles
+                .modifier(actuel.id, { version: actuel.version, imageId: null })
+                .then(setActuel)
+            }
+          >
+            Modifier l’article
+          </button>
+          <HistoriqueVersions
+            ressource="articles"
+            id={actuel.id}
+            actuel={actuel}
+            versionCourante={actuel.version}
+            titre="Exemple"
+            surRestauration={() => undefined}
+          />
+        </>
+      )
+    }
+    await rendreAvecSession(<Fiche />)
+    await screen.findByRole('heading', { name: 'Historique des versions' })
+    await waitFor(() => expect(document.querySelector('[aria-busy="true"]')).toBeNull())
+    const avant = screen.queryAllByText(/^Version \d+/).length
+    fireEvent.click(screen.getByRole('button', { name: 'Modifier l’article' }))
+    await waitFor(() => expect(screen.getAllByText(/^Version \d+/).length).toBeGreaterThan(avant))
+    expect(screen.getAllByText(/· Modification/)).not.toHaveLength(0)
+  })
 })
 
 describe('sélecteur de créateur (RG-20)', () => {

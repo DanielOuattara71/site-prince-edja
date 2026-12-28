@@ -19,6 +19,19 @@ import { formaterDateHeure } from '@/lib/dates'
 import { messageErreur } from '@/lib/message-erreur'
 import { libelleChamp } from '@/lib/traductions'
 
+/** Action enregistrée par le serveur, dite en français ; une action inconnue reste telle quelle. */
+const ACTIONS: Record<string, string> = {
+  origine: t('versions.action.origine'),
+  creation: t('versions.action.creation'),
+  modification: t('versions.action.modification'),
+  restauration: t('versions.action.restauration'),
+  'transition:publie': t('versions.action.publie'),
+  'transition:brouillon': t('versions.action.brouillon'),
+  'transition:en_relecture': t('versions.action.en_relecture'),
+  'transition:archive': t('versions.action.archive'),
+}
+const libelleAction = (action: string) => ACTIONS[action] ?? action
+
 /**
  * Historique des versions d'un objet (section 10, § 14.2) : liste, comparaison simple avec
  * la version actuelle, restauration **confirmée**. Restaurer crée une nouvelle version
@@ -55,8 +68,10 @@ export function HistoriqueVersions({
   const [confirmer, setConfirmer] = useState(false)
 
   const liste = useQuery({
-    queryKey: cles.versions(ressource, id),
+    // L'onglet reste monté pendant l'édition : la liste se relit à chaque nouvelle version.
+    queryKey: [...cles.versions(ressource, id), 'liste', versionCourante],
     queryFn: () => versions.lister(ressource, id),
+    placeholderData: (precedent) => precedent,
   })
   const instantane = useQuery({
     queryKey: cles.version(ressource, id, choisie ?? 0),
@@ -114,7 +129,7 @@ export function HistoriqueVersions({
                   </p>
                   <p className="text-caption text-ink-700">
                     {formaterDateHeure(entree.creeLe)} ·{' '}
-                    {entree.creePar?.nom ?? t('versions.systeme')} · {entree.action}
+                    {entree.creePar?.nom ?? t('versions.systeme')} · {libelleAction(entree.action)}
                   </p>
                 </div>
                 {!courante ? (
