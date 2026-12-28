@@ -198,13 +198,13 @@ describe('barre inférieure mobile (U11)', () => {
       </MemoryRouter>,
     )
 
-  it('admin : Journal, Boutique, Boîte de réception, Plus ; cibles de 44 px au moins', () => {
+  it('admin : Journal, Boutique, Réception, Plus ; cibles de 44 px au moins', () => {
     rendre(compte('admin'))
     const barre = screen.getByRole('navigation', { name: 'Raccourcis' })
     const noms = [...within(barre).getAllByRole('link'), within(barre).getByRole('button')].map(
       (e) => e.textContent,
     )
-    expect(noms).toEqual(['Journal', 'Boutique', 'Boîte de réception', 'Plus'])
+    expect(noms).toEqual(['Journal', 'Boutique', 'Réception', 'Plus'])
     for (const lien of within(barre).getAllByRole('link'))
       expect(lien.className).toMatch(/min-h-14/)
   })

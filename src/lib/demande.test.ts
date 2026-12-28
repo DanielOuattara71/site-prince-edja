@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { Bijou } from '@/types'
-import { lignesDemande, precisionsDemande, varianteIdsDe, type PieceDemandee } from './demande'
+import {
+  lignesDemande,
+  precisionsDemande,
+  prixDemande,
+  varianteIdsDe,
+  type PieceDemandee,
+} from './demande'
 
 const variante = (id: string, disponible = true) => ({
   id,
@@ -44,5 +50,18 @@ describe('demande de pièces : la maison reçoit ce que le visiteur a choisi', (
   it('pièce à version unique, quantité 1 : rien à ajouter au message', () => {
     expect(precisionsDemande([piece('b', [variante('u')])])).toBe('')
     expect(lignesDemande([piece('b', [variante('u')])])).toBe('- Pièce b (réf. b), quantité 1')
+  })
+
+  it('prix : celui de la version choisie, et rien tant qu’il n’est pas confirmé', () => {
+    const p = piece('a', [
+      { ...variante('s'), prix: 15000 as never },
+      { ...variante('m'), prix: 18000 as never },
+    ])
+    Object.assign(p.commerce!, { prix: 15000, prixConfirme: true })
+    expect(prixDemande(p)).toBe(15000)
+    p.choix = { varianteId: 'm', quantite: 1 }
+    expect(prixDemande(p)).toBe(18000)
+    p.commerce!.prixConfirme = false
+    expect(prixDemande(p)).toBeNull()
   })
 })

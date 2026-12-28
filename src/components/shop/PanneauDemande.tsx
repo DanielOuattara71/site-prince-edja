@@ -4,6 +4,7 @@ import {
   envoyerDemande,
   lignesDemande,
   precisionsDemande,
+  prixDemande,
   useDemande,
   varianteIdsDe,
 } from '@/lib/demande'
@@ -176,41 +177,42 @@ export function PanneauDemande({ ouvert, onFermer }: { ouvert: boolean; onFermer
               <p className="text-body text-ink-500">{t('demande.vide')}</p>
             ) : (
               <ul className="space-y-4">
-                {pieces.map((piece) => (
-                  <li key={piece.slug} className="flex gap-4 border-b border-sand-200 pb-4">
-                    <LazyImage
-                      src={piece.image}
-                      alt={nomBijou(piece, langue)}
-                      ratio="4/5"
-                      className="w-20 shrink-0 overflow-hidden rounded-md bg-sand-200"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="label-caps text-ink-900">{nomBijou(piece, langue)}</p>
-                      <p className="mt-1 text-caption text-ink-500">
-                        {piece.commerce?.prix != null && piece.commerce.prixConfirme
-                          ? formatFCFA(piece.commerce.prix)
-                          : t('demande.surDemande')}
-                      </p>
-                      {piece.choix ? (
+                {pieces.map((piece) => {
+                  const prix = prixDemande(piece)
+                  return (
+                    <li key={piece.slug} className="flex gap-4 border-b border-sand-200 pb-4">
+                      <LazyImage
+                        src={piece.image}
+                        alt={nomBijou(piece, langue)}
+                        ratio="4/5"
+                        className="w-20 shrink-0 overflow-hidden rounded-md bg-sand-200"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="label-caps text-ink-900">{nomBijou(piece, langue)}</p>
                         <p className="mt-1 text-caption text-ink-500">
-                          {[
-                            piece.choix.libelle,
-                            `${l({ fr: 'Quantité', en: 'Quantity' })} : ${piece.choix.quantite}`,
-                          ]
-                            .filter(Boolean)
-                            .join(' · ')}
+                          {prix != null ? formatFCFA(prix) : t('demande.surDemande')}
                         </p>
-                      ) : null}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => retirer(piece.slug)}
-                      className="inline-flex min-h-11 items-center self-start px-2 text-caption text-ink-500 underline"
-                    >
-                      {t('demande.retirer')}
-                    </button>
-                  </li>
-                ))}
+                        {piece.choix ? (
+                          <p className="mt-1 text-caption text-ink-500">
+                            {[
+                              piece.choix.libelle,
+                              `${l({ fr: 'Quantité', en: 'Quantity' })} : ${piece.choix.quantite}`,
+                            ]
+                              .filter(Boolean)
+                              .join(' · ')}
+                          </p>
+                        ) : null}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => retirer(piece.slug)}
+                        className="inline-flex min-h-11 items-center self-start px-2 text-caption text-ink-500 underline"
+                      >
+                        {t('demande.retirer')}
+                      </button>
+                    </li>
+                  )
+                })}
               </ul>
             )}
 

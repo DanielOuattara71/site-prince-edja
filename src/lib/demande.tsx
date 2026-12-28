@@ -124,6 +124,13 @@ export function varianteIdsDe(pieces: PieceDemandee[]): string[] {
   return [...new Set(ids)]
 }
 
+/** Le prix à montrer dans la sélection : celui de la version choisie, une fois confirmé. */
+export function prixDemande({ commerce, choix }: PieceDemandee): number | null {
+  if (!commerce?.prixConfirme) return null
+  const version = commerce.variantes.find((v) => v.id === choix?.varianteId)
+  return version ? version.prix : commerce.prix
+}
+
 const versionAPreciser = (piece: PieceDemandee) =>
   !piece.choix?.varianteId && versionsDisponibles(piece).length > 1
 

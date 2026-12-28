@@ -77,7 +77,7 @@ export default function FicheDemande({
         </>
       }
     >
-      <div className="max-h-[62vh] space-y-5 overflow-y-auto pr-1">
+      <div className="space-y-5 pr-1 sm:max-h-[62vh] sm:overflow-y-auto">
         <ul className="grid gap-3 border-b border-sand-200 pb-4 text-body sm:grid-cols-2">
           <li>
             <p className="text-caption text-ink-500">{t('message.email')}</p>
