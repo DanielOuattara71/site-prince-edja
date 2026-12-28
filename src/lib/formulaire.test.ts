@@ -4,6 +4,7 @@ import {
   corpsCollaboration,
   corpsContact,
   corpsDemande,
+  corpsDemandeEnMessage,
   corpsNewsletter,
   emailCollaboration,
   emailContact,
@@ -176,6 +177,20 @@ describe('corps des créations (messages, abonnés, demandes)', () => {
       nom: 'Awa',
       email: 'awa@exemple.test',
       message: 'Deux pièces',
+      langue: 'fr',
+      siteWeb: '',
+    })
+    // La quantité et la version n'ont pas de champ dans le contrat : elles suivent le message.
+    expect(
+      corpsDemande(donnees({ nom: 'Awa', email: 'a@e.test', message: 'Merci', siteWeb: '' }), varianteIds, '- X'),
+    ).toHaveProperty('message', 'Merci\n\nPrécisions :\n- X')
+    expect(
+      corpsDemandeEnMessage(donnees({ nom: 'Awa', email: 'a@e.test', message: '', siteWeb: '' }), '- Livre'),
+    ).toEqual({
+      nom: 'Awa',
+      email: 'a@e.test',
+      motif: 'Demande de pièce',
+      message: 'Pièces demandées :\n- Livre',
       langue: 'fr',
       siteWeb: '',
     })

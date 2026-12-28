@@ -13,13 +13,23 @@ import type { Bijou } from '@/types'
  */
 
 const CLE_STOCKAGE = 'pe_demande_pieces'
-const VIDE: Bijou[] = []
+const VIDE: PieceDemandee[] = []
+
+/** Ce que le visiteur a choisi sur la fiche. Absent quand la pièce est ajoutée depuis sa carte. */
+export interface ChoixDemande {
+  varianteId?: string
+  libelle?: string
+  quantite: number
+}
+export type PieceDemandee = Bijou & { choix?: ChoixDemande }
 
 interface ContexteDemande {
-  pieces: Bijou[]
+  pieces: PieceDemandee[]
   nombre: number
   present: (slug: string) => boolean
-  basculer: (bijou: Bijou) => void
+  basculer: (bijou: Bijou, choix?: ChoixDemande) => void
+  /** Version ou quantité changée sur la fiche d'une pièce déjà dans la sélection. */
+  preciser: (slug: string, choix: ChoixDemande) => void
   retirer: (slug: string) => void
   vider: () => void
 }
@@ -27,10 +37,10 @@ interface ContexteDemande {
 const Contexte = createContext<ContexteDemande | null>(null)
 
 export function FournisseurDemande({ children }: { children: React.ReactNode }) {
-  const [enregistrees, setPieces] = useState<Bijou[]>(() => {
+  const [enregistrees, setPieces] = useState<PieceDemandee[]>(() => {
     try {
       const brutes = window.localStorage.getItem(CLE_STOCKAGE)
-      return brutes ? (JSON.parse(brutes) as Bijou[]) : []
+      return brutes ? (JSON.parse(brutes) as PieceDemandee[]) : []
     } catch {
       return []
     }
@@ -47,11 +57,17 @@ export function FournisseurDemande({ children }: { children: React.ReactNode }) 
   const hydrate = useHydrate()
   const pieces = hydrate ? enregistrees : VIDE
 
-  const basculer = useCallback((bijou: Bijou) => {
+  const basculer = useCallback((bijou: Bijou, choix?: ChoixDemande) => {
     setPieces((actuelles) =>
       actuelles.some((piece) => piece.slug === bijou.slug)
         ? actuelles.filter((piece) => piece.slug !== bijou.slug)
-        : [...actuelles, bijou],
+        : [...actuelles, choix ? { ...bijou, choix } : bijou],
+    )
+  }, [])
+
+  const preciser = useCallback((slug: string, choix: ChoixDemande) => {
+    setPieces((actuelles) =>
+      actuelles.map((piece) => (piece.slug === slug ? { ...piece, choix } : piece)),
     )
   }, [])
 
@@ -61,10 +77,11 @@ export function FournisseurDemande({ children }: { children: React.ReactNode }) 
       nombre: pieces.length,
       present: (slug) => pieces.some((piece) => piece.slug === slug),
       basculer,
+      preciser,
       retirer: (slug) => setPieces((actuelles) => actuelles.filter((p) => p.slug !== slug)),
       vider: () => setPieces([]),
     }),
-    [pieces, basculer],
+    [pieces, basculer, preciser],
   )
 
   return <Contexte.Provider value={valeur}>{children}</Contexte.Provider>
@@ -85,22 +102,59 @@ export function sujetDemande(pieces: Bijou[]): string {
   return `Demande de devis · ${noms}`
 }
 
+const versionsDisponibles = (piece: PieceDemandee) => {
+  const variantes = piece.commerce?.variantes ?? []
+  return variantes.length > 0
+    ? variantes.filter((v) => v.disponible).map((v) => v.id)
+    : (piece.commerce?.varianteIds ?? [])
+}
+
 /**
- * Les `varianteIds` à transmettre au contrat (`POST /demandes`) : toutes les variantes des
- * pièces choisies, sans doublon. Postées, elles donnent une ligne par pièce dans la boîte de
- * réception — aujourd'hui chaque pièce publiée porte exactement une variante.
+ * Les `varianteIds` à transmettre au contrat (`POST /demandes`) : la version choisie sur la fiche,
+ * ou toutes les versions disponibles d'une pièce ajoutée depuis sa carte. Une version épuisée
+ * ferait refuser la demande entière.
  *
- * Un tableau vide signifie « la sélection ne peut pas être postée » (données locales sans
- * identifiants serveur) : le panneau retombe alors sur la messagerie.
+ * Un tableau vide signifie que la sélection ne peut pas partir par ce chemin : le panneau l'envoie
+ * alors comme un message.
  */
-export function varianteIdsDe(pieces: Bijou[]): string[] {
-  const ids = pieces.flatMap((piece) => piece.commerce?.varianteIds ?? [])
+export function varianteIdsDe(pieces: PieceDemandee[]): string[] {
+  const ids = pieces.flatMap((piece) =>
+    piece.choix?.varianteId ? [piece.choix.varianteId] : versionsDisponibles(piece),
+  )
   return [...new Set(ids)]
 }
 
+const versionAPreciser = (piece: PieceDemandee) =>
+  !piece.choix?.varianteId && versionsDisponibles(piece).length > 1
+
+/** Une ligne par pièce, lisible par la maison : nom, référence, version et quantité. */
+export function lignesDemande(pieces: PieceDemandee[]): string {
+  return pieces
+    .map((piece) =>
+      [
+        `- ${piece.nom} (réf. ${piece.numero})`,
+        versionAPreciser(piece) ? 'version à préciser' : piece.choix?.libelle,
+        `quantité ${piece.choix?.quantite ?? 1}`,
+      ]
+        .filter(Boolean)
+        .join(', '),
+    )
+    .join('\n')
+}
+
+/** Seulement les lignes que la liste des versions ne suffit pas à dire. */
+export function precisionsDemande(pieces: PieceDemandee[]): string {
+  return lignesDemande(
+    pieces.filter(
+      (piece) =>
+        versionAPreciser(piece) || piece.choix?.libelle || (piece.choix?.quantite ?? 1) > 1,
+    ),
+  )
+}
+
 /** Ouverture du client de messagerie avec la sélection prête à envoyer. */
-export function envoyerDemande(pieces: Bijou[], email: string, donnees?: FormData) {
-  const lignes = pieces.map((piece) => `- ${piece.nom} (réf. ${piece.numero})`).join('\n')
+export function envoyerDemande(pieces: PieceDemandee[], email: string, donnees?: FormData) {
+  const lignes = lignesDemande(pieces)
   const expediteur = donnees
     ? [
         '',

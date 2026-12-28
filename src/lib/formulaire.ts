@@ -93,14 +93,32 @@ export function envoyerNewsletter(
 
 /** Corps de `POST /demandes` (contrat § 18) : la sélection de pièces, nom, e-mail et
  *  message facultatif. `varianteIds` vient des pièces choisies (publics depuis le
- *  contrat 1.10.0), 1 à 20 au total. */
-export function corpsDemande(donnees: FormData, varianteIds: string[]) {
-  const message = texte(donnees, 'message')
+ *  contrat 1.10.0), 1 à 20 au total. Le contrat n'a pas de champ pour la quantité ni la version :
+ *  ces `precisions` suivent le message du visiteur. */
+export function corpsDemande(donnees: FormData, varianteIds: string[], precisions = '') {
+  const message = [texte(donnees, 'message'), precisions && `Précisions :\n${precisions}`]
+    .filter(Boolean)
+    .join('\n\n')
   return {
     varianteIds,
     nom: texte(donnees, 'nom'),
     email: texte(donnees, 'email'),
     ...(message ? { message } : {}),
+    langue: 'fr' as const,
+    siteWeb: texte(donnees, 'siteWeb'),
+  }
+}
+
+/** La même demande, envoyée comme un message de contact : `POST /demandes` ne connaît que les
+ *  bijoux et refuse un livre. Elle arrive dans « Messages » au lieu de « Demandes ». */
+export function corpsDemandeEnMessage(donnees: FormData, lignes: string) {
+  return {
+    nom: texte(donnees, 'nom'),
+    email: texte(donnees, 'email'),
+    motif: 'Demande de pièce',
+    message: [texte(donnees, 'message'), `Pièces demandées :\n${lignes}`]
+      .filter(Boolean)
+      .join('\n\n'),
     langue: 'fr' as const,
     siteWeb: texte(donnees, 'siteWeb'),
   }
@@ -164,8 +182,16 @@ export function envoyerContact(formulaire: HTMLFormElement): Promise<boolean> {
   return poster('contact', corpsContact(new FormData(formulaire)))
 }
 
-export function posterDemande(donnees: FormData, varianteIds: string[]): Promise<boolean> {
-  return poster('demandes', corpsDemande(donnees, varianteIds))
+export function posterDemande(
+  donnees: FormData,
+  varianteIds: string[],
+  precisions: string,
+): Promise<boolean> {
+  return poster('demandes', corpsDemande(donnees, varianteIds, precisions))
+}
+
+export function posterDemandeEnMessage(donnees: FormData, lignes: string): Promise<boolean> {
+  return poster('contact', corpsDemandeEnMessage(donnees, lignes))
 }
 
 export function envoyerCollaboration(formulaire: HTMLFormElement): Promise<boolean> {

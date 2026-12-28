@@ -79,15 +79,13 @@ export default function ObjetPage() {
   const collection = PIECES.some((item) => item.slug === slug) ? PIECES : LIVRES
   const objet = collection.find((item) => item.slug === slug)
   const { t, l, langue } = useLangue()
-  const { present, basculer } = useDemande()
+  const { present, basculer, preciser } = useDemande()
   const { ajouter } = usePanier()
   const choisi = objet ? present(objet.slug) : false
 
   const [ajoute, setAjoute] = useState(false)
   const [quantite, setQuantite] = useState(1)
   const [varianteId, setVarianteId] = useState('')
-  const diminuer = () => setQuantite((actuelle) => Math.max(1, actuelle - 1))
-  const augmenter = () => setQuantite((actuelle) => Math.min(9, actuelle + 1))
 
   // Une pièce publiée depuis l'ouverture de l'onglet : on la cherche avant de dire « introuvable ».
   const enAttente = useVerificationAbsence(!objet, langue)
@@ -138,6 +136,15 @@ export default function ObjetPage() {
   // Plusieurs tailles ou matières : chacune a son prix et son stock.
   const variantes = (commerce?.variantes.length ?? 0) > 1 ? (commerce?.variantes ?? []) : []
   const variante = variantes.find((v) => v.id === varianteId) ?? variantes.find((v) => v.disponible)
+  // La demande porte la version et la quantité affichées, même changées après l'ajout.
+  const choix = (v = variante, nombre = quantite) => ({
+    quantite: nombre,
+    ...(v ? { varianteId: v.id, libelle: nomVariante(v) } : {}),
+  })
+  const changerQuantite = (nombre: number) => {
+    setQuantite(nombre)
+    if (choisi) preciser(objet.slug, choix(variante, nombre))
+  }
   const prix = variante ? variante.prix : (commerce?.prix ?? null)
   const ancienPrix = variante ? variante.ancienPrix : (commerce?.ancienPrix ?? null)
   const promo = prix != null && ancienPrix != null && ancienPrix > prix
@@ -271,6 +278,7 @@ export default function ObjetPage() {
                         onChange={() => {
                           setVarianteId(v.id)
                           setAjoute(false)
+                          if (choisi) preciser(objet.slug, choix(v))
                         }}
                       />
                       {nomVariante(v)}
@@ -286,7 +294,7 @@ export default function ObjetPage() {
               <div className="flex shrink-0 items-center rounded-full border border-ink-900 text-ink-900">
                 <button
                   type="button"
-                  onClick={diminuer}
+                  onClick={() => changerQuantite(Math.max(1, quantite - 1))}
                   disabled={quantite <= 1}
                   aria-label={l({ fr: 'Diminuer la quantité', en: 'Decrease quantity' })}
                   className="flex size-11 cursor-pointer items-center justify-center rounded-full disabled:cursor-not-allowed disabled:text-ink-500"
@@ -300,7 +308,7 @@ export default function ObjetPage() {
                 </span>
                 <button
                   type="button"
-                  onClick={augmenter}
+                  onClick={() => changerQuantite(Math.min(9, quantite + 1))}
                   aria-label={l({ fr: 'Augmenter la quantité', en: 'Increase quantity' })}
                   className="flex size-11 cursor-pointer items-center justify-center rounded-full"
                 >
@@ -313,7 +321,7 @@ export default function ObjetPage() {
                   magnetic={false}
                   className="min-w-0 flex-1 px-2"
                   onClick={() => {
-                    if (!achat) return basculer(objet)
+                    if (!achat) return basculer(objet, choix())
                     ajouter(aJour, quantite, variante?.id)
                     setAjoute(true)
                   }}
@@ -373,7 +381,7 @@ export default function ObjetPage() {
                 </Button>
                 <button
                   type="button"
-                  onClick={() => basculer(objet)}
+                  onClick={() => basculer(objet, choix())}
                   className="inline-flex min-h-11 cursor-pointer items-center text-caption font-semibold text-clay-600 underline-offset-4 hover:underline"
                 >
                   {choisi ? t('demande.retirer') : t('carte.ajouter')}

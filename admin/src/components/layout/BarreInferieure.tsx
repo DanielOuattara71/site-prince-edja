@@ -51,7 +51,7 @@ export function BarreInferieure({
                 className={classe(actif)}
               >
                 <Icone aria-hidden className="size-5" />
-                {entree.libelle}
+                {cle === 'reception' ? t('menu.receptionCourt') : entree.libelle}
               </Link>
             </li>
           )
