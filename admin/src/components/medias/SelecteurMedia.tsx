@@ -180,7 +180,7 @@ export function SelecteurMedia({
               ? t('confirmation.enCours')
               : aCompleter
                 ? t('media.enregistrerEtChoisir')
-                : t('media.choisirCe')}
+                : t(famille === 'image' ? 'media.choisirCe' : 'media.choisirCeFichier')}
           </Bouton>
         </>
       }

@@ -325,6 +325,7 @@ export const fr = {
 
   'media.choisir': 'Choisir une image',
   'media.choisirCe': 'Choisir cette image',
+  'media.choisirCeFichier': 'Choisir ce fichier',
   'media.enregistrerEtChoisir': 'Enregistrer et choisir',
   'media.rechercher': 'Rechercher (texte alternatif, crédit)',
   'media.emplacement': 'Emplacement sur le site',

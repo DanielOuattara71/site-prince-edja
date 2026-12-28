@@ -32,6 +32,8 @@ describe('traductions', () => {
     expect(libelleChamp('traductions.fr.extrait', { extrait: 'Résumé' })).toBe('Résumé (FR)')
     expect(libelleChamp('credit', { credit: 'Crédit' })).toBe('Crédit')
     expect(libelleChamp('inconnu')).toBe('inconnu')
+    // Langue entière absente : jamais un nom technique à l'écran.
+    expect(libelleChamp('traductions.en')).toBe('Version anglaise')
   })
 })
 

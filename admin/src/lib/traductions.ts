@@ -21,6 +21,8 @@ export function etatTraduction(langue: Langue, valeurs: ValeursTraduites): EtatT
  * Un chemin sans libellé connu s'affiche tel quel : mieux vaut un nom technique qu'un trou.
  */
 export function libelleChamp(chemin: string, libelles: Record<string, string> = {}): string {
+  if (chemin === 'traductions.fr') return 'Version française'
+  if (chemin === 'traductions.en') return 'Version anglaise'
   const traduit = /^traductions\.(fr|en)\.(.+)$/.exec(chemin)
   if (traduit) {
     const [, langue = '', reste = ''] = traduit

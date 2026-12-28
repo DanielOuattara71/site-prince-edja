@@ -77,6 +77,17 @@ export interface ParametresMedias {
   nonUtilise?: boolean
 }
 
+/** Un PDF n'a pas d'aperçu : sans nom, deux guides seraient impossibles à distinguer. */
+export function avecNomDuPdf(fichier: Pick<File, 'name' | 'type'>, champs: EnvoiMedia): EnvoiMedia {
+  if (fichier.type !== 'application/pdf') return champs
+  const nom = fichier.name
+    .replace(/\.pdf$/i, '')
+    .replaceAll('_', ' ')
+    .trim()
+    .slice(0, 300)
+  return nom ? { texteAltFr: nom, texteAltEn: nom, ...champs } : champs
+}
+
 export const medias = {
   lister(parametres: ParametresMedias = {}): Promise<Page<Media>> {
     return requete('/medias', { query: { ...parametres }, schema: pageSchema(mediaSchema) })
@@ -86,7 +97,7 @@ export const medias = {
   },
   /** Un fichier par requête (§ 11.2) ; l'envoi multiple enchaîne les appels (D-20). */
   envoyer(fichier: File, champs: EnvoiMedia): Promise<Media> {
-    const valides = envoiMediaSchema.parse(champs)
+    const valides = envoiMediaSchema.parse(avecNomDuPdf(fichier, champs))
     const formulaire = new FormData()
     formulaire.append('fichier', fichier)
     for (const [cle, valeur] of Object.entries(valides)) {
