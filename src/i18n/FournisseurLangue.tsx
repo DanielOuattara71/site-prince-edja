@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { TEXTES } from '@/acces/textes'
+import { espacesFrancaises } from '@/lib/typographie'
 import { DICTIONNAIRE } from './dictionnaire'
 import { LangueContexte } from './contexteLangue'
 import type { ContexteLangue } from './contexteLangue'
@@ -51,8 +52,8 @@ export function FournisseurLangue({ children }: { children: ReactNode }) {
     () => ({
       langue,
       definirLangue,
-      t: (cle) => TEXTES[cle]?.[langue] ?? DICTIONNAIRE[langue][cle],
-      l: (libelle) => libelle[langue],
+      t: (cle) => espacesFrancaises(TEXTES[cle]?.[langue] ?? DICTIONNAIRE[langue][cle]),
+      l: (libelle) => espacesFrancaises(libelle[langue]),
       afficherLangue: (nom) => `${DICTIONNAIRE[langue]['langue.changerPrefixe']} ${nom}`,
     }),
     [langue, definirLangue],

@@ -131,7 +131,7 @@ describe('Textes mis en forme dans l’admin', () => {
       'Synopsis',
       'Le long récit.',
       'Pourquoi ce film.',
-      'Image : X',
+      'Image\u00a0: X',
       '26 min',
     ])
       expect(html).toContain(attendu)

@@ -11,6 +11,8 @@
 import { createContext, useContext, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { LazyImage } from '@/components/media/LazyImage'
+import { cn } from '@/lib/cn'
+import { espacesFrancaises } from '@/lib/typographie'
 import type { ImagePublique } from '@/types'
 
 export type MediasCorps = Record<string, ImagePublique>
@@ -91,13 +93,15 @@ function PhotoDuTexte({ id }: { id: unknown }) {
   const photo = useContext(Medias)[String(id)]
   if (!photo) return null
   const { largeur, hauteur } = photo
+  const enHauteur = Boolean(largeur && hauteur && hauteur > largeur)
   return (
     <LazyImage
       src={photo.url}
       alt={photo.alt}
       sizes="(max-width: 768px) 100vw, 768px"
       ratio={largeur && hauteur ? `${largeur}/${hauteur}` : '3/2'}
-      className="rounded-xl"
+      // Une photo en hauteur, sur toute la colonne, dépassait la hauteur de l'écran.
+      className={cn('my-8 rounded-xl', enHauteur && 'mx-auto max-w-md')}
     />
   )
 }
@@ -112,15 +116,18 @@ function rendreNoeud(node: CorpsNoeud, i: number): ReactNode {
       )
     case 'heading': {
       const niveau = Number(node.attrs?.['level']) || 2
-      const cls = 'font-display uppercase text-heading-sm text-ink-900'
+      // Un titre est plus près du texte qu'il annonce que de celui qu'il suit.
       if (niveau <= 2)
         return (
-          <h2 key={i} className={cls}>
+          <h2
+            key={i}
+            className="pt-6 font-display uppercase text-heading-sm text-ink-900 first:pt-0"
+          >
             {rendreContenu(node.content, i)}
           </h2>
         )
       return (
-        <h3 key={i} className={cls}>
+        <h3 key={i} className="pt-3 text-body-lg font-bold text-ink-900 first:pt-0">
           {rendreContenu(node.content, i)}
         </h3>
       )
@@ -149,7 +156,7 @@ function rendreNoeud(node: CorpsNoeud, i: number): ReactNode {
       )
     case 'blockquote':
       return (
-        <blockquote key={i} className="border-l-4 border-clay-500 pl-4 italic text-ink-500">
+        <blockquote key={i} className="my-8 border-l-2 border-clay-500 pl-6 font-quote italic text-ink-900 [&_p]:text-heading-sm [&_p]:text-ink-900">
           {rendreContenu(node.content, i)}
         </blockquote>
       )
@@ -158,9 +165,9 @@ function rendreNoeud(node: CorpsNoeud, i: number): ReactNode {
     case 'hardBreak':
       return <br key={i} />
     case 'horizontalRule':
-      return <hr key={i} className="my-2 border-sand-300" />
+      return <hr key={i} className="my-10 border-sand-300" />
     case 'text':
-      return node.text != null ? avecMarques(node, node.text) : null
+      return node.text != null ? avecMarques(node, espacesFrancaises(node.text)) : null
     default:
       return null
   }
