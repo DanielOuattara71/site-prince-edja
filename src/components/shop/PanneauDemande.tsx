@@ -10,7 +10,7 @@ import {
 } from '@/lib/demande'
 import { SITE } from '@/acces/site'
 import { useLangue } from '@/i18n/contexteLangue'
-import { LIVRES, nomBijou } from '@/acces/boutique'
+import { nomBijou } from '@/acces/boutique'
 import { formatFCFA } from '@/lib/format'
 import { LazyImage } from '@/components/media/LazyImage'
 import { Button } from '@/components/ui/Button'
@@ -34,8 +34,8 @@ type Statut = 'idle' | 'sending' | 'success' | 'messagerie' | 'error'
  * serait mentir. Il liste les pièces choisies et les transmet à la maison, qui répond
  * avec les disponibilités, les matières et les délais.
  *
- * L'envoi passe par l'API publique (`POST /public/api/v1/demandes`, contrat § 18). Un livre, que
- * cette route refuse, part par `POST /contact`. Sans API, comme pour les autres formulaires du
+ * L'envoi passe par l'API publique (`POST /public/api/v1/demandes`, contrat § 18). Une
+ * sélection sans version, ou de plus de vingt versions, part par `POST /contact`. Sans API, comme pour les autres formulaires du
  * site, la messagerie du visiteur s'ouvre avec l'e-mail prêt à partir — rien n'est simulé.
  */
 export function PanneauDemande({ ouvert, onFermer }: { ouvert: boolean; onFermer: () => void }) {
@@ -87,12 +87,9 @@ export function PanneauDemande({ ouvert, onFermer }: { ouvert: boolean; onFermer
       return
     }
 
-    // `POST /demandes` prend 1 à 20 versions de bijoux : le reste part comme un message.
+    // `POST /demandes` prend 1 à 20 versions : le reste part comme un message.
     const varianteIds = varianteIdsDe(pieces)
-    const enMessage =
-      varianteIds.length === 0 ||
-      varianteIds.length > 20 ||
-      pieces.some((piece) => LIVRES.some((livre) => livre.slug === piece.slug))
+    const enMessage = varianteIds.length === 0 || varianteIds.length > 20
     setStatut('sending')
     const envoye = enMessage
       ? await posterDemandeEnMessage(donnees, lignesDemande(pieces))

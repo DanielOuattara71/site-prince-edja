@@ -194,10 +194,24 @@ const ECRANS_LIVRES: Record<string, RouteObject[]> = {
         Component: (await import('@/features/audience/ListeMessages')).default,
       }),
     },
+    // Le lien des e-mails d'alerte : la même liste, fiche ouverte.
+    {
+      path: ':id',
+      lazy: async () => ({
+        Component: (await import('@/features/audience/ListeMessages')).default,
+      }),
+    },
   ],
   '/demandes': [
     {
       index: true,
+      lazy: async () => ({
+        Component: (await import('@/features/audience/ListeDemandes')).default,
+      }),
+    },
+    // Le lien des e-mails d'alerte : la même liste, fiche ouverte.
+    {
+      path: ':id',
       lazy: async () => ({
         Component: (await import('@/features/audience/ListeDemandes')).default,
       }),

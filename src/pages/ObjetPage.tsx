@@ -168,6 +168,7 @@ export default function ObjetPage() {
 
   const visuels = [objet.image, ...galerie]
   const createur = commerce?.createur
+  const livre = commerce?.livre
   const details: [Libelle, string][] = (
     [
       [{ fr: 'Numéro', en: 'Number' }, objet.numero],
@@ -177,6 +178,23 @@ export default function ObjetPage() {
         [createur?.nom, createur?.ville, createur?.pays].filter(Boolean).join(' · '),
       ],
       [{ fr: 'Matière', en: 'Material' }, (commerce?.matieres ?? []).join(', ')],
+      [
+        { fr: 'Atelier', en: 'Workshop' },
+        [commerce?.atelier, commerce?.village].filter(Boolean).join(' · '),
+      ],
+      [
+        { fr: 'Poids', en: 'Weight' },
+        commerce?.poids ? `${commerce.poids.toLocaleString(langue)} g` : '',
+      ],
+      [
+        { fr: 'Édition', en: 'Edition' },
+        commerce?.edition ? `${commerce.edition.numero} / ${commerce.edition.total}` : '',
+      ],
+      [{ fr: 'Auteur', en: 'Author' }, livre?.auteur ?? ''],
+      [{ fr: 'Éditeur', en: 'Publisher' }, livre?.editeur ?? ''],
+      [{ fr: 'Parution', en: 'Published' }, livre?.annee?.toString() ?? ''],
+      [{ fr: 'Pages', en: 'Pages' }, livre?.pages?.toString() ?? ''],
+      [{ fr: 'ISBN', en: 'ISBN' }, livre?.isbn ?? ''],
     ] satisfies [Libelle, string][]
   ).filter(([, valeur]) => valeur)
 

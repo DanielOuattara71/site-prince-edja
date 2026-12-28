@@ -1,9 +1,11 @@
-import { useState } from 'react'
 import { messages } from '@/api/endpoints/audience'
 import type { Message, StatutMessage } from '@/api/schemas/audience'
 import { peut } from '@/auth/permissions'
 import type { Colonne } from '@/components/listes/TableauDonnees'
 import { ListePage } from '@/features/gabarits/ListePage'
+import { Alerte } from '@/components/ui/Alerte'
+import { useFicheParAdresse } from '@/features/audience/fiche-par-adresse'
+import { messageErreur } from '@/lib/message-erreur'
 import FicheMessage from '@/features/audience/FicheMessage'
 import { t, type CleTraduction } from '@/i18n/fr'
 import type { Page, ParametresListe } from '@/api/schemas/communs'
@@ -69,7 +71,7 @@ function CelluleMessage({
 }
 
 export default function ListeMessages() {
-  const [messageOuvert, setMessageOuvert] = useState<LigneMessage | null>(null)
+  const { fiche, erreur, ouvrir, fermer } = useFicheParAdresse<Message>('messages', messages.lire)
   const charger = async (parametres: ParametresListe): Promise<Page<LigneMessage>> => {
     const page = await messages.lister({
       page: parametres.page,
@@ -85,7 +87,7 @@ export default function ListeMessages() {
     colonne.id === 'message'
       ? {
           ...colonne,
-          cellule: (m) => CelluleMessage({ m, surOuvrir: setMessageOuvert }),
+          cellule: (m) => CelluleMessage({ m, surOuvrir: ouvrir }),
         }
       : colonne,
   )
@@ -113,9 +115,8 @@ export default function ListeMessages() {
           },
         ]}
       />
-      {messageOuvert ? (
-        <FicheMessage message={messageOuvert} surFermer={() => setMessageOuvert(null)} />
-      ) : null}
+      {erreur ? <Alerte ton="erreur">{messageErreur(erreur)}</Alerte> : null}
+      {fiche ? <FicheMessage key={fiche.id} message={fiche} surFermer={fermer} /> : null}
     </>
   )
 }

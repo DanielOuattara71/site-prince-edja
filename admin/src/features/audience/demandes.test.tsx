@@ -52,4 +52,21 @@ describe('demandes — fiche', () => {
       expect(within(fiche).queryByRole('button', { name: 'Annuler la demande' })).toBeNull(),
     )
   })
+
+  it.each([
+    ['demandes', () => magasin.demandes[0]!.id],
+    ['messages', () => magasin.messages[0]!.id],
+  ])(
+    '/%s/:id, le lien des e-mails d’alerte, ouvre la fiche ; fermer rend la liste',
+    async (boite, id) => {
+      await connecter('admin')
+      window.history.pushState({}, '', `/${boite}/${id()}`)
+      render(<App />)
+      const fiche = await screen.findByRole('dialog')
+      expect(within(fiche).getByRole('link', { name: 'visiteur@exemple.test' })).toBeTruthy()
+      fireEvent.click(within(fiche).getAllByRole('button', { name: 'Fermer' })[0]!)
+      await waitFor(() => expect(window.location.pathname).toBe(`/${boite}`))
+      expect(screen.queryByRole('dialog')).toBeNull()
+    },
+  )
 })

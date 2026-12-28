@@ -23,3 +23,17 @@ it('un bijou sans culture renseignée garde une description d’image complète'
   )
   expect(html).toContain('alt="Bijou Pièce perle"')
 })
+
+it('la fiche montre les détails saisis dans l’admin, et seulement ceux-là', async () => {
+  const produits = [
+    produit('recit', { type: 'livre', auteur: 'Exemple Auteur', nombrePages: 128, isbn: null }),
+    produit('perle', { atelier: 'Atelier essai', poids: 42.5, edition: { numero: 3, total: 10 } }),
+  ]
+  const livre = principal(await rendrePage('/boutique/recit', { produits }))
+  expect(livre).toContain('Exemple Auteur')
+  expect(livre).toContain('128')
+  for (const absent of ['ISBN', 'Atelier', 'Poids']) expect(livre).not.toContain(absent)
+  const bijou = principal(await rendrePage('/boutique/perle', { produits }))
+  for (const attendu of ['Atelier essai', '42,5 g', '3 / 10']) expect(bijou).toContain(attendu)
+  expect(bijou).not.toContain('Auteur')
+})

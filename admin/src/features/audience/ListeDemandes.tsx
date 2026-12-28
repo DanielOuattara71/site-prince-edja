@@ -1,8 +1,10 @@
-import { useState } from 'react'
 import { demandes } from '@/api/endpoints/audience'
 import type { Demande, StatutDemande } from '@/api/schemas/audience'
 import { peut } from '@/auth/permissions'
 import type { Colonne } from '@/components/listes/TableauDonnees'
+import { Alerte } from '@/components/ui/Alerte'
+import { useFicheParAdresse } from '@/features/audience/fiche-par-adresse'
+import { messageErreur } from '@/lib/message-erreur'
 import FicheDemande from '@/features/audience/FicheDemande'
 import { ListePage } from '@/features/gabarits/ListePage'
 import { t, type CleTraduction } from '@/i18n/fr'
@@ -48,7 +50,7 @@ const colonnes = (surOuvrir: (d: LigneDemande) => void): Colonne<LigneDemande>[]
 ]
 
 export default function ListeDemandes() {
-  const [ouverte, setOuverte] = useState<LigneDemande | null>(null)
+  const { fiche, erreur, ouvrir, fermer } = useFicheParAdresse<Demande>('demandes', demandes.lire)
   const charger = async (
     parametres: ParametresListe,
     propres: Record<string, string | undefined>,
@@ -68,7 +70,7 @@ export default function ListeDemandes() {
       <ListePage<LigneDemande>
         titre={t('menu.demandes')}
         ressource="demandes"
-        colonnes={colonnes(setOuverte)}
+        colonnes={colonnes(ouvrir)}
         charger={charger}
         triParDefaut="-creeLe"
         statuts={['nouvelle', 'en_cours', 'conclue', 'annulee']}
@@ -91,7 +93,8 @@ export default function ListeDemandes() {
           },
         ]}
       />
-      {ouverte ? <FicheDemande demande={ouverte} surFermer={() => setOuverte(null)} /> : null}
+      {erreur ? <Alerte ton="erreur">{messageErreur(erreur)}</Alerte> : null}
+      {fiche ? <FicheDemande key={fiche.id} demande={fiche} surFermer={fermer} /> : null}
     </>
   )
 }

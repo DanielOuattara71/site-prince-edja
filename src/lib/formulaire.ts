@@ -109,8 +109,8 @@ export function corpsDemande(donnees: FormData, varianteIds: string[], precision
   }
 }
 
-/** La même demande, envoyée comme un message de contact : `POST /demandes` ne connaît que les
- *  bijoux et refuse un livre. Elle arrive dans « Messages » au lieu de « Demandes ». */
+/** La même demande, envoyée comme un message de contact quand `POST /demandes` ne peut pas la prendre
+ *  (aucune version connue, ou plus de vingt). Elle arrive dans « Messages ». */
 export function corpsDemandeEnMessage(donnees: FormData, lignes: string) {
   return {
     nom: texte(donnees, 'nom'),

@@ -1,6 +1,6 @@
 # CONTRAT-API — Prince EDJA
 
-> **Version 1.28.0 · 27/12/2026 · ARRÊTÉE.**
+> **Version 1.29.0 · 28/12/2026 · ARRÊTÉE.**
 > Contrat de la face d'administration (`/admin/api/v1`) entre l'interface d'admin (`admin/`) et
 > le back end (`prince-edja-api`). Depuis la 1.13.0, la **face publique (§ 18) est normative** pour
 > le site comme pour le back end : elle n'est plus une annexe de référence.
@@ -881,7 +881,7 @@ n'envoie pas de réponse dans cette version.
 ### 12.2 `demandes` — demandes de pièce
 | Champ | Type | Règle |
 |---|---|---|
-| `lignes` | `{ varianteId: string; bijouId: string; libelle: string }[]` | Lecture seule ; au moins une (RG-11). `libelle` = nom de la pièce et référence au moment de l'envoi |
+| `lignes` | `{ varianteId: string; bijouId: string \| null; livreId: string \| null; libelle: string }[]` | Lecture seule ; au moins une (RG-11). Un seul des deux identifiants de produit est rempli (**1.29.0**, § 48). `libelle` = nom de la pièce et référence au moment de l'envoi |
 | `nom` | `string` | Lecture seule |
 | `email` | `string` | Lecture seule |
 | `message` | `string \| null` | Lecture seule |
@@ -1254,6 +1254,7 @@ développement : la valeur par défaut est sûre et modifiable sans rupture.
 | 1.26.0 | 27/12/2026 | § 44 et § 45 (demandés par le client le 27/12) **arrêtées** : point de cadrage, vidéo du héros, dossiers de rangement des médias, affichage des prix séparé de l'ouverture de l'achat. Extension additive. | Responsable technique (admin et back end) |
 | 1.27.0 | 27/12/2026 | § 46 : paiements sûrs (jeton de suivi, expiration, remboursement réel, e-mails de commande) | Client |
 | 1.28.0 | 27/12/2026 | § 47 : livraison (zones et frais, coordonnées, CGV acceptées, expédition et suivi) | Client |
+| 1.29.0 | 28/12/2026 | § 48 : demandes de livres, détails des bijoux et des livres sur la fiche publique | Client |
 
 ---
 
@@ -2191,3 +2192,11 @@ Extension additive ; aucune réponse publique existante n’est retirée ni reno
 6. Un remboursement après expédition ne remet pas la pièce en stock : l'équipe corrige le stock au retour.
 7. Catalogue public : les prix ne sortent que si `boutiqueEnLigne` est vrai (§ 45), et `disponible` est faux quand le stock suivi tombe à 0.
 8. Instantané (§ 42) : `etiquettes` est une liste `{ code, libelle }[]`, comme les autres familles.
+
+## 48. Version 1.29.0 — demandes de livres et détails des produits (ARRÊTÉE)
+
+> Statut : **arrêtée le 28/12/2026**. Demandée par le client après l'essai complet de l'admin. Aucune migration.
+
+1. `POST /public/api/v1/demandes` accepte les variantes de **livres** comme celles de bijoux, mêlées ou non. Une variante inconnue, non publiée ou indisponible répond toujours `404`.
+2. Admin : chaque ligne d'une demande porte `bijouId: string | null` et `livreId: string | null` ; un seul est rempli. Le filtre `createur` de `GET /demandes` trouve aussi les demandes de livres.
+3. `GET /public/api/v1/boutique/produits/{slug}` et l'instantané (§ 42) ajoutent à la fiche `atelier`, `village`, `poids` (grammes), `edition: { numero, total }` pour un bijou ; `auteur`, `editeur`, `isbn`, `anneePublication`, `nombrePages` pour un livre. Un champ non saisi, ou propre à l'autre type, vaut `null` : le site ne l'affiche pas.

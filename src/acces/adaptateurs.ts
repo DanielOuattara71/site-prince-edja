@@ -144,6 +144,16 @@ export interface ProduitPublic {
   culture?: string | null
   galerie?: ImagePublique[]
   variantes?: VarianteBijou[]
+  // Contrat 1.29.0 § 48 : `null` quand l'équipe n'a rien saisi.
+  atelier?: string | null
+  village?: string | null
+  poids?: number | null
+  edition?: { numero: number; total: number } | null
+  auteur?: string | null
+  editeur?: string | null
+  isbn?: string | null
+  anneePublication?: number | null
+  nombrePages?: number | null
   createur?: {
     nom: string
     pays: string | null
@@ -562,11 +572,21 @@ export function versProduit(p: ProduitPublic): Bijou {
       variantes,
       matieres: uniques(variantes.map((v) => v.matiere)),
       tailles: uniques(variantes.map((v) => v.taille)),
-      // Hors du contrat public 1.5.0 : vides plutôt que devinés.
-      edition: null,
-      atelier: null,
-      village: null,
-      poids: null,
+      edition: p.edition ?? null,
+      atelier: p.atelier ?? null,
+      village: p.village ?? null,
+      poids: p.poids ?? null,
+      ...(p.type === 'livre'
+        ? {
+            livre: {
+              auteur: p.auteur ?? null,
+              editeur: p.editeur ?? null,
+              isbn: p.isbn ?? null,
+              annee: p.anneePublication ?? null,
+              pages: p.nombrePages ?? null,
+            },
+          }
+        : {}),
       galerie: (p.galerie ?? []).map((g) => g.url),
       disponible: p.disponible,
       createur: p.createur

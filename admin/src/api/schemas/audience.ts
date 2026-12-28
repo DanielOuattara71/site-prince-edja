@@ -65,10 +65,11 @@ export const parametresMessagesSchema = z.strictObject({
 })
 export type ParametresMessages = z.infer<typeof parametresMessagesSchema>
 
-/** Une ligne de demande : une variante citée, donc un bijou concerné. */
+/** Une ligne de demande : une variante citée, donc un bijou ou un livre (contrat 1.29.0 § 48). */
 export const ligneDemandeSchema = z.object({
   varianteId: idSchema,
-  bijouId: idSchema,
+  bijouId: idSchema.nullable(),
+  livreId: idSchema.nullable().optional(),
   libelle: z.string(),
 })
 export const demandeSchema = z.object({

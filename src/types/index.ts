@@ -162,7 +162,16 @@ export interface CommerceBijou {
   edition: { numero: number; total: number } | null
   atelier: string | null
   village: string | null
+  /** En grammes. */
   poids: number | null
+  /** Ce qui n'existe que pour un livre (contrat 1.29.0 § 48). */
+  livre?: {
+    auteur: string | null
+    editeur: string | null
+    isbn: string | null
+    annee: number | null
+    pages: number | null
+  }
   /** Visuels supplémentaires. Les photos réelles sont à fournir. */
   galerie: string[]
   disponible: boolean
