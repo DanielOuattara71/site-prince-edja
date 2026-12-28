@@ -1444,8 +1444,7 @@ export const fr = {
   'partenaire.nom': 'Nom',
   'partenaire.logo': 'Logo',
   'partenaire.lien': 'Lien',
-  'partenaire.lienAide':
-    'Adresse du site du partenaire, ouverte depuis la page du projet.',
+  'partenaire.lienAide': 'Adresse du site du partenaire, ouverte depuis la page du projet.',
 
   'textes.titre': 'Textes d’interface',
   'textes.intro': 'Les libellés du back office, un par clé.',
