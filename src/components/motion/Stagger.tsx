@@ -1,5 +1,5 @@
 import { Children, type ReactNode } from 'react'
-import {motion} from 'motion/react'
+import { motion } from 'motion/react'
 import { itemUp, STAGGER_STEP } from '@/lib/motion'
 import { cn } from '@/lib/cn'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
@@ -11,6 +11,9 @@ interface StaggerProps {
   delayChildren?: number
 }
 
+/** L'état final, posé d'emblée. */
+const POSE = { ...itemUp, visible: { opacity: 1, y: 0, transition: { duration: 0 } } }
+
 export function Stagger({
   children,
   className,
@@ -19,23 +22,23 @@ export function Stagger({
 }: StaggerProps) {
   const reducedMotion = useReducedMotion()
 
-  if (reducedMotion) {
-    return <div className={className}>{children}</div>
-  }
-
+  // Toujours les mêmes éléments, comme `Reveal` : le contenu n'est jamais recréé.
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
+      animate={reducedMotion ? 'visible' : undefined}
       viewport={{ once: true, amount: 0.2 }}
       variants={{
         hidden: {},
-        visible: { transition: { staggerChildren: staggerStep, delayChildren } },
+        visible: reducedMotion
+          ? {}
+          : { transition: { staggerChildren: staggerStep, delayChildren } },
       }}
       className={cn(className)}
     >
       {Children.map(children, (child) =>
-        child ? <motion.div variants={itemUp}>{child}</motion.div> : null,
+        child ? <motion.div variants={reducedMotion ? POSE : itemUp}>{child}</motion.div> : null,
       )}
     </motion.div>
   )
