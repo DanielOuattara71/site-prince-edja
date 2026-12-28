@@ -1,6 +1,6 @@
 import { useLangue } from '@/i18n/contexteLangue'
 import { compter, majuscule } from '@/lib/compter'
-import { GALLERY_QUOTE } from '@/acces/preuves'
+import { CITATION_PRESSE } from '@/acces/preuves'
 import { EPISODES_XPLORE } from '@/acces/projets'
 import { Container } from '@/components/layout/Container'
 import { Section } from '@/components/layout/Section'
@@ -14,7 +14,7 @@ import { img, srcsetContenu } from '@/lib/images'
 /**
  * Citation encadrée, avec visuel carré.
  *
- * La citation existe déjà et est **sourcée** (`GALLERY_QUOTE`, TV5MONDE 2024) : on ne
+ * La citation existe déjà et est **sourcée** (`CITATION_PRESSE`, TV5MONDE 2024) : on ne
  * l'invente pas, on la met en scène. Le cadre carré est la forme de la référence : un
  * portrait plutôt qu'une bannière, pour que la parole soit le sujet.
  */
@@ -38,21 +38,21 @@ export function CitationEncadree() {
           <div className="space-y-6">
             <Eyebrow>Ce qu'on en dit</Eyebrow>
             <blockquote className="font-quote text-heading-sm italic leading-snug text-ink-900 sm:text-heading-md">
-              {GALLERY_QUOTE.texte}
+              {CITATION_PRESSE.texte}
             </blockquote>
             <figcaption className="flex flex-wrap items-center gap-4 border-t border-sand-300 pt-5">
-              <LazyImage
-                src={GALLERY_QUOTE.avatar}
+              {CITATION_PRESSE.avatar ? (<LazyImage
+                src={CITATION_PRESSE.avatar}
                 alt=""
                 ratio="1/1"
                 className="size-12 shrink-0 rounded-full"
-              />
+              />) : null}
               <span className="label-caps text-ink-500">
-                {GALLERY_QUOTE.source}
+                {CITATION_PRESSE.source}
                 <span aria-hidden className="mx-2 text-gold-400">
                   ·
                 </span>
-                {GALLERY_QUOTE.date}
+                {CITATION_PRESSE.date}
               </span>
             </figcaption>
           </div>

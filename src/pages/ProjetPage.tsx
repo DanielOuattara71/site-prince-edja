@@ -7,7 +7,7 @@ import { useVerificationAbsence } from '@/api/rafraichissement'
 import { FicheSquelette } from '@/components/shop/EtatsBoutique'
 import { useSeo } from '@/hooks/useSeo'
 import { useLangue } from '@/i18n/contexteLangue'
-import { libelleFiabilite } from '@/lib/fiabilite'
+import { cn } from '@/lib/cn'
 import { Section } from '@/components/layout/Section'
 import { Container } from '@/components/layout/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
@@ -17,12 +17,16 @@ import { FondMotif } from '@/components/motifs/FondMotif'
 import { TitrePlein } from '@/components/motion/TitrePlein'
 import { Stagger } from '@/components/motion/Stagger'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
+import { CarteArchive } from '@/components/sections/archive/CarteArchive'
 import { AlbumScroll } from '@/components/sections/xplore/AlbumScroll'
 import { CityCard } from '@/components/cards/CityCard'
 
 const CarteParcours = lazy(() =>
   import('@/components/xplore/CarteParcours').then((m) => ({ default: m.CarteParcours })),
 )
+
+const PASTILLE =
+  'inline-flex min-h-11 items-center rounded-full border border-sand-300 px-4 text-caption font-semibold text-ink-900'
 
 /**
  * Page publique d'un projet (contrat 1.15.0 § 32.5). Les données viennent de la page assemblée
@@ -90,14 +94,26 @@ export default function ProjetPage() {
             : []),
         ]
   const sansContenu = episodes.length + entrees.length + villes.length === 0 && textes.length === 0
+  // Saison écrite dans l'admin, et durée quand tous les épisodes ont la même.
+  const durees = new Set(episodes.map((e) => e.duree))
+  const duree = durees.size === 1 ? episodes[0]?.duree : undefined
+  const saison = l({
+    fr: projet.saison ?? '',
+    en: (projet.saison ?? '').replace(/^Saison/i, 'Season'),
+  })
   // Pastille du bandeau : un chiffre calculé sur les contenus du projet, jamais une mention
   // éditoriale inventée (X'PLORE affiche « Saison 1 · Six épisodes de 26 minutes »).
   const leBandeau =
     projet.template === 'film'
-      ? `${episodes.length} ${l({
-          fr: episodes.length > 1 ? 'épisodes' : 'épisode',
-          en: episodes.length > 1 ? 'episodes' : 'episode',
-        })}`
+      ? [
+          saison,
+          `${episodes.length} ${l({
+            fr: `${episodes.length > 1 ? 'épisodes' : 'épisode'}${duree ? ` de ${duree} minutes` : ''}`,
+            en: `${episodes.length > 1 ? 'episodes' : 'episode'}${duree ? ` of ${duree} minutes` : ''}`,
+          })}`,
+        ]
+          .filter(Boolean)
+          .join(' · ')
       : projet.template === 'programme'
         ? `${villes.length} ${l({
             fr: villes.length > 1 ? 'escales' : 'escale',
@@ -126,7 +142,13 @@ export default function ProjetPage() {
           <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-5">
             {projet.citation ? (
               <Reveal delay={0.1} className="lg:col-span-6">
-                <blockquote className="border-l-2 border-gold-400 pl-6 font-quote italic leading-snug text-heading-sm text-cream-100 sm:text-heading-md">
+                <blockquote
+                  className={cn(
+                    'border-l-2 border-gold-400 pl-6 font-quote italic leading-snug text-heading-sm text-cream-100',
+                    // Une longue citation resterait seule à l'écran dans la grande taille.
+                    projet.citation.length <= 140 && 'sm:text-heading-md',
+                  )}
+                >
                   « {projet.citation} »
                 </blockquote>
               </Reveal>
@@ -227,7 +249,7 @@ export default function ProjetPage() {
                         href={episode.guide}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex min-h-11 items-center rounded-full border border-sand-300 px-4 text-caption font-semibold text-ink-900 hover:bg-sand-200"
+                        className={cn(PASTILLE, 'hover:bg-sand-200')}
                       >
                         {langue === 'en' && episode.titreEn ? episode.titreEn : episode.titre}
                       </a>
@@ -266,11 +288,19 @@ export default function ProjetPage() {
             <Eyebrow>{l({ fr: 'Partenaires', en: 'Partners' })}</Eyebrow>
             <ul className="flex flex-wrap gap-3">
               {partenaires.map((partenaire) => (
-                <li
-                  key={partenaire.nom}
-                  className="rounded-full border border-sand-300 px-4 py-2 text-caption font-semibold text-ink-900"
-                >
-                  {partenaire.nom}
+                <li key={partenaire.nom}>
+                  {partenaire.lien ? (
+                    <a
+                      href={partenaire.lien}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={cn(PASTILLE, 'hover:bg-sand-200')}
+                    >
+                      {partenaire.nom}
+                    </a>
+                  ) : (
+                    <span className={PASTILLE}>{partenaire.nom}</span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -286,37 +316,7 @@ export default function ProjetPage() {
               <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {entrees.map((entree) => (
                   <Reveal key={entree.slug}>
-                    <article className="flex h-full flex-col gap-4 rounded-xl border border-sand-200 bg-sand-50 p-6">
-                      <div className="space-y-2">
-                        <p className="label-caps text-ink-500">{entree.categorie}</p>
-                        <h2 className="font-display uppercase text-heading-sm text-ink-900">
-                          {entree.titre}
-                        </h2>
-                        {entree.epoque ? (
-                          <p className="text-caption text-ink-500">{entree.epoque}</p>
-                        ) : null}
-                        {entree.fiabilite ? (
-                          <p className="label-caps inline-flex rounded-full bg-sand-200/70 px-3 py-1 text-ink-700">
-                            {l(libelleFiabilite(entree.fiabilite))}
-                          </p>
-                        ) : null}
-                      </div>
-                      {entree.texte ? (
-                        <p className="text-body text-ink-700">{entree.texte}</p>
-                      ) : null}
-                      {entree.sources.length > 0 ? (
-                        <div className="space-y-1 border-t border-sand-200 pt-3">
-                          <p className="label-caps text-ink-500">
-                            {l({ fr: 'Sources', en: 'Sources' })}
-                          </p>
-                          <ul className="list-disc space-y-1 pl-5 text-caption text-ink-700">
-                            {entree.sources.map((source) => (
-                              <li key={source}>{source}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      ) : null}
-                    </article>
+                    <CarteArchive entree={entree} niveau={2} />
                   </Reveal>
                 ))}
               </Stagger>

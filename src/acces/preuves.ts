@@ -8,7 +8,8 @@ import { DISTINCTIONS as DISTINCTIONS_DEPART } from '@/data/distinctions'
 import { OFFRES as OFFRES_DEPART, type Offre } from '@/data/offres'
 import { CONTACT_MOTIFS as MOTIFS_DEPART, UNIVERS as UNIVERS_DEPART } from '@/data/content'
 import { AUDIENCE as AUDIENCE_DEPART, type LigneAudience } from '@/data/audience'
-import { GALLERY as GALLERY_DEPART } from '@/data/gallery'
+import { GALLERY as GALLERY_DEPART, GALLERY_QUOTE } from '@/data/gallery'
+import { entreGuillemets } from '@/lib/typographie'
 import type { ContactMotif, Distinction, Milestone, PressItem, Univers, GalleryItem } from '@/types'
 import {
   versDistinction,
@@ -36,9 +37,10 @@ export type { LigneAudience } from '@/data/audience'
 export type { Partenaire } from '@/data/collaborations'
 export { ETAPES_CAS } from '@/data/offres'
 export type { Offre } from '@/data/offres'
-export { GALLERY_QUOTE } from '@/data/gallery'
 
 export let PRESS: PressItem[] = []
+/** Citation de presse de l'accueil : celle de la parution à la une, sinon celle de départ. */
+export let CITATION_PRESSE: typeof GALLERY_QUOTE = GALLERY_QUOTE
 export let MILESTONES: Milestone[] = []
 export let DISTINCTIONS: Distinction[] = []
 export let PARTENAIRES: Partenaire[] = []
@@ -73,6 +75,16 @@ surDonnees(() => {
     return
   }
   PRESS = parOrdre(lireFamille<PressePublique[]>('presse')).map(versPresse)
+  const une = PRESS.find((p) => p.aLaUne && p.citation)
+  CITATION_PRESSE = une
+    ? {
+        texte: entreGuillemets(une.citation ?? ''),
+        source: une.source,
+        date: une.date,
+        url: une.url,
+        avatar: une.avatar ?? '',
+      }
+    : { ...GALLERY_QUOTE, texte: entreGuillemets(GALLERY_QUOTE.texte) }
   MILESTONES = parOrdre(lireFamille<JalonPublic[]>('jalons')).map(versJalon)
   DISTINCTIONS = parOrdre(lireFamille<DistinctionPublique[]>('distinctions')).map(versDistinction)
   PARTENAIRES = lireFamille<PartenairePublic[]>('partenaires').map(versPartenaire)
@@ -80,7 +92,9 @@ surDonnees(() => {
   UNIVERS = parOrdre(lireFamille<UniversPublic[]>('univers')).map((u) => versUnivers(u, CHEMINS))
 
   // Un lien ne mène qu'à un épisode réellement publié ; sinon, à la page de la série.
-  const publies = new Set(lireFamille<{ slug: string }[]>('episodes').map((e) => `/xplore/${e.slug}`))
+  const publies = new Set(
+    lireFamille<{ slug: string }[]>('episodes').map((e) => `/xplore/${e.slug}`),
+  )
   const lienSur = (g: GalleryItem): GalleryItem =>
     g.to?.startsWith('/xplore/') && !publies.has(g.to) ? { ...g, to: '/xplore' } : g
   const galerie = lireFamille<GaleriePublique[]>('galerie')

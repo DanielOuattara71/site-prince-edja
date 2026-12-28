@@ -17,9 +17,10 @@ import { Suivant } from '@/components/xplore/Suivant'
 import { Territoire } from '@/components/xplore/Territoire'
 import { nomBijou } from '@/acces/boutique'
 import { LazyImage } from '@/components/media/LazyImage'
+import { TextesLongs } from '@/components/sections/TextesLongs'
 import { depuisCarte } from '@/lib/trajets-rideau'
 
-/** Ce que la page destination doit porter et que les données n'ont pas encore. */
+/** Page d'une étape : son texte, sa place sur la carte, et son film s'il existe. */
 export default function DestinationPage() {
   const { slug } = useParams<{ slug: string }>()
   const { l, langue } = useLangue()
@@ -31,18 +32,18 @@ export default function DestinationPage() {
 
   useSeo({
     title: destination ? `${destination.nom} · X'PLORE Côte d'Ivoire` : "Destination · X'PLORE",
-    description:
-      destination && episode
-        ? langue === 'en' && episode.pitchEn
-          ? episode.pitchEn
-          : episode.pitch
-        : undefined,
-    indexable: Boolean(episode),
+    description: episode
+      ? langue === 'en' && episode.pitchEn
+        ? episode.pitchEn
+        : episode.pitch
+      : destination?.texte?.slice(0, 155) || undefined,
+    // Sans film ni texte, la page ne montre que la carte : elle existe, mais pas pour Google.
+    indexable: Boolean(episode || destination?.texte),
   })
 
   if (enVerification) return <FicheSquelette />
 
-  if (!destination || !episode) {
+  if (!destination) {
     return (
       <Section tone="light" padded={false} className="pt-32 pb-20 lg:pt-44 lg:pb-28">
         <Container className="space-y-4">
@@ -57,7 +58,7 @@ export default function DestinationPage() {
     )
   }
 
-  // Une étape sans film n'a pas de fiche : elle n'est jamais proposée.
+  // « Étape suivante » reprend la photo et le numéro d'un film : une étape sans film n'y est pas.
   const suivante = apres(
     DESTINATIONS.filter((etape) => EPISODES.some((e) => e.slug === etape.episodeSlug)),
     destination.slug,
@@ -67,25 +68,29 @@ export default function DestinationPage() {
   /** Passerelle vers le Shop : les pièces dont le thème rejoint celui de l'épisode. */
   const produitsLies = BIJOUX.filter(
     (bijou) =>
-      episode.tags.theme?.some((theme) => bijou.culture.includes(theme)) ||
-      bijou.tags.theme?.some((theme) => episode.tags.theme?.includes(theme)),
+      episode?.tags.theme?.some((theme) => bijou.culture.includes(theme)) ||
+      bijou.tags.theme?.some((theme) => episode?.tags.theme?.includes(theme)),
   ).slice(0, 3)
 
   return (
     <>
       <HerosFilm
-        image={destination.image ?? episode.image}
-        numero={episode.numero}
+        image={destination.image ?? episode?.image ?? ''}
+        numero={episode?.numero ?? ''}
         surtitre={`${l({ fr: 'Étape', en: 'Stop' })} ${destination.nom}`}
         titre={destination.nom}
       >
-        <p className="max-w-2xl text-body-lg text-cream-100 lg:col-span-6">
-          {txt(episode, 'pitch', langue)}
-        </p>
+        {episode ? (
+          <p className="max-w-2xl text-body-lg text-cream-100 lg:col-span-6">
+            {txt(episode, 'pitch', langue)}
+          </p>
+        ) : null}
         <div className="flex flex-wrap gap-3 lg:col-span-5 lg:col-start-8 lg:justify-end">
-          <Button to={`/xplore/${episode.slug}`} variant="primary">
-            {l({ fr: 'Voir le film', en: 'View the film' })}
-          </Button>
+          {episode ? (
+            <Button to={`/xplore/${episode.slug}`} variant="primary">
+              {l({ fr: 'Voir le film', en: 'View the film' })}
+            </Button>
+          ) : null}
           {destination.guide && (
             <Button href={destination.guide} external variant="ghost-light">
               {l({ fr: 'Télécharger le guide', en: 'Download the guide' })}
@@ -94,15 +99,19 @@ export default function DestinationPage() {
         </div>
       </HerosFilm>
 
-      <Territoire
-        surtitre={`Film ${episode.numero}`}
-        titre={txt(episode, 'titre', langue)}
-        etape={destination}
+      <TextesLongs
+        blocs={
+          destination.texte
+            ? [{ titre: l({ fr: 'Le lieu', en: 'The place' }), contenu: destination.texte }]
+            : []
+        }
       />
 
-      {/* Section « Le lieu » (photos, histoire du lieu, personnages, carnet de route,
-          bonnes adresses) : retirée tant qu'aucune n'a de contenu. Une liste de cadres
-          « à fournir » était un texte d'atelier (audit V2-03, décision § 8.5). */}
+      <Territoire
+        surtitre={episode ? `Film ${episode.numero}` : l({ fr: 'Territoire', en: 'Territory' })}
+        titre={episode ? txt(episode, 'titre', langue) : destination.nom}
+        etape={destination}
+      />
 
       {produitsLies.length > 0 && (
         <Section tone="light">

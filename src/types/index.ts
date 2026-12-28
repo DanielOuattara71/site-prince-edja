@@ -214,6 +214,9 @@ export interface PressItem {
   titreEn?: string | null
   resumeEn?: string | null
   url: string
+  /** Phrase et logo du média, montrés quand la parution est à la une. */
+  citation?: string
+  avatar?: string
   /** Mis en avant en tête de la page Presse, depuis l'admin. */
   aLaUne?: boolean
 }

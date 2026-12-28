@@ -27,6 +27,8 @@ export interface Projet {
   template: 'film' | 'programme' | 'bibliotheque'
   /** 1.15.0 § 32.5 : textes du héros, lus sur la fiche projet en mode API. */
   citation?: string
+  /** Saison d'une série, telle qu'écrite dans l'admin ; vide sinon. */
+  saison?: string
   bandeau?: string
   /** Présentation mise en forme, avec ses photos, et textes complémentaires de la fiche. */
   contenu?: unknown

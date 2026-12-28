@@ -48,11 +48,11 @@ export function pagesDuSite(): PageDuSite[] {
     ...PAGES_LEGALES.map((p) => ({ chemin: p.chemin, indexable: Boolean(p.corps) })),
     ...publiees('/xplore/', EPISODES),
     ...ARTICLES.map((a) => ({ chemin: `/journal/${a.slug}`, indexable: a.statut === 'publié' })),
-    // Sans son épisode, la page d'une destination n'a rien à montrer : elle n'existe pas.
-    ...publiees(
-      '/destinations/',
-      DESTINATIONS.filter((d) => EPISODES.some((e) => e.slug === d.episodeSlug)),
-    ),
+    // La carte mène à chaque étape. Sans film ni texte, sa page existe mais n'est pas indexée.
+    ...DESTINATIONS.map((d) => ({
+      chemin: `/destinations/${d.slug}`,
+      indexable: Boolean(d.texte) || EPISODES.some((e) => e.slug === d.episodeSlug),
+    })),
     ...publiees('/boutique/', [...BIJOUX, ...LIVRES]),
     // Les données de départ n'ont pas de page de projet (contrat 1.15.0 § 32.5).
     ...(SOURCE_API ? publiees('/projets/', PROJETS) : []),

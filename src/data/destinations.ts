@@ -28,6 +28,8 @@ export interface Destination {
   guide?: string
   /** Photo du lieu, s'il en a une ; sinon la fiche montre celle de son film. */
   image?: string
+  /** Présentation du lieu, écrite dans l'admin. */
+  texte?: string
 }
 
 /**

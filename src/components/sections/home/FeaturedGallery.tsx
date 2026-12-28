@@ -1,7 +1,7 @@
 import { useLangue } from '@/i18n/contexteLangue'
 import { Link } from 'react-router'
 import { galerieAccueil } from '@/acces/accueil'
-import { GALLERY_QUOTE } from '@/acces/preuves'
+import { CITATION_PRESSE } from '@/acces/preuves'
 import { cn } from '@/lib/cn'
 import { Reveal } from '@/components/motion/Reveal'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
@@ -10,15 +10,31 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { ArrowLink } from '@/components/ui/ArrowLink'
 import { Button } from '@/components/ui/Button'
 import { AfricanPattern } from '@/components/motifs/AfricanPattern'
+import type { CSSProperties } from 'react'
 import type { GalleryItem } from '@/types'
 
-function GalleryCard({ item, className }: { item: GalleryItem; className?: string }) {
+function GalleryCard({
+  item,
+  seule,
+  className,
+}: {
+  item: GalleryItem
+  /** Sur toute la largeur : une photo en hauteur y ferait deux écrans de haut. */
+  seule: boolean
+  className?: string
+}) {
+  const [largeur = 1, hauteur = 1] = item.ratio.split('/').map(Number)
+  const tropHaute = seule && largeur / hauteur < 1.6
   const classes = cn('group relative block overflow-hidden rounded-md', className)
   const contenu = (
     <>
       {/* Le format de l'admin donne la hauteur ; la plus haute photo d'une rangée décide, et sa
           voisine la remplit : pas de trou dans la grille. */}
-      <div aria-hidden style={{ aspectRatio: item.ratio }} />
+      <div
+        aria-hidden
+        style={{ '--format': item.ratio } as CSSProperties}
+        className={cn('aspect-(--format)', tropHaute && 'lg:aspect-16/10')}
+      />
       <ParallaxImage
         src={item.src}
         alt={item.alt}
@@ -56,6 +72,8 @@ const SPANS_GALERIE = [
 export function FeaturedGallery() {
   const { l } = useLangue()
   const galerie = galerieAccueil().slice(0, SPANS_GALERIE.length)
+  // Seule sur la dernière rangée, une photo prend toute la largeur.
+  const seule = (index: number) => index === galerie.length - 1 && galerie.length % 2 === 0
   return (
     <section aria-label="Galerie" data-curseur="galerie" className="section-y bg-sand-50">
       {/* La galerie est pleine largeur : elle sort du `Container` (max-w-7xl) pour
@@ -73,7 +91,10 @@ export function FeaturedGallery() {
               </span>
             </>
           }
-          lead={l({ fr: 'Films, bijoux, portraits : un aperçu du voyage en images. Cliquez pour suivre la route.', en: 'Films, jewellery, portraits: a glimpse of the journey in pictures. Click to follow the road.' })}
+          lead={l({
+            fr: 'Films, bijoux, portraits : un aperçu du voyage en images. Cliquez pour suivre la route.',
+            en: 'Films, jewellery, portraits: a glimpse of the journey in pictures. Click to follow the road.',
+          })}
         />
       </div>
 
@@ -91,23 +112,27 @@ export function FeaturedGallery() {
               opacite={0.07}
               className="-right-6 -top-6 -z-10 h-28 w-28 lg:h-36 lg:w-36"
             />
-            <p className="label-caps text-gold-400">{l({ fr: 'Revue de presse', en: 'Press review' })}</p>
+            <p className="label-caps text-gold-400">
+              {l({ fr: 'Revue de presse', en: 'Press review' })}
+            </p>
             <blockquote className="flex-1 font-quote italic leading-snug text-heading-sm">
-              {GALLERY_QUOTE.texte}
+              {CITATION_PRESSE.texte}
             </blockquote>
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <LazyImage
-                  src={GALLERY_QUOTE.avatar}
-                  alt={`Logo ou visuel ${GALLERY_QUOTE.source}`}
-                  className="size-12 shrink-0 rounded-full"
-                />
+                {CITATION_PRESSE.avatar ? (
+                  <LazyImage
+                    src={CITATION_PRESSE.avatar}
+                    alt={`Logo ou visuel ${CITATION_PRESSE.source}`}
+                    className="size-12 shrink-0 rounded-full"
+                  />
+                ) : null}
                 <div>
-                  <p className="font-display uppercase text-heading-sm">{GALLERY_QUOTE.source}</p>
-                  <p className="label-caps text-cream-100/60">{GALLERY_QUOTE.date}</p>
+                  <p className="font-display uppercase text-heading-sm">{CITATION_PRESSE.source}</p>
+                  <p className="label-caps text-cream-100/60">{CITATION_PRESSE.date}</p>
                 </div>
               </div>
-              <ArrowLink href={GALLERY_QUOTE.url} external tone="light" className="shrink-0">
+              <ArrowLink href={CITATION_PRESSE.url} external tone="light" className="shrink-0">
                 {l({ fr: 'Lire', en: 'Read' })}
               </ArrowLink>
             </div>
@@ -118,14 +143,9 @@ export function FeaturedGallery() {
           <Reveal
             key={`${item.src}-${index}`}
             delay={index % 2 ? 0.08 : 0}
-            className={
-              // Seule sur la dernière rangée, une photo prend toute la largeur.
-              index === galerie.length - 1 && galerie.length % 2 === 0
-                ? 'lg:col-span-12'
-                : SPANS_GALERIE[index]
-            }
+            className={seule(index) ? 'lg:col-span-12' : SPANS_GALERIE[index]}
           >
-            <GalleryCard item={item} className="h-full" />
+            <GalleryCard item={item} seule={seule(index)} className="h-full" />
           </Reveal>
         ))}
       </div>

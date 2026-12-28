@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { txt } from '@/lib/texteLangue'
 import { largeurTitre } from '@/lib/titre-plein'
+import { entreGuillemets } from '@/lib/typographie'
 import { useLangue } from '@/i18n/contexteLangue'
 import type { PressItem } from '@/types'
 import { PRESS } from '@/acces/preuves'
@@ -61,6 +62,11 @@ function ArticleEnAvant({ item }: { item: PressItem }) {
           {txt(item, 'titre', langue)}
         </h2>
         <p className="mt-3 max-w-xl text-body-lg">{txt(item, 'resume', langue)}</p>
+        {item.citation ? (
+          <blockquote className="mt-6 max-w-xl border-l-2 border-gold-400 pl-5 font-quote italic text-heading-sm">
+            {entreGuillemets(item.citation)}
+          </blockquote>
+        ) : null}
         <span className="mt-4 inline-flex min-h-11 items-center gap-2 text-button font-semibold">
           {l({ fr: 'Lire l’article', en: 'Read the article' })}
           <ArrowUpRight

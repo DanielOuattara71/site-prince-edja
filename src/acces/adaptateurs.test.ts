@@ -25,7 +25,7 @@ import {
 // Formes relevées sur l'API de développement (contrat 1.5.0 § 18.1), réduites à l'utile.
 const image = {
   url: 'https://medias.exemple.test/a.jpg',
-  alt: 'Exemple : alt',
+  alt: 'Exemple\u00a0: alt',
   largeur: 1600,
   hauteur: 900,
   declinaisons: [],
@@ -41,10 +41,10 @@ const projet: ProjetPublic = {
   template: 'film',
   traduction: {
     slug: 'exemple-une-serie',
-    titre: 'Exemple : une série',
-    accroche: 'Exemple : accroche.',
+    titre: 'Exemple\u00a0: une série',
+    accroche: 'Exemple\u00a0: accroche.',
   },
-  titre: 'Exemple : une série',
+  titre: 'Exemple\u00a0: une série',
   slug: 'exemple-une-serie',
   categorie: { slug: 'film', nom: 'Film' },
 }
@@ -55,8 +55,8 @@ describe('adaptateurs de la vue publique (S2)', () => {
       versArticle({
         id: 'a1',
         slug: 'exemple-a',
-        titre: 'Exemple : titre',
-        extrait: 'Exemple : extrait.',
+        titre: 'Exemple\u00a0: titre',
+        extrait: 'Exemple\u00a0: extrait.',
         categorie: 'Voyage',
         image,
         dureeLecture: 4,
@@ -77,15 +77,15 @@ describe('adaptateurs de la vue publique (S2)', () => {
       id: 'e1',
       numero: '01',
       slug: 'exemple-ep',
-      titre: 'Exemple : épisode',
+      titre: 'Exemple\u00a0: épisode',
       image: null,
       guide: { ...image, url: 'https://medias.exemple.test/guide.pdf' },
-      traduction: { lieu: 'Exemple : lieu', pitch: 'Exemple : pitch.' },
+      traduction: { lieu: 'Exemple\u00a0: lieu', pitch: 'Exemple\u00a0: pitch.' },
     })
     expect(e).toMatchObject({
       slug: 'exemple-ep',
-      lieu: 'Exemple : lieu',
-      pitch: 'Exemple : pitch.',
+      lieu: 'Exemple\u00a0: lieu',
+      pitch: 'Exemple\u00a0: pitch.',
       image: '',
       guide: 'https://medias.exemple.test/guide.pdf',
     })
@@ -95,7 +95,7 @@ describe('adaptateurs de la vue publique (S2)', () => {
     expect(versProjet(projet)).toMatchObject({
       statut: 'en préparation',
       categorie: 'Film',
-      accroche: 'Exemple : accroche.',
+      accroche: 'Exemple\u00a0: accroche.',
       aFournir: false,
       route: '/xplore',
       pays: [],
@@ -125,7 +125,7 @@ describe('adaptateurs de la vue publique (S2)', () => {
         {
           id: 'd1',
           slug: 'exemple-abidjan',
-          titre: 'Exemple : Abidjan',
+          titre: 'Exemple\u00a0: Abidjan',
           latitude: 5.36,
           longitude: -4,
           episodeId: 'e1',
@@ -140,7 +140,7 @@ describe('adaptateurs de la vue publique (S2)', () => {
         {
           id: 'd2',
           slug: 'exemple-sans',
-          titre: 'Exemple : sans',
+          titre: 'Exemple\u00a0: sans',
           latitude: null,
           longitude: null,
         },
@@ -150,14 +150,56 @@ describe('adaptateurs de la vue publique (S2)', () => {
     expect(liste).toEqual([
       {
         slug: 'exemple-abidjan',
-        nom: 'Exemple : Abidjan',
+        nom: 'Exemple\u00a0: Abidjan',
         lat: 5.36,
         lng: -4,
         episodeSlug: 'exemple-ep',
         guide: undefined,
         image: 'https://exemple.test/lieu.jpg',
+        texte: '',
       },
     ])
+  })
+
+  it('le texte d’une destination écrit dans l’admin arrive sur le site', () => {
+    const [lieu] = versDestinations(
+      [
+        {
+          id: 'd3',
+          slug: 'exemple-man',
+          titre: 'Exemple\u00a0: Man',
+          latitude: 7.41,
+          longitude: -7.55,
+          traduction: { nom: 'Exemple\u00a0: Man', texte: 'Les dents de la montagne.' },
+        },
+      ],
+      new Map(),
+    )
+    expect(lieu?.texte).toBe('Les dents de la montagne.')
+  })
+
+  it('la citation et le logo d’une parution arrivent sur le site', () => {
+    const parution = versPresse({
+      id: 'r9',
+      source: 'Exemple',
+      titre: 'Exemple',
+      avatar: { ...image, url: 'https://exemple.test/logo.png' },
+      traduction: { titre: 'Exemple', citation: 'Il filme comme on écoute.' },
+    } as Parameters<typeof versPresse>[0])
+    expect(parution.citation).toBe('Il filme comme on écoute.')
+    expect(parution.avatar).toBe('https://exemple.test/logo.png')
+  })
+
+  it('la saison d’un projet arrive sur le site', () => {
+    const projet = versProjet({
+      id: 'p9',
+      slug: 'exemple',
+      titre: 'Exemple',
+      format: 'Série',
+      avancement: 'disponible',
+      saison: 'Saison 2',
+    } as Parameters<typeof versProjet>[0])
+    expect(projet.saison).toBe('Saison 2')
   })
 
   it('dates partielles du contrat', () => {
@@ -171,19 +213,21 @@ describe('adaptateurs de la vue publique (S2)', () => {
     expect(
       versPresse({
         id: 'r1',
-        source: 'Exemple : journal',
+        source: 'Exemple\u00a0: journal',
         datePublication: '2025-03',
         lien: 'https://exemple.test/a',
-        titre: 'Exemple : portrait',
-        traduction: { resume: 'Exemple : résumé.' },
+        titre: 'Exemple\u00a0: portrait',
+        traduction: { resume: 'Exemple\u00a0: résumé.' },
       }),
     ).toEqual({
-      source: 'Exemple : journal',
+      source: 'Exemple\u00a0: journal',
       date: 'mars 2025',
-      titre: 'Exemple : portrait',
-      resume: 'Exemple : résumé.',
+      titre: 'Exemple\u00a0: portrait',
+      resume: 'Exemple\u00a0: résumé.',
       url: 'https://exemple.test/a',
       aLaUne: false,
+      citation: '',
+      avatar: '',
     })
     expect(
       versDistinction({
@@ -192,7 +236,7 @@ describe('adaptateurs de la vue publique (S2)', () => {
         organisme: null,
         lien: null,
         image: null,
-        titre: 'Exemple : prix',
+        titre: 'Exemple\u00a0: prix',
         traduction: { description: null },
       }),
     ).toMatchObject({
@@ -203,23 +247,23 @@ describe('adaptateurs de la vue publique (S2)', () => {
       url: undefined,
     })
     expect(
-      versJalon({ id: 'j1', periode: '2019', titre: 'Exemple : jalon', traduction: {} }),
+      versJalon({ id: 'j1', periode: '2019', titre: 'Exemple\u00a0: jalon', traduction: {} }),
     ).toEqual({
       periode: '2019',
-      titre: 'Exemple : jalon',
+      titre: 'Exemple\u00a0: jalon',
       description: '',
     })
-    expect(versPartenaire({ id: 'pa', titre: 'Exemple : partenaire', logo: null })).toEqual({
-      nom: 'Exemple : partenaire',
+    expect(versPartenaire({ id: 'pa', titre: 'Exemple\u00a0: partenaire', logo: null })).toEqual({
+      nom: 'Exemple\u00a0: partenaire',
     })
     expect(
-      versPartenaire({ id: 'pa', titre: '', traduction: { nom: 'Exemple : nom' }, logo: image }),
+      versPartenaire({ id: 'pa', titre: '', traduction: { nom: 'Exemple\u00a0: nom' }, logo: image }),
     ).toEqual({
-      nom: 'Exemple : nom',
+      nom: 'Exemple\u00a0: nom',
       logo: image.url,
     })
-    expect(versOffre({ id: 'o1', titre: 'Exemple : offre', traduction: { texte: null } })).toEqual({
-      titre: 'Exemple : offre',
+    expect(versOffre({ id: 'o1', titre: 'Exemple\u00a0: offre', traduction: { texte: null } })).toEqual({
+      titre: 'Exemple\u00a0: offre',
       texte: '',
     })
   })
@@ -242,7 +286,7 @@ describe('adaptateurs de la vue publique (S2)', () => {
     const produit: ProduitPublic = {
       type: 'bijou',
       slug: 'exemple-pendentif',
-      nom: 'Exemple : pendentif',
+      nom: 'Exemple\u00a0: pendentif',
       reference: '01',
       image,
       categorie: { slug: 'b', nom: 'Bijoux & accessoires' },
@@ -251,14 +295,14 @@ describe('adaptateurs de la vue publique (S2)', () => {
       prixConfirme: true,
       ancienPrix: null,
       disponible: true,
-      histoire: 'Exemple : histoire.',
+      histoire: 'Exemple\u00a0: histoire.',
       culture: null,
       galerie: [image],
       variantes: [
         { ...variante, id: 'v-1', matiere: 'Laiton' },
         { ...variante, id: 'v-2', matiere: 'Laiton', taille: 'M' },
       ],
-      createur: { nom: 'Exemple : atelier', pays: null, ville: null, bio: null },
+      createur: { nom: 'Exemple\u00a0: atelier', pays: null, ville: null, bio: null },
     }
     expect(versProduit(produit)).toMatchObject({
       numero: '01',
@@ -270,7 +314,7 @@ describe('adaptateurs de la vue publique (S2)', () => {
         tailles: ['M'],
         galerie: [image.url],
         categorie: 'Bijoux & accessoires',
-        createur: { nom: 'Exemple : atelier', bio: '' },
+        createur: { nom: 'Exemple\u00a0: atelier', bio: '' },
       },
     })
     expect(versProduit({ ...produit, prixConfirme: false }).commerce?.prix).toBeNull()
@@ -283,11 +327,11 @@ describe('villes, archive, univers, galerie, pages légales (S2, lot 2)', () => 
       versVille({
         id: 'v1',
         image,
-        traduction: { nom: 'Exemple : Conakry', intention: 'Exemple : intention.' },
+        traduction: { nom: 'Exemple\u00a0: Conakry', intention: 'Exemple\u00a0: intention.' },
       }),
     ).toMatchObject({
-      nom: 'Exemple : Conakry',
-      intention: 'Exemple : intention.',
+      nom: 'Exemple\u00a0: Conakry',
+      intention: 'Exemple\u00a0: intention.',
       image: image.url,
       tags: { format: 'destination', projet: 'TASTE_TRAVEL' },
     })
@@ -302,19 +346,19 @@ describe('villes, archive, univers, galerie, pages légales (S2, lot 2)', () => 
         fiabilite: 'memoire_orale',
         epoque: '1970',
         sources: [
-          { libelle: 'Exemple : source orale', url: null, type: 'orale' },
-          { libelle: 'Exemple : source écrite', url: 'https://exemple.test', type: 'ecrite' },
+          { libelle: 'Exemple\u00a0: source orale', url: null, type: 'orale' },
+          { libelle: 'Exemple\u00a0: source écrite', url: 'https://exemple.test', type: 'ecrite' },
         ],
-        traduction: { titre: 'Exemple : marché de Grand-Bassam', texte: 'Exemple : texte.' },
+        traduction: { titre: 'Exemple\u00a0: marché de Grand-Bassam', texte: 'Exemple\u00a0: texte.' },
       }),
     ).toMatchObject({
       slug: 'exemple-marche',
-      titre: 'Exemple : marché de Grand-Bassam',
+      titre: 'Exemple\u00a0: marché de Grand-Bassam',
       categorie: 'Marché',
-      texte: 'Exemple : texte.',
+      texte: 'Exemple\u00a0: texte.',
       fiabilite: 'memoire orale',
       epoque: '1970',
-      sources: ['Exemple : source orale', 'Exemple : source écrite'],
+      sources: ['Exemple\u00a0: source orale', 'Exemple\u00a0: source écrite'],
     })
     expect(
       versArchive({
@@ -334,11 +378,11 @@ describe('villes, archive, univers, galerie, pages légales (S2, lot 2)', () => 
         id: 'u1',
         numero: '02',
         cible: { type: 'page', cle: 'xplore' },
-        traduction: { nom: 'Exemple : explorateur', pitch: 'Exemple : pitch.' },
+        traduction: { nom: 'Exemple\u00a0: explorateur', pitch: 'Exemple\u00a0: pitch.' },
       }),
-    ).toMatchObject({ numero: '02', nom: 'Exemple : explorateur', to: '/xplore' })
+    ).toMatchObject({ numero: '02', nom: 'Exemple\u00a0: explorateur', to: '/xplore' })
     expect(
-      versUnivers({ id: 'u2', numero: '01', cible: null, traduction: { nom: 'Exemple : griot' } })
+      versUnivers({ id: 'u2', numero: '01', cible: null, traduction: { nom: 'Exemple\u00a0: griot' } })
         .to,
     ).toBeUndefined()
   })
@@ -390,13 +434,13 @@ describe('villes, archive, univers, galerie, pages légales (S2, lot 2)', () => 
       versPageLegale({
         id: 'pl1',
         cle: 'confidentialite',
-        traduction: { titre: 'Exemple : confidentialité', resume: 'Exemple : resume.' },
+        traduction: { titre: 'Exemple\u00a0: confidentialité', resume: 'Exemple\u00a0: resume.' },
       }),
     ).toMatchObject({
       chemin: '/confidentialite',
       famille: 'Informations légales',
-      titre: { fr: 'Exemple : confidentialité' },
-      resume: { fr: 'Exemple : resume.' },
+      titre: { fr: 'Exemple\u00a0: confidentialité' },
+      resume: { fr: 'Exemple\u00a0: resume.' },
       sections: [],
     })
   })

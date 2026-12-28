@@ -8,6 +8,7 @@
  * tant que le contrat ne les résout pas (docs/QUESTIONS.md).
  */
 import { estMediaProvisoire, imageDuFilm, imageDuSujet, TUILE_BOUTIQUE, visuelAVenir } from './photos-provisoires'
+import { espacesFrancaises } from '@/lib/typographie'
 import type { CategorieSite, FamilleCategorie } from '@/data/categories'
 import type { Partenaire } from '@/data/collaborations'
 import type { Destination } from '@/data/destinations'
@@ -93,6 +94,7 @@ export interface ProjetPublic extends ContenuPublic {
   categorie?: { slug: string; nom: string } | null
   /** 1.15.0 § 32.5 : le héros de la page publique lit ces champs du projet, pas un texte figé. */
   citation?: string | null
+  saison?: string | null
   bandeau?: ImagePublique | null
   blocsMasques?: string[]
 }
@@ -109,6 +111,7 @@ export interface PressePublique extends ContenuPublic {
   source: string
   datePublication?: string | null
   lien?: string | null
+  avatar?: ImagePublique | null
   aLaUne?: boolean
 }
 
@@ -123,6 +126,7 @@ export interface JalonPublic extends ContenuPublic {
 }
 
 export interface PartenairePublic extends ContenuPublic {
+  lien?: string | null
   logo?: ImagePublique | null
 }
 
@@ -174,13 +178,14 @@ export interface CategoriePublique {
 /** Texte d'un champ traduit, sinon chaîne vide. */
 function texte(traduction: Traduction, cle: string): string {
   const valeur = traduction?.[cle]
-  return typeof valeur === 'string' ? valeur : ''
+  return typeof valeur === 'string' ? espacesFrancaises(valeur) : ''
 }
 
 const url = (image: ImagePublique | null | undefined) => image?.url ?? ''
 
 /** Titre d'un contenu : celui de la liste, sinon celui de la traduction. */
-const titreDe = (c: ContenuPublic, cle = 'titre') => c.titre || texte(c.traduction, cle)
+const titreDe = (c: ContenuPublic, cle = 'titre') =>
+  c.titre ? espacesFrancaises(c.titre) : texte(c.traduction, cle)
 const slugDe = (c: ContenuPublic) => c.slug || texte(c.traduction, 'slug')
 
 const MOIS = [
@@ -331,6 +336,7 @@ export function versProjet(
     categorie: p.categorie?.nom ?? '',
     template,
     citation: texte(p.traduction, 'citation'),
+    saison: p.saison?.trim() ?? '',
     bandeau: imageDuSujet(url(p.bandeau)),
     contenu: corpsRempli(p.traduction?.['contenu']) ? p.traduction?.['contenu'] : undefined,
     mediasCorps: p.mediasCorps,
@@ -364,6 +370,7 @@ export function versDestinations(
             episodeSlug: d.episodeId ? slugsEpisodes.get(d.episodeId) : undefined,
             guide: d.guide?.url,
             image: imageDuSujet(url(d.image)) || undefined,
+            texte: texte(d.traduction, 'texte').trim(),
           },
         ]
       : [],
@@ -378,6 +385,8 @@ export function versPresse(p: PressePublique): PressItem {
     resume: texte(p.traduction, 'resume'),
     url: p.lien ?? '',
     aLaUne: p.aLaUne ?? false,
+    citation: texte(p.traduction, 'citation').trim(),
+    avatar: url(p.avatar),
   }
 }
 
@@ -402,8 +411,11 @@ export function versJalon(j: JalonPublic): Milestone {
 }
 
 export function versPartenaire(p: PartenairePublic): Partenaire {
-  const logo = p.logo?.url
-  return logo ? { nom: titreDe(p, 'nom'), logo } : { nom: titreDe(p, 'nom') }
+  return {
+    nom: titreDe(p, 'nom'),
+    ...(p.logo?.url ? { logo: p.logo.url } : {}),
+    ...(p.lien ? { lien: p.lien } : {}),
+  }
 }
 
 export function versOffre(o: OffrePublique): Offre {
@@ -561,8 +573,8 @@ export function versProduit(p: ProduitPublic): Bijou {
     slug: p.slug,
     numero: p.reference,
     culture: p.culture ?? '',
-    nom: p.nom,
-    histoire: p.histoire ?? '',
+    nom: espacesFrancaises(p.nom),
+    histoire: espacesFrancaises(p.histoire ?? ''),
     image: estMediaProvisoire(url(p.image)) ? visuelAVenir(p.slug) : url(p.image),
     tags: { format: 'objet', projet: 'TRIBE' },
     commerce: {

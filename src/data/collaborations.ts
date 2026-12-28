@@ -13,6 +13,8 @@
 export interface Partenaire {
   nom: string
   logo?: string
+  /** Site du partenaire. */
+  lien?: string
 }
 
 export const PARTENAIRES: Partenaire[] = []

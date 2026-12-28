@@ -1,8 +1,8 @@
-import { libelleFiabilite } from '@/lib/fiabilite'
 import { ARCHIVE, PROJETS, type EntreeArchive } from '@/acces/projets'
 import { ParallaxImage } from '@/components/media/ParallaxImage'
 import { AfricanPattern } from '@/components/motifs/AfricanPattern'
 import { TitrePlein } from '@/components/motion/TitrePlein'
+import { CarteArchive } from '@/components/sections/archive/CarteArchive'
 import { TuileArchive } from '@/components/sections/archive/TuileArchive'
 import { useSeo } from '@/hooks/useSeo'
 import { useLangue } from '@/i18n/contexteLangue'
@@ -84,45 +84,11 @@ export default function ArchivePage() {
 
         {documentees.length > 0 ? (
           <Stagger className="mt-12 grid gap-5 lg:grid-cols-2">
-            {documentees.map((entree) => {
-              return (
-                <Reveal key={entree.slug}>
-                  <article className="flex h-full flex-col gap-4 rounded-xl border border-sand-200 bg-sand-50 p-6 lg:p-8">
-                    <div className="space-y-2">
-                      <p className="label-caps text-ink-500">{entree.categorie}</p>
-                      <h3 className="font-display uppercase text-heading-sm text-ink-900">
-                        {entree.titre}
-                      </h3>
-                      {entree.epoque ? (
-                        <p className="text-caption text-ink-500">{entree.epoque}</p>
-                      ) : null}
-                      {entree.fiabilite ? (
-                        <p className="label-caps inline-flex rounded-full bg-sand-200/70 px-3 py-1 text-ink-700">
-                          {l(libelleFiabilite(entree.fiabilite))}
-                        </p>
-                      ) : null}
-                    </div>
-                    <div className="space-y-3 border-t border-sand-200 pt-3">
-                      {entree.texte.trim() ? (
-                        <p className="text-body text-ink-700">{entree.texte}</p>
-                      ) : null}
-                      {entree.sources.length > 0 ? (
-                        <div className="space-y-1">
-                          <p className="label-caps text-ink-500">
-                            {l({ fr: 'Sources', en: 'Sources' })}
-                          </p>
-                          <ul className="list-disc space-y-1 pl-5 text-caption text-ink-700">
-                            {entree.sources.map((source) => (
-                              <li key={source}>{source}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      ) : null}
-                    </div>
-                  </article>
-                </Reveal>
-              )
-            })}
+            {documentees.map((entree) => (
+              <Reveal key={entree.slug}>
+                <CarteArchive entree={entree} niveau={3} />
+              </Reveal>
+            ))}
           </Stagger>
         ) : null}
 
