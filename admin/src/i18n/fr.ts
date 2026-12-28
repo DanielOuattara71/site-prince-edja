@@ -801,6 +801,7 @@ export const fr = {
   'presse.lien': 'Lien vers l’article',
   'presse.lienAide': 'Obligatoire pour publier : la source doit pouvoir être vérifiée.',
   'presse.avatar': 'Logo ou visuel du média',
+  'presse.avatarAide': 'Le site n’affiche pas encore cette image.',
   'presse.aLaUne': 'À la une',
   'presse.aLaUneAide': 'Une seule parution à la fois : la mettre à la une retire les autres.',
 

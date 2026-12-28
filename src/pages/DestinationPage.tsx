@@ -74,7 +74,7 @@ export default function DestinationPage() {
   return (
     <>
       <HerosFilm
-        image={episode.image}
+        image={destination.image ?? episode.image}
         numero={episode.numero}
         surtitre={`${l({ fr: 'Étape', en: 'Stop' })} ${destination.nom}`}
         titre={destination.nom}

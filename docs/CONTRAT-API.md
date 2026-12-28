@@ -1,6 +1,6 @@
 # CONTRAT-API — Prince EDJA
 
-> **Version 1.29.0 · 28/12/2026 · ARRÊTÉE.**
+> **Version 1.30.0 · 28/12/2026 · ARRÊTÉE.**
 > Contrat de la face d'administration (`/admin/api/v1`) entre l'interface d'admin (`admin/`) et
 > le back end (`prince-edja-api`). Depuis la 1.13.0, la **face publique (§ 18) est normative** pour
 > le site comme pour le back end : elle n'est plus une annexe de référence.
@@ -380,7 +380,8 @@ Chaque objet de cycle de vie expose en lecture `dernierMotifRefus: string | null
 | `archive` | Non | Non : désarchiver d'abord | Oui, si non utilisé |
 
 Une modification d'un contenu `publie` par un admin est revérifiée contre les exigences de publication ;
-un manque → `422 RG-03`, rien n'est écrit.
+un manque **que la modification ajoute** → `422 RG-03`, rien n'est écrit (**1.30.0**, § 49). Un manque que
+le contenu avait déjà reste signalé par `champsAFournir`, sans bloquer.
 
 *Limite assumée de la version 1 : il n'existe pas de « révision en brouillon » d'un contenu publié. Un
 éditeur qui veut corriger un contenu publié le signale à un admin.*
@@ -583,7 +584,7 @@ entre 4,2 et 10,8 et la longitude entre −8,7 et −2,4. *Motif : l'erreur de s
 | `mediaId` | `string` | P |
 | `cible` | `CibleInterne \| null` | O (accueil) |
 | `lienExterne` | `string \| null` | O ; exclusif avec `cible` |
-| `ratio` | `'1/1' \| '4/3' \| '3/2' \| '16/9' \| '4/5' \| '3/4'` | P |
+| `ratio` | `'1/1' \| '4/3' \| '3/2' \| '16/10' \| '16/9' \| '21/9' \| '4/5' \| '3/4'` | P ; `16/10` et `21/9` depuis la 1.30.0 |
 | `parallaxe` | `number` (0 à 20) \| `null` | O ; amplitude, en pourcentage |
 | `ordre` | `number` | Ordonnable, par emplacement |
 | `traductions[l].etiquette` | `string \| null` | O |
@@ -1255,6 +1256,7 @@ développement : la valeur par défaut est sûre et modifiable sans rupture.
 | 1.27.0 | 27/12/2026 | § 46 : paiements sûrs (jeton de suivi, expiration, remboursement réel, e-mails de commande) | Client |
 | 1.28.0 | 27/12/2026 | § 47 : livraison (zones et frais, coordonnées, CGV acceptées, expédition et suivi) | Client |
 | 1.29.0 | 28/12/2026 | § 48 : demandes de livres, détails des bijoux et des livres sur la fiche publique | Client |
+| 1.30.0 | 28/12/2026 | § 49 : un contenu publié déjà incomplet reste modifiable ; seul un nouveau manque est refusé | Client |
 
 ---
 
@@ -2200,3 +2202,24 @@ Extension additive ; aucune réponse publique existante n’est retirée ni reno
 1. `POST /public/api/v1/demandes` accepte les variantes de **livres** comme celles de bijoux, mêlées ou non. Une variante inconnue, non publiée ou indisponible répond toujours `404`.
 2. Admin : chaque ligne d'une demande porte `bijouId: string | null` et `livreId: string | null` ; un seul est rempli. Le filtre `createur` de `GET /demandes` trouve aussi les demandes de livres.
 3. `GET /public/api/v1/boutique/produits/{slug}` et l'instantané (§ 42) ajoutent à la fiche `atelier`, `village`, `poids` (grammes), `edition: { numero, total }` pour un bijou ; `auteur`, `editeur`, `isbn`, `anneePublication`, `nombrePages` pour un livre. Un champ non saisi, ou propre à l'autre type, vaut `null` : le site ne l'affiche pas.
+
+---
+
+## 49. Version 1.30.0 — modifier un contenu publié déjà incomplet (ARRÊTÉE)
+
+Demandé par le client le 28/12/2026 : les images des projets et des autres contenus doivent pouvoir se
+changer depuis l'admin. Les contenus importés sont en ligne sans remplir toutes les exigences du § 7.5
+(article sans corps, archive sans source, traduction anglaise absente) ; l'ancienne règle refusait alors
+**toute** modification, même celle d'une image.
+
+- `PATCH` et `restaurer` d'un contenu `publie`, et l'écriture de ses variantes : seuls les manques
+  **ajoutés** par l'écriture répondent `422 RG-03`, et `details.manquants` ne liste qu'eux.
+- Une traduction absente, puis commencée, n'est pas un recul : ses champs encore vides ne bloquent pas.
+- Les transitions vers `en_relecture` et `publie` ne changent pas : toutes les exigences s'appliquent.
+  Un contenu incomplet dépublié ne se republie donc qu'une fois complété.
+- La règle de vente en ligne (prix et stock de chaque variante) ne change pas.
+
+- `galerie.ratio` (§ 9.9) accepte aussi `16/10` et `21/9` : trois photos de l'accueil les utilisent déjà,
+  et leur fiche ne pouvait ni s'ouvrir ni s'enregistrer.
+
+Aucune route, aucun champ, aucune table ne change.

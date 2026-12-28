@@ -98,6 +98,7 @@ export interface ProjetPublic extends ContenuPublic {
 }
 
 export interface DestinationPublique extends ContenuPublic {
+  image?: ImagePublique | null
   latitude?: number | null
   longitude?: number | null
   episodeId?: string | null
@@ -362,6 +363,7 @@ export function versDestinations(
             lng: d.longitude,
             episodeSlug: d.episodeId ? slugsEpisodes.get(d.episodeId) : undefined,
             guide: d.guide?.url,
+            image: imageDuSujet(url(d.image)) || undefined,
           },
         ]
       : [],

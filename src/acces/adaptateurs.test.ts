@@ -129,6 +129,13 @@ describe('adaptateurs de la vue publique (S2)', () => {
           latitude: 5.36,
           longitude: -4,
           episodeId: 'e1',
+          image: {
+            url: 'https://exemple.test/lieu.jpg',
+            alt: '',
+            largeur: 1,
+            hauteur: 1,
+            declinaisons: [],
+          },
         },
         {
           id: 'd2',
@@ -148,6 +155,7 @@ describe('adaptateurs de la vue publique (S2)', () => {
         lng: -4,
         episodeSlug: 'exemple-ep',
         guide: undefined,
+        image: 'https://exemple.test/lieu.jpg',
       },
     ])
   })

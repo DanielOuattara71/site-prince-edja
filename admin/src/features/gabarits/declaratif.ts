@@ -278,8 +278,36 @@ function valeurVide(champ: ChampDeclaratif): unknown {
   }
 }
 
+const MOIS = [
+  'janvier',
+  'février',
+  'mars',
+  'avril',
+  'mai',
+  'juin',
+  'juillet',
+  'août',
+  'septembre',
+  'octobre',
+  'novembre',
+  'décembre',
+]
+
+/**
+ * Date importée en toutes lettres (« 02 août 2025 ») → la forme du contrat (`2025-08-02`). Le site
+ * l'affiche à l'identique. Un texte qui n'est pas une date reste tel quel : le formulaire le signale.
+ */
+function dateLue(texte: string): string {
+  const lue = /^(?:(\d{1,2})(?:er)? )?(\p{L}+) (\d{4})$/u.exec(texte.trim().toLowerCase())
+  const mois = MOIS.indexOf(lue?.[2] ?? '') + 1
+  if (!lue || mois === 0) return texte
+  return [lue[3], String(mois), lue[1]].flatMap((n) => (n ? [n.padStart(2, '0')] : [])).join('-')
+}
+
 function valeurLue(champ: ChampDeclaratif, brute: unknown): unknown {
   switch (champ.type) {
+    case 'datePartielle':
+      return typeof brute === 'string' ? dateLue(brute) : ''
     case 'image':
     case 'pdf':
     case 'cible':
@@ -451,7 +479,8 @@ function traductionsEcrites(spec: SpecRessource, valeurs: Valeurs, existantes: L
             const valeur = t[c.cle] ?? ''
             return [
               c.cle,
-              c.cle === spec.champTitre
+              // Un titre facultatif laissé vide s'écrit `null` : l'API refuse un texte vide.
+              c.cle === spec.champTitre && !spec.titreFacultatif
                 ? valeur.trim()
                 : c.vide === 'null'
                   ? valeur.trim() || null

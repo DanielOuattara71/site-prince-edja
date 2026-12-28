@@ -556,7 +556,12 @@ export const SPEC_PRESSE: SpecRessource = {
     { type: 'datePartielle', cle: 'datePublication', libelle: t('presse.date') },
     { type: 'url', cle: 'lien', libelle: t('presse.lien'), aide: t('presse.lienAide') },
     { type: 'booleen', cle: 'aLaUne', libelle: t('presse.aLaUne'), aide: t('presse.aLaUneAide') },
-    { type: 'image', cle: 'avatarId', libelle: t('presse.avatar') },
+    {
+      type: 'image',
+      cle: 'avatarId',
+      libelle: t('presse.avatar'),
+      aide: t('presse.avatarAide'),
+    },
   ],
   libelles: {},
   api: api(presse),

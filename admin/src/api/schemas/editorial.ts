@@ -445,7 +445,7 @@ export const ecriturePage = ecriture({
 
 /** Images éditoriales de la galerie (§ 9.9) : accueil ou boutique, une ordre par emplacement. */
 export const EMPLACEMENTS_GALERIE = ['accueil', 'boutique'] as const
-export const RATIOS_GALERIE = ['1/1', '4/3', '3/2', '16/9', '4/5', '3/4'] as const
+export const RATIOS_GALERIE = ['1/1', '4/3', '3/2', '16/10', '16/9', '21/9', '4/5', '3/4'] as const
 
 const traductionGalerieLecture = z.object({
   etiquette: z.string().nullable(),

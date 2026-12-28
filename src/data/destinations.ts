@@ -26,6 +26,8 @@ export interface Destination {
   episodeSlug?: string
   /** Carnet téléchargeable de l'épisode, s'il existe. */
   guide?: string
+  /** Photo du lieu, s'il en a une ; sinon la fiche montre celle de son film. */
+  image?: string
 }
 
 /**
