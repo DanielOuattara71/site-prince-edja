@@ -30,6 +30,8 @@ const LARGEURS = [480, 960, 1600]
 interface Media {
   video: string | null
   cadrage: { x: number; y: number }
+  largeur?: number | null
+  hauteur?: number | null
   declinaisons: { largeur: number; url: string }[]
 }
 let medias: ReadonlyMap<string, Media> = new Map()
@@ -45,6 +47,8 @@ export function enregistrerMedias(donnees: unknown): void {
       trouves.set(m.url, {
         video: m.video ?? null,
         cadrage: m.cadrage ?? { x: 50, y: 50 },
+        largeur: m.largeur,
+        hauteur: m.hauteur,
         declinaisons: m.declinaisons,
       })
     else Object.values(valeur).forEach(parcourir)
@@ -94,6 +98,19 @@ export function cadrageDe(url: string): { objectPosition: string } | undefined {
   if (c && (c.x !== 50 || c.y !== 50)) return { objectPosition: `${c.x}% ${c.y}%` }
   const [, x, y] = VISAGES.find(([fin]) => url.endsWith(fin)) ?? []
   return x === undefined ? undefined : { objectPosition: `${x}% ${y}%` }
+}
+
+/** Photos livrées avec le site, dont l'API ne connaît pas les dimensions. */
+const PROPORTIONS: [fin: RegExp, proportion: number][] = [
+  [/journal[_/]raconter-pour-exister(\.jpg)?$/, 1.777],
+  [/journal[_/]afrique-multitude-de-mondes(\.jpg)?$/, 0.665],
+]
+
+/** Largeur divisée par hauteur ; 3:2, le format photo courant, quand rien ne la donne. */
+export function proportionDe(url: string): number {
+  const { largeur, hauteur } = medias.get(url) ?? {}
+  if (largeur && hauteur) return Math.round((largeur / hauteur) * 1000) / 1000
+  return PROPORTIONS.find(([fin]) => fin.test(url))?.[1] ?? 1.5
 }
 
 /** Vidéo muette et courte d'un média (20 s au plus), adaptée à la largeur de l'écran. */
