@@ -256,6 +256,8 @@ export interface GalleryItem {
   to?: string
   ratio: string
   speed: number
+  /** Nom du lieu ou du sujet, lu sous la photo. */
+  titre?: string
   label?: string
   external?: boolean
   srcSet?: string

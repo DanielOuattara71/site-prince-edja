@@ -2,6 +2,7 @@ import { useMemo, type CSSProperties } from 'react'
 import { Maximize2 } from 'lucide-react'
 import { useLangue } from '@/i18n/contexteLangue'
 import { ImageSite } from '@/components/media/ImageSite'
+import { LegendePhoto } from '@/components/media/LegendePhoto'
 import { Devoile } from '@/components/motion/Devoile'
 import type { GalerieImage } from '@/types'
 import { Eyebrow } from '@/components/ui/Eyebrow'
@@ -91,27 +92,7 @@ export function LookbookPleinEcran({ images, onOuvrir }: Props) {
                       />
                     </Devoile>
                   </span>
-                  <span className="mt-3 flex items-start justify-between gap-4">
-                    <span className="min-w-0">
-                      {image.titre && (
-                        <span
-                          data-titre-photo
-                          className="block font-display text-heading-sm uppercase text-ink-900"
-                        >
-                          {image.titre}
-                        </span>
-                      )}
-                      {image.legende && (
-                        <span className="mt-1 block max-w-md text-caption text-ink-500">
-                          {image.legende}
-                        </span>
-                      )}
-                    </span>
-                    <Maximize2
-                      aria-hidden
-                      className="mt-1 size-4 shrink-0 text-ink-500 transition-colors duration-(--d-fast) group-hover:text-clay-600"
-                    />
-                  </span>
+                  <LegendePhoto titre={image.titre} legende={image.legende} icone={Maximize2} />
                 </button>
               )
             })}

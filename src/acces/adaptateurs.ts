@@ -525,6 +525,7 @@ export function versGalerie(g: GaleriePublique, chemins: CheminsContenus = {}): 
     to: cheminDeCible(g.cible, chemins) ?? g.lienExterne ?? cheminImporte(g),
     ratio: g.ratio,
     speed: g.parallaxe ?? 0,
+    titre: texte(g.traduction, 'titre') || undefined,
     label: texte(g.traduction, 'etiquette') || undefined,
     external: Boolean(g.lienExterne && !g.cible) || undefined,
   }

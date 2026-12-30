@@ -104,6 +104,9 @@ export function cadrageDe(url: string): { objectPosition: string } | undefined {
 const PROPORTIONS: [fin: RegExp, proportion: number][] = [
   [/journal[_/]raconter-pour-exister(\.jpg)?$/, 1.777],
   [/journal[_/]afrique-multitude-de-mondes(\.jpg)?$/, 0.665],
+  [/episodes[_/]sassandra(\.jpg)?$/, 1.334],
+  [/a-propos[_/]portrait-edja(\.jpg)?$/, 0.667],
+  [/boutique\/portes\/oba\.jpg$/, 0.8],
 ]
 
 /** Largeur divisée par hauteur ; 3:2, le format photo courant, quand rien ne la donne. */

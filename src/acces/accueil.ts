@@ -39,6 +39,7 @@ export function galerieAccueil(): GalleryItem[] {
         to: `/xplore/${film.slug}`,
         ratio: item.ratio,
         speed: item.speed,
+        titre: film.lieu || film.titre,
       },
     ]
   })

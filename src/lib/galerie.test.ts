@@ -33,26 +33,40 @@ it('lit la proportion mesurée à l’envoi, sinon celle des photos livrées ave
   expect(proportionDe('https://x/inconnue')).toBe(1.5)
 })
 
+const entree = (ordre: number, titre: string | null, emplacement = 'boutique') => ({
+  id: `g${ordre}`,
+  emplacement,
+  ratio: '21/9',
+  ordre,
+  tagIds: [],
+  image: {
+    url: `https://res.cloudinary.com/x/image/upload/g${ordre}`,
+    alt: `Description ${ordre}`,
+    largeur: 1000,
+    hauteur: 1500,
+    declinaisons: [],
+  },
+  traduction: { titre, legende: null, etiquette: null },
+})
+
 it('le titre d’une photo se lit sans la survoler, et une photo sans titre reste nommée', async () => {
-  const entree = (ordre: number, titre: string | null) => ({
-    id: `g${ordre}`,
-    emplacement: 'boutique',
-    ratio: '4/5',
-    ordre,
-    tagIds: [],
-    image: {
-      url: `https://res.cloudinary.com/x/image/upload/g${ordre}`,
-      alt: `Description ${ordre}`,
-      largeur: 1000,
-      hauteur: 1500,
-      declinaisons: [],
-    },
-    traduction: { titre, legende: null, etiquette: null },
-  })
   const html = principal(
     await rendrePage('/boutique', { galerie: [entree(0, 'Le tissage'), entree(1, null)] }),
   )
   expect(html).toMatch(/aspect-ratio:0\.667/)
   expect(html).toMatch(/<span[^>]*data-titre-photo[^>]*>Le tissage</)
   expect(html).toContain('Agrandir Description 1 en plein écran')
+})
+
+it('à l’accueil, chaque photo garde ses proportions et dit où elle mène', async () => {
+  const galerie = [
+    { ...entree(0, 'Taï', 'accueil'), lienExterne: 'https://exemple.test/tai' },
+    entree(1, 'Sans lien', 'accueil'),
+  ]
+  const html = principal(await rendrePage('/', { galerie }))
+  expect(html.match(/aspect-ratio:0\.667/g)).toHaveLength(2)
+  expect(html).toMatch(
+    /<a [^>]*href="https:\/\/exemple\.test\/tai"(?:(?!<\/a>).)*data-titre-photo[^>]*>Taï</s,
+  )
+  expect(html).toMatch(/data-titre-photo[^>]*>Sans lien</)
 })
