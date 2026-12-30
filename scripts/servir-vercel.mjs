@@ -137,6 +137,7 @@ async function serveurDePages(vider) {
     api: process.env.PUBLIC_API_URL ?? 'http://localhost:3000',
     origine: process.env.ORIGINE ?? ORIGINE_SITE,
     secret: process.env.SITE_PURGE_SECRET,
+    secours: (await charger('secours.js')).default,
     memoire: {
       lire: async (cle) => memoire.get(cle),
       ecrire: async (cle, valeur) => void memoire.set(cle, valeur),

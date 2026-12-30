@@ -1,0 +1,4262 @@
+{
+ "langue": "en",
+ "genereLe": "2026-12-30T21:25:39.849Z",
+ "donnees": {
+  "articles": [
+   {
+    "id": "20d3a40a-0b1b-4752-a422-7fcae248ab9c",
+    "slug": "raconter-pour-exister",
+    "titre": "Telling to exist",
+    "extrait": "Creating our own images isn't a luxury: it's a condition for regaining mastery of the African narrative.",
+    "categorie": "Portraits",
+    "categorieId": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/d73740b8-966c-43c2-98b3-98bd80677d94",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1672,
+     "hauteur": 941,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/d73740b8-966c-43c2-98b3-98bd80677d94-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/d73740b8-966c-43c2-98b3-98bd80677d94-960"
+      },
+      {
+       "largeur": 1600,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/d73740b8-966c-43c2-98b3-98bd80677d94-1600"
+      }
+     ]
+    },
+    "pdf": null,
+    "aLaUne": false,
+    "dureeLecture": null,
+    "tagIds": [
+     "53c9dbae-bb18-4834-8e76-b8ec18add3bf",
+     "2796bf28-ccd7-4231-b856-b77b6ccc4d9f",
+     "2197fedb-249c-42dc-95cf-bd7f7862a932"
+    ],
+    "publieLe": "2026-11-30T06:02:57.499Z",
+    "modifieLe": "2026-11-30T05:48:19.592Z",
+    "traduction": {
+     "slug": "raconter-pour-exister",
+     "titre": "Telling to exist",
+     "extrait": "Creating our own images isn't a luxury: it's a condition for regaining mastery of the African narrative.",
+     "corps": null,
+     "seoTitre": null,
+     "seoDescription": null
+    },
+    "langue": "en"
+   },
+   {
+    "id": "19fa655a-500f-42ba-ac3d-9c8e53948092",
+    "slug": "hotel-premiere-ambassade",
+    "titre": "The hotel is sometimes a country's first embassy",
+    "extrait": "Service, architecture, cuisine: every detail shapes the mental image of a destination.",
+    "categorie": "Hospitalité",
+    "categorieId": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/24ecebea-cbb4-41ae-9b4e-74bd6a7d9f85",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1537,
+     "hauteur": 1023,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/24ecebea-cbb4-41ae-9b4e-74bd6a7d9f85-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/24ecebea-cbb4-41ae-9b4e-74bd6a7d9f85-960"
+      }
+     ]
+    },
+    "pdf": null,
+    "aLaUne": false,
+    "dureeLecture": null,
+    "tagIds": [
+     "990ffc7c-df29-4b44-b584-8e57e14769b4",
+     "2796bf28-ccd7-4231-b856-b77b6ccc4d9f",
+     "2197fedb-249c-42dc-95cf-bd7f7862a932"
+    ],
+    "publieLe": "2026-11-30T06:02:57.499Z",
+    "modifieLe": "2026-11-30T05:48:01.433Z",
+    "traduction": {
+     "slug": "hotel-premiere-ambassade",
+     "titre": "The hotel is sometimes a country's first embassy",
+     "extrait": "Service, architecture, cuisine: every detail shapes the mental image of a destination.",
+     "corps": null,
+     "seoTitre": null,
+     "seoDescription": null
+    },
+    "langue": "en"
+   },
+   {
+    "id": "a0e76b7c-171b-4d2b-91a1-bffe1b442c4b",
+    "slug": "porter-un-symbole",
+    "titre": "Wearing a symbol means carrying a story",
+    "extrait": "From the Dan mask to the Agadez cross, objects are living archives that link generations.",
+    "categorie": "Patrimoine",
+    "categorieId": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/63766a29-a26c-4655-beb8-6b5105a9b09b",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1538,
+     "hauteur": 1023,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/63766a29-a26c-4655-beb8-6b5105a9b09b-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/63766a29-a26c-4655-beb8-6b5105a9b09b-960"
+      }
+     ]
+    },
+    "pdf": null,
+    "aLaUne": false,
+    "dureeLecture": null,
+    "tagIds": [
+     "2e219f6b-e942-484c-9f2c-49da56faffd7",
+     "2796bf28-ccd7-4231-b856-b77b6ccc4d9f",
+     "2197fedb-249c-42dc-95cf-bd7f7862a932"
+    ],
+    "publieLe": "2026-11-30T06:02:57.499Z",
+    "modifieLe": "2026-11-30T05:47:43.410Z",
+    "traduction": {
+     "slug": "porter-un-symbole",
+     "titre": "Wearing a symbol means carrying a story",
+     "extrait": "From the Dan mask to the Agadez cross, objects are living archives that link generations.",
+     "corps": null,
+     "seoTitre": null,
+     "seoDescription": null
+    },
+    "langue": "en"
+   },
+   {
+    "id": "099cb104-0b5d-4249-953a-5469ac14e194",
+    "slug": "voyager-change-le-regard",
+    "titre": "Why travelling in Africa changes how we see ourselves",
+    "extrait": "After more than thirty countries, one conviction: continental travel is also an act of self-knowledge.",
+    "categorie": "Tourisme",
+    "categorieId": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ca7b46a0-2ac0-421e-ad5c-e431a1b2b7dc",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1122,
+     "hauteur": 1402,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ca7b46a0-2ac0-421e-ad5c-e431a1b2b7dc-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ca7b46a0-2ac0-421e-ad5c-e431a1b2b7dc-960"
+      }
+     ]
+    },
+    "pdf": null,
+    "aLaUne": false,
+    "dureeLecture": null,
+    "tagIds": [
+     "667965ea-4c28-4669-af1a-0a3bc4f872d7",
+     "2796bf28-ccd7-4231-b856-b77b6ccc4d9f",
+     "2197fedb-249c-42dc-95cf-bd7f7862a932"
+    ],
+    "publieLe": "2026-11-30T06:02:57.499Z",
+    "modifieLe": "2026-11-30T05:47:25.669Z",
+    "traduction": {
+     "slug": "voyager-change-le-regard",
+     "titre": "Why travelling in Africa changes how we see ourselves",
+     "extrait": "After more than thirty countries, one conviction: continental travel is also an act of self-knowledge.",
+     "corps": null,
+     "seoTitre": null,
+     "seoDescription": null
+    },
+    "langue": "en"
+   },
+   {
+    "id": "ce55b97c-45ed-4dd7-8271-5408f643c5f7",
+    "slug": "griot-moderne",
+    "titre": "The modern griot doesn't replace memory. It gives it a new screen.",
+    "extrait": "How digital tools can pass on stories without emptying them of their meaning.",
+    "categorie": "Histoire",
+    "categorieId": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/e74900b4-6697-4a6e-9e54-75f9f1512416",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1537,
+     "hauteur": 1023,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/e74900b4-6697-4a6e-9e54-75f9f1512416-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/e74900b4-6697-4a6e-9e54-75f9f1512416-960"
+      }
+     ]
+    },
+    "pdf": null,
+    "aLaUne": false,
+    "dureeLecture": null,
+    "tagIds": [
+     "26c3c909-4d9b-40f0-ad1f-0f8a917a1226",
+     "2796bf28-ccd7-4231-b856-b77b6ccc4d9f",
+     "2197fedb-249c-42dc-95cf-bd7f7862a932"
+    ],
+    "publieLe": "2026-11-30T06:02:57.499Z",
+    "modifieLe": "2026-11-30T05:47:07.153Z",
+    "traduction": {
+     "slug": "griot-moderne",
+     "titre": "The modern griot doesn't replace memory. It gives it a new screen.",
+     "extrait": "How digital tools can pass on stories without emptying them of their meaning.",
+     "corps": null,
+     "seoTitre": null,
+     "seoDescription": null
+    },
+    "langue": "en"
+   },
+   {
+    "id": "b5d14a30-c32b-487b-929b-206963129f8b",
+    "slug": "citoyens-premiers-ambassadeurs",
+    "titre": "What if citizens became the first ambassadors of their country?",
+    "extrait": "A destination isn't just a campaign: it's built in the everyday stories of those who inhabit it.",
+    "categorie": "Opinion",
+    "categorieId": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/5ae1084a-f5a2-44a4-bb4c-e9b2e7f3af61",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1536,
+     "hauteur": 1024,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/5ae1084a-f5a2-44a4-bb4c-e9b2e7f3af61-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/5ae1084a-f5a2-44a4-bb4c-e9b2e7f3af61-960"
+      }
+     ]
+    },
+    "pdf": null,
+    "aLaUne": false,
+    "dureeLecture": null,
+    "tagIds": [
+     "6e3f2627-c9f7-4898-b1e9-0f768c66f086",
+     "2796bf28-ccd7-4231-b856-b77b6ccc4d9f",
+     "2197fedb-249c-42dc-95cf-bd7f7862a932"
+    ],
+    "publieLe": "2026-11-30T06:02:57.499Z",
+    "modifieLe": "2026-11-30T05:46:49.165Z",
+    "traduction": {
+     "slug": "citoyens-premiers-ambassadeurs",
+     "titre": "What if citizens became the first ambassadors of their country?",
+     "extrait": "A destination isn't just a campaign: it's built in the everyday stories of those who inhabit it.",
+     "corps": null,
+     "seoTitre": null,
+     "seoDescription": null
+    },
+    "langue": "en"
+   },
+   {
+    "id": "b7ea2300-3dbb-4d23-bcf6-5928a5cddcde",
+    "slug": "afrique-multitude-de-mondes",
+    "titre": "Africa is not a destination. It is a multitude of worlds.",
+    "extrait": "Travelling across the continent is learning to see the nuances, the silences, and the gestures that escape the postcards.",
+    "categorie": "Carnets de route",
+    "categorieId": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/82dd7c8f-8614-42e7-8d2c-d0703fca14c6",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1023,
+     "hauteur": 1538,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/82dd7c8f-8614-42e7-8d2c-d0703fca14c6-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/82dd7c8f-8614-42e7-8d2c-d0703fca14c6-960"
+      }
+     ]
+    },
+    "pdf": null,
+    "aLaUne": false,
+    "dureeLecture": null,
+    "tagIds": [
+     "0a1cbf5d-22cd-4644-9be6-50a6cb3aae9b",
+     "2796bf28-ccd7-4231-b856-b77b6ccc4d9f",
+     "2197fedb-249c-42dc-95cf-bd7f7862a932"
+    ],
+    "publieLe": "2026-11-30T06:02:57.499Z",
+    "modifieLe": "2026-11-30T05:46:30.066Z",
+    "traduction": {
+     "slug": "afrique-multitude-de-mondes",
+     "titre": "Africa is not a destination. It is a multitude of worlds.",
+     "extrait": "Travelling across the continent is learning to see the nuances, the silences, and the gestures that escape the postcards.",
+     "corps": null,
+     "seoTitre": null,
+     "seoDescription": null
+    },
+    "langue": "en"
+   }
+  ],
+  "episodes": [
+   {
+    "id": "e9f53ab7-4eac-4a4b-a118-b03c37586fbe",
+    "publieLe": "2026-11-30T06:02:58.250Z",
+    "modifieLe": "2026-11-30T05:50:32.285Z",
+    "numero": "06",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/becc5d32-62cd-47cf-be35-e47f7449625e",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1402,
+     "hauteur": 1122,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/becc5d32-62cd-47cf-be35-e47f7449625e-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/becc5d32-62cd-47cf-be35-e47f7449625e-960"
+      }
+     ]
+    },
+    "guide": null,
+    "projetId": "20aafd24-3113-444c-ae30-7d3908a20a51",
+    "destinationId": null,
+    "trailerUrl": null,
+    "dureeMinutes": null,
+    "illustrations": [],
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "94cacd4d-0915-4c41-98dd-7dda87e908de",
+     "7c7d0de0-f7d8-4f8f-a2dd-6b991297aeef",
+     "2e219f6b-e942-484c-9f2c-49da56faffd7",
+     "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+     "447757a0-dc6e-4424-9d96-adcac974e746"
+    ],
+    "traduction": {
+     "slug": "les-iles-memoire",
+     "titre": "The Memory Islands",
+     "lieu": "Adiaké",
+     "pitch": "The Ehotilé islands, between heritage and transmission.",
+     "synopsisLong": null,
+     "noteIntention": null,
+     "personnages": null,
+     "makingOf": null,
+     "presse": null,
+     "credits": null
+    },
+    "titre": "The Memory Islands",
+    "slug": "les-iles-memoire",
+    "projetSlug": "xplore-cote-divoire",
+    "langue": "en"
+   },
+   {
+    "id": "60e34c63-0b1b-4b01-9f9e-9c4d09a71f79",
+    "publieLe": "2026-11-30T06:02:58.250Z",
+    "modifieLe": "2026-11-30T05:50:10.372Z",
+    "numero": "05",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/cc1a3d39-c8f3-4197-a6c2-1a0365d4aba5",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1539,
+     "hauteur": 1022,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/cc1a3d39-c8f3-4197-a6c2-1a0365d4aba5-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/cc1a3d39-c8f3-4197-a6c2-1a0365d4aba5-960"
+      }
+     ]
+    },
+    "guide": null,
+    "projetId": "20aafd24-3113-444c-ae30-7d3908a20a51",
+    "destinationId": null,
+    "trailerUrl": null,
+    "dureeMinutes": null,
+    "illustrations": [],
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "018fc269-4ab1-4483-a757-efb096db7e61",
+     "8d37db16-7914-41ec-b865-c961f34a7216",
+     "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+     "447757a0-dc6e-4424-9d96-adcac974e746"
+    ],
+    "traduction": {
+     "slug": "le-fleuve",
+     "titre": "The River",
+     "lieu": "Tiassalé",
+     "pitch": "The Bandama, its banks and its stories.",
+     "synopsisLong": null,
+     "noteIntention": null,
+     "personnages": null,
+     "makingOf": null,
+     "presse": null,
+     "credits": null
+    },
+    "titre": "The River",
+    "slug": "le-fleuve",
+    "projetSlug": "xplore-cote-divoire",
+    "langue": "en"
+   },
+   {
+    "id": "3f1696c0-be81-4ffe-af28-1cda2a92b4e5",
+    "publieLe": "2026-11-30T06:02:58.250Z",
+    "modifieLe": "2026-11-30T05:49:47.656Z",
+    "numero": "04",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ca08a417-de83-428b-9e9c-8d411dcf29e6",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1535,
+     "hauteur": 1024,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ca08a417-de83-428b-9e9c-8d411dcf29e6-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ca08a417-de83-428b-9e9c-8d411dcf29e6-960"
+      }
+     ]
+    },
+    "guide": null,
+    "projetId": "20aafd24-3113-444c-ae30-7d3908a20a51",
+    "destinationId": null,
+    "trailerUrl": null,
+    "dureeMinutes": null,
+    "illustrations": [],
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "beceb581-b216-448f-b15d-29df2018aa4b",
+     "51947235-7d07-4a72-ba64-c1350c5c055d",
+     "824c9ede-1169-47b9-94c8-5412da982a97",
+     "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+     "447757a0-dc6e-4424-9d96-adcac974e746"
+    ],
+    "traduction": {
+     "slug": "la-foret-debout",
+     "titre": "The Standing Forest",
+     "lieu": "Taï",
+     "pitch": "The last great primary forest and its chimpanzees.",
+     "synopsisLong": null,
+     "noteIntention": null,
+     "personnages": null,
+     "makingOf": null,
+     "presse": null,
+     "credits": null
+    },
+    "titre": "The Standing Forest",
+    "slug": "la-foret-debout",
+    "projetSlug": "xplore-cote-divoire",
+    "langue": "en"
+   },
+   {
+    "id": "259ac0b9-93b1-4d17-90ae-67f27303fd15",
+    "publieLe": "2026-11-30T06:02:58.250Z",
+    "modifieLe": "2026-11-30T05:49:25.290Z",
+    "numero": "03",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/f5f371cc-aa7b-4a24-86bf-2efa036ad87d",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1536,
+     "hauteur": 1024,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/f5f371cc-aa7b-4a24-86bf-2efa036ad87d-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/f5f371cc-aa7b-4a24-86bf-2efa036ad87d-960"
+      }
+     ]
+    },
+    "guide": null,
+    "projetId": "20aafd24-3113-444c-ae30-7d3908a20a51",
+    "destinationId": null,
+    "trailerUrl": null,
+    "dureeMinutes": null,
+    "illustrations": [],
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "f3b4e19e-6ae6-428b-8792-c8bc42947d83",
+     "c7520581-3786-4fe9-aa2f-ba473f357ece",
+     "4e18c3fb-33c9-4740-b2d0-2f8818f6322e",
+     "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+     "447757a0-dc6e-4424-9d96-adcac974e746"
+    ],
+    "traduction": {
+     "slug": "entre-deux-eaux",
+     "titre": "Between Two Waters",
+     "lieu": "Jacqueville",
+     "pitch": "The lagoon, the ocean and the fishing community.",
+     "synopsisLong": null,
+     "noteIntention": null,
+     "personnages": null,
+     "makingOf": null,
+     "presse": null,
+     "credits": null
+    },
+    "titre": "Between Two Waters",
+    "slug": "entre-deux-eaux",
+    "projetSlug": "xplore-cote-divoire",
+    "langue": "en"
+   },
+   {
+    "id": "a670b5fa-882f-4789-b2fc-a3ecaee51bb2",
+    "publieLe": "2026-11-30T06:02:58.250Z",
+    "modifieLe": "2026-11-30T05:49:02.668Z",
+    "numero": "02",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1449,
+     "hauteur": 1086,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985-960"
+      }
+     ]
+    },
+    "guide": null,
+    "projetId": "20aafd24-3113-444c-ae30-7d3908a20a51",
+    "destinationId": null,
+    "trailerUrl": null,
+    "dureeMinutes": null,
+    "illustrations": [],
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "1d84cff3-a73c-43d8-8d75-ba9e1ddfea9e",
+     "30715687-5c55-48fe-815a-59cfdd41868a",
+     "728e9efd-3882-4188-bab9-c54466dbe0f4",
+     "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+     "447757a0-dc6e-4424-9d96-adcac974e746"
+    ],
+    "traduction": {
+     "slug": "la-cote-vive",
+     "titre": "The Living Coast",
+     "lieu": "Sassandra",
+     "pitch": "Luxury ecology and the memory of the coastline.",
+     "synopsisLong": null,
+     "noteIntention": null,
+     "personnages": null,
+     "makingOf": null,
+     "presse": null,
+     "credits": null
+    },
+    "titre": "The Living Coast",
+    "slug": "la-cote-vive",
+    "projetSlug": "xplore-cote-divoire",
+    "langue": "en"
+   },
+   {
+    "id": "666381ef-5b94-4b32-b684-2510675c218e",
+    "publieLe": "2026-11-30T06:02:58.250Z",
+    "modifieLe": "2026-11-30T05:48:38.801Z",
+    "numero": "01",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ae7fa516-bbec-4088-9887-ac6bbb08bef5",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1541,
+     "hauteur": 1020,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ae7fa516-bbec-4088-9887-ac6bbb08bef5-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ae7fa516-bbec-4088-9887-ac6bbb08bef5-960"
+      }
+     ]
+    },
+    "guide": null,
+    "projetId": "20aafd24-3113-444c-ae30-7d3908a20a51",
+    "destinationId": null,
+    "trailerUrl": null,
+    "dureeMinutes": null,
+    "illustrations": [],
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "d97b1653-ebd1-4720-ba0d-d4c10243be53",
+     "824c9ede-1169-47b9-94c8-5412da982a97",
+     "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+     "447757a0-dc6e-4424-9d96-adcac974e746"
+    ],
+    "traduction": {
+     "slug": "le-dernier",
+     "titre": "The Last One",
+     "lieu": "Bouaké",
+     "pitch": "The last white rhinoceros in West Africa.",
+     "synopsisLong": null,
+     "noteIntention": null,
+     "personnages": null,
+     "makingOf": null,
+     "presse": null,
+     "credits": null
+    },
+    "titre": "The Last One",
+    "slug": "le-dernier",
+    "projetSlug": "xplore-cote-divoire",
+    "langue": "en"
+   }
+  ],
+  "projets": [
+   {
+    "id": "d4ad1ae1-2fcf-4378-8090-85582306d072",
+    "publieLe": "2026-11-30T06:02:57.748Z",
+    "modifieLe": "2026-11-30T05:51:57.866Z",
+    "format": "Archive",
+    "avancement": "en_preparation",
+    "annee": null,
+    "image": null,
+    "cible": null,
+    "categorieId": null,
+    "template": "bibliotheque",
+    "blocsMasques": [],
+    "bandeau": null,
+    "saison": null,
+    "escaleIds": [],
+    "partenaireIds": [],
+    "ordre": 6,
+    "tagIds": [
+     "c09140d9-4af2-4194-a1eb-aed7e2a2b9e4",
+     "2e219f6b-e942-484c-9f2c-49da56faffd7"
+    ],
+    "traduction": {
+     "slug": "archive-dafrique",
+     "titre": "Archive d'Afrique",
+     "accroche": "Library of memories: people, events, traditions, objects and oral histories.",
+     "contenu": null,
+     "citation": null,
+     "programme": null,
+     "festivals": null
+    },
+    "titre": "Archive d'Afrique",
+    "slug": "archive-dafrique",
+    "accroche": "Bibliothèque de mémoires : personnages, événements, traditions, objets et récits oraux.",
+    "categorie": null,
+    "langue": "en"
+   },
+   {
+    "id": "5f82e284-3b5b-46a7-9624-88e1db938404",
+    "publieLe": "2026-11-30T06:02:57.748Z",
+    "modifieLe": "2026-11-30T05:51:55.886Z",
+    "format": "Documentaire",
+    "avancement": "en_preparation",
+    "annee": null,
+    "image": null,
+    "cible": null,
+    "categorieId": null,
+    "template": "film",
+    "blocsMasques": [],
+    "bandeau": null,
+    "saison": null,
+    "escaleIds": [],
+    "partenaireIds": [],
+    "ordre": 5,
+    "tagIds": [],
+    "traduction": {
+     "slug": "route-du-masa",
+     "titre": "Sur la Route du MASA",
+     "accroche": "Project announced by the CDC.",
+     "contenu": null,
+     "citation": null,
+     "programme": null,
+     "festivals": null
+    },
+    "titre": "Sur la Route du MASA",
+    "slug": "route-du-masa",
+    "accroche": "Projet annoncé par le CDC.",
+    "categorie": null,
+    "langue": "en"
+   },
+   {
+    "id": "ef40e747-1873-4fba-9dba-d99269f9345d",
+    "publieLe": "2026-11-30T06:02:57.748Z",
+    "modifieLe": "2026-11-30T05:51:53.889Z",
+    "format": "Documentaire",
+    "avancement": "en_preparation",
+    "annee": null,
+    "image": null,
+    "cible": null,
+    "categorieId": null,
+    "template": "film",
+    "blocsMasques": [],
+    "bandeau": null,
+    "saison": null,
+    "escaleIds": [],
+    "partenaireIds": [],
+    "ordre": 4,
+    "tagIds": [],
+    "traduction": {
+     "slug": "nuances-du-zaouli",
+     "titre": "Les Nuances du Zaouli",
+     "accroche": "Project announced by the CDC.",
+     "contenu": null,
+     "citation": null,
+     "programme": null,
+     "festivals": null
+    },
+    "titre": "Les Nuances du Zaouli",
+    "slug": "nuances-du-zaouli",
+    "accroche": "Projet annoncé par le CDC.",
+    "categorie": null,
+    "langue": "en"
+   },
+   {
+    "id": "b98cf581-1bc4-462f-8571-7cc3ab52e498",
+    "publieLe": "2026-11-30T06:02:57.748Z",
+    "modifieLe": "2026-11-30T05:51:51.910Z",
+    "format": "Documentaire",
+    "avancement": "en_preparation",
+    "annee": null,
+    "image": null,
+    "cible": null,
+    "categorieId": null,
+    "template": "film",
+    "blocsMasques": [],
+    "bandeau": null,
+    "saison": null,
+    "escaleIds": [],
+    "partenaireIds": [],
+    "ordre": 3,
+    "tagIds": [],
+    "traduction": {
+     "slug": "chant-des-cotes",
+     "titre": "Chant des Côtes",
+     "accroche": "Project announced by the CDC.",
+     "contenu": null,
+     "citation": null,
+     "programme": null,
+     "festivals": null
+    },
+    "titre": "Chant des Côtes",
+    "slug": "chant-des-cotes",
+    "accroche": "Projet annoncé par le CDC.",
+    "categorie": null,
+    "langue": "en"
+   },
+   {
+    "id": "827d8859-c20a-4442-90c5-3fe5910b7490",
+    "publieLe": "2026-11-30T06:02:57.748Z",
+    "modifieLe": "2026-11-30T05:51:47.694Z",
+    "format": "Émission",
+    "avancement": "disponible",
+    "annee": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1449,
+     "hauteur": 1086,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985-960"
+      }
+     ]
+    },
+    "cible": {
+     "cle": "taste-and-travel",
+     "type": "page"
+    },
+    "categorieId": null,
+    "template": "programme",
+    "blocsMasques": [],
+    "bandeau": null,
+    "saison": null,
+    "escaleIds": [],
+    "partenaireIds": [],
+    "ordre": 2,
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "4184bf18-1728-4844-8ed7-51da257f1819",
+     "26c3c909-4d9b-40f0-ad1f-0f8a917a1226"
+    ],
+    "traduction": {
+     "slug": "taste-and-travel",
+     "titre": "Taste & Travel",
+     "accroche": "Gastronomic and cultural show: the table as the first frontier post.",
+     "contenu": null,
+     "citation": null,
+     "programme": null,
+     "festivals": null
+    },
+    "titre": "Taste & Travel",
+    "slug": "taste-and-travel",
+    "accroche": "Émission gastronomique et culturelle : la table comme premier poste frontière.",
+    "categorie": null,
+    "langue": "en"
+   },
+   {
+    "id": "20aafd24-3113-444c-ae30-7d3908a20a51",
+    "publieLe": "2026-11-30T06:02:57.748Z",
+    "modifieLe": "2026-11-30T05:51:42.404Z",
+    "format": "Série",
+    "avancement": "disponible",
+    "annee": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/63de3c78-2edd-4307-a92a-41d350683322",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1920,
+     "hauteur": 820,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/63de3c78-2edd-4307-a92a-41d350683322-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/63de3c78-2edd-4307-a92a-41d350683322-960"
+      },
+      {
+       "largeur": 1600,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/63de3c78-2edd-4307-a92a-41d350683322-1600"
+      }
+     ]
+    },
+    "cible": {
+     "cle": "xplore",
+     "type": "page"
+    },
+    "categorieId": null,
+    "template": "film",
+    "blocsMasques": [],
+    "bandeau": null,
+    "saison": null,
+    "escaleIds": [],
+    "partenaireIds": [],
+    "ordre": 1,
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "de80881f-3825-4895-83b0-27f5b3b330e0",
+     "c09140d9-4af2-4194-a1eb-aed7e2a2b9e4"
+    ],
+    "traduction": {
+     "slug": "xplore-cote-divoire",
+     "titre": "X'PLORE Côte d'Ivoire",
+     "accroche": "Six routes, six stories: the documentary series travelling Côte d'Ivoire at eye level.",
+     "contenu": null,
+     "citation": null,
+     "programme": null,
+     "festivals": null
+    },
+    "titre": "X'PLORE Côte d'Ivoire",
+    "slug": "xplore-cote-divoire",
+    "accroche": "Six routes, six histoires : la série documentaire qui arpente la Côte d’Ivoire à hauteur d’homme.",
+    "categorie": null,
+    "langue": "en"
+   }
+  ],
+  "destinations": [
+   {
+    "id": "36b77058-8699-48a3-9f7b-a39fa36dd238",
+    "publieLe": "2026-11-30T06:02:58.497Z",
+    "modifieLe": "2026-11-30T05:51:22.675Z",
+    "latitude": 5.29,
+    "longitude": -3.3,
+    "episodeId": "e9f53ab7-4eac-4a4b-a118-b03c37586fbe",
+    "guide": null,
+    "image": null,
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "94cacd4d-0915-4c41-98dd-7dda87e908de",
+     "7c7d0de0-f7d8-4f8f-a2dd-6b991297aeef",
+     "2e219f6b-e942-484c-9f2c-49da56faffd7",
+     "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+     "447757a0-dc6e-4424-9d96-adcac974e746"
+    ],
+    "traduction": {
+     "slug": "les-iles-memoire",
+     "nom": "Adiaké",
+     "texte": null
+    },
+    "titre": "Adiaké",
+    "slug": "les-iles-memoire",
+    "langue": "fr"
+   },
+   {
+    "id": "64b99833-39bc-460f-bedf-e0bf9e877faa",
+    "publieLe": "2026-11-30T06:02:58.497Z",
+    "modifieLe": "2026-11-30T05:51:17.955Z",
+    "latitude": 5.9,
+    "longitude": -4.8,
+    "episodeId": "60e34c63-0b1b-4b01-9f9e-9c4d09a71f79",
+    "guide": null,
+    "image": null,
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "018fc269-4ab1-4483-a757-efb096db7e61",
+     "8d37db16-7914-41ec-b865-c961f34a7216",
+     "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+     "447757a0-dc6e-4424-9d96-adcac974e746"
+    ],
+    "traduction": {
+     "slug": "le-fleuve",
+     "nom": "Tiassalé",
+     "texte": null
+    },
+    "titre": "Tiassalé",
+    "slug": "le-fleuve",
+    "langue": "fr"
+   },
+   {
+    "id": "2d1ebed3-4a9a-4b45-a3c6-9109323c8f91",
+    "publieLe": "2026-11-30T06:02:58.497Z",
+    "modifieLe": "2026-11-30T05:51:12.682Z",
+    "latitude": 5.87,
+    "longitude": -7.45,
+    "episodeId": "3f1696c0-be81-4ffe-af28-1cda2a92b4e5",
+    "guide": null,
+    "image": null,
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "beceb581-b216-448f-b15d-29df2018aa4b",
+     "51947235-7d07-4a72-ba64-c1350c5c055d",
+     "824c9ede-1169-47b9-94c8-5412da982a97",
+     "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+     "447757a0-dc6e-4424-9d96-adcac974e746"
+    ],
+    "traduction": {
+     "slug": "la-foret-debout",
+     "nom": "Taï",
+     "texte": null
+    },
+    "titre": "Taï",
+    "slug": "la-foret-debout",
+    "langue": "fr"
+   },
+   {
+    "id": "b29a776b-5fcc-4d5e-af7d-9dbb8dd0d450",
+    "publieLe": "2026-11-30T06:02:58.497Z",
+    "modifieLe": "2026-11-30T05:51:07.451Z",
+    "latitude": 5.2,
+    "longitude": -4.42,
+    "episodeId": "259ac0b9-93b1-4d17-90ae-67f27303fd15",
+    "guide": null,
+    "image": null,
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "f3b4e19e-6ae6-428b-8792-c8bc42947d83",
+     "c7520581-3786-4fe9-aa2f-ba473f357ece",
+     "4e18c3fb-33c9-4740-b2d0-2f8818f6322e",
+     "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+     "447757a0-dc6e-4424-9d96-adcac974e746"
+    ],
+    "traduction": {
+     "slug": "entre-deux-eaux",
+     "nom": "Jacqueville",
+     "texte": null
+    },
+    "titre": "Jacqueville",
+    "slug": "entre-deux-eaux",
+    "langue": "fr"
+   },
+   {
+    "id": "d1a210fc-f54d-4c2e-932c-51671ece0f9e",
+    "publieLe": "2026-11-30T06:02:58.497Z",
+    "modifieLe": "2026-11-30T05:51:02.172Z",
+    "latitude": 4.95,
+    "longitude": -6.09,
+    "episodeId": "a670b5fa-882f-4789-b2fc-a3ecaee51bb2",
+    "guide": null,
+    "image": null,
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "1d84cff3-a73c-43d8-8d75-ba9e1ddfea9e",
+     "30715687-5c55-48fe-815a-59cfdd41868a",
+     "728e9efd-3882-4188-bab9-c54466dbe0f4",
+     "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+     "447757a0-dc6e-4424-9d96-adcac974e746"
+    ],
+    "traduction": {
+     "slug": "la-cote-vive",
+     "nom": "Sassandra",
+     "texte": null
+    },
+    "titre": "Sassandra",
+    "slug": "la-cote-vive",
+    "langue": "fr"
+   },
+   {
+    "id": "e54e8360-a30c-4bd4-b82c-62a64b9b6f5d",
+    "publieLe": "2026-11-30T06:02:58.497Z",
+    "modifieLe": "2026-11-30T05:50:57.160Z",
+    "latitude": 7.69,
+    "longitude": -5.03,
+    "episodeId": "666381ef-5b94-4b32-b684-2510675c218e",
+    "guide": null,
+    "image": null,
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "d97b1653-ebd1-4720-ba0d-d4c10243be53",
+     "824c9ede-1169-47b9-94c8-5412da982a97",
+     "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+     "447757a0-dc6e-4424-9d96-adcac974e746"
+    ],
+    "traduction": {
+     "slug": "le-dernier",
+     "nom": "N'Zi/Bouaké",
+     "texte": null
+    },
+    "titre": "N'Zi/Bouaké",
+    "slug": "le-dernier",
+    "langue": "fr"
+   }
+  ],
+  "presse": [
+   {
+    "id": "2e913a21-c0f9-4386-aef3-250658826330",
+    "publieLe": "2026-11-30T06:03:44.620Z",
+    "modifieLe": "2026-11-30T05:56:02.125Z",
+    "source": "Senego",
+    "datePublication": "01 juillet 2025",
+    "lien": "https://senego.com/abidjan-dakar-conakry-une-immersion-entre-luxe-culture-et-influence-africaine_1853703.html",
+    "avatar": null,
+    "aLaUne": false,
+    "ordre": 6,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Abidjan, Dakar, Conakry: Taste & Travel",
+     "resume": "The programme puts tourism at the service of the continent’s economic, cultural and gastronomic value.",
+     "citation": null
+    },
+    "titre": "Abidjan, Dakar, Conakry: Taste & Travel",
+    "slug": null,
+    "numero": "Senego",
+    "langue": "en"
+   },
+   {
+    "id": "2c5f40e8-334a-4c46-b790-e670cd2b2b0d",
+    "publieLe": "2026-11-30T06:03:44.620Z",
+    "modifieLe": "2026-11-30T05:56:00.145Z",
+    "source": "L’Avenir",
+    "datePublication": "02 août 2025",
+    "lien": "https://www.lavenir.ci/people/11301-le-createur-de-contenus-prince-franck-edja-eleve-au-rang-dambassadeur-du-tourisme-et-des-loisirs",
+    "avatar": null,
+    "aLaUne": false,
+    "ordre": 5,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Prince Franck Edja elevated to the rank of ambassador",
+     "resume": "A portrait of his journey, collaborations and desire to redefine the codes of African tourism.",
+     "citation": null
+    },
+    "titre": "Prince Franck Edja elevated to the rank of ambassador",
+    "slug": null,
+    "numero": "L’Avenir",
+    "langue": "en"
+   },
+   {
+    "id": "a063475b-c3ff-4866-9b67-2695a81cd431",
+    "publieLe": "2026-11-30T06:03:44.620Z",
+    "modifieLe": "2026-11-30T05:55:58.133Z",
+    "source": "Afrique Magazine",
+    "datePublication": "30 juin 2023",
+    "lien": "https://afriquemagazine.com/generation-influenceurs",
+    "avatar": null,
+    "aLaUne": false,
+    "ordre": 4,
+    "tagIds": [],
+    "traduction": {
+     "titre": "The influencer generation",
+     "resume": "Prince Edja is presented as an authentic guide travelling across Africa and revealing its hidden gems.",
+     "citation": null
+    },
+    "titre": "The influencer generation",
+    "slug": null,
+    "numero": "Afrique Magazine",
+    "langue": "en"
+   },
+   {
+    "id": "3c3f1dd4-b28b-4111-8827-21b39dbe2d20",
+    "publieLe": "2026-11-30T06:03:44.620Z",
+    "modifieLe": "2026-11-30T05:55:56.118Z",
+    "source": "Ministère du Tourisme",
+    "datePublication": "31 juillet 2025",
+    "lien": "https://tourisme.gouv.ci/accueil/actualites/aboudia-et-prince-edja-rejoignent-le-cercle-prestigieux-des-ambassadeurs-du-tourisme-et-des-loisirs-de-cote-divoire/228",
+    "avatar": null,
+    "aLaUne": false,
+    "ordre": 3,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Prince Edja joins the Ambassadors’ circle",
+     "resume": "Institutional recognition within the Sublime Côte d’Ivoire strategy.",
+     "citation": null
+    },
+    "titre": "Prince Edja joins the Ambassadors’ circle",
+    "slug": null,
+    "numero": "Ministère du Tourisme",
+    "langue": "en"
+   },
+   {
+    "id": "3a0a5946-aedd-4c57-b464-e41a25e73422",
+    "publieLe": "2026-11-30T06:03:44.620Z",
+    "modifieLe": "2026-11-30T05:55:54.129Z",
+    "source": "Fraternité Matin",
+    "datePublication": "01 août 2025",
+    "lien": "https://www.fratmat.info/article/2635778/culture/tourisme-et-des-loisirs-aboudia-et-franck-prince-edja-designes-ambassadeurs",
+    "avatar": null,
+    "aLaUne": false,
+    "ordre": 2,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Aboudia and Franck Prince Edja named ambassadors",
+     "resume": "The national press covers his official appointment as Ambassador of Tourism and Leisure.",
+     "citation": null
+    },
+    "titre": "Aboudia and Franck Prince Edja named ambassadors",
+    "slug": null,
+    "numero": "Fraternité Matin",
+    "langue": "en"
+   },
+   {
+    "id": "167ab84a-9196-4d83-a50e-b1581b481595",
+    "publieLe": "2026-11-30T06:03:44.620Z",
+    "modifieLe": "2026-11-30T05:55:52.057Z",
+    "source": "TV5MONDE",
+    "datePublication": "2024",
+    "lien": "https://information.tv5monde.com/afrique/video/prince-edja-fait-decouvrir-lafrique-autrement-2761333",
+    "avatar": null,
+    "aLaUne": false,
+    "ordre": 1,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Prince Edja reveals Africa in a different way",
+     "resume": "Video portrait of the traveller-influencer and the way he reveals the continent’s destinations.",
+     "citation": null
+    },
+    "titre": "Prince Edja reveals Africa in a different way",
+    "slug": null,
+    "numero": "TV5MONDE",
+    "langue": "en"
+   }
+  ],
+  "distinctions": [
+   {
+    "id": "6d797bcd-90fe-4154-bcd8-56f5ddf45ea3",
+    "publieLe": "2026-11-30T06:02:58.992Z",
+    "modifieLe": "2026-11-30T05:55:50.080Z",
+    "nature": "distinction",
+    "annee": "2026",
+    "organisme": "MASA",
+    "lien": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/b165ec54-ae60-4d02-a9e7-e7587f691802",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1600,
+     "hauteur": 900,
+     "declinaisons": []
+    },
+    "ordre": 4,
+    "tagIds": [],
+    "traduction": {
+     "titre": "MASA · Sponsor of young creators",
+     "description": "Ambassador of the African Performing Arts Market, sponsor of the new generation."
+    },
+    "titre": "MASA · Sponsor of young creators",
+    "slug": null,
+    "langue": "en"
+   },
+   {
+    "id": "f9be68b7-4a08-40b1-8573-90db35b3cdcb",
+    "publieLe": "2026-11-30T06:02:58.992Z",
+    "modifieLe": "2026-11-30T05:55:37.303Z",
+    "nature": "distinction",
+    "annee": "2025",
+    "organisme": "République de Côte d’Ivoire",
+    "lien": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/8cb6aad2-febe-4a2f-b5b7-f583908fdba1",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1600,
+     "hauteur": 900,
+     "declinaisons": []
+    },
+    "ordre": 3,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Knight of the Order of Merit",
+     "description": "Elevated to the rank of Knight of the Order of Merit of Tourism for service to the nation."
+    },
+    "titre": "Knight of the Order of Merit",
+    "slug": null,
+    "langue": "en"
+   },
+   {
+    "id": "731eb271-bd2b-4d30-ae84-b68735c5155d",
+    "publieLe": "2026-11-30T06:02:58.992Z",
+    "modifieLe": "2026-11-30T05:55:23.102Z",
+    "nature": "fonction_officielle",
+    "annee": "2025",
+    "organisme": "Ministère du Tourisme",
+    "lien": "https://tourisme.gouv.ci/accueil/actualites/aboudia-et-prince-edja-rejoignent-le-cercle-prestigieux-des-ambassadeurs-du-tourisme-et-des-loisirs-de-cote-divoire/228",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/819d9cee-5392-49cb-8911-a595c40bac32",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1600,
+     "hauteur": 900,
+     "declinaisons": []
+    },
+    "ordre": 2,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Ambassador of Tourism and Leisure",
+     "description": "Official appointment to the Ambassadors’ circle, Sublime Côte d’Ivoire strategy."
+    },
+    "titre": "Ambassador of Tourism and Leisure",
+    "slug": null,
+    "langue": "en"
+   },
+   {
+    "id": "bce18a09-1101-4b0a-be01-0e158b13412c",
+    "publieLe": "2026-11-30T06:02:58.992Z",
+    "modifieLe": "2026-11-30T05:55:10.182Z",
+    "nature": "distinction",
+    "annee": "2024",
+    "organisme": "AIP",
+    "lien": "https://www.fratmat.info/article/2635778/culture/tourisme-et-des-loisirs-aboudia-et-franck-prince-edja-designes-ambassadeurs",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/9d56b9f4-d505-418b-b7b1-f08501feeab9",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1200,
+     "hauteur": 1200,
+     "declinaisons": []
+    },
+    "ordre": 1,
+    "tagIds": [],
+    "traduction": {
+     "titre": "AIP Awards · Best professional web creator",
+     "description": "National award for the quality of digital storytelling and the impact of professional web content."
+    },
+    "titre": "AIP Awards · Best professional web creator",
+    "slug": null,
+    "langue": "en"
+   }
+  ],
+  "jalons": [
+   {
+    "id": "51e8a3ad-4568-45c1-b4fa-0dd3ed779777",
+    "publieLe": "2026-11-30T06:02:59.240Z",
+    "modifieLe": "2026-11-30T05:56:38.136Z",
+    "periode": "2026",
+    "ordre": 5,
+    "tagIds": [],
+    "traduction": {
+     "titre": "MASA",
+     "description": "MASA ambassador and sponsor of young African creators."
+    },
+    "titre": "MASA",
+    "slug": null,
+    "langue": "en"
+   },
+   {
+    "id": "34b689a9-6b73-45cb-97e4-9727787234d2",
+    "publieLe": "2026-11-30T06:02:59.240Z",
+    "modifieLe": "2026-11-30T05:56:36.157Z",
+    "periode": "2025",
+    "ordre": 4,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Knight",
+     "description": "Knight of the Order of Merit of Tourism."
+    },
+    "titre": "Knight",
+    "slug": null,
+    "langue": "en"
+   },
+   {
+    "id": "5f14ad1b-1074-49af-8dc5-659161e73aa9",
+    "publieLe": "2026-11-30T06:02:59.240Z",
+    "modifieLe": "2026-11-30T05:56:34.134Z",
+    "periode": "2025",
+    "ordre": 3,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Ambassador",
+     "description": "Official ambassador of Tourism and Leisure of Côte d’Ivoire."
+    },
+    "titre": "Ambassador",
+    "slug": null,
+    "langue": "en"
+   },
+   {
+    "id": "6075027c-3fdf-4ec6-8f94-48353c4b3b9d",
+    "publieLe": "2026-11-30T06:02:59.240Z",
+    "modifieLe": "2026-11-30T05:56:32.154Z",
+    "periode": "2024",
+    "ordre": 2,
+    "tagIds": [],
+    "traduction": {
+     "titre": "AIP Awards",
+     "description": "Best professional web content creator in Côte d’Ivoire."
+    },
+    "titre": "AIP Awards",
+    "slug": null,
+    "langue": "en"
+   },
+   {
+    "id": "27fe2730-3293-41f2-a59a-6c844d673464",
+    "publieLe": "2026-11-30T06:02:59.240Z",
+    "modifieLe": "2026-11-30T05:56:30.174Z",
+    "periode": "2015 à 2019",
+    "ordre": 1,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Azalaï Hotels",
+     "description": "Marketing, communications and hotel business development in West Africa."
+    },
+    "titre": "Azalaï Hotels",
+    "slug": null,
+    "langue": "en"
+   }
+  ],
+  "partenaires": [],
+  "offres": [
+   {
+    "id": "cde2457a-d35e-46e3-bbe7-a83094f72cb0",
+    "publieLe": "2026-11-30T06:03:44.876Z",
+    "modifieLe": "2026-11-30T05:56:53.999Z",
+    "ordre": 8,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Documentaires sponsorisés",
+     "texte": ""
+    },
+    "titre": "Documentaires sponsorisés",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "5d4710e2-0044-4c43-9f69-0383ed897bb9",
+    "publieLe": "2026-11-30T06:03:44.876Z",
+    "modifieLe": "2026-11-30T05:56:52.020Z",
+    "ordre": 7,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Conférences",
+     "texte": ""
+    },
+    "titre": "Conférences",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "afba94d4-02aa-455f-9bef-92bfc668b3cd",
+    "publieLe": "2026-11-30T06:03:44.876Z",
+    "modifieLe": "2026-11-30T05:56:50.015Z",
+    "ordre": 6,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Production audiovisuelle",
+     "texte": ""
+    },
+    "titre": "Production audiovisuelle",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "14d56a22-bed4-4b22-a3e6-e08e61d2ee6c",
+    "publieLe": "2026-11-30T06:03:44.876Z",
+    "modifieLe": "2026-11-30T05:56:48.034Z",
+    "ordre": 5,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Storytelling",
+     "texte": ""
+    },
+    "titre": "Storytelling",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "9aad84ba-db6d-488e-a29e-7e4cb10a39f0",
+    "publieLe": "2026-11-30T06:03:44.876Z",
+    "modifieLe": "2026-11-30T05:56:46.055Z",
+    "ordre": 4,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Ambassade de marque",
+     "texte": ""
+    },
+    "titre": "Ambassade de marque",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "6e22b15f-0a2c-4b83-a77e-4dce6ab332cd",
+    "publieLe": "2026-11-30T06:03:44.876Z",
+    "modifieLe": "2026-11-30T05:56:44.075Z",
+    "ordre": 3,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Travel experiences",
+     "texte": ""
+    },
+    "titre": "Travel experiences",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "d7f1b45b-af83-4373-835f-e5d0f1e55d51",
+    "publieLe": "2026-11-30T06:03:44.876Z",
+    "modifieLe": "2026-11-30T05:56:42.097Z",
+    "ordre": 2,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Destination campaigns",
+     "texte": ""
+    },
+    "titre": "Destination campaigns",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "0586c0c4-ed5d-44c4-9659-8c427b808c16",
+    "publieLe": "2026-11-30T06:03:44.876Z",
+    "modifieLe": "2026-11-30T05:56:40.116Z",
+    "ordre": 1,
+    "tagIds": [],
+    "traduction": {
+     "titre": "Brand content",
+     "texte": ""
+    },
+    "titre": "Brand content",
+    "slug": null,
+    "langue": "fr"
+   }
+  ],
+  "villes": [
+   {
+    "id": "7a05f592-1cd4-4e4d-9af9-dcb2690850ed",
+    "publieLe": "2026-11-30T06:02:58.745Z",
+    "modifieLe": "2026-11-30T05:50:51.204Z",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/cc1a3d39-c8f3-4197-a6c2-1a0365d4aba5",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1539,
+     "hauteur": 1022,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/cc1a3d39-c8f3-4197-a6c2-1a0365d4aba5-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/cc1a3d39-c8f3-4197-a6c2-1a0365d4aba5-960"
+      }
+     ]
+    },
+    "ordre": 3,
+    "tagIds": [
+     "258d4900-826d-4f10-ac91-024973877239",
+     "7440eed8-6709-4dee-98d6-b77935afb383",
+     "1fedc5c0-9820-4700-a401-e8cde532284b",
+     "2623f5a6-0c25-441d-8420-ddc96f8223dd"
+    ],
+    "traduction": {
+     "nom": "Conakry",
+     "intention": "Guinean rhythms, landscapes and generosity."
+    },
+    "titre": "Conakry",
+    "slug": null,
+    "langue": "en"
+   },
+   {
+    "id": "09b1c3f6-0563-489a-8c84-80fb06f39cde",
+    "publieLe": "2026-11-30T06:02:58.745Z",
+    "modifieLe": "2026-11-30T05:50:45.495Z",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1449,
+     "hauteur": 1086,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985-960"
+      }
+     ]
+    },
+    "ordre": 2,
+    "tagIds": [
+     "6870531e-a5ef-4f73-a49a-376a50d1628b",
+     "031190fc-409e-4d4c-8466-522d152eef9d",
+     "1fedc5c0-9820-4700-a401-e8cde532284b",
+     "2623f5a6-0c25-441d-8420-ddc96f8223dd"
+    ],
+    "traduction": {
+     "nom": "Dakar",
+     "intention": "Senegalese elegance, memory and identity."
+    },
+    "titre": "Dakar",
+    "slug": null,
+    "langue": "en"
+   },
+   {
+    "id": "ffaae48e-3975-4179-94c6-95aed096fc07",
+    "publieLe": "2026-11-30T06:02:58.745Z",
+    "modifieLe": "2026-11-30T05:50:39.043Z",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/5ae1084a-f5a2-44a4-bb4c-e9b2e7f3af61",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 1536,
+     "hauteur": 1024,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/5ae1084a-f5a2-44a4-bb4c-e9b2e7f3af61-480"
+      },
+      {
+       "largeur": 960,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/5ae1084a-f5a2-44a4-bb4c-e9b2e7f3af61-960"
+      }
+     ]
+    },
+    "ordre": 1,
+    "tagIds": [
+     "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+     "f8057d4c-f99f-4b97-b7ca-fd61bba6d0fd",
+     "1fedc5c0-9820-4700-a401-e8cde532284b",
+     "2623f5a6-0c25-441d-8420-ddc96f8223dd"
+    ],
+    "traduction": {
+     "nom": "Abidjan",
+     "intention": "Ivorian energy, hospitality and creativity."
+    },
+    "titre": "Abidjan",
+    "slug": null,
+    "langue": "en"
+   }
+  ],
+  "archive": [
+   {
+    "id": "7792a463-02fd-4333-a468-77af2f612a56",
+    "publieLe": "2026-11-30T06:03:45.123Z",
+    "modifieLe": "2026-11-30T05:56:16.233Z",
+    "categorie": "Danse",
+    "projetId": null,
+    "fiabilite": null,
+    "epoque": null,
+    "image": null,
+    "sources": [],
+    "tagIds": [],
+    "traduction": {
+     "slug": "zaouli",
+     "titre": "Zaouli",
+     "texte": null
+    },
+    "titre": "Zaouli",
+    "slug": "zaouli",
+    "langue": "fr"
+   },
+   {
+    "id": "6ed49d64-7a9c-4059-b988-d8d82cddd6cc",
+    "publieLe": "2026-11-30T06:03:45.123Z",
+    "modifieLe": "2026-11-30T05:56:14.097Z",
+    "categorie": "Objet",
+    "projetId": null,
+    "fiabilite": null,
+    "epoque": null,
+    "image": null,
+    "sources": [],
+    "tagIds": [],
+    "traduction": {
+     "slug": "textiles",
+     "titre": "Textiles",
+     "texte": null
+    },
+    "titre": "Textiles",
+    "slug": "textiles",
+    "langue": "fr"
+   },
+   {
+    "id": "77dcdfa5-0376-49bd-8631-e7e65b1289c7",
+    "publieLe": "2026-11-30T06:03:45.123Z",
+    "modifieLe": "2026-11-30T05:56:12.093Z",
+    "categorie": "Musique",
+    "projetId": null,
+    "fiabilite": null,
+    "epoque": null,
+    "image": null,
+    "sources": [],
+    "tagIds": [],
+    "traduction": {
+     "slug": "mapouka",
+     "titre": "Mapouka",
+     "texte": null
+    },
+    "titre": "Mapouka",
+    "slug": "mapouka",
+    "langue": "fr"
+   },
+   {
+    "id": "96cd23d6-aef5-4ccc-bbbd-6e44f333c5d8",
+    "publieLe": "2026-11-30T06:03:45.123Z",
+    "modifieLe": "2026-11-30T05:56:10.114Z",
+    "categorie": "Économie",
+    "projetId": null,
+    "fiabilite": null,
+    "epoque": null,
+    "image": null,
+    "sources": [],
+    "tagIds": [],
+    "traduction": {
+     "slug": "cacao",
+     "titre": "Cacao",
+     "texte": null
+    },
+    "titre": "Cacao",
+    "slug": "cacao",
+    "langue": "fr"
+   },
+   {
+    "id": "1b0a4271-4bf4-4021-9eb8-0b24d52dc6a8",
+    "publieLe": "2026-11-30T06:03:45.123Z",
+    "modifieLe": "2026-11-30T05:56:08.075Z",
+    "categorie": "Personnage",
+    "projetId": null,
+    "fiabilite": null,
+    "epoque": null,
+    "image": null,
+    "sources": [],
+    "tagIds": [],
+    "traduction": {
+     "slug": "djidji-ayokwe",
+     "titre": "Djidji Ayôkwé",
+     "texte": null
+    },
+    "titre": "Djidji Ayôkwé",
+    "slug": "djidji-ayokwe",
+    "langue": "fr"
+   },
+   {
+    "id": "f4b6bb74-6f22-4598-acb9-9c419b416790",
+    "publieLe": "2026-11-30T06:03:45.123Z",
+    "modifieLe": "2026-11-30T05:56:06.085Z",
+    "categorie": "Personnage",
+    "projetId": null,
+    "fiabilite": null,
+    "epoque": null,
+    "image": null,
+    "sources": [],
+    "tagIds": [],
+    "traduction": {
+     "slug": "rubino",
+     "titre": "Rubino",
+     "texte": null
+    },
+    "titre": "Rubino",
+    "slug": "rubino",
+    "langue": "fr"
+   },
+   {
+    "id": "4b6b84fa-4b7a-4135-b3bf-33745520fcb2",
+    "publieLe": "2026-11-30T06:03:45.123Z",
+    "modifieLe": "2026-11-30T05:56:04.105Z",
+    "categorie": "Événement",
+    "projetId": null,
+    "fiabilite": null,
+    "epoque": null,
+    "image": null,
+    "sources": [],
+    "tagIds": [],
+    "traduction": {
+     "slug": "marche-des-femmes-de-grand-bassam",
+     "titre": "Marche des femmes de Grand-Bassam",
+     "texte": null
+    },
+    "titre": "Marche des femmes de Grand-Bassam",
+    "slug": "marche-des-femmes-de-grand-bassam",
+    "langue": "fr"
+   }
+  ],
+  "univers": [
+   {
+    "id": "733e081d-5349-4eb8-8921-1990c995f23b",
+    "publieLe": "2026-11-30T06:03:45.371Z",
+    "modifieLe": "2026-12-28T00:01:24.083Z",
+    "numero": "01",
+    "cible": {
+     "cle": "journal",
+     "type": "page"
+    },
+    "ordre": 1,
+    "tagIds": [],
+    "traduction": {
+     "nom": "The griot",
+     "pitch": "Tell, transmit, connect generations."
+    },
+    "titre": "The griot",
+    "slug": null,
+    "langue": "en"
+   },
+   {
+    "id": "811d9c29-1298-48df-bdc9-374df639112d",
+    "publieLe": "2026-11-30T06:03:45.371Z",
+    "modifieLe": "2026-11-30T05:56:28.194Z",
+    "numero": "06",
+    "cible": null,
+    "ordre": 6,
+    "tagIds": [],
+    "traduction": {
+     "nom": "The speaker",
+     "pitch": "Share structured thinking: talks, panels, masterclasses and media."
+    },
+    "titre": "The speaker",
+    "slug": null,
+    "langue": "en"
+   },
+   {
+    "id": "d86a354e-6f69-4284-9679-954c3e03515a",
+    "publieLe": "2026-11-30T06:03:45.371Z",
+    "modifieLe": "2026-11-30T05:56:26.215Z",
+    "numero": "05",
+    "cible": {
+     "cle": "boutique",
+     "type": "page"
+    },
+    "ordre": 5,
+    "tagIds": [],
+    "traduction": {
+     "nom": "The entrepreneur",
+     "pitch": "Create experiences and products around culture."
+    },
+    "titre": "The entrepreneur",
+    "slug": null,
+    "langue": "en"
+   },
+   {
+    "id": "47d16022-359d-4b1a-a7ca-68ba8883acf1",
+    "publieLe": "2026-11-30T06:03:45.371Z",
+    "modifieLe": "2026-11-30T05:56:24.226Z",
+    "numero": "04",
+    "cible": {
+     "cle": "histoires",
+     "type": "page"
+    },
+    "ordre": 4,
+    "tagIds": [],
+    "traduction": {
+     "nom": "The producer",
+     "pitch": "Turn stories into works."
+    },
+    "titre": "The producer",
+    "slug": null,
+    "langue": "en"
+   },
+   {
+    "id": "7d16cbb9-9394-45c3-8588-fda79c3af0f8",
+    "publieLe": "2026-11-30T06:03:45.371Z",
+    "modifieLe": "2026-11-30T05:56:22.204Z",
+    "numero": "03",
+    "cible": {
+     "cle": "a-propos",
+     "type": "ancre",
+     "ancre": "audience"
+    },
+    "ordre": 3,
+    "tagIds": [],
+    "traduction": {
+     "nom": "The ambassador",
+     "pitch": "Turn travel into a tool for image and influence."
+    },
+    "titre": "The ambassador",
+    "slug": null,
+    "langue": "en"
+   },
+   {
+    "id": "50cbc21b-62f4-4924-8d01-9118a788cd2c",
+    "publieLe": "2026-11-30T06:03:45.371Z",
+    "modifieLe": "2026-11-30T05:56:20.225Z",
+    "numero": "02",
+    "cible": {
+     "cle": "xplore",
+     "type": "page"
+    },
+    "ordre": 2,
+    "tagIds": [],
+    "traduction": {
+     "nom": "The explorer",
+     "pitch": "Discover territories through people and experience."
+    },
+    "titre": "The explorer",
+    "slug": null,
+    "langue": "en"
+   }
+  ],
+  "galerie": [
+   {
+    "id": "38f4cba0-3071-440d-a43b-8117fdd7a9dd",
+    "publieLe": "2026-11-30T15:11:00.034Z",
+    "modifieLe": "2026-11-30T15:11:00.034Z",
+    "emplacement": "boutique",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/galerie/images_journal_griot-moderne",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "Danseurs en tenue de cérémonie sous un ciel bleu.",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    },
+    "cible": null,
+    "lienExterne": null,
+    "ratio": "4/5",
+    "parallaxe": null,
+    "ordre": 3,
+    "tagIds": [],
+    "traduction": {
+     "etiquette": null,
+     "titre": "La transmission",
+     "legende": null
+    },
+    "titre": "La transmission",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "c422f265-18b0-4398-aa8b-15b5a1f48bea",
+    "publieLe": "2026-11-30T15:10:56.860Z",
+    "modifieLe": "2026-11-30T15:10:56.860Z",
+    "emplacement": "boutique",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/galerie/images_journal_afrique-multitude-de-mondes",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "Détail d’un masque traditionnel orné de cauris et de plumes.",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    },
+    "cible": null,
+    "lienExterne": null,
+    "ratio": "4/5",
+    "parallaxe": null,
+    "ordre": 2,
+    "tagIds": [],
+    "traduction": {
+     "etiquette": null,
+     "titre": "Le détail",
+     "legende": null
+    },
+    "titre": "Le détail",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "c626c0c0-6fe3-4f6a-a7ae-6229770dccc1",
+    "publieLe": "2026-11-30T15:10:53.378Z",
+    "modifieLe": "2026-11-30T15:10:53.378Z",
+    "emplacement": "boutique",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/galerie/images_journal_porter-un-symbole",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "Masques traditionnels portés lors d’une cérémonie.",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    },
+    "cible": null,
+    "lienExterne": null,
+    "ratio": "4/5",
+    "parallaxe": null,
+    "ordre": 1,
+    "tagIds": [],
+    "traduction": {
+     "etiquette": null,
+     "titre": "Le symbole",
+     "legende": null
+    },
+    "titre": "Le symbole",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "bd23a1d7-4382-4971-9dea-337232eac38f",
+    "publieLe": "2026-11-30T15:10:49.326Z",
+    "modifieLe": "2026-11-30T15:10:49.326Z",
+    "emplacement": "boutique",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/galerie/images_journal_raconter-pour-exister",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "Prince Edja, mains couvertes de bagues dorées, dans une mise en scène de studio.",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    },
+    "cible": null,
+    "lienExterne": null,
+    "ratio": "4/5",
+    "parallaxe": null,
+    "ordre": 0,
+    "tagIds": [],
+    "traduction": {
+     "etiquette": null,
+     "titre": "Le geste",
+     "legende": null
+    },
+    "titre": "Le geste",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "bd1079de-34ba-49f8-97c3-9c91232e4c5d",
+    "publieLe": "2026-11-30T15:10:46.270Z",
+    "modifieLe": "2026-11-30T15:10:46.270Z",
+    "emplacement": "accueil",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/galerie/images_episodes_sassandra",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "La Côte vive, le littoral de Sassandra",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    },
+    "cible": null,
+    "lienExterne": null,
+    "ratio": "21/9",
+    "parallaxe": null,
+    "ordre": 5,
+    "tagIds": [],
+    "traduction": {
+     "etiquette": null,
+     "titre": "Sassandra",
+     "legende": "/xplore/la-cote-vive"
+    },
+    "titre": "Sassandra",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "3367bd69-a2c2-472a-967a-ac585069266a",
+    "publieLe": "2026-11-30T15:10:42.626Z",
+    "modifieLe": "2026-11-30T15:10:42.626Z",
+    "emplacement": "accueil",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/galerie/images_a-propos_portrait-edja",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "Prince Edja en carnet de route",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    },
+    "cible": null,
+    "lienExterne": null,
+    "ratio": "16/10",
+    "parallaxe": null,
+    "ordre": 4,
+    "tagIds": [],
+    "traduction": {
+     "etiquette": null,
+     "titre": "Portrait",
+     "legende": "/a-propos"
+    },
+    "titre": "Portrait",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "9486945d-d177-4561-a7ff-357dce236db5",
+    "publieLe": "2026-11-30T15:10:38.436Z",
+    "modifieLe": "2026-11-30T15:10:38.436Z",
+    "emplacement": "accueil",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/galerie/images_episodes_tiassale",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "Le Fleuve, le Bandama à Tiassalé",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    },
+    "cible": null,
+    "lienExterne": null,
+    "ratio": "16/10",
+    "parallaxe": null,
+    "ordre": 3,
+    "tagIds": [],
+    "traduction": {
+     "etiquette": null,
+     "titre": "Tiassalé",
+     "legende": "/xplore/le-fleuve"
+    },
+    "titre": "Tiassalé",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "bc995607-33b7-4260-8838-b1d6961e1714",
+    "publieLe": "2026-11-30T15:10:33.368Z",
+    "modifieLe": "2026-11-30T15:10:33.368Z",
+    "emplacement": "accueil",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/galerie/images_boutique_agadez",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "Bijou Agadez d’Edja Shop",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    },
+    "cible": null,
+    "lienExterne": null,
+    "ratio": "4/3",
+    "parallaxe": null,
+    "ordre": 2,
+    "tagIds": [],
+    "traduction": {
+     "etiquette": null,
+     "titre": "Edja Shop",
+     "legende": "/boutique"
+    },
+    "titre": "Edja Shop",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "cbce53b7-6e03-4467-8e17-6daa0f3c639a",
+    "publieLe": "2026-11-30T15:10:30.091Z",
+    "modifieLe": "2026-11-30T15:10:30.091Z",
+    "emplacement": "accueil",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/galerie/images_episodes_tai",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "La Forêt debout, la forêt primaire de Taï",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    },
+    "cible": null,
+    "lienExterne": null,
+    "ratio": "4/3",
+    "parallaxe": null,
+    "ordre": 1,
+    "tagIds": [],
+    "traduction": {
+     "etiquette": null,
+     "titre": "Taï",
+     "legende": "/xplore/la-foret-debout"
+    },
+    "titre": "Taï",
+    "slug": null,
+    "langue": "fr"
+   },
+   {
+    "id": "479aab73-1f75-4f57-8d22-2dec37905914",
+    "publieLe": "2026-11-30T15:10:26.225Z",
+    "modifieLe": "2026-11-30T15:10:26.225Z",
+    "emplacement": "accueil",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/galerie/images_episodes_bouake",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "Le Dernier, le dernier rhinocéros blanc de Bouaké",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    },
+    "cible": null,
+    "lienExterne": null,
+    "ratio": "4/3",
+    "parallaxe": null,
+    "ordre": 0,
+    "tagIds": [],
+    "traduction": {
+     "etiquette": null,
+     "titre": "Bouaké",
+     "legende": "/xplore/le-dernier"
+    },
+    "titre": "Bouaké",
+    "slug": null,
+    "langue": "fr"
+   }
+  ],
+  "pages-legales": [],
+  "pages-projets": {
+   "route-du-masa": {
+    "projet": {
+     "id": "5f82e284-3b5b-46a7-9624-88e1db938404",
+     "publieLe": "2026-11-30T06:02:57.748Z",
+     "modifieLe": "2026-11-30T05:51:55.886Z",
+     "format": "Documentaire",
+     "avancement": "en_preparation",
+     "annee": null,
+     "image": null,
+     "cible": null,
+     "categorieId": null,
+     "template": "film",
+     "blocsMasques": [],
+     "bandeau": null,
+     "saison": null,
+     "escaleIds": [],
+     "partenaireIds": [],
+     "ordre": 5,
+     "tagIds": [],
+     "traduction": {
+      "slug": "route-du-masa",
+      "titre": "Sur la Route du MASA",
+      "accroche": "Project announced by the CDC.",
+      "contenu": null,
+      "citation": null,
+      "programme": null,
+      "festivals": null
+     },
+     "categorie": null,
+     "langue": "en",
+     "titre": "Sur la Route du MASA",
+     "slug": "route-du-masa",
+     "accroche": "Projet annoncé par le CDC."
+    },
+    "episodes": [],
+    "destinations": [],
+    "villes": [],
+    "entrees": [],
+    "partenaires": []
+   },
+   "nuances-du-zaouli": {
+    "projet": {
+     "id": "ef40e747-1873-4fba-9dba-d99269f9345d",
+     "publieLe": "2026-11-30T06:02:57.748Z",
+     "modifieLe": "2026-11-30T05:51:53.889Z",
+     "format": "Documentaire",
+     "avancement": "en_preparation",
+     "annee": null,
+     "image": null,
+     "cible": null,
+     "categorieId": null,
+     "template": "film",
+     "blocsMasques": [],
+     "bandeau": null,
+     "saison": null,
+     "escaleIds": [],
+     "partenaireIds": [],
+     "ordre": 4,
+     "tagIds": [],
+     "traduction": {
+      "slug": "nuances-du-zaouli",
+      "titre": "Les Nuances du Zaouli",
+      "accroche": "Project announced by the CDC.",
+      "contenu": null,
+      "citation": null,
+      "programme": null,
+      "festivals": null
+     },
+     "categorie": null,
+     "langue": "en",
+     "titre": "Les Nuances du Zaouli",
+     "slug": "nuances-du-zaouli",
+     "accroche": "Projet annoncé par le CDC."
+    },
+    "episodes": [],
+    "destinations": [],
+    "villes": [],
+    "entrees": [],
+    "partenaires": []
+   },
+   "chant-des-cotes": {
+    "projet": {
+     "id": "b98cf581-1bc4-462f-8571-7cc3ab52e498",
+     "publieLe": "2026-11-30T06:02:57.748Z",
+     "modifieLe": "2026-11-30T05:51:51.910Z",
+     "format": "Documentaire",
+     "avancement": "en_preparation",
+     "annee": null,
+     "image": null,
+     "cible": null,
+     "categorieId": null,
+     "template": "film",
+     "blocsMasques": [],
+     "bandeau": null,
+     "saison": null,
+     "escaleIds": [],
+     "partenaireIds": [],
+     "ordre": 3,
+     "tagIds": [],
+     "traduction": {
+      "slug": "chant-des-cotes",
+      "titre": "Chant des Côtes",
+      "accroche": "Project announced by the CDC.",
+      "contenu": null,
+      "citation": null,
+      "programme": null,
+      "festivals": null
+     },
+     "categorie": null,
+     "langue": "en",
+     "titre": "Chant des Côtes",
+     "slug": "chant-des-cotes",
+     "accroche": "Projet annoncé par le CDC."
+    },
+    "episodes": [],
+    "destinations": [],
+    "villes": [],
+    "entrees": [],
+    "partenaires": []
+   },
+   "archive-dafrique": {
+    "projet": {
+     "id": "d4ad1ae1-2fcf-4378-8090-85582306d072",
+     "publieLe": "2026-11-30T06:02:57.748Z",
+     "modifieLe": "2026-11-30T05:51:57.866Z",
+     "format": "Archive",
+     "avancement": "en_preparation",
+     "annee": null,
+     "image": null,
+     "cible": null,
+     "categorieId": null,
+     "template": "bibliotheque",
+     "blocsMasques": [],
+     "bandeau": null,
+     "saison": null,
+     "escaleIds": [],
+     "partenaireIds": [],
+     "ordre": 6,
+     "tagIds": [
+      "c09140d9-4af2-4194-a1eb-aed7e2a2b9e4",
+      "2e219f6b-e942-484c-9f2c-49da56faffd7"
+     ],
+     "traduction": {
+      "slug": "archive-dafrique",
+      "titre": "Archive d'Afrique",
+      "accroche": "Library of memories: people, events, traditions, objects and oral histories.",
+      "contenu": null,
+      "citation": null,
+      "programme": null,
+      "festivals": null
+     },
+     "categorie": null,
+     "langue": "en",
+     "titre": "Archive d'Afrique",
+     "slug": "archive-dafrique",
+     "accroche": "Bibliothèque de mémoires : personnages, événements, traditions, objets et récits oraux."
+    },
+    "episodes": [],
+    "destinations": [],
+    "villes": [],
+    "entrees": [],
+    "partenaires": []
+   },
+   "taste-and-travel": {
+    "projet": {
+     "id": "827d8859-c20a-4442-90c5-3fe5910b7490",
+     "publieLe": "2026-11-30T06:02:57.748Z",
+     "modifieLe": "2026-11-30T05:51:47.694Z",
+     "format": "Émission",
+     "avancement": "disponible",
+     "annee": null,
+     "image": {
+      "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985",
+      "video": null,
+      "cadrage": {
+       "x": 50,
+       "y": 50
+      },
+      "alt": "",
+      "largeur": 1449,
+      "hauteur": 1086,
+      "declinaisons": [
+       {
+        "largeur": 480,
+        "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985-480"
+       },
+       {
+        "largeur": 960,
+        "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985-960"
+       }
+      ]
+     },
+     "cible": {
+      "cle": "taste-and-travel",
+      "type": "page"
+     },
+     "categorieId": null,
+     "template": "programme",
+     "blocsMasques": [],
+     "bandeau": null,
+     "saison": null,
+     "escaleIds": [],
+     "partenaireIds": [],
+     "ordre": 2,
+     "tagIds": [
+      "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+      "4184bf18-1728-4844-8ed7-51da257f1819",
+      "26c3c909-4d9b-40f0-ad1f-0f8a917a1226"
+     ],
+     "traduction": {
+      "slug": "taste-and-travel",
+      "titre": "Taste & Travel",
+      "accroche": "Gastronomic and cultural show: the table as the first frontier post.",
+      "contenu": null,
+      "citation": null,
+      "programme": null,
+      "festivals": null
+     },
+     "categorie": null,
+     "langue": "en",
+     "titre": "Taste & Travel",
+     "slug": "taste-and-travel",
+     "accroche": "Émission gastronomique et culturelle : la table comme premier poste frontière."
+    },
+    "episodes": [],
+    "destinations": [],
+    "villes": [],
+    "entrees": [],
+    "partenaires": []
+   },
+   "xplore-cote-divoire": {
+    "projet": {
+     "id": "20aafd24-3113-444c-ae30-7d3908a20a51",
+     "publieLe": "2026-11-30T06:02:57.748Z",
+     "modifieLe": "2026-11-30T05:51:42.404Z",
+     "format": "Série",
+     "avancement": "disponible",
+     "annee": null,
+     "image": {
+      "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/63de3c78-2edd-4307-a92a-41d350683322",
+      "video": null,
+      "cadrage": {
+       "x": 50,
+       "y": 50
+      },
+      "alt": "",
+      "largeur": 1920,
+      "hauteur": 820,
+      "declinaisons": [
+       {
+        "largeur": 480,
+        "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/63de3c78-2edd-4307-a92a-41d350683322-480"
+       },
+       {
+        "largeur": 960,
+        "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/63de3c78-2edd-4307-a92a-41d350683322-960"
+       },
+       {
+        "largeur": 1600,
+        "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/63de3c78-2edd-4307-a92a-41d350683322-1600"
+       }
+      ]
+     },
+     "cible": {
+      "cle": "xplore",
+      "type": "page"
+     },
+     "categorieId": null,
+     "template": "film",
+     "blocsMasques": [],
+     "bandeau": null,
+     "saison": null,
+     "escaleIds": [],
+     "partenaireIds": [],
+     "ordre": 1,
+     "tagIds": [
+      "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+      "de80881f-3825-4895-83b0-27f5b3b330e0",
+      "c09140d9-4af2-4194-a1eb-aed7e2a2b9e4"
+     ],
+     "traduction": {
+      "slug": "xplore-cote-divoire",
+      "titre": "X'PLORE Côte d'Ivoire",
+      "accroche": "Six routes, six stories: the documentary series travelling Côte d'Ivoire at eye level.",
+      "contenu": null,
+      "citation": null,
+      "programme": null,
+      "festivals": null
+     },
+     "categorie": null,
+     "langue": "en",
+     "titre": "X'PLORE Côte d'Ivoire",
+     "slug": "xplore-cote-divoire",
+     "accroche": "Six routes, six histoires : la série documentaire qui arpente la Côte d’Ivoire à hauteur d’homme."
+    },
+    "episodes": [
+     {
+      "id": "e9f53ab7-4eac-4a4b-a118-b03c37586fbe",
+      "publieLe": "2026-11-30T06:02:58.250Z",
+      "modifieLe": "2026-11-30T05:50:32.285Z",
+      "numero": "06",
+      "image": {
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/becc5d32-62cd-47cf-be35-e47f7449625e",
+       "video": null,
+       "cadrage": {
+        "x": 50,
+        "y": 50
+       },
+       "alt": "",
+       "largeur": 1402,
+       "hauteur": 1122,
+       "declinaisons": [
+        {
+         "largeur": 480,
+         "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/becc5d32-62cd-47cf-be35-e47f7449625e-480"
+        },
+        {
+         "largeur": 960,
+         "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/becc5d32-62cd-47cf-be35-e47f7449625e-960"
+        }
+       ]
+      },
+      "guide": null,
+      "projetId": "20aafd24-3113-444c-ae30-7d3908a20a51",
+      "destinationId": null,
+      "trailerUrl": null,
+      "dureeMinutes": null,
+      "illustrations": [],
+      "tagIds": [
+       "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+       "94cacd4d-0915-4c41-98dd-7dda87e908de",
+       "7c7d0de0-f7d8-4f8f-a2dd-6b991297aeef",
+       "2e219f6b-e942-484c-9f2c-49da56faffd7",
+       "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+       "447757a0-dc6e-4424-9d96-adcac974e746"
+      ],
+      "traduction": {
+       "slug": "les-iles-memoire",
+       "titre": "The Memory Islands",
+       "lieu": "Adiaké",
+       "pitch": "The Ehotilé islands, between heritage and transmission.",
+       "synopsisLong": null,
+       "noteIntention": null,
+       "personnages": null,
+       "makingOf": null,
+       "presse": null,
+       "credits": null
+      },
+      "titre": "The Memory Islands",
+      "slug": "les-iles-memoire",
+      "projetSlug": "xplore-cote-divoire",
+      "langue": "en"
+     },
+     {
+      "id": "60e34c63-0b1b-4b01-9f9e-9c4d09a71f79",
+      "publieLe": "2026-11-30T06:02:58.250Z",
+      "modifieLe": "2026-11-30T05:50:10.372Z",
+      "numero": "05",
+      "image": {
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/cc1a3d39-c8f3-4197-a6c2-1a0365d4aba5",
+       "video": null,
+       "cadrage": {
+        "x": 50,
+        "y": 50
+       },
+       "alt": "",
+       "largeur": 1539,
+       "hauteur": 1022,
+       "declinaisons": [
+        {
+         "largeur": 480,
+         "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/cc1a3d39-c8f3-4197-a6c2-1a0365d4aba5-480"
+        },
+        {
+         "largeur": 960,
+         "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/cc1a3d39-c8f3-4197-a6c2-1a0365d4aba5-960"
+        }
+       ]
+      },
+      "guide": null,
+      "projetId": "20aafd24-3113-444c-ae30-7d3908a20a51",
+      "destinationId": null,
+      "trailerUrl": null,
+      "dureeMinutes": null,
+      "illustrations": [],
+      "tagIds": [
+       "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+       "018fc269-4ab1-4483-a757-efb096db7e61",
+       "8d37db16-7914-41ec-b865-c961f34a7216",
+       "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+       "447757a0-dc6e-4424-9d96-adcac974e746"
+      ],
+      "traduction": {
+       "slug": "le-fleuve",
+       "titre": "The River",
+       "lieu": "Tiassalé",
+       "pitch": "The Bandama, its banks and its stories.",
+       "synopsisLong": null,
+       "noteIntention": null,
+       "personnages": null,
+       "makingOf": null,
+       "presse": null,
+       "credits": null
+      },
+      "titre": "The River",
+      "slug": "le-fleuve",
+      "projetSlug": "xplore-cote-divoire",
+      "langue": "en"
+     },
+     {
+      "id": "3f1696c0-be81-4ffe-af28-1cda2a92b4e5",
+      "publieLe": "2026-11-30T06:02:58.250Z",
+      "modifieLe": "2026-11-30T05:49:47.656Z",
+      "numero": "04",
+      "image": {
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ca08a417-de83-428b-9e9c-8d411dcf29e6",
+       "video": null,
+       "cadrage": {
+        "x": 50,
+        "y": 50
+       },
+       "alt": "",
+       "largeur": 1535,
+       "hauteur": 1024,
+       "declinaisons": [
+        {
+         "largeur": 480,
+         "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ca08a417-de83-428b-9e9c-8d411dcf29e6-480"
+        },
+        {
+         "largeur": 960,
+         "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ca08a417-de83-428b-9e9c-8d411dcf29e6-960"
+        }
+       ]
+      },
+      "guide": null,
+      "projetId": "20aafd24-3113-444c-ae30-7d3908a20a51",
+      "destinationId": null,
+      "trailerUrl": null,
+      "dureeMinutes": null,
+      "illustrations": [],
+      "tagIds": [
+       "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+       "beceb581-b216-448f-b15d-29df2018aa4b",
+       "51947235-7d07-4a72-ba64-c1350c5c055d",
+       "824c9ede-1169-47b9-94c8-5412da982a97",
+       "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+       "447757a0-dc6e-4424-9d96-adcac974e746"
+      ],
+      "traduction": {
+       "slug": "la-foret-debout",
+       "titre": "The Standing Forest",
+       "lieu": "Taï",
+       "pitch": "The last great primary forest and its chimpanzees.",
+       "synopsisLong": null,
+       "noteIntention": null,
+       "personnages": null,
+       "makingOf": null,
+       "presse": null,
+       "credits": null
+      },
+      "titre": "The Standing Forest",
+      "slug": "la-foret-debout",
+      "projetSlug": "xplore-cote-divoire",
+      "langue": "en"
+     },
+     {
+      "id": "259ac0b9-93b1-4d17-90ae-67f27303fd15",
+      "publieLe": "2026-11-30T06:02:58.250Z",
+      "modifieLe": "2026-11-30T05:49:25.290Z",
+      "numero": "03",
+      "image": {
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/f5f371cc-aa7b-4a24-86bf-2efa036ad87d",
+       "video": null,
+       "cadrage": {
+        "x": 50,
+        "y": 50
+       },
+       "alt": "",
+       "largeur": 1536,
+       "hauteur": 1024,
+       "declinaisons": [
+        {
+         "largeur": 480,
+         "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/f5f371cc-aa7b-4a24-86bf-2efa036ad87d-480"
+        },
+        {
+         "largeur": 960,
+         "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/f5f371cc-aa7b-4a24-86bf-2efa036ad87d-960"
+        }
+       ]
+      },
+      "guide": null,
+      "projetId": "20aafd24-3113-444c-ae30-7d3908a20a51",
+      "destinationId": null,
+      "trailerUrl": null,
+      "dureeMinutes": null,
+      "illustrations": [],
+      "tagIds": [
+       "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+       "f3b4e19e-6ae6-428b-8792-c8bc42947d83",
+       "c7520581-3786-4fe9-aa2f-ba473f357ece",
+       "4e18c3fb-33c9-4740-b2d0-2f8818f6322e",
+       "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+       "447757a0-dc6e-4424-9d96-adcac974e746"
+      ],
+      "traduction": {
+       "slug": "entre-deux-eaux",
+       "titre": "Between Two Waters",
+       "lieu": "Jacqueville",
+       "pitch": "The lagoon, the ocean and the fishing community.",
+       "synopsisLong": null,
+       "noteIntention": null,
+       "personnages": null,
+       "makingOf": null,
+       "presse": null,
+       "credits": null
+      },
+      "titre": "Between Two Waters",
+      "slug": "entre-deux-eaux",
+      "projetSlug": "xplore-cote-divoire",
+      "langue": "en"
+     },
+     {
+      "id": "a670b5fa-882f-4789-b2fc-a3ecaee51bb2",
+      "publieLe": "2026-11-30T06:02:58.250Z",
+      "modifieLe": "2026-11-30T05:49:02.668Z",
+      "numero": "02",
+      "image": {
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985",
+       "video": null,
+       "cadrage": {
+        "x": 50,
+        "y": 50
+       },
+       "alt": "",
+       "largeur": 1449,
+       "hauteur": 1086,
+       "declinaisons": [
+        {
+         "largeur": 480,
+         "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985-480"
+        },
+        {
+         "largeur": 960,
+         "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/11fbc4e4-ce8c-442a-a96b-d59acdf39985-960"
+        }
+       ]
+      },
+      "guide": null,
+      "projetId": "20aafd24-3113-444c-ae30-7d3908a20a51",
+      "destinationId": null,
+      "trailerUrl": null,
+      "dureeMinutes": null,
+      "illustrations": [],
+      "tagIds": [
+       "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+       "1d84cff3-a73c-43d8-8d75-ba9e1ddfea9e",
+       "30715687-5c55-48fe-815a-59cfdd41868a",
+       "728e9efd-3882-4188-bab9-c54466dbe0f4",
+       "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+       "447757a0-dc6e-4424-9d96-adcac974e746"
+      ],
+      "traduction": {
+       "slug": "la-cote-vive",
+       "titre": "The Living Coast",
+       "lieu": "Sassandra",
+       "pitch": "Luxury ecology and the memory of the coastline.",
+       "synopsisLong": null,
+       "noteIntention": null,
+       "personnages": null,
+       "makingOf": null,
+       "presse": null,
+       "credits": null
+      },
+      "titre": "The Living Coast",
+      "slug": "la-cote-vive",
+      "projetSlug": "xplore-cote-divoire",
+      "langue": "en"
+     },
+     {
+      "id": "666381ef-5b94-4b32-b684-2510675c218e",
+      "publieLe": "2026-11-30T06:02:58.250Z",
+      "modifieLe": "2026-11-30T05:48:38.801Z",
+      "numero": "01",
+      "image": {
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ae7fa516-bbec-4088-9887-ac6bbb08bef5",
+       "video": null,
+       "cadrage": {
+        "x": 50,
+        "y": 50
+       },
+       "alt": "",
+       "largeur": 1541,
+       "hauteur": 1020,
+       "declinaisons": [
+        {
+         "largeur": 480,
+         "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ae7fa516-bbec-4088-9887-ac6bbb08bef5-480"
+        },
+        {
+         "largeur": 960,
+         "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ae7fa516-bbec-4088-9887-ac6bbb08bef5-960"
+        }
+       ]
+      },
+      "guide": null,
+      "projetId": "20aafd24-3113-444c-ae30-7d3908a20a51",
+      "destinationId": null,
+      "trailerUrl": null,
+      "dureeMinutes": null,
+      "illustrations": [],
+      "tagIds": [
+       "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+       "d97b1653-ebd1-4720-ba0d-d4c10243be53",
+       "824c9ede-1169-47b9-94c8-5412da982a97",
+       "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+       "447757a0-dc6e-4424-9d96-adcac974e746"
+      ],
+      "traduction": {
+       "slug": "le-dernier",
+       "titre": "The Last One",
+       "lieu": "Bouaké",
+       "pitch": "The last white rhinoceros in West Africa.",
+       "synopsisLong": null,
+       "noteIntention": null,
+       "personnages": null,
+       "makingOf": null,
+       "presse": null,
+       "credits": null
+      },
+      "titre": "The Last One",
+      "slug": "le-dernier",
+      "projetSlug": "xplore-cote-divoire",
+      "langue": "en"
+     }
+    ],
+    "destinations": [
+     {
+      "id": "36b77058-8699-48a3-9f7b-a39fa36dd238",
+      "publieLe": "2026-11-30T06:02:58.497Z",
+      "modifieLe": "2026-11-30T05:51:22.675Z",
+      "latitude": 5.29,
+      "longitude": -3.3,
+      "episodeId": "e9f53ab7-4eac-4a4b-a118-b03c37586fbe",
+      "guide": null,
+      "image": null,
+      "tagIds": [
+       "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+       "94cacd4d-0915-4c41-98dd-7dda87e908de",
+       "7c7d0de0-f7d8-4f8f-a2dd-6b991297aeef",
+       "2e219f6b-e942-484c-9f2c-49da56faffd7",
+       "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+       "447757a0-dc6e-4424-9d96-adcac974e746"
+      ],
+      "traduction": {
+       "slug": "les-iles-memoire",
+       "nom": "Adiaké",
+       "texte": null
+      },
+      "titre": "Adiaké",
+      "slug": "les-iles-memoire",
+      "langue": "fr"
+     },
+     {
+      "id": "64b99833-39bc-460f-bedf-e0bf9e877faa",
+      "publieLe": "2026-11-30T06:02:58.497Z",
+      "modifieLe": "2026-11-30T05:51:17.955Z",
+      "latitude": 5.9,
+      "longitude": -4.8,
+      "episodeId": "60e34c63-0b1b-4b01-9f9e-9c4d09a71f79",
+      "guide": null,
+      "image": null,
+      "tagIds": [
+       "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+       "018fc269-4ab1-4483-a757-efb096db7e61",
+       "8d37db16-7914-41ec-b865-c961f34a7216",
+       "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+       "447757a0-dc6e-4424-9d96-adcac974e746"
+      ],
+      "traduction": {
+       "slug": "le-fleuve",
+       "nom": "Tiassalé",
+       "texte": null
+      },
+      "titre": "Tiassalé",
+      "slug": "le-fleuve",
+      "langue": "fr"
+     },
+     {
+      "id": "2d1ebed3-4a9a-4b45-a3c6-9109323c8f91",
+      "publieLe": "2026-11-30T06:02:58.497Z",
+      "modifieLe": "2026-11-30T05:51:12.682Z",
+      "latitude": 5.87,
+      "longitude": -7.45,
+      "episodeId": "3f1696c0-be81-4ffe-af28-1cda2a92b4e5",
+      "guide": null,
+      "image": null,
+      "tagIds": [
+       "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+       "beceb581-b216-448f-b15d-29df2018aa4b",
+       "51947235-7d07-4a72-ba64-c1350c5c055d",
+       "824c9ede-1169-47b9-94c8-5412da982a97",
+       "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+       "447757a0-dc6e-4424-9d96-adcac974e746"
+      ],
+      "traduction": {
+       "slug": "la-foret-debout",
+       "nom": "Taï",
+       "texte": null
+      },
+      "titre": "Taï",
+      "slug": "la-foret-debout",
+      "langue": "fr"
+     },
+     {
+      "id": "b29a776b-5fcc-4d5e-af7d-9dbb8dd0d450",
+      "publieLe": "2026-11-30T06:02:58.497Z",
+      "modifieLe": "2026-11-30T05:51:07.451Z",
+      "latitude": 5.2,
+      "longitude": -4.42,
+      "episodeId": "259ac0b9-93b1-4d17-90ae-67f27303fd15",
+      "guide": null,
+      "image": null,
+      "tagIds": [
+       "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+       "f3b4e19e-6ae6-428b-8792-c8bc42947d83",
+       "c7520581-3786-4fe9-aa2f-ba473f357ece",
+       "4e18c3fb-33c9-4740-b2d0-2f8818f6322e",
+       "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+       "447757a0-dc6e-4424-9d96-adcac974e746"
+      ],
+      "traduction": {
+       "slug": "entre-deux-eaux",
+       "nom": "Jacqueville",
+       "texte": null
+      },
+      "titre": "Jacqueville",
+      "slug": "entre-deux-eaux",
+      "langue": "fr"
+     },
+     {
+      "id": "d1a210fc-f54d-4c2e-932c-51671ece0f9e",
+      "publieLe": "2026-11-30T06:02:58.497Z",
+      "modifieLe": "2026-11-30T05:51:02.172Z",
+      "latitude": 4.95,
+      "longitude": -6.09,
+      "episodeId": "a670b5fa-882f-4789-b2fc-a3ecaee51bb2",
+      "guide": null,
+      "image": null,
+      "tagIds": [
+       "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+       "1d84cff3-a73c-43d8-8d75-ba9e1ddfea9e",
+       "30715687-5c55-48fe-815a-59cfdd41868a",
+       "728e9efd-3882-4188-bab9-c54466dbe0f4",
+       "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+       "447757a0-dc6e-4424-9d96-adcac974e746"
+      ],
+      "traduction": {
+       "slug": "la-cote-vive",
+       "nom": "Sassandra",
+       "texte": null
+      },
+      "titre": "Sassandra",
+      "slug": "la-cote-vive",
+      "langue": "fr"
+     },
+     {
+      "id": "e54e8360-a30c-4bd4-b82c-62a64b9b6f5d",
+      "publieLe": "2026-11-30T06:02:58.497Z",
+      "modifieLe": "2026-11-30T05:50:57.160Z",
+      "latitude": 7.69,
+      "longitude": -5.03,
+      "episodeId": "666381ef-5b94-4b32-b684-2510675c218e",
+      "guide": null,
+      "image": null,
+      "tagIds": [
+       "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+       "d97b1653-ebd1-4720-ba0d-d4c10243be53",
+       "824c9ede-1169-47b9-94c8-5412da982a97",
+       "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+       "447757a0-dc6e-4424-9d96-adcac974e746"
+      ],
+      "traduction": {
+       "slug": "le-dernier",
+       "nom": "N'Zi/Bouaké",
+       "texte": null
+      },
+      "titre": "N'Zi/Bouaké",
+      "slug": "le-dernier",
+      "langue": "fr"
+     }
+    ],
+    "villes": [],
+    "entrees": [],
+    "partenaires": []
+   }
+  },
+  "categories-article": [],
+  "categories-projet": [],
+  "categories-produit": [],
+  "produits": [
+   {
+    "type": "bijou",
+    "slug": "kowe",
+    "nom": "Kôwê",
+    "reference": "10",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/dbb909bf-b611-408f-975e-1e9dce74c865",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 900,
+     "hauteur": 1125,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/dbb909bf-b611-408f-975e-1e9dce74c865-480"
+      }
+     ]
+    },
+    "categorie": null,
+    "createur": {
+     "slug": "prince-edja",
+     "nom": "Prince Edja",
+     "pays": null,
+     "ville": null,
+     "bio": null
+    },
+    "varianteIds": [
+     "958260c0-8e2e-43e3-8b81-4eda25889396"
+    ],
+    "prixAffiche": null,
+    "prixConfirme": false,
+    "ancienPrix": null,
+    "disponible": true,
+    "traductions": {
+     "fr": {
+      "slug": "kowe",
+      "nom": "Kôwê"
+     },
+     "en": {
+      "slug": "kowe",
+      "nom": "Kôwê"
+     }
+    },
+    "histoire": "The weaving of forces, cohesion and collective resistance.",
+    "culture": "Unity",
+    "atelier": null,
+    "village": null,
+    "poids": null,
+    "edition": null,
+    "auteur": null,
+    "editeur": null,
+    "isbn": null,
+    "anneePublication": null,
+    "nombrePages": null,
+    "galerie": [],
+    "variantes": [
+     {
+      "id": "958260c0-8e2e-43e3-8b81-4eda25889396",
+      "libelle": null,
+      "matiere": null,
+      "taille": null,
+      "prix": null,
+      "ancienPrix": null,
+      "disponible": true
+     }
+    ]
+   },
+   {
+    "type": "bijou",
+    "slug": "okoro",
+    "nom": "Okoro",
+    "reference": "09",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/fde5c36b-2e31-4c50-9bb0-73d4228d2eb0",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 900,
+     "hauteur": 1125,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/fde5c36b-2e31-4c50-9bb0-73d4228d2eb0-480"
+      }
+     ]
+    },
+    "categorie": null,
+    "createur": {
+     "slug": "prince-edja",
+     "nom": "Prince Edja",
+     "pays": null,
+     "ville": null,
+     "bio": null
+    },
+    "varianteIds": [
+     "fce0abac-4916-4c21-9b59-bc556bdfabdb"
+    ],
+    "prixAffiche": null,
+    "prixConfirme": false,
+    "ancienPrix": null,
+    "disponible": true,
+    "traductions": {
+     "fr": {
+      "slug": "okoro",
+      "nom": "Okoro"
+     },
+     "en": {
+      "slug": "okoro",
+      "nom": "Okoro"
+     }
+    },
+    "histoire": "Inner nobility, discipline and strength that does not show itself.",
+    "culture": "Igbo",
+    "atelier": null,
+    "village": null,
+    "poids": null,
+    "edition": null,
+    "auteur": null,
+    "editeur": null,
+    "isbn": null,
+    "anneePublication": null,
+    "nombrePages": null,
+    "galerie": [],
+    "variantes": [
+     {
+      "id": "fce0abac-4916-4c21-9b59-bc556bdfabdb",
+      "libelle": null,
+      "matiere": null,
+      "taille": null,
+      "prix": null,
+      "ancienPrix": null,
+      "disponible": true
+     }
+    ]
+   },
+   {
+    "type": "bijou",
+    "slug": "agadez",
+    "nom": "Agadez",
+    "reference": "01",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/eeb01f16-c43a-4a1d-9e2f-d13d4c4c02db",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 900,
+     "hauteur": 1125,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/eeb01f16-c43a-4a1d-9e2f-d13d4c4c02db-480"
+      }
+     ]
+    },
+    "categorie": null,
+    "createur": {
+     "slug": "prince-edja",
+     "nom": "Prince Edja",
+     "pays": null,
+     "ville": null,
+     "bio": null
+    },
+    "varianteIds": [
+     "39f918b8-d548-4d6a-acd5-a77c824b2b38"
+    ],
+    "prixAffiche": null,
+    "prixConfirme": false,
+    "ancienPrix": null,
+    "disponible": true,
+    "traductions": {
+     "fr": {
+      "slug": "agadez",
+      "nom": "Agadez"
+     },
+     "en": {
+      "slug": "agadez",
+      "nom": "Agadez"
+     }
+    },
+    "histoire": "The four directions of the world and the journey guided by the Southern Star.",
+    "culture": "Tuareg",
+    "atelier": null,
+    "village": null,
+    "poids": null,
+    "edition": null,
+    "auteur": null,
+    "editeur": null,
+    "isbn": null,
+    "anneePublication": null,
+    "nombrePages": null,
+    "galerie": [],
+    "variantes": [
+     {
+      "id": "39f918b8-d548-4d6a-acd5-a77c824b2b38",
+      "libelle": null,
+      "matiere": null,
+      "taille": null,
+      "prix": null,
+      "ancienPrix": null,
+      "disponible": true
+     }
+    ]
+   },
+   {
+    "type": "bijou",
+    "slug": "baoule",
+    "nom": "Baoulé",
+    "reference": "05",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/e6710860-94a6-4c7d-ad6d-709d2e5935ee",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 900,
+     "hauteur": 1125,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/e6710860-94a6-4c7d-ad6d-709d2e5935ee-480"
+      }
+     ]
+    },
+    "categorie": null,
+    "createur": {
+     "slug": "prince-edja",
+     "nom": "Prince Edja",
+     "pays": null,
+     "ville": null,
+     "bio": null
+    },
+    "varianteIds": [
+     "b111a148-1017-4758-973c-9b7f618da2f6"
+    ],
+    "prixAffiche": null,
+    "prixConfirme": false,
+    "ancienPrix": null,
+    "disponible": true,
+    "traductions": {
+     "fr": {
+      "slug": "baoule",
+      "nom": "Baoulé"
+     },
+     "en": {
+      "slug": "baoule",
+      "nom": "Baoulé"
+     }
+    },
+    "histoire": "Refinement, dignity and the balance of courtly forms.",
+    "culture": "Côte d'Ivoire",
+    "atelier": null,
+    "village": null,
+    "poids": null,
+    "edition": null,
+    "auteur": null,
+    "editeur": null,
+    "isbn": null,
+    "anneePublication": null,
+    "nombrePages": null,
+    "galerie": [],
+    "variantes": [
+     {
+      "id": "b111a148-1017-4758-973c-9b7f618da2f6",
+      "libelle": null,
+      "matiere": null,
+      "taille": null,
+      "prix": null,
+      "ancienPrix": null,
+      "disponible": true
+     }
+    ]
+   },
+   {
+    "type": "bijou",
+    "slug": "deangle",
+    "nom": "Déanglé",
+    "reference": "03",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ec2b5e96-e6aa-4797-83e0-b03cac88a520",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 900,
+     "hauteur": 1125,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/ec2b5e96-e6aa-4797-83e0-b03cac88a520-480"
+      }
+     ]
+    },
+    "categorie": null,
+    "createur": {
+     "slug": "prince-edja",
+     "nom": "Prince Edja",
+     "pays": null,
+     "ville": null,
+     "bio": null
+    },
+    "varianteIds": [
+     "aca91ebd-9508-40b0-85cf-7da26664b6f7"
+    ],
+    "prixAffiche": null,
+    "prixConfirme": false,
+    "ancienPrix": null,
+    "disponible": true,
+    "traductions": {
+     "fr": {
+      "slug": "deangle",
+      "nom": "Déanglé"
+     },
+     "en": {
+      "slug": "deangle",
+      "nom": "Déanglé"
+     }
+    },
+    "histoire": "Beauty, kindness and the balance between strength and grace.",
+    "culture": "Dan",
+    "atelier": null,
+    "village": null,
+    "poids": null,
+    "edition": null,
+    "auteur": null,
+    "editeur": null,
+    "isbn": null,
+    "anneePublication": null,
+    "nombrePages": null,
+    "galerie": [],
+    "variantes": [
+     {
+      "id": "aca91ebd-9508-40b0-85cf-7da26664b6f7",
+      "libelle": null,
+      "matiere": null,
+      "taille": null,
+      "prix": null,
+      "ancienPrix": null,
+      "disponible": true
+     }
+    ]
+   },
+   {
+    "type": "bijou",
+    "slug": "nka",
+    "nom": "NKA",
+    "reference": "06",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/33458064-45b3-468f-aaa1-e3c5f6a08b17",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 900,
+     "hauteur": 1125,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/33458064-45b3-468f-aaa1-e3c5f6a08b17-480"
+      }
+     ]
+    },
+    "categorie": null,
+    "createur": {
+     "slug": "prince-edja",
+     "nom": "Prince Edja",
+     "pays": null,
+     "ville": null,
+     "bio": null
+    },
+    "varianteIds": [
+     "45f2358b-82b9-4c98-8ad0-c1e3da5b49a9"
+    ],
+    "prixAffiche": null,
+    "prixConfirme": false,
+    "ancienPrix": null,
+    "disponible": true,
+    "traductions": {
+     "fr": {
+      "slug": "nka",
+      "nom": "NKA"
+     },
+     "en": {
+      "slug": "nka",
+      "nom": "NKA"
+     }
+    },
+    "histoire": "The paths, the encounters and the structures that shape us.",
+    "culture": "Lines of life",
+    "atelier": null,
+    "village": null,
+    "poids": null,
+    "edition": null,
+    "auteur": null,
+    "editeur": null,
+    "isbn": null,
+    "anneePublication": null,
+    "nombrePages": null,
+    "galerie": [],
+    "variantes": [
+     {
+      "id": "45f2358b-82b9-4c98-8ad0-c1e3da5b49a9",
+      "libelle": null,
+      "matiere": null,
+      "taille": null,
+      "prix": null,
+      "ancienPrix": null,
+      "disponible": true
+     }
+    ]
+   },
+   {
+    "type": "bijou",
+    "slug": "baobabe",
+    "nom": "Baobabé",
+    "reference": "07",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/b7a9bc0b-16dd-4483-ae4d-42ed3de9870b",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 900,
+     "hauteur": 1125,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/b7a9bc0b-16dd-4483-ae4d-42ed3de9870b-480"
+      }
+     ]
+    },
+    "categorie": null,
+    "createur": {
+     "slug": "prince-edja",
+     "nom": "Prince Edja",
+     "pays": null,
+     "ville": null,
+     "bio": null
+    },
+    "varianteIds": [
+     "5062f0bd-74fb-403a-8c25-fbc57ec2e9b6"
+    ],
+    "prixAffiche": null,
+    "prixConfirme": false,
+    "ancienPrix": null,
+    "disponible": true,
+    "traductions": {
+     "fr": {
+      "slug": "baobabe",
+      "nom": "Baobabé"
+     },
+     "en": {
+      "slug": "baobabe",
+      "nom": "Baobabé"
+     }
+    },
+    "histoire": "Rootedness, wisdom, protection and rebirth.",
+    "culture": "Tree of life",
+    "atelier": null,
+    "village": null,
+    "poids": null,
+    "edition": null,
+    "auteur": null,
+    "editeur": null,
+    "isbn": null,
+    "anneePublication": null,
+    "nombrePages": null,
+    "galerie": [],
+    "variantes": [
+     {
+      "id": "5062f0bd-74fb-403a-8c25-fbc57ec2e9b6",
+      "libelle": null,
+      "matiere": null,
+      "taille": null,
+      "prix": null,
+      "ancienPrix": null,
+      "disponible": true
+     }
+    ]
+   },
+   {
+    "type": "bijou",
+    "slug": "oba",
+    "nom": "Oba",
+    "reference": "04",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/1f842147-05bd-454f-b6a1-9d588d9598cb",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 900,
+     "hauteur": 1125,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/1f842147-05bd-454f-b6a1-9d588d9598cb-480"
+      }
+     ]
+    },
+    "categorie": null,
+    "createur": {
+     "slug": "prince-edja",
+     "nom": "Prince Edja",
+     "pays": null,
+     "ville": null,
+     "bio": null
+    },
+    "varianteIds": [
+     "6cdad1d0-3f2c-40ef-bf69-96f0f4659a28"
+    ],
+    "prixAffiche": null,
+    "prixConfirme": false,
+    "ancienPrix": null,
+    "disponible": true,
+    "traductions": {
+     "fr": {
+      "slug": "oba",
+      "nom": "Oba"
+     },
+     "en": {
+      "slug": "oba",
+      "nom": "Oba"
+     }
+    },
+    "histoire": "The continuity of power, dynastic memory and nobility.",
+    "culture": "Kingdom of Benin",
+    "atelier": null,
+    "village": null,
+    "poids": null,
+    "edition": null,
+    "auteur": null,
+    "editeur": null,
+    "isbn": null,
+    "anneePublication": null,
+    "nombrePages": null,
+    "galerie": [],
+    "variantes": [
+     {
+      "id": "6cdad1d0-3f2c-40ef-bf69-96f0f4659a28",
+      "libelle": null,
+      "matiere": null,
+      "taille": null,
+      "prix": null,
+      "ancienPrix": null,
+      "disponible": true
+     }
+    ]
+   },
+   {
+    "type": "bijou",
+    "slug": "mambo",
+    "nom": "Mambo",
+    "reference": "08",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/8d050c4e-62dc-4d10-9582-766898018986",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 900,
+     "hauteur": 1125,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/8d050c4e-62dc-4d10-9582-766898018986-480"
+      }
+     ]
+    },
+    "categorie": null,
+    "createur": {
+     "slug": "prince-edja",
+     "nom": "Prince Edja",
+     "pays": null,
+     "ville": null,
+     "bio": null
+    },
+    "varianteIds": [
+     "7aa79f80-9288-4eaf-bf1f-1fcbca478bd1"
+    ],
+    "prixAffiche": null,
+    "prixConfirme": false,
+    "ancienPrix": null,
+    "disponible": true,
+    "traductions": {
+     "fr": {
+      "slug": "mambo",
+      "nom": "Mambo"
+     },
+     "en": {
+      "slug": "mambo",
+      "nom": "Mambo"
+     }
+    },
+    "histoire": "Quiet strength, memory and inner greatness.",
+    "culture": "Royal elephant",
+    "atelier": null,
+    "village": null,
+    "poids": null,
+    "edition": null,
+    "auteur": null,
+    "editeur": null,
+    "isbn": null,
+    "anneePublication": null,
+    "nombrePages": null,
+    "galerie": [],
+    "variantes": [
+     {
+      "id": "7aa79f80-9288-4eaf-bf1f-1fcbca478bd1",
+      "libelle": null,
+      "matiere": null,
+      "taille": null,
+      "prix": null,
+      "ancienPrix": null,
+      "disponible": true
+     }
+    ]
+   },
+   {
+    "type": "bijou",
+    "slug": "akuaba",
+    "nom": "Akuaba",
+    "reference": "02",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/f8ca234b-06ba-4bd2-ae18-5e793f363246",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "",
+     "largeur": 900,
+     "hauteur": 1125,
+     "declinaisons": [
+      {
+       "largeur": 480,
+       "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/medias/f8ca234b-06ba-4bd2-ae18-5e793f363246-480"
+      }
+     ]
+    },
+    "categorie": null,
+    "createur": {
+     "slug": "prince-edja",
+     "nom": "Prince Edja",
+     "pays": null,
+     "ville": null,
+     "bio": null
+    },
+    "varianteIds": [
+     "c4c8711c-fb13-4af9-9116-bc17507201a2"
+    ],
+    "prixAffiche": null,
+    "prixConfirme": false,
+    "ancienPrix": null,
+    "disponible": true,
+    "traductions": {
+     "fr": {
+      "slug": "akuaba",
+      "nom": "Akuaba"
+     },
+     "en": {
+      "slug": "akuaba",
+      "nom": "Akuaba"
+     }
+    },
+    "histoire": "Fertility, life and the promise of transmission that continues.",
+    "culture": "Akan",
+    "atelier": null,
+    "village": null,
+    "poids": null,
+    "edition": null,
+    "auteur": null,
+    "editeur": null,
+    "isbn": null,
+    "anneePublication": null,
+    "nombrePages": null,
+    "galerie": [],
+    "variantes": [
+     {
+      "id": "c4c8711c-fb13-4af9-9116-bc17507201a2",
+      "libelle": null,
+      "matiere": null,
+      "taille": null,
+      "prix": null,
+      "ancienPrix": null,
+      "disponible": true
+     }
+    ]
+   }
+  ],
+  "photos-fixes": [
+   {
+    "cle": "accueil.heros",
+    "libelle": "Accueil — héros",
+    "formatConseille": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/fixes/accueil-heros",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "Prince Edja · héros de l’accueil",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    }
+   },
+   {
+    "cle": "accueil.portrait",
+    "libelle": "Accueil — portrait",
+    "formatConseille": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/galerie/images_a-propos_portrait-edja",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "Prince Edja en carnet de route",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    }
+   },
+   {
+    "cle": "apropos.portrait",
+    "libelle": "À propos — portrait",
+    "formatConseille": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/galerie/images_a-propos_portrait-edja",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "Prince Edja en carnet de route",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    }
+   },
+   {
+    "cle": "boutique.bandeau",
+    "libelle": "Boutique — hero",
+    "formatConseille": "4/5",
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/fixes/accueil-heros",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "Prince Edja · héros de l’accueil",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    }
+   },
+   {
+    "cle": "histoires.bandeau",
+    "libelle": "Histoires — bandeau",
+    "formatConseille": null,
+    "image": {
+     "url": "https://res.cloudinary.com/amtflrwz/image/upload/prince-edja/fixes/histoires-bandeau",
+     "video": null,
+     "cadrage": {
+      "x": 50,
+      "y": 50
+     },
+     "alt": "Contemplation sur la vallée dorée · bandeau Histoires",
+     "largeur": null,
+     "hauteur": null,
+     "declinaisons": []
+    }
+   }
+  ],
+  "reglages": {
+   "boutiqueEnLigne": false,
+   "multiVendeurs": false,
+   "languesActives": [
+    "fr",
+    "en"
+   ],
+   "zonesLivraison": [],
+   "achatOuvert": false
+  },
+  "site": {
+   "nom": "Prince Edja",
+   "email": "contact@ohenetour.com",
+   "linkedin": null,
+   "linkedinLabel": null,
+   "localisation": null,
+   "role": "Entrepreneur, storyteller et producteur audiovisuel. Je révèle la Côte d’Ivoire au monde.",
+   "signature": "Griot 2.0 · Storyteller · Explorer",
+   "manifeste": "Je raconte l’Afrique que je vis, pas celle qu’on m’a racontée.",
+   "devise": null,
+   "mission": null,
+   "tagline": [],
+   "bio": [],
+   "stats": [
+    {
+     "cle": "communaute",
+     "libelle": "Communauté",
+     "valeur": null,
+     "suffixe": null,
+     "dateValidation": null,
+     "source": null,
+     "ordre": 1
+    },
+    {
+     "cle": "pays",
+     "libelle": "Pays parcourus",
+     "valeur": null,
+     "suffixe": null,
+     "dateValidation": null,
+     "source": null,
+     "ordre": 2
+    },
+    {
+     "cle": "distinctions",
+     "libelle": "Distinctions",
+     "valeur": null,
+     "suffixe": null,
+     "dateValidation": null,
+     "source": null,
+     "ordre": 3
+    },
+    {
+     "cle": "experience",
+     "libelle": "D’expérience",
+     "valeur": null,
+     "suffixe": null,
+     "dateValidation": null,
+     "source": null,
+     "ordre": 4
+    },
+    {
+     "cle": "portee",
+     "libelle": "Portée",
+     "valeur": null,
+     "suffixe": null,
+     "dateValidation": null,
+     "source": null,
+     "ordre": 5
+    }
+   ],
+   "heroImage": null
+  },
+  "etiquettes": [
+   {
+    "id": "2796bf28-ccd7-4231-b856-b77b6ccc4d9f",
+    "code": "article",
+    "type": "format",
+    "libelle": "article"
+   },
+   {
+    "id": "1fedc5c0-9820-4700-a401-e8cde532284b",
+    "code": "destination",
+    "type": "format",
+    "libelle": "destination"
+   },
+   {
+    "id": "34c9ef9c-8db6-45ef-bf51-7cbaa9e91349",
+    "code": "film",
+    "type": "format",
+    "libelle": "film"
+   },
+   {
+    "id": "5b6351cd-48c6-4e15-9828-c6af2749732d",
+    "code": "objet",
+    "type": "format",
+    "libelle": "objet"
+   },
+   {
+    "id": "c5e2bcbb-ffd1-41d3-9a00-c099ca360fd2",
+    "code": "cote-d-ivoire",
+    "type": "pays",
+    "libelle": "Côte d’Ivoire"
+   },
+   {
+    "id": "258d4900-826d-4f10-ac91-024973877239",
+    "code": "guinee",
+    "type": "pays",
+    "libelle": "Guinée"
+   },
+   {
+    "id": "6870531e-a5ef-4f73-a49a-376a50d1628b",
+    "code": "senegal",
+    "type": "pays",
+    "libelle": "Sénégal"
+   },
+   {
+    "id": "2197fedb-249c-42dc-95cf-bd7f7862a932",
+    "code": "journal",
+    "type": "projet",
+    "libelle": "JOURNAL"
+   },
+   {
+    "id": "2623f5a6-0c25-441d-8420-ddc96f8223dd",
+    "code": "taste-travel",
+    "type": "projet",
+    "libelle": "TASTE_TRAVEL"
+   },
+   {
+    "id": "333a83d8-254b-4b9f-94a3-c1657f43a7f5",
+    "code": "tribe",
+    "type": "projet",
+    "libelle": "TRIBE"
+   },
+   {
+    "id": "447757a0-dc6e-4424-9d96-adcac974e746",
+    "code": "xplore",
+    "type": "projet",
+    "libelle": "XPLORE"
+   },
+   {
+    "id": "0a1cbf5d-22cd-4644-9be6-50a6cb3aae9b",
+    "code": "carnet-de-route",
+    "type": "theme",
+    "libelle": "Carnet de route"
+   },
+   {
+    "id": "53c9dbae-bb18-4834-8e76-b8ec18add3bf",
+    "code": "creation",
+    "type": "theme",
+    "libelle": "Création"
+   },
+   {
+    "id": "26c3c909-4d9b-40f0-ad1f-0f8a917a1226",
+    "code": "culture",
+    "type": "theme",
+    "libelle": "Culture"
+   },
+   {
+    "id": "728e9efd-3882-4188-bab9-c54466dbe0f4",
+    "code": "ecologie",
+    "type": "theme",
+    "libelle": "Écologie"
+   },
+   {
+    "id": "824c9ede-1169-47b9-94c8-5412da982a97",
+    "code": "faune",
+    "type": "theme",
+    "libelle": "Faune"
+   },
+   {
+    "id": "8d37db16-7914-41ec-b865-c961f34a7216",
+    "code": "fleuve",
+    "type": "theme",
+    "libelle": "Fleuve"
+   },
+   {
+    "id": "51947235-7d07-4a72-ba64-c1350c5c055d",
+    "code": "foret",
+    "type": "theme",
+    "libelle": "Forêt"
+   },
+   {
+    "id": "4184bf18-1728-4844-8ed7-51da257f1819",
+    "code": "gastronomie",
+    "type": "theme",
+    "libelle": "Gastronomie"
+   },
+   {
+    "id": "990ffc7c-df29-4b44-b584-8e57e14769b4",
+    "code": "hospitalite",
+    "type": "theme",
+    "libelle": "Hospitalité"
+   },
+   {
+    "id": "7c7d0de0-f7d8-4f8f-a2dd-6b991297aeef",
+    "code": "iles",
+    "type": "theme",
+    "libelle": "Îles"
+   },
+   {
+    "id": "c7520581-3786-4fe9-aa2f-ba473f357ece",
+    "code": "lagon",
+    "type": "theme",
+    "libelle": "Lagon"
+   },
+   {
+    "id": "30715687-5c55-48fe-815a-59cfdd41868a",
+    "code": "littoral",
+    "type": "theme",
+    "libelle": "Littoral"
+   },
+   {
+    "id": "c09140d9-4af2-4194-a1eb-aed7e2a2b9e4",
+    "code": "memoire",
+    "type": "theme",
+    "libelle": "Mémoire"
+   },
+   {
+    "id": "6e3f2627-c9f7-4898-b1e9-0f768c66f086",
+    "code": "nation-branding",
+    "type": "theme",
+    "libelle": "Nation branding"
+   },
+   {
+    "id": "de80881f-3825-4895-83b0-27f5b3b330e0",
+    "code": "nature",
+    "type": "theme",
+    "libelle": "Nature"
+   },
+   {
+    "id": "2e219f6b-e942-484c-9f2c-49da56faffd7",
+    "code": "patrimoine",
+    "type": "theme",
+    "libelle": "Patrimoine"
+   },
+   {
+    "id": "4e18c3fb-33c9-4740-b2d0-2f8818f6322e",
+    "code": "peche",
+    "type": "theme",
+    "libelle": "Pêche"
+   },
+   {
+    "id": "667965ea-4c28-4669-af1a-0a3bc4f872d7",
+    "code": "tourisme",
+    "type": "theme",
+    "libelle": "Tourisme"
+   },
+   {
+    "id": "f8057d4c-f99f-4b97-b7ca-fd61bba6d0fd",
+    "code": "abidjan",
+    "type": "ville",
+    "libelle": "Abidjan"
+   },
+   {
+    "id": "94cacd4d-0915-4c41-98dd-7dda87e908de",
+    "code": "adiake",
+    "type": "ville",
+    "libelle": "Adiaké"
+   },
+   {
+    "id": "d97b1653-ebd1-4720-ba0d-d4c10243be53",
+    "code": "bouake",
+    "type": "ville",
+    "libelle": "Bouaké"
+   },
+   {
+    "id": "7440eed8-6709-4dee-98d6-b77935afb383",
+    "code": "conakry",
+    "type": "ville",
+    "libelle": "Conakry"
+   },
+   {
+    "id": "031190fc-409e-4d4c-8466-522d152eef9d",
+    "code": "dakar",
+    "type": "ville",
+    "libelle": "Dakar"
+   },
+   {
+    "id": "f3b4e19e-6ae6-428b-8792-c8bc42947d83",
+    "code": "jacqueville",
+    "type": "ville",
+    "libelle": "Jacqueville"
+   },
+   {
+    "id": "1d84cff3-a73c-43d8-8d75-ba9e1ddfea9e",
+    "code": "sassandra",
+    "type": "ville",
+    "libelle": "Sassandra"
+   },
+   {
+    "id": "beceb581-b216-448f-b15d-29df2018aa4b",
+    "code": "tai",
+    "type": "ville",
+    "libelle": "Taï"
+   },
+   {
+    "id": "018fc269-4ab1-4483-a757-efb096db7e61",
+    "code": "tiassale",
+    "type": "ville",
+    "libelle": "Tiassalé"
+   }
+  ],
+  "motif-contact": [
+   {
+    "id": "abe8dbc3-59b5-4ab7-b012-1a7378d750c0",
+    "slug": null,
+    "numero": "01",
+    "ordre": 1,
+    "titre": "Partnerships",
+    "description": "Associate a brand with X’PLORE, Taste & Travel or an original creation.",
+    "traduction": {
+     "titre": "Partnerships",
+     "description": "Associate a brand with X’PLORE, Taste & Travel or an original creation."
+    },
+    "image": null
+   },
+   {
+    "id": "51f3c9d7-3454-47fd-b700-4408dd8f1071",
+    "slug": null,
+    "numero": "02",
+    "ordre": 2,
+    "titre": "Media",
+    "description": "Interview, portrait, TV appearance, accreditation and image requests.",
+    "traduction": {
+     "titre": "Media",
+     "description": "Interview, portrait, TV appearance, accreditation and image requests."
+    },
+    "image": null
+   }
+  ],
+  "redirections": [],
+  "navigation": null,
+  "textes": {
+   "nav.groupePrince": {
+    "fr": "Prince Edja · parcourir",
+    "en": "Prince Edja · browse"
+   },
+   "form.choisir": {
+    "fr": "Choisissez…",
+    "en": "Choose…"
+   },
+   "recherche.ouvrir": {
+    "fr": "Ouvrir la recherche",
+    "en": "Open search"
+   },
+   "fil.etiquette": {
+    "fr": "Fil d'Ariane",
+    "en": "Breadcrumb"
+   },
+   "fil.pageCourante": {
+    "fr": "Page courante",
+    "en": "Current page"
+   },
+   "langue.courante": {
+    "fr": "Langue courante",
+    "en": "Current language"
+   },
+   "cta.travailler": {
+    "fr": "Travailler avec Prince",
+    "en": "Work with Prince"
+   },
+   "preuves.aFournir": {
+    "fr": "À fournir",
+    "en": "To be provided"
+   },
+   "collab.logoAFournir": {
+    "fr": "Logo à fournir",
+    "en": "Logo to be provided"
+   },
+   "collab.nomAFournir": {
+    "fr": "Nom à fournir",
+    "en": "Name to be provided"
+   },
+   "newsletter.metaPreferences": {
+    "fr": "Choisissez ce que vous voulez recevoir de la lettre du griot.",
+    "en": "Choose what you want to receive from the griot letter."
+   },
+   "newsletter.confirmeCompact": {
+    "fr": "Inscription enregistrée. L’e-mail de confirmation vous suivra dès que le service d’envoi sera prêt.",
+    "en": "Subscription recorded. The confirmation email will follow once the sending service is ready."
+   },
+   "newsletter.preferences": {
+    "fr": "Préférences",
+    "en": "Preferences"
+   },
+   "demande.envoyee": {
+    "fr": "Votre client de messagerie vient de s’ouvrir avec la sélection. La maison répond avec les disponibilités et les délais.",
+    "en": "Your email client just opened with the selection. The house replies with availability and lead times."
+   },
+   "catalogue.aucunResultat": {
+    "fr": "Aucune pièce ne correspond à cette recherche.",
+    "en": "No piece matches this search."
+   },
+   "catalogue.reinitialiser": {
+    "fr": "Tout afficher",
+    "en": "Show all"
+   },
+   "curseur.voir": {
+    "fr": "Voir",
+    "en": "View"
+   },
+   "legal.aFournir": {
+    "fr": "Contenu à fournir",
+    "en": "Content to be provided"
+   },
+   "legal.aFournirTexte": {
+    "fr": "Cette page n'est pas encore rédigée. Les textes juridiques seront fournis par la maison, puis validés avant mise en ligne. La structure est en place : seule la copie manque.",
+    "en": "This page is not written yet. Legal copy will be supplied by the house and approved before publication. The structure is in place: only the wording is missing."
+   }
+  },
+  "audience": null
+ }
+}

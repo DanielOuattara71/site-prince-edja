@@ -110,6 +110,7 @@ Aucun pre-commit hook.
 - **Achat** : `ACHAT_ACTIF` suit `reglages.achatOuvert` (réglage de l'admin **et** `VENTE_EN_LIGNE` du serveur). `boutiqueEnLigne` seul n'affiche que les prix. Il faut aussi **une zone de livraison** (`ZONES_LIVRAISON`, saisie dans Réglages › Livraison) et des **CGV publiées** ; les frais sont calculés par le serveur (contrat 1.29.0 § 47). Plusieurs variantes : la fiche fait choisir, `prixVariante` donne le prix de chacune. Le suivi d'une commande passe par `?jeton=`, jamais par l'e-mail (contrat § 46).
 
 ## Gotchas
+- **Contenu de secours** (30/12/2026) : `secours/fr.json` et `en.json`, livrés avec le serveur de pages (`dist-ssr/secours.js`). Servis si l'API ne répond pas en 5 s et qu'aucune version n'est en mémoire. La construction prend une version fraîche à l'API si elle répond, et vérifie que toutes les pages se rendent API coupée. `PUBLIC_API_URL=… npm run secours` met les fichiers à jour. Uniquement du contenu déjà public : le dépôt l'est aussi.
 - **Titres venus de l'admin** : toujours `TitrePlein` ou `TitreAjuste`, avec `lignes` pour borner le nombre de lignes. Un titre de cent signes tient ainsi sur 3 à 6 lignes, sans devenir minuscule ni géant.
 - **Ponctuation française** : `espacesFrancaises` (`src/lib/typographie.ts`) est appliquée par les adaptateurs et par `t`/`l`. L'admin enregistre des espaces ordinaires.
 - **Étape sans film** : elle a sa page (`/destinations/:slug`), indexée seulement si elle a un film ou un texte. `DestinationPage` et `entry-server.tsx` doivent garder la même règle.

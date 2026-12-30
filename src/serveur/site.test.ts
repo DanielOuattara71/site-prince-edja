@@ -290,4 +290,39 @@ describe('API en panne', () => {
     expect(r.headers.get('cache-control')).toBe('private, no-store')
     expect(html).toContain('Le site revient dans un instant')
   })
+
+  it('sans version connue, sert le contenu de secours livré avec le site, puis le remplace', async () => {
+    api.statut = 503
+    const s = serveur({ secours: { fr: instantane({ produits: [produit('secours')] }) } })
+    const panne = await lire(s, '/boutique/secours')
+    expect(panne.r.status).toBe(200)
+    expect(panne.html).toContain('Pièce secours')
+    // Gardée peu de temps : le retour de l'API doit se voir vite.
+    expect(panne.r.headers.get('vercel-cdn-cache-control')).toContain('s-maxage=60,')
+    // Jamais écrit dans la mémoire partagée : il y remplacerait une vraie version.
+    expect(partage.size).toBe(0)
+
+    api.statut = 200
+    await lire(s, '/')
+    await Promise.all(travaux)
+    const retour = await lire(s, '/boutique/alpha')
+    expect(retour.r.status).toBe(200)
+    expect(retour.r.headers.get('vercel-cdn-cache-control')).toContain('s-maxage=300,')
+  })
+
+  it('une API qui ne répond pas ne fait pas attendre le visiteur quand un secours existe', async () => {
+    const s = serveur({
+      secours: { fr: instantane({ produits: [produit('secours')] }) },
+      appeler: (() => new Promise(() => {})) as typeof fetch,
+    })
+    expect((await lire(s, '/boutique/secours')).r.status).toBe(200)
+  })
+
+  it('une API qui répond à temps passe avant le secours', async () => {
+    const s = serveur({
+      secours: { fr: instantane({ produits: [produit('secours')] }) },
+      attendre: (ms) => new Promise((r) => setTimeout(r, ms)),
+    })
+    expect((await lire(s, '/boutique/alpha')).r.status).toBe(200)
+  })
 })

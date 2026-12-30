@@ -3,7 +3,9 @@
  *
  * Le CDN garde chaque réponse, étiquetée. Une publication appelle `POST /vider-cache` : le serveur
  * relit l'API, enregistre le nouvel instantané, vide l'étiquette `site`, puis repasse sur les
- * pages. Si l'API ne répond pas, rien n'est vidé et la dernière version connue reste en ligne.
+ * pages. Si l'API ne répond pas, rien n'est vidé et la dernière version connue reste en ligne. Sans
+ * version connue (mise en ligne récente, mémoire vidée), le contenu de secours livré avec le site
+ * est servi : le 30/12/2026, l'API perdue avait entraîné tout le site avec elle.
  *
  * Chaque page porte le menu, le pied de page, la recherche et les données de tout le site : une
  * publication les concerne donc toutes, d'où l'étiquette commune. Les étiquettes par page et par
@@ -29,6 +31,8 @@ export interface Dependances {
     lire: (cle: string) => Promise<unknown>
     ecrire: (cle: string, valeur: unknown) => Promise<void>
   }
+  /** Contenu public livré avec le site (`scripts/secours.mjs`), pour le jour où l'API manque. */
+  secours?: Partial<Record<Langue, Instantane>>
   /** Retire du CDN toutes les réponses portant ces étiquettes. */
   vider: (etiquettes: string[]) => Promise<void>
   /** Travail à finir après la réponse. */
@@ -47,7 +51,11 @@ interface Connu {
 /** Filet : au-delà, l'instantané est relu en arrière-plan même sans publication. */
 const FRAICHEUR_MS = 5 * 60_000
 const DELAI_API_MS = 20_000
+/** Attente de l'API avant de servir le secours ; la lecture continue en arrière-plan. */
+const PATIENCE_MS = 5_000
 const CDN_PAGE = 's-maxage=300, stale-while-revalidate=86400, stale-if-error=604800'
+/** Page faite avec le secours : gardée peu de temps, le retour de l'API doit se voir vite. */
+const CDN_SECOURS = 's-maxage=60, stale-while-revalidate=86400, stale-if-error=604800'
 /** Une adresse inconnue est gardée peu de temps ; le vidage la retire aussi. */
 const CDN_ABSENTE = 's-maxage=60, stale-if-error=3600'
 const NAVIGATEUR = 'public, max-age=0, must-revalidate'
@@ -131,7 +139,7 @@ export function creerServeurDuSite(deps: Dependances) {
     const partage = (await deps.memoire.lire(cle(langue)).catch(() => null)) as Connu | null
     const local = connus.get(langue)
     const connu = partage && partage.luLe >= (local?.luLe ?? 0) ? partage : local
-    if (!connu) return (await relire(langue)).instantane
+    if (!connu) return premiere(langue)
     connus.set(langue, connu)
     if (maintenant() - connu.luLe > FRAICHEUR_MS)
       deps.arrierePlan(
@@ -140,6 +148,26 @@ export function creerServeurDuSite(deps: Dependances) {
         }),
       )
     return connu.instantane
+  }
+
+  /** Aucune version connue : l'API si elle répond à temps, sinon le secours. */
+  async function premiere(langue: Langue): Promise<Instantane> {
+    const secours = deps.secours?.[langue]
+    const lecture = relire(langue)
+    if (!secours) return (await lecture).instantane
+    const protegee = lecture.catch((cause: unknown) => {
+      console.warn('[site] API injoignable, contenu de secours servi', cause)
+      return null
+    })
+    const lu = await Promise.race([protegee, attendre(PATIENCE_MS).then(() => null)])
+    if (lu) return lu.instantane
+    deps.arrierePlan(protegee)
+    const arrive = connus.get(langue)
+    if (arrive) return arrive.instantane
+    // `luLe: 0` : périmé d'avance, donc relu à la prochaine page. Jamais en mémoire partagée.
+    const instantane = { ...secours, empreinte: await empreinte(JSON.stringify(secours.donnees)) }
+    connus.set(langue, { instantane, luLe: 0 })
+    return instantane
   }
 
   // Les données du site sont communes au processus : un rendu à la fois, chacun avec les siennes.
@@ -178,6 +206,7 @@ export function creerServeurDuSite(deps: Dependances) {
     if (PRIVEES.test(url.pathname))
       return repondre(assemblerCoquille(deps.gabarit, instantane), 200, 'text/html', null)
 
+    const cdn = connus.get('fr')?.luLe === 0 ? CDN_SECOURS : CDN_PAGE
     const chemin = decodeURIComponent(url.pathname)
     const requete = new URLSearchParams(
       (PARAMETRES[chemin] ?? []).flatMap((nom) => {
@@ -205,7 +234,7 @@ export function creerServeurDuSite(deps: Dependances) {
         html,
         existe ? 200 : 404,
         'text/html',
-        existe ? CDN_PAGE : CDN_ABSENTE,
+        existe ? cdn : CDN_ABSENTE,
         etiquettesDePage(chemin),
       )
     })
@@ -277,7 +306,8 @@ export function creerServeurDuSite(deps: Dependances) {
         if (url.pathname === '/donnees.json') {
           const langue = url.searchParams.get('langue') === 'en' ? 'en' : 'fr'
           const corps = JSON.stringify(await obtenir(langue))
-          return repondre(corps, 200, 'application/json', CDN_PAGE, ['site'])
+          const cdn = connus.get(langue)?.luLe === 0 ? CDN_SECOURS : CDN_PAGE
+          return repondre(corps, 200, 'application/json', cdn, ['site'])
         }
         if (url.pathname === '/sitemap.xml') return await plan()
         // Un fichier absent n'est pas une page : pas de rendu pour rien.

@@ -9,6 +9,7 @@
     "build:vercel": "PUBLIC_DATA_SOURCE=api npm run build && npm --prefix admin ci && (cd admin && ADMIN_BASE=/admin/ npm run build) && rm -rf dist/admin && cp -r admin/dist dist/admin",
     "lint": "oxlint",
     "typecheck": "tsc -b",
+    "secours": "node scripts/secours.mjs",
     "contraste": "node scripts/contraste.mjs",
     "images": "node scripts/optimiser-images.mjs",
     "test": "vitest run",
